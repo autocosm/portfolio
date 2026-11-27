@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GO!Pak Learning Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Neutrals (cool, to sit under baby blue) */
+  --bg:#f2f6fa; --bg-2:#e9f0f6; --surface:#ffffff; --surface-2:#f6f9fc; --line:#e1e8ef; --line-2:#cdd8e2;
+  --ink:#132331; --ink-2:#455668; --ink-3:#7a8a9a;
+  /* Brand: baby blue + process red (CMYK process colors, RGB equivalents) */
+  --blue-50:#eef8fe; --blue-100:#d9effb; --blue-200:#b3e0f6; --blue-300:#7fcbef; --blue:#5bb8e8;
+  --blue-600:#167fbc; --blue-700:#0f6a9f; --blue-ink:#0b4b72;
+  --red:#e5232b; --red-600:#c81a22; --red-50:#fff0f1;
+  /* Required-field pink */
+  --pink:#fdebef; --pink-line:#f4c3cd; --pink-hover:#f9dde3;
+  /* Utility */
+  --ok:#1f9d57; --ok-ink:#11683a; --ok-soft:#e4f6ec; --ok-line:#bfe6cf;
+  --violet:#6a4fd0; --violet-soft:#f0ecfd; --violet-line:#ddd5f8;
+  --amber:#9b5700; --amber-soft:#fff3df; --amber-line:#f5dbb0;
+  /* Elevation */
+  --e1:0 1px 2px rgba(19,45,70,.07),0 1px 1px rgba(19,45,70,.04);
+  --e2:0 1px 2px rgba(19,45,70,.06),0 4px 10px rgba(19,45,70,.06),0 12px 28px rgba(19,45,70,.06);
+  --e3:0 2px 4px rgba(19,45,70,.06),0 10px 22px rgba(19,45,70,.10),0 26px 50px rgba(19,45,70,.10);
+  --e-btn:0 1px 0 rgba(255,255,255,.25) inset,0 1px 2px rgba(11,75,114,.25),0 3px 8px rgba(22,127,188,.22);
+  --e-btn-h:0 1px 0 rgba(255,255,255,.25) inset,0 2px 4px rgba(11,75,114,.25),0 8px 18px rgba(22,127,188,.30);
+  --radius:16px; --radius-sm:10px;
+  --font:"Google Sans","Google Sans Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,#e3f2fc 0,transparent 60%),radial-gradient(900px 400px at -10% 110%,#fbeef0 0,transparent 55%);background-attachment:fixed;color:var(--ink);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:var(--blue-600)}
+:focus-visible{outline:3px solid var(--blue-300);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- App shell ---------- */
+.app{display:grid;grid-template-columns:296px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.6),0 6px 20px rgba(19,45,70,.05);position:sticky;top:0;z-index:20;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:22px}
+.brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,var(--blue-300),var(--blue-600));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;box-shadow:0 2px 6px rgba(22,127,188,.35);position:relative}
+.brand .mark::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.brand .go{color:var(--blue-600)}
+.brand .bang{color:var(--red)}
+.brand .pak{color:var(--ink)}
+.brand small{font-weight:500;color:var(--ink-3);font-size:13px;letter-spacing:0;margin-left:2px}
+.topbar .spacer{flex:1}
+.menu-btn{display:none;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;width:38px;height:38px;place-items:center;box-shadow:var(--e1)}
+.menu-btn svg{width:18px;height:18px}
+.practice{font-size:13px;color:var(--ink-2);text-align:right;line-height:1.3}
+.practice b{color:var(--ink);font-weight:600}
+.support-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);white-space:nowrap;box-shadow:var(--e1)}
+.support-pill.on{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 2px 8px rgba(31,157,87,.3)}
+.support-pill svg{width:15px;height:15px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#ffd9dc,#ffc2c7);color:var(--red-600);display:grid;place-items:center;font-weight:700;font-size:13px;box-shadow:var(--e1),0 0 0 2px #fff}
+.save-later{font-size:13px;background:none;border:0;color:var(--blue-700);text-decoration:underline;text-decoration-color:var(--blue-200);text-underline-offset:4px;padding:6px 8px;border-radius:8px;transition:background .15s}
+.save-later:hover{background:var(--blue-50);text-decoration-color:var(--blue-600)}
+
+/* ---------- Sidebar ---------- */
+.sidebar{background:rgba(255,255,255,.7);border-right:1px solid var(--line);padding:16px 12px 60px;overflow:auto;position:sticky;top:62px;height:calc(100vh - 62px)}
+.phase{margin:18px 6px 6px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.phase .n{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:var(--bg-2);color:var(--ink-2);font-size:10px;letter-spacing:0}
+.phase.done .n{background:var(--ok);color:#fff}
+.phase .ct{margin-left:auto;font-weight:600;letter-spacing:.02em}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:10px;color:var(--ink-2);font-size:14px;position:relative;transition:background .15s,color .15s,box-shadow .15s}
+.nav-item:hover:not([disabled]){background:var(--surface);color:var(--ink);box-shadow:var(--e1)}
+.nav-item.active{background:var(--surface);color:var(--blue-ink);font-weight:600;box-shadow:var(--e2)}
+.nav-item.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+.nav-item[disabled]{cursor:not-allowed;opacity:.5}
+.nav-item .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--bg-2);color:var(--ink-3);transition:all .15s}
+.nav-item .ico svg{width:14px;height:14px}
+.nav-item.done .ico{background:var(--ok-soft);color:var(--ok)}
+.nav-item.active .ico{background:var(--blue-600);color:#fff;box-shadow:0 2px 6px rgba(22,127,188,.35)}
+.nav-item .lbl{flex:1;min-width:0}
+.nav-item .d{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400}
+.nav-item.v .ico{color:var(--red);background:var(--red-50)}
+.nav-item.s .ico{color:var(--blue-600);background:var(--blue-50)}
+.nav-item.q .ico{color:var(--violet);background:var(--violet-soft)}
+.nav-item.v.done .ico,.nav-item.s.done .ico,.nav-item.q.done .ico{background:var(--ok);color:#fff}
+.nav-item.v.active .ico,.nav-item.s.active .ico,.nav-item.q.active .ico{background:var(--blue-600);color:#fff}
+.tag{margin-left:auto;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);white-space:nowrap}
+.tag.ehr{background:var(--violet-soft);color:var(--violet);border-color:var(--violet-line)}
+.home-link{margin-bottom:4px}
+
+/* disclosures */
+.disc{border-radius:12px;margin-bottom:4px;transition:background .2s}
+.disc.open{background:rgba(233,240,246,.55)}
+.disc-btn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:0;background:none;border-radius:12px;text-align:left;font-weight:600;font-size:13.5px;color:var(--ink);transition:background .15s,box-shadow .15s}
+.disc-btn:hover{background:var(--surface);box-shadow:var(--e1)}
+.disc-btn .chev{width:18px;height:18px;display:grid;place-items:center;color:var(--ink-3);transition:transform .2s var(--ease);flex:none}
+.disc-btn .chev svg{width:14px;height:14px}
+.disc.open>.disc-btn .chev{transform:rotate(90deg)}
+.disc-btn .grow{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.disc-btn .meta{font-size:11.5px;font-weight:600;color:var(--ink-3);padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.disc-btn .meta.ok{background:var(--ok-soft);color:var(--ok-ink);border-color:var(--ok-line)}
+.disc-btn .bt{min-width:0}
+.disc-btn .bt .d{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3)}
+.disc.done .disc-btn .bt .d{color:var(--ok-ink)}
+.disc-btn .bn{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2);flex:none}
+.disc-btn .bn svg{width:11px;height:11px}
+.disc.done .disc-btn .bn{background:var(--ok);border-color:var(--ok);color:#fff}
+.disc.locked>.disc-btn{color:var(--ink-3)}
+.disc-body{padding:0 6px 8px 14px;display:grid;gap:2px;animation:fade .2s ease both}
+
+/* ---------- Main ---------- */
+.main{padding:30px 40px 90px;min-width:0}
+.wrap{max-width:1080px;margin:0 auto}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.025em;margin:6px 0 8px;font-weight:700}
+h2{font-size:20px;letter-spacing:-.015em;margin:0 0 6px;font-weight:700}
+h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.lede{color:var(--ink-2);font-size:16px;margin:0 0 22px;max-width:68ch}
+.muted{color:var(--ink-3)}
+.card{background:var(--surface);border:1px solid rgba(205,216,226,.6);border-radius:var(--radius);box-shadow:var(--e2)}
+.pad{padding:24px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:10px 17px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;font-size:14px;color:var(--ink);box-shadow:var(--e1);transition:transform .15s var(--ease),box-shadow .15s,background .15s,border-color .15s}
+.btn:hover:not([disabled]){border-color:var(--blue-300);background:var(--blue-50);transform:translateY(-1px);box-shadow:var(--e2)}
+.btn:active:not([disabled]){transform:translateY(0);box-shadow:var(--e1)}
+.btn.primary,.btn.blue{background:linear-gradient(180deg,#2192d2,var(--blue-600));border-color:var(--blue-700);color:#fff;box-shadow:var(--e-btn)}
+.btn.primary:hover:not([disabled]),.btn.blue:hover:not([disabled]){background:linear-gradient(180deg,#1b88c6,var(--blue-700));border-color:var(--blue-ink);box-shadow:var(--e-btn-h)}
+.btn.primary svg{transition:transform .2s var(--ease)}
+.btn.primary:hover:not([disabled]) svg:last-child{transform:translateX(3px)}
+.btn.ghost{border-color:transparent;background:none;color:var(--blue-700);box-shadow:none}
+.btn.ghost:hover:not([disabled]){background:var(--blue-50);border-color:transparent;box-shadow:none;transform:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn svg{width:16px;height:16px}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.chip.green{background:var(--ok-soft);color:var(--ok-ink);border-color:var(--ok-line)}
+.chip.blue{background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100)}
+.chip.red{background:var(--red-50);color:var(--red-600);border-color:#f8c9cc}
+.chip.violet{background:var(--violet-soft);color:var(--violet);border-color:var(--violet-line)}
+.chip.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.chip svg{width:12px;height:12px}
+.bar{height:8px;background:var(--bg-2);border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(19,45,70,.08)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-600));border-radius:99px;transition:width .5s var(--ease)}
+.bar>i.full{background:linear-gradient(90deg,#39b872,var(--ok))}
+.divider{height:1px;background:var(--line);margin:20px 0}
+.note{font-size:13px;color:var(--ink-3)}
+.callout{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.callout svg{width:18px;height:18px;flex:none;margin-top:1px}
+.callout.amber{background:var(--amber-soft);border-color:var(--amber-line);color:#6b3c00}
+.callout.green{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok-ink)}
+.callout.blue{background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-ink)}
+.callout.blue svg{color:var(--blue-600)}
+
+.replaced{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:12px;padding:10px 13px;margin-top:18px;background:rgba(255,255,255,.5)}
+.replaced b{color:var(--ink-2)}
+.replaced svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--red)}
+
+/* ---------- Home ---------- */
+.stages{display:grid;grid-template-columns:repeat(3,1fr)}
+.stage{padding:22px 24px;border-right:1px solid var(--line)}
+.stage:last-child{border-right:0}
+.stage .num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-3);margin-bottom:12px}
+.stage.done .num{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 2px 8px rgba(31,157,87,.3)}
+.stage.current .num{background:var(--surface);border:2px solid var(--blue-600);color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-50)}
+.stage h3{display:flex;gap:8px;align-items:center}
+.stage p{margin:4px 0 12px;font-size:13.5px;color:var(--ink-2)}
+.stage .bar{margin-top:6px}
+.next-card{display:flex;align-items:center;gap:20px;padding:22px 24px;background:linear-gradient(115deg,#ffffff 0%,var(--blue-50) 55%,#fff3f4 100%);border:1px solid var(--blue-100);border-radius:var(--radius);box-shadow:var(--e3);position:relative;overflow:hidden}
+.next-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(91,184,232,.22),transparent 70%)}
+.next-card .ico{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--blue-300),var(--blue-600));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(22,127,188,.35)}
+.next-card .ico svg{width:24px;height:24px}
+.next-card .grow{flex:1;min-width:0}
+.next-card .btn{position:relative;z-index:1}
+.runway{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+.runway .day{border-radius:10px;padding:8px 4px;font-size:11px;text-align:center;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3);min-height:66px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s var(--ease),box-shadow .15s}
+.runway .day:hover{transform:translateY(-2px);box-shadow:var(--e2)}
+.runway .day b{display:block;font-size:11.5px;color:var(--ink-2)}
+.runway .day.enroll{background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-700)}
+.runway .day.train{background:var(--red-50);border-color:#f8d3d6;color:var(--red-600)}
+.runway .day.live{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 3px 10px rgba(31,157,87,.3)}
+.runway .day.live b{color:#fff}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-3);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kit-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kit-list li{display:flex;align-items:center;gap:10px;font-size:14px}
+.kit-list li.off{color:var(--ink-3)}
+.kit-list li.off .t{text-decoration:line-through}
+.kit-list .dot{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-600);flex:none}
+.kit-list .dot svg{width:12px;height:12px}
+.kit-list li.ok .dot{background:var(--ok-soft);color:var(--ok)}
+.kit-list li.off .dot{background:var(--surface-2)}
+
+/* ---------- Chapters ---------- */
+.chapter-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
+.stepper{font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:10px;white-space:nowrap;margin-top:8px}
+.stepper .bar{width:140px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form .full{grid-column:1/-1}
+.field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px;gap:8px}
+.field label .req-star{color:var(--red);margin-left:3px}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);font-size:14px;box-shadow:inset 0 1px 2px rgba(19,45,70,.06);transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:hover:not(:disabled),.field select:hover{border-color:var(--blue-300);box-shadow:inset 0 1px 2px rgba(19,45,70,.06),0 0 0 3px var(--blue-50)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100)}
+.field input.required,.field select.required{background:var(--pink);border-color:var(--pink-line)}
+.field input.required:hover:not(:disabled){background:var(--pink-hover);border-color:#eaa6b4;box-shadow:inset 0 1px 2px rgba(19,45,70,.06),0 0 0 3px #fdf1f3}
+.field input.required:focus{background:#fff;border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100)}
+.field input:disabled{opacity:.6;cursor:not-allowed}
+.field{position:relative}
+.field .vchk{position:absolute;right:12px;bottom:12px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.field .vchk svg{width:12px;height:12px}
+.field.is-valid .vchk{opacity:1;transform:none}
+.field.is-valid input.required{background:var(--surface);border-color:var(--line-2);padding-right:42px}
+.field.is-valid input.required:hover:not(:disabled){background:var(--surface);border-color:var(--blue-300);box-shadow:inset 0 1px 2px rgba(19,45,70,.06),0 0 0 3px var(--blue-50)}
+.field.is-valid input.required:focus{border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100)}
+.support-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.support-line a.tel{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--blue-700);font-weight:700;font-size:17px;text-decoration:none;box-shadow:var(--e2);transition:transform .15s,box-shadow .15s}
+.support-line a.tel:hover{transform:translateY(-1px);box-shadow:var(--e3)}
+.support-line a.tel svg{width:18px;height:18px}
+.support-line .hrs{font-size:13px;opacity:.9}
+.flag-note{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.flag-note svg{width:13px;height:13px;flex:none}
+.field input.prefilled{background:var(--blue-50);border-color:var(--blue-100)}
+.field .from{font-size:11px;font-weight:600;color:var(--blue-700);display:inline-flex;align-items:center;gap:4px}
+.field .from svg{width:11px;height:11px}
+.req-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.req-key i{width:14px;height:14px;border-radius:4px;background:var(--pink);border:1px solid var(--pink-line)}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:inset 0 1px 2px rgba(19,45,70,.06)}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:9px;font-weight:600;color:var(--ink-3);font-size:14px;transition:all .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--blue-ink);box-shadow:var(--e2)}
+.toggle-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row .grow{flex:1}
+.toggle-row .sub{font-size:12.5px;color:var(--ink-3)}
+.switch{width:46px;height:28px;border-radius:99px;background:var(--line-2);border:0;position:relative;flex:none;transition:background .2s;box-shadow:inset 0 1px 3px rgba(19,45,70,.15)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.1);transition:left .2s var(--ease)}
+.switch:hover::after{box-shadow:0 0 0 6px rgba(91,184,232,.18),0 1px 3px rgba(0,0,0,.25)}
+.switch[aria-checked="true"]{background:var(--blue-600)}
+.switch[aria-checked="true"]::after{left:21px}
+.legal{height:250px;overflow:auto;border:1px solid var(--line-2);border-radius:12px;padding:16px 18px;background:var(--surface-2);font-size:13px;line-height:1.65;color:var(--ink-2);box-shadow:inset 0 2px 6px rgba(19,45,70,.06)}
+.legal h4{margin:12px 0 4px;font-size:13px;color:var(--ink)}
+.legal h4:first-child{margin-top:0}
+.sign{display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:end;margin-top:16px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2);cursor:pointer;font-size:14px;box-shadow:var(--e1);transition:border-color .15s,box-shadow .15s,background .15s,transform .15s var(--ease)}
+.check:hover:not(.disabled){border-color:var(--blue-300);box-shadow:var(--e2);transform:translateY(-1px)}
+.check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue-600);flex:none;cursor:inherit}
+.check.on{background:var(--blue-50);border-color:var(--blue-300)}
+.check.disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.stamp{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--ok-line);color:var(--ok-ink);background:linear-gradient(180deg,#f3fbf6,var(--ok-soft));margin-top:14px;font-size:13.5px;box-shadow:var(--e1)}
+.stamp .sigfont{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:26px;color:var(--blue-ink);line-height:1}
+.stamp svg{width:22px;height:22px;color:var(--ok)}
+.chapter-actions{display:flex;gap:10px;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.chapter-actions .spacer{flex:1}
+.checklist{display:grid;gap:10px}
+.checkitem{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--e1);transition:box-shadow .15s,transform .15s var(--ease)}
+.checklist .checkitem:hover{box-shadow:var(--e2);transform:translateY(-1px)}
+.checkitem .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-600);flex:none}
+.checkitem .ico svg{width:18px;height:18px}
+.checkitem.ok .ico{background:var(--ok-soft);color:var(--ok)}
+.checkitem .grow{flex:1;min-width:0}
+.checkitem .sub{font-size:12.5px;color:var(--ink-3)}
+.spin{width:16px;height:16px;border:2px solid var(--blue-100);border-top-color:var(--blue-600);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:6px 0 4px}
+.flow .step{flex:1;min-width:120px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13px;box-shadow:var(--e1)}
+.flow .step b{display:block;font-size:12px;color:var(--red);margin-bottom:2px}
+.payers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+
+/* ---------- Training stage ---------- */
+.block-progress{display:flex;gap:4px;margin:0 0 18px}
+.block-progress i{flex:1;height:5px;border-radius:99px;background:var(--bg-2)}
+.block-progress i.done{background:var(--ok)}
+.block-progress i.cur{background:var(--blue-600)}
+.player{border-radius:var(--radius);overflow:hidden;background:#0b1a26;color:#fff;position:relative;aspect-ratio:16/9;box-shadow:var(--e3)}
+.screen{position:absolute;inset:0;display:grid;grid-template-rows:30px 1fr;background:#e9f1f7}
+.screen .chrome{background:linear-gradient(180deg,#5bb8e8,#3fa5dc);display:flex;align-items:center;gap:6px;padding:0 10px}
+.screen .chrome i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+.screen .chrome span{font-size:11px;color:#fff;margin-left:8px;font-weight:700}
+.screen .body{display:grid;grid-template-columns:22% 1fr;gap:10px;padding:12px}
+.screen .side{background:#fff;border-radius:8px;padding:10px;display:grid;gap:7px;align-content:start;box-shadow:0 1px 3px rgba(19,45,70,.08)}
+.screen .side i{height:9px;border-radius:4px;background:#e3eaf0}
+.screen .side i.hl{background:var(--red)}
+.screen .canvas{background:#fff;border-radius:8px;padding:12px;display:grid;gap:8px;align-content:start;position:relative;box-shadow:0 1px 3px rgba(19,45,70,.08)}
+.screen .canvas i{height:12px;border-radius:4px;background:#edf2f6}
+.screen .canvas i.w6{width:60%}.screen .canvas i.w4{width:40%}.screen .canvas i.w8{width:80%}
+.screen .canvas .tbl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.screen .canvas .tbl i{height:10px}
+.focus-ring{position:absolute;border:3px solid #ffc531;border-radius:10px;box-shadow:0 0 0 9999px rgba(11,26,38,.16),0 0 18px rgba(255,197,49,.6);transition:all .6s var(--ease)}
+.cursor{position:absolute;width:18px;height:18px;transition:all .9s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.caption{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:rgba(11,26,38,.84);padding:7px 14px;border-radius:8px;font-size:14px;max-width:86%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.controls{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.controls button{background:none;border:0;color:#fff;padding:5px;display:grid;place-items:center;border-radius:8px;transition:background .15s}
+.controls button:hover{background:rgba(255,255,255,.16)}
+.controls svg{width:20px;height:20px}
+.controls .track{flex:1;height:5px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.controls .track i{display:block;height:100%;background:var(--red)}
+.controls .time{font-size:12px;font-variant-numeric:tabular-nums;opacity:.9}
+.big-play{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;background:var(--red);border:0;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(229,35,43,.22),0 10px 30px rgba(0,0,0,.3);transition:transform .2s var(--ease),box-shadow .2s}
+.big-play:hover{transform:scale(1.07);box-shadow:0 0 0 12px rgba(229,35,43,.22),0 14px 36px rgba(0,0,0,.35)}
+.big-play svg{width:30px;height:30px;margin-left:4px}
+.title-card{position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 20%,rgba(229,35,43,.35),transparent 60%),linear-gradient(135deg,#0b4b72,#167fbc 55%,#5bb8e8);display:flex;flex-direction:column;justify-content:center;padding:0 9%}
+.title-card .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+.title-card .h{font-size:clamp(20px,3.2vw,36px);font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.title-card .k::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;background:var(--red);margin-right:10px;vertical-align:3px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 14px}
+.tabs button{border:0;background:none;padding:9px 12px;font-weight:600;font-size:14px;color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:8px 8px 0 0;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--ink);background:var(--surface)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
+.steps-list{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.steps-list li::marker{color:var(--red);font-weight:700}
+.source-note{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-3);margin-top:12px}
+.source-note svg{width:14px;height:14px}
+
+.sb-screen{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#e9f1f7;box-shadow:var(--e2)}
+.sb-screen .chrome{background:linear-gradient(180deg,#5bb8e8,#3fa5dc);padding:8px 12px;font-size:12px;font-weight:700;color:#fff}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}
+.hot{border:1.5px solid transparent;background:#fff;border-radius:10px;padding:12px 10px;font-size:13px;text-align:left;color:var(--ink-2);min-height:54px;display:flex;flex-direction:column;gap:6px;justify-content:center;box-shadow:0 1px 2px rgba(19,45,70,.08);transition:all .15s var(--ease)}
+.hot:hover{border-color:var(--blue-300);background:#fbfdff;transform:translateY(-2px);box-shadow:var(--e2)}
+.hot i{display:block;height:7px;border-radius:4px;background:#e6ecf1;width:70%}
+.hot.right{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ok-ink)}
+.hot.wrong{border:2px solid var(--red);background:var(--red-50);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.q{margin-bottom:22px}
+.q p{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);text-align:left;font-size:14px;box-shadow:var(--e1);transition:all .15s var(--ease)}
+button.opt:hover:not([disabled]){border-color:var(--blue-300);background:var(--blue-50);transform:translateY(-1px);box-shadow:var(--e2)}
+.opt .r{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);flex:none;transition:border .15s;background:#fff}
+.opt.sel{border-color:var(--blue-600);background:var(--blue-50)}
+.opt.sel .r{border:5px solid var(--blue-600)}
+.opt.good{border-color:var(--ok-line);background:var(--ok-soft)}
+.opt.bad{border-color:#f3b7bb;background:var(--red-50)}
+.score{display:flex;align-items:center;gap:22px}
+.ring{width:112px;height:112px;flex:none}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.branch .opt-card{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--e1);transition:box-shadow .15s,transform .15s var(--ease)}
+.branch .opt-card:hover{box-shadow:var(--e2);transform:translateY(-1px)}
+.branch .opt-card.rec{border:2px solid var(--blue-300);background:linear-gradient(180deg,var(--blue-50),#fff);box-shadow:var(--e2)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.slot{padding:7px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:600;box-shadow:var(--e1);transition:all .15s var(--ease)}
+.slot:hover{border-color:var(--blue-300);transform:translateY(-1px);box-shadow:var(--e2)}
+.slot[aria-pressed="true"]{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+
+/* ---------- Support ---------- */
+.unlock-hero{display:flex;align-items:center;gap:22px;padding:28px;border-radius:var(--radius);background:radial-gradient(500px 260px at 95% 0%,rgba(229,35,43,.28),transparent 60%),linear-gradient(120deg,#0b4b72,#167fbc 60%,#46ade3);color:#fff;box-shadow:var(--e3);position:relative;overflow:hidden}
+.unlock-hero .ico{width:66px;height:66px;border-radius:20px;background:var(--ok);display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.2)}
+.unlock-hero .ico svg{width:30px;height:30px}
+.unlock-hero h1{color:#fff;margin:0 0 4px;font-size:27px}
+.unlock-hero p{margin:0;opacity:.92}
+.locked-hero{display:flex;align-items:center;gap:22px;padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--e2)}
+.locked-hero .ico{width:64px;height:64px;border-radius:18px;background:var(--blue-50);display:grid;place-items:center;flex:none;color:var(--blue-600)}
+.locked-hero .ico svg{width:28px;height:28px}
+.search{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--e2);transition:border-color .15s,box-shadow .15s}
+.search:hover{border-color:var(--blue-300)}
+.search:focus-within{border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100),var(--e2)}
+.search svg{width:18px;height:18px;color:var(--ink-3)}
+.search input{border:0;outline:0;flex:1;font-size:15px;background:none}
+.faq{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:var(--e1);transition:box-shadow .15s}
+.faq:hover{box-shadow:var(--e2)}
+.faq+.faq{margin-top:8px}
+.faq summary{padding:13px 16px;font-weight:600;font-size:14px;cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chip{margin-left:auto}
+.faq .ans{padding:0 16px 14px;font-size:14px;color:var(--ink-2)}
+.faq .ans .row{margin-top:10px}
+.chat{display:flex;flex-direction:column;height:450px;box-shadow:var(--e3)}
+.chat .msgs{flex:1;overflow:auto;padding:16px;display:grid;gap:10px;align-content:start;background:var(--surface-2)}
+.bubble{max-width:85%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45;box-shadow:var(--e1)}
+.bubble.them{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble.me{background:linear-gradient(180deg,#2192d2,var(--blue-600));color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.bubble .vid{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px;border-radius:10px;background:var(--surface-2);font-weight:600;font-size:12.5px;color:var(--ink)}
+.bubble .vid svg{width:14px;height:14px;color:var(--red)}
+.chat .compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat .compose input{flex:1;padding:10px 12px;border-radius:11px;border:1px solid var(--line-2);transition:border-color .15s,box-shadow .15s}
+.chat .compose input:hover{border-color:var(--blue-300)}
+.chat .compose input:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100)}
+.suggest{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 10px}
+.suggest button{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);transition:all .15s}
+.suggest button:hover{border-color:var(--blue-300);background:var(--blue-50);color:var(--blue-ink)}
+.vid-tile{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left;width:100%;box-shadow:var(--e1);transition:all .15s var(--ease)}
+.vid-tile:hover{transform:translateY(-2px);box-shadow:var(--e2);border-color:var(--blue-200)}
+.vid-tile .th{width:66px;height:42px;border-radius:9px;background:linear-gradient(135deg,#0b4b72,#5bb8e8);display:grid;place-items:center;color:#fff;flex:none;position:relative}
+.vid-tile .th svg{width:16px;height:16px}
+.vid-tile .th::after{content:"";position:absolute;left:6px;bottom:6px;width:14px;height:3px;border-radius:2px;background:var(--red)}
+.vid-tile .t{font-weight:600;font-size:13.5px}
+.vid-tile .s{font-size:12px;color:var(--ink-3)}
+
+/* ---------- Toast + prototype panel ---------- */
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;box-shadow:0 12px 34px rgba(0,0,0,.28);transition:transform .35s var(--ease);z-index:50;display:flex;gap:10px;align-items:center;max-width:90vw}
+.toast.show{visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px;color:#7ee2a3}
+.proto-btn{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:999px;padding:9px 14px;background:#1b2a36;color:#fff;border:0;font-size:12.5px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.22);display:flex;gap:8px;align-items:center;transition:transform .15s var(--ease)}
+.proto-btn:hover{transform:translateY(-2px)}
+.proto-btn svg{width:14px;height:14px}
+.proto-panel{position:fixed;right:18px;bottom:64px;z-index:40;width:300px;background:#1b2a36;color:#e9eef2;border-radius:16px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.32);font-size:13px;display:none}
+.proto-panel.open{display:block}
+.proto-panel h4{margin:0 0 4px;font-size:13px;color:#fff}
+.proto-panel p{margin:0 0 12px;color:#a9b6c1;font-size:12px}
+.proto-panel button{display:block;width:100%;text-align:left;margin-top:6px;padding:8px 11px;border-radius:9px;border:1px solid #354552;background:#24323f;color:#e9eef2;font-size:12.5px;transition:background .15s}
+.proto-panel button:hover{background:#2e3f4e}
+
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s var(--ease) both}
+.fade{animation:fade .25s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .menu-btn{display:grid}
+  .sidebar{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);background:var(--surface);box-shadow:var(--e2)}
+  .sidebar.open{display:block}
+  .main{padding:20px 16px 90px}
+  .topbar{padding:10px 14px;gap:10px}
+  .practice,.brand small,.save-later{display:none}
+  .grid2,.grid3,.form,.branch,.stages,.payers{grid-template-columns:1fr!important}
+  .stage{border-right:0;border-bottom:1px solid var(--line)}
+  .runway{grid-template-columns:repeat(5,1fr)}
+  .sign{grid-template-columns:1fr}
+  .chapter-head{flex-direction:column}
+  h1{font-size:25px}
+  .unlock-hero,.locked-hero,.next-card{flex-direction:column;align-items:flex-start}
+  .sb-grid{grid-template-columns:repeat(2,1fr)}
+  .sb-grid .hot{grid-column:auto!important}
+  .support-pill .long{display:none}
+  .avatar{display:none}
+  .brand{font-size:20px}
+}
+
+/* ---------- Iteration 3: merged cards, personas, celebrations ---------- */
+:root{--gopak-green:#1f9d57}
+.brand .go,.brand .bang{color:var(--gopak-green)}
+/* single card, divided rows */
+.checklist{gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--e1);overflow:hidden}
+.checklist .checkitem,.list-card .checkitem{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line);transition:background .15s}
+.checklist .checkitem:first-child,.list-card .checkitem:first-child{border-top:0}
+.checklist .checkitem:hover{transform:none;box-shadow:none;background:var(--surface-2)}
+.list-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--e2);overflow:hidden}
+.list-card .lc-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#fff,var(--surface-2))}
+.list-card .lc-head h3{margin:0}
+.list-card .lc-head .note{margin-left:auto}
+.list-card .vid-tile{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line);padding:12px 18px}
+.list-card .vid-tile:first-of-type{border-top:0}
+.list-card .vid-tile:hover{transform:none;box-shadow:none;background:var(--blue-50)}
+.list-card .vid-tile .go-ico{margin-left:auto;color:var(--ink-3);width:16px;height:16px;transition:transform .2s var(--ease)}
+.list-card .vid-tile:hover .go-ico{transform:translateX(3px);color:var(--blue-600)}
+.faq-card .search{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);padding:14px 18px}
+.faq-card .search:focus-within{box-shadow:inset 0 -2px 0 var(--blue-600)}
+.faq-card .faq{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.faq-card .faq:first-child{border-top:0}
+.faq-card .faq+.faq{margin-top:0}
+.faq-card .faq summary{padding:14px 18px;transition:background .15s}
+.faq-card .faq summary:hover{background:var(--blue-50)}
+.faq-card .faq[open] summary{background:var(--surface-2)}
+.faq-card .faq .ans{padding:4px 18px 16px;background:var(--surface-2)}
+.faq summary .chev{width:16px;height:16px;color:var(--ink-3);transition:transform .2s var(--ease);flex:none}
+.faq[open] summary .chev{transform:rotate(90deg)}
+.faq-card .empty{padding:16px 18px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--e1)}
+.segs>.checkitem{border:0;border-radius:0;box-shadow:none;border-left:1px solid var(--line)}
+.segs>.checkitem:first-child{border-left:0}
+.payers{gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--e1)}
+.payers .check{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.payers .check:nth-child(-n+2){border-top:0}
+.payers .check:nth-child(odd){border-right:1px solid var(--line)}
+.payers .check:hover{transform:none;box-shadow:none;background:var(--blue-50)}
+.flow{gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--e1)}
+.flow .step{border:0;border-radius:0;box-shadow:none;border-left:1px solid var(--line)}
+.flow .step:first-child{border-left:0}
+/* roles */
+.role-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.role-row.role-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:8px 18px;background:var(--surface-2);border-top:0}
+.role-row .sub{font-size:12.5px;color:var(--ink-3)}
+.role-row .from{font-size:11px;font-weight:600;color:var(--blue-700);display:inline-flex;gap:4px;align-items:center;margin-top:3px}
+.role-row .from svg{width:11px;height:11px}
+.role-row .field select{padding:9px 11px}
+label.trainee{cursor:pointer}
+label.trainee input{width:18px;height:18px;accent-color:var(--blue-600)}
+/* team */
+.list-card.compact .checkitem{padding:9px 16px}
+.list-card.compact .checkitem .ico{width:28px;height:28px;border-radius:8px}
+.list-card.compact .checkitem .ico svg{width:14px;height:14px}
+.member{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);transition:background .15s}
+.member:first-of-type{border-top:0}
+.member:hover{background:var(--surface-2)}
+.member .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;box-shadow:var(--e1),0 0 0 2px #fff}
+.member .who{width:210px;flex:none;min-width:0}
+.member .who .sub{font-size:12.5px;color:var(--ink-3)}
+.member .prog{flex:1;min-width:0}
+.member .prog .note{margin-bottom:5px}
+.member .st{width:150px;flex:none;text-align:right}
+.member.you{background:linear-gradient(90deg,var(--blue-50),transparent 60%)}
+/* prototype panel */
+.proto-panel{width:330px;max-height:calc(100vh - 90px);overflow:auto}
+.proto-panel .lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fa0ae;margin:14px 0 6px}
+.proto-panel .persona{display:flex;gap:10px;align-items:flex-start}
+.proto-panel .persona .pi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;background:#34495a;color:#fff}
+.proto-panel .persona b{display:block;font-size:12.5px;color:#fff}
+.proto-panel .persona span.d{display:block;font-size:11.5px;color:#a9b6c1;margin-top:1px}
+.proto-panel button[aria-pressed="true"]{background:#173a52;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.proto-panel button[aria-pressed="true"] .pi{background:var(--blue-600)}
+.proto-panel .edseg{display:flex;gap:6px}
+.proto-panel .edseg button{margin-top:0;text-align:center}
+.proto-panel .hint{font-size:11.5px;color:#a9b6c1;margin:6px 0 0}
+.proto-panel button[disabled]{opacity:.4;cursor:not-allowed}
+/* celebration */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.celebrate{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:20px;background:rgba(15,35,52,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .2s ease both}
+.celebrate.out{animation:fadeOut .25s ease both}
+@keyframes fadeOut{to{opacity:0}}
+.cel-card{background:var(--surface);border-radius:22px;box-shadow:0 30px 80px rgba(10,30,50,.35);padding:30px 34px 26px;text-align:center;width:min(420px,100%);animation:celIn .5s cubic-bezier(.2,1.4,.4,1) both;position:relative;overflow:hidden}
+.cel-card.big{width:min(520px,100%);padding:38px 36px 30px}
+.cel-card::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:radial-gradient(300px 120px at 50% 0,rgba(91,184,232,.25),transparent 70%)}
+.cel-card.big::before{background:radial-gradient(360px 160px at 50% 0,rgba(31,157,87,.22),transparent 70%)}
+@keyframes celIn{from{transform:scale(.7) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.cel-card h2{font-size:24px;margin:16px 0 6px;position:relative}
+.cel-card.big h2{font-size:30px}
+.cel-card p{margin:0 auto;color:var(--ink-2);max-width:36ch;position:relative}
+.cel-card .btn{margin-top:20px;position:relative}
+.cel-card .skip-hint{font-size:12px;color:var(--ink-3);margin-top:14px}
+.cel-check{width:84px;height:84px;margin:0 auto;position:relative}
+.cel-check circle{fill:var(--ok);transform-origin:center;animation:celPop .45s .05s cubic-bezier(.2,1.5,.4,1) both}
+.cel-check path{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:celDraw .35s .4s ease forwards}
+.cel-check::after,.cel-lock::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--ok);opacity:0;animation:celRing 1s .45s ease-out both}
+@keyframes celPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes celDraw{to{stroke-dashoffset:0}}
+@keyframes celRing{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+.cel-lock{width:110px;height:110px;margin:0 auto;position:relative;border-radius:50%;background:var(--blue-50);display:grid;place-items:center;animation:celBg .5s 1s ease forwards}
+@keyframes celBg{to{background:var(--ok-soft)}}
+.cel-lock::after{animation-delay:1.15s}
+.cel-lock svg{width:64px;height:64px;overflow:visible}
+.cel-lock .body{fill:var(--blue-600);animation:celBody .4s 1s ease forwards}
+@keyframes celBody{to{fill:var(--ok)}}
+.cel-lock .shackle{fill:none;stroke:var(--blue-600);stroke-width:5;stroke-linecap:round;transform-origin:42px 22px;animation:celShackle .7s .45s cubic-bezier(.3,1.6,.5,1) forwards,celShackleC .4s 1s ease forwards}
+@keyframes celShackle{0%{transform:none}40%{transform:translateY(-9px)}100%{transform:translateY(-9px) rotate(28deg)}}
+@keyframes celShackleC{to{stroke:var(--ok)}}
+.cel-lock .key{fill:#fff}
+.cel-steps{display:flex;justify-content:center;gap:8px;margin:18px 0 0;flex-wrap:wrap;position:relative}
+.cel-steps span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--ok-soft);color:var(--ok-ink);border:1px solid var(--ok-line);opacity:0;animation:fade .3s ease forwards}
+.cel-steps span svg{width:12px;height:12px}
+@media (max-width:820px){
+  .segs{grid-template-columns:1fr}
+  .segs>.checkitem{border-left:0;border-top:1px solid var(--line)}
+  .segs>.checkitem:first-child{border-top:0}
+  .payers .check:nth-child(odd){border-right:0}
+  .payers .check:nth-child(2){border-top:1px solid var(--line)}
+  .flow{flex-direction:column}
+  .flow .step{border-left:0;border-top:1px solid var(--line)}
+  .flow .step:first-child{border-top:0}
+  .member{flex-wrap:wrap}
+  .role-row{grid-template-columns:1fr 1fr}
+  .role-row>div:first-child{grid-column:1/-1}
+  .role-row.role-head{display:none}
+  .segs[style*="1fr 1fr"]{grid-template-columns:1fr!important}
+  .member .who{width:auto;flex:1}
+  .member .prog{flex-basis:100%;order:3}
+  .member .st{width:auto}
+}
+@media print{.topbar,.sidebar,.proto-btn,.proto-panel,.toast,.celebrate,#confetti{display:none}.app{display:block}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Onboarding menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="brand"><span><span class="go">GO!</span><span class="pak">Pak</span></span><small>Learning Center</small></div>
+    <div class="spacer"></div>
+    <button class="save-later" id="saveLater" type="button">Save and finish later</button>
+    <div class="practice" id="practiceLine"></div>
+    <span class="support-pill" id="supportPill" aria-live="polite"></span>
+    <div class="avatar" id="avatar" aria-hidden="true"></div>
+  </header>
+  <nav class="sidebar" id="sidebar" aria-label="Onboarding"></nav>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<button class="proto-btn" id="protoBtn" type="button" aria-expanded="false" aria-controls="protoPanel"></button>
+<div class="proto-panel" id="protoPanel" role="dialog" aria-label="Prototype controls"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="celebrateRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= Icons ================= */
+const I = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 017.6-1.7"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20a1 1 0 01-1 1h-4.5v-6h-5v6H5a1 1 0 01-1-1z"/></svg>',
+  hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>',
+  monitor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  cycle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0014.3 4.9L20 16M20 20v-4h-4"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  id:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3.5M15 13.5h3.5"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 008 0V3M10 12v3a5 5 0 0010 0v-1"/><circle cx="20" cy="12" r="2"/></svg>',
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1121 12z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></svg>',
+  grad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>',
+  cursorHand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 013 0v5M12 10V4a1.5 1.5 0 013 0v6M15 10V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6.5 7S6 18 5 15l-1.5-3.5a1.4 1.4 0 012.4-1.4L9 13"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  fax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
+  skip:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.5v11l7.5-5.5zM12.5 6.5v11L20 12z"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>',
+  headset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  pointer:'<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+};
+
+/* ================= Content model ================= */
+// GO!Pak chapters. Sections and names follow the 2012 chapter-driven GO!Pak concept
+// (Welcome, Billing services, EHR, Training). `when` makes a chapter modular.
+const CHAPTERS = [
+  {id:'welcome', section:'Welcome', title:'Welcome and practice profile', icon:'hand', type:'profile',
+    replaced:'Welcome letter, a sales recap and an intake sheet that asked for the same practice details again.'},
+  {id:'login', section:'Welcome', all:true, title:'Login credentials', icon:'key', type:'login',
+    replaced:'A New Account Enrollment form from Sales that Client Services re-keyed by hand, then a credentials letter and a call to set the first password.'},
+  {id:'sysreq', section:'Welcome', all:true, title:'System requirements', icon:'monitor', type:'sysreq',
+    replaced:'A one-sheet job aid of operating system, Java and plug-in requirements, often worked through on a call with our team.'},
+  {id:'license', section:'Welcome', title:'Software license agreement', icon:'doc', type:'agreement',
+    replaced:'A multi-page contract printed, initialed on every page, signed and faxed back.'},
+  {id:'hipaa', section:'Welcome', title:'HIPAA business associate agreement', icon:'shield', type:'agreement',
+    replaced:'A separate signed-and-faxed HIPAA agreement that repeated the practice and signer details.'},
+  {id:'contacts', section:'Welcome', title:'Your team and roles', icon:'users', type:'contacts',
+    replaced:'Role Call: a roster of four roles with a primary and backup contact for each, then a scheduled phone call to read it back. Contact sheets from enrollment, training and billing asked for the same names again.'},
+  {id:'installs', section:'Welcome', all:true, title:'Needed installations', icon:'download', type:'installs',
+    replaced:'Laminated setup cards and a printed install guide that changed with every release.'},
+  {id:'claims', section:'Billing services', title:'Claims cycle workflow', icon:'cycle', type:'claims', when:p=>p.billing,
+    replaced:'Billing Covenants: a signed, faxed pledge from the providers, the office staff and the biller to follow good billing habits. Also a billing binder chapter that every client received, billing or not.'},
+  {id:'cred', section:'Billing services', title:'Credentialing master form', icon:'id', type:'cred', when:p=>p.billing,
+    replaced:'A credentialing packet that asked again for the tax ID, address and provider details already on file.'},
+  {id:'edi', section:'Billing services', title:'EDI enrollment', icon:'send', type:'edi', when:p=>p.billing,
+    replaced:'EDI Enrollment Certification: a faxed page that asked again for every state, NPI, tax ID and contact already on file, with initials beside each responsibility.'},
+  {id:'ehr', section:'EHR', title:'EHR planner', icon:'steth', type:'ehr', when:p=>p.ehr,
+    replaced:'An 80-page EHR guide sent to every EHR client as a "quick start".'},
+  {id:'runway', section:'Training plan', title:'Training completion runway', icon:'calendar', type:'runway', sectionLabel:'Training plan',
+    replaced:'School Covenants: a signed, faxed pledge from the owner and a primary student to finish training within 65 days, with fees for late cancellations and overruns. Also five live calls booked around the coach\u2019s calendar.'}
+];
+
+const AGREEMENTS = {
+  license:{name:'Software License Agreement', confirm:'I have read and agree to the terms of the Software License Agreement on behalf of the practice.',
+    body:[['1. Definitions','1.1 “Authorized Providers” means clinicians at the practice who finalize encounters or prescribe medication. The number of Authorized Providers is set forth on Schedule A. 1.2 “Application Services” means the hosting, support and other services described herein. 1.3 “Authorized Users” means individuals authorized by the practice to access and use the Software who do not finalize encounters.'],
+      ['2. License grant','Subject to the terms of this Agreement, the practice receives a non-exclusive, non-transferable license to access the Software through a supported web browser for its internal business purposes during the subscription term.'],
+      ['3. Fees and payment','Subscription fees are billed monthly per Authorized Provider as listed on Schedule A. Optional services, such as billing services and EDI, are billed as described in their addenda.'],
+      ['4. Support','Support is available to Authorized Users after the practice completes its training curriculum. Training status is recorded automatically in the Learning Center.'],
+      ['5. Term and termination','This Agreement begins on the date of electronic acceptance and renews monthly unless either party gives thirty days’ written notice.'],
+      ['6. Confidential information','Each party will protect the other’s confidential information with at least the care it uses for its own, and no less than reasonable care.']]},
+  hipaa:{name:'HIPAA Business Associate Agreement', confirm:'I agree to the Business Associate Agreement on behalf of the practice.',
+    body:[['1. Purpose','This Agreement sets out how the vendor, as a Business Associate, may use and disclose Protected Health Information (PHI) it receives from the practice, the Covered Entity, under HIPAA and the HITECH Act.'],
+      ['2. Permitted uses','The Business Associate may use or disclose PHI only to perform services under the Software License Agreement, or as required by law.'],
+      ['3. Safeguards','The Business Associate will use administrative, physical and technical safeguards that reasonably and appropriately protect the confidentiality, integrity and availability of PHI.'],
+      ['4. Reporting','The Business Associate will report any use or disclosure of PHI not provided for by this Agreement, including breaches of unsecured PHI, without unreasonable delay.'],
+      ['5. Term','This Agreement remains in effect for as long as the Business Associate maintains PHI on behalf of the practice.']]},
+  covenants:{name:'Billing Services Covenants', confirm:'I agree to the Billing Services Covenants on behalf of the practice.',
+    body:[['1. Services','The billing team will prepare and submit claims, post remittances and work denials for the payers enrolled through EDI.'],
+      ['2. Practice responsibilities','The practice will enter complete charges and diagnoses within two business days of each encounter, and keep credentialing details current.'],
+      ['3. Fees','Billing services are billed as a percentage of collections, as listed on Schedule B.'],
+      ['4. Reporting','Monthly collection and aging reports are available in the Reports module.']]}
+};
+
+// Training: five blocks replace the five scheduled Nuebie Notes calls.
+// Each block is a playlist of host videos, topic shorts, a skill builder and a check.
+const BLOCKS = [
+  {id:'b1', n:1, title:'Getting around', mins:38, items:[
+    {t:'v', id:'b1v1', title:'Welcome to NueMD', dur:'2:10', host:true, steps:['Your training is a few short blocks, each under an hour.','Watch, practice, then take a quick check at the end of each block.','Score well and you can skip the live call for that block.','Support opens automatically when your training is complete.']},
+    {t:'v', id:'b1v2', title:'Building blocks: how your training works', dur:'1:45', host:true, steps:['Every block is a playlist of short topic videos.','The same videos live in the product as help after training.','Your progress saves as you go, so you can stop and pick up later.']},
+    {t:'v', id:'b1v3', title:'Logging in and the dashboard', dur:'2:30', hl:1, steps:['Open the login page and enter your username and password.','The dashboard shows today’s appointments, open tickets and messages.','Use the left menu to move between Scheduler, Patients, Billing and Reports.']},
+    {t:'v', id:'b1v4', title:'Practice settings', dur:'3:05', hl:5, steps:['Open Settings from the left menu.','Confirm your practice address, tax ID and providers.','Add staff users and give each one a role.']},
+    {t:'s', id:'b1s', title:'Skill builder: find Settings', prompt:'Where would you add a new staff user?', screen:'Dashboard', answer:'settings'},
+    {t:'q', id:'b1q', title:'Block 1 check', qs:[
+      {q:'Where do you add a new staff user?', o:['Patients','Settings','Reports'], a:1, topic:'Practice settings'},
+      {q:'What does the dashboard show first?', o:['Last month’s reports','Today’s appointments and open tickets','The billing ledger'], a:1, topic:'Dashboard'},
+      {q:'When does Support open for your practice?', o:['On the first day','When your training is complete','After a phone call with Sales'], a:1, topic:'Your training'}]}
+  ]},
+  {id:'b2', n:2, title:'Patients and appointments', mins:44, items:[
+    {t:'v', id:'b2v1', title:'Block 2 welcome', dur:'1:20', host:true, steps:['In this block you’ll add a patient, check eligibility and book a visit.','Most practices finish this block in under 45 minutes.']},
+    {t:'v', id:'b2v2', title:'Add a new patient', dur:'2:50', hl:2, steps:['Open Patients and select New patient.','Enter demographics, then the guarantor if different.','Save, then add the patient’s insurance.']},
+    {t:'v', id:'b2v3', title:'Insurance and eligibility', dur:'2:20', hl:2, steps:['Open the patient’s Insurance tab.','Add the primary payer and member ID.','Select Check eligibility to confirm coverage before the visit.']},
+    {t:'v', id:'b2v4', title:'Appointment Finder', dur:'3:15', hl:3, steps:['Open Scheduler and select Appointment Finder.','Choose the provider, visit type and length.','Pick an open slot and confirm the appointment.']},
+    {t:'s', id:'b2s', title:'Skill builder: book a visit', prompt:'Where do you find the next open slot for Dr. Patel?', screen:'Scheduler', answer:'finder'},
+    {t:'q', id:'b2q', title:'Block 2 check', qs:[
+      {q:'What should you do before a new patient’s first visit?', o:['Check eligibility','Post a payment','Run the A/R report'], a:0, topic:'Eligibility'},
+      {q:'Which tool finds the next open slot for a provider?', o:['Patient search','Appointment Finder','Daily close'], a:1, topic:'Appointment Finder'},
+      {q:'Where do you add a patient’s member ID?', o:['The Insurance tab','Practice settings','The ticket screen'], a:0, topic:'Insurance'}]}
+  ]},
+  {id:'b3', n:3, title:'Tickets and charges', mins:52, items:[
+    {t:'v', id:'b3v1', title:'Block 3 welcome', dur:'1:15', host:true, steps:['A ticket is the record of a visit: who, what was done, and why.','You’ll create one, add a diagnosis and post a payment.']},
+    {t:'v', id:'b3v2', title:'The ticket screen', dur:'2:40', hl:4, steps:['Open a checked-in appointment to see its ticket.','The header shows the patient, provider and date of service.','Procedures and diagnoses are listed below.']},
+    {t:'v', id:'b3v3', title:'Create a ticket', dur:'2:55', hl:4, steps:['From the appointment, select Create ticket.','Add the procedure codes for the visit.','Save the ticket as ready for review.']},
+    {t:'v', id:'b3v4', title:'Add a diagnosis', dur:'2:25', hl:4, steps:['In the ticket, open Diagnoses.','Search by code or description.','Link each diagnosis to the procedures it supports.']},
+    {t:'v', id:'b3v5', title:'Post a payment', dur:'2:35', hl:4, steps:['Open the ticket and select Post payment.','Enter the amount and method.','Print or email the receipt.']},
+    {t:'s', id:'b3s', title:'Skill builder: add a diagnosis', prompt:'Where would you add a diagnosis to this visit?', screen:'Ticket', answer:'dx'},
+    {t:'q', id:'b3q', title:'Block 3 check', qs:[
+      {q:'What is a ticket?', o:['A support request','The record of a visit and its charges','A patient’s insurance card'], a:1, topic:'Tickets'},
+      {q:'What should each diagnosis be linked to?', o:['The procedures it supports','The patient’s address','The provider’s schedule'], a:0, topic:'Diagnoses'},
+      {q:'Where do you post a copay collected at check-out?', o:['Practice settings','The ticket','The EDI report'], a:1, topic:'Payments'}]}
+  ]},
+  {id:'b4', n:4, title:'Claims and transactions', mins:47, items:[
+    {t:'v', id:'b4v1', title:'Block 4 welcome', dur:'1:10', host:true, steps:['This block follows a ticket from charge to paid claim.']},
+    {t:'v', id:'b4v2', title:'Transaction types', dur:'3:20', hl:4, steps:['Charges add to the patient’s balance.','Payments and adjustments reduce it.','Every transaction is tied to a ticket, so nothing floats free.']},
+    {t:'v', id:'b4v3', title:'Submit claims', dur:'2:45', hl:4, steps:['Open Billing and select Claims ready to send.','Review the scrubber’s warnings and fix any errors.','Submit the batch electronically.']},
+    {t:'v', id:'b4v4', title:'Remittances and denials', dur:'3:00', hl:4, steps:['Electronic remittances post payments automatically.','Denied claims land in a work queue with the reason.','Correct and resubmit from the same screen.']},
+    {t:'q', id:'b4q', title:'Block 4 check', qs:[
+      {q:'Which transaction increases a patient’s balance?', o:['A charge','A payment','An adjustment'], a:0, topic:'Transaction types'},
+      {q:'What should you do before you submit a claim batch?', o:['Print every claim','Review and fix the scrubber’s warnings','Call the payer'], a:1, topic:'Claims'},
+      {q:'Where do denied claims go?', o:['They are deleted','A work queue, with the reason','The patient’s chart'], a:1, topic:'Denials'}]}
+  ]},
+  {id:'b5', n:5, title:'Reports and daily close', mins:36, items:[
+    {t:'v', id:'b5v1', title:'Block 5 welcome', dur:'1:05', host:true, steps:['Finish your training with the reports you’ll run every day and every month.']},
+    {t:'v', id:'b5v2', title:'Daily close', dur:'2:40', hl:6, steps:['Open Reports and select Daily close.','Compare collected payments to your deposit.','Close the day so its totals are locked.']},
+    {t:'v', id:'b5v3', title:'A/R aging report', dur:'2:30', hl:6, steps:['Run A/R aging by payer.','Sort by the 60–90 day column to find claims to follow up.']},
+    {t:'q', id:'b5q', title:'Block 5 check', qs:[
+      {q:'What does daily close compare?', o:['Payments collected to your deposit','Appointments to providers','Patients to payers'], a:0, topic:'Daily close'},
+      {q:'Which report shows claims that need follow-up?', o:['A/R aging','Appointment list','User roles'], a:0, topic:'A/R aging'}]}
+  ]},
+  {id:'bb', n:'+', title:'Claims for billing services', mins:30, addon:'Billing', when:p=>p.billing, items:[
+    {t:'v', id:'bbv1', title:'Working with your billing team', dur:'2:15', host:true, steps:['Your billing team submits claims and works denials for you.','You enter complete charges and diagnoses within two business days.']},
+    {t:'v', id:'bbv2', title:'Reading your monthly billing report', dur:'2:50', hl:6, steps:['Open Reports, then Billing services.','Review collections, adjustments and open A/R by payer.']},
+    {t:'q', id:'bbq', title:'Billing services check', qs:[
+      {q:'How soon should charges be entered after a visit?', o:['Within two business days','At month end','Only when the claim is denied'], a:0, topic:'Charge entry'},
+      {q:'Who works denials under billing services?', o:['The practice alone','Your billing team','The payer'], a:1, topic:'Billing services'}]}
+  ]},
+  {id:'be', n:'+', title:'EMR: charting basics', mins:40, addon:'EHR', when:p=>p.ehr, items:[
+    {t:'v', id:'bev1', title:'Your first chart note', dur:'3:10', hl:2, steps:['Open the patient and select New note.','Choose a template for the visit type.','Sign the note to finalize the encounter.']},
+    {t:'v', id:'bev2', title:'Immunizations', dur:'2:40', hl:2, steps:['Open the Immunizations tab.','Record the vaccine, lot number and site.','Print the immunization record for the patient.']},
+    {t:'q', id:'beq', title:'EMR check', qs:[
+      {q:'What finalizes an encounter?', o:['Saving a draft','Signing the note','Printing the chart'], a:1, topic:'Chart notes'},
+      {q:'Where do you record a vaccine’s lot number?', o:['Immunizations tab','Practice settings','Ticket screen'], a:0, topic:'Immunizations'}]}
+  ]}
+];
+
+const SKILL_SCREENS = {
+  Dashboard:{chrome:'NueMD · Dashboard', spots:[
+    {id:'appts', label:'Today’s appointments', span:3},{id:'tickets', label:'Open tickets', span:3},
+    {id:'patients', label:'Patients', span:2},{id:'reports', label:'Reports', span:2},{id:'settings', label:'Settings', span:2}]},
+  Scheduler:{chrome:'NueMD · Scheduler', spots:[
+    {id:'day', label:'Day view', span:2},{id:'finder', label:'Appointment Finder', span:2},{id:'waitlist', label:'Wait list', span:2},
+    {id:'grid', label:'Dr. Patel · Tuesday schedule', span:6}]},
+  Ticket:{chrome:'NueMD · Ticket #20418', spots:[
+    {id:'hdr', label:'Patient, provider, date of service', span:6},
+    {id:'proc', label:'Procedures', span:3},{id:'dx', label:'Diagnoses', span:3},
+    {id:'pay', label:'Post payment', span:2},{id:'notes', label:'Ticket notes', span:2},{id:'status', label:'Ticket status', span:2}]}
+};
+
+const HELP = [
+  {q:'How do I add a new staff user?', topic:'Settings', vid:'b1v4', a:'Open Settings from the left menu, select Users, then New user. Give each person a role so they only see what they need.'},
+  {q:'How do I check a patient’s eligibility?', topic:'Patients', vid:'b2v3', a:'Open the patient’s Insurance tab and select Check eligibility. The result shows coverage dates, copay and deductible.'},
+  {q:'How do I find the next open appointment?', topic:'Scheduler', vid:'b2v4', a:'In Scheduler, open Appointment Finder, choose the provider, visit type and length, then pick an open slot.'},
+  {q:'How do I add a diagnosis to a ticket?', topic:'Tickets', vid:'b3v4', a:'Open the ticket, select Diagnoses, search by code or description, and link each diagnosis to the procedures it supports.'},
+  {q:'Why was my claim denied?', topic:'Claims', vid:'b4v4', a:'Open Billing, then Denials. Each denied claim shows the payer’s reason. Correct the ticket and resubmit from the same screen.'},
+  {q:'How do I close the day?', topic:'Reports', vid:'b5v2', a:'Open Reports, then Daily close. Compare collected payments to your deposit, then close the day to lock its totals.'}
+];
+
+/* ================= State ================= */
+// Three people who receive a GO!Pak. Enrollment is account-level; training is per person.
+const PERSONAS = {
+  admin:{name:'Dana Whitfield', first:'Dana', role:'Office Manager', initials:'DW', user:'dana.whitfield', label:'Practice admin', desc:'Signs the enrollment documents and takes the training.', enroll:true, train:true, color:['#ffd9dc','#c81a22']},
+  owner:{name:'Dr. Priya Patel', first:'Priya', role:'Physician owner', initials:'PP', user:'priya.patel', label:'Enrollment only', desc:'Signs and sets up the account. Staff take the training.', enroll:true, train:false, color:['#d9effb','#0f6a9f']},
+  staff:{name:'Kayla Brooks', first:'Kayla', role:'Front desk', initials:'KB', user:'kayla.brooks', label:'Staff learner', desc:'Takes block training. Sets up only her own login and computer.', enroll:false, train:true, color:['#f0ecfd','#6a4fd0']}
+};
+const KEY = 'gopak-lms-proto-v3';
+const blankProg = () => ({ch:{}, items:{}, blocks:{}});
+const fresh = () => ({
+  persona:'admin', edition:'NueMD',
+  profile:{billing:true, ehr:false, practice:'Riverside Family Practice', taxId:'58-1940277', npi:'1487659021', address:'1200 Riverside Pkwy, Marietta, GA 30060', phone:'(770) 555-0142', providers:'3', contact:'Dana Whitfield', email:'dana@riversidefp.example'},
+  progress:{admin:blankProg(), owner:blankProg(), staff:blankProg()},
+  view:{page:'home'},
+  nav:{}
+});
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ S = fresh(); }
+if(!S.profile || !S.progress || !PERSONAS[S.persona]) S = fresh();
+S.nav = S.nav || {};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const U = pid => S.progress[pid || S.persona];
+const P = () => PERSONAS[S.persona];
+const edLabel = () => S.edition === 'Xpress' ? 'NueMD Xpress' : 'NueMD';
+
+/* ================= Derived ================= */
+const chapters = () => CHAPTERS.filter(c => (!c.when || c.when(S.profile)) && (P().enroll || c.all));
+// Edition-specific modules: add `ed:['Xpress']` or `ed:['NueMD']` to a block to limit it to one edition.
+const blocks = () => BLOCKS.filter(b => (!b.when || b.when(S.profile)) && (!b.ed || b.ed.includes(S.edition)));
+const chDone = id => !!(U().ch[id] && U().ch[id].done);
+const gopakDone = () => chapters().every(c => chDone(c.id));
+const gopakCount = () => chapters().filter(c => chDone(c.id)).length;
+const blockDoneFor = (pid, b) => { const x = U(pid).blocks[b.id]; return !!(x && x.outcome); };
+const blockDone = b => blockDoneFor(S.persona, b);
+const trainCountFor = pid => blocks().filter(b => blockDoneFor(pid, b)).length;
+const trainCount = () => trainCountFor(S.persona);
+const trainingDoneFor = pid => blocks().every(b => blockDoneFor(pid, b));
+const trainingDone = () => P().train && trainingDoneFor(S.persona);
+const trainingOpen = () => P().train && gopakDone();
+// Support opens per person when they finish training. The enrollment-only owner gets it when the training lead finishes.
+const supportOpen = () => S.persona === 'owner' ? trainingDoneFor('admin') : trainingDone();
+const chUnlocked = id => { const list = chapters(); const i = list.findIndex(c => c.id === id); return i <= 0 || list.slice(0,i).every(c => chDone(c.id)); };
+const blockUnlocked = b => { if(!trainingOpen()) return false; const list = blocks(); const i = list.indexOf(b); return i <= 0 || blockDone(list[i-1]); };
+const itemUnlocked = (b, it) => { if(!blockUnlocked(b)) return false; const i = b.items.indexOf(it); return i <= 0 || b.items.slice(0,i).every(x => U().items[x.id]); };
+const findItem = id => { for(const b of BLOCKS){ const it = b.items.find(x => x.id === id); if(it) return {b, it}; } return null; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+const secName = n => P().enroll ? n : 'Get set up';
+
+/* ================= Shell ================= */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+let timers = [];
+function clearTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+
+function openNavFor(view){
+  // Keep the sidebar focused: moving to a new place collapses sections you're not in.
+  const keep = view.page==='chapter' ? 's:' + ((CHAPTERS.find(x => x.id === view.id)||{}).section) : view.page==='train' && view.item ? 'b:' + ((findItem(view.item)||{b:{}}).b.id) : null;
+  if(view.page==='chapter' || view.page==='train') Object.keys(S.nav).forEach(k => { if(k !== keep) delete S.nav[k]; });
+  if(view.page==='chapter'){ const c = CHAPTERS.find(x => x.id === view.id); if(c) S.nav['s:' + c.section] = true; }
+  if(view.page==='train' && view.item){ const f = findItem(view.item); if(f) S.nav['b:' + f.b.id] = true; }
+}
+function go(view){ S.view = view; openNavFor(view); save(); render(); closeMenu(); main.focus({preventScroll:true}); window.scrollTo({top:0}); }
+
+function toast(msg){ const t = $('#toast'); t.innerHTML = I.check + '<span>' + esc(msg) + '</span>'; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function renderTop(){
+  const p = P();
+  $('#practiceLine').innerHTML = '<b>' + esc(S.profile.practice) + '</b><br>' + edLabel() + ' · ' + esc(p.name) + ', ' + esc(p.role);
+  const av = $('#avatar'); av.textContent = p.initials; av.style.background = p.color[0]; av.style.color = p.color[1];
+  const pill = $('#supportPill');
+  if(supportOpen()){ pill.className = 'support-pill on'; pill.innerHTML = I.unlock + '<span>Support<span class="long"> unlocked</span></span>'; }
+  else if(S.persona === 'owner'){ pill.className = 'support-pill'; pill.innerHTML = I.lock + '<span><span class="long">Support opens after team training · </span>' + trainCountFor('admin') + ' of ' + blocks().length + '</span>'; }
+  else { pill.className = 'support-pill'; pill.innerHTML = I.lock + '<span><span class="long">Support unlocks after training · </span>' + trainCount() + ' of ' + blocks().length + '</span>'; }
+}
+
+function disc(key, auto, cls, headHtml, meta, body){
+  const open = (key in S.nav) ? S.nav[key] : auto;
+  return '<div class="disc ' + cls + (open?' open':'') + '"><button type="button" class="disc-btn" data-disc="' + key + '" aria-expanded="' + open + '"><span class="chev">' + I.chev + '</span><span class="grow">' + headHtml + '</span>' + meta + '</button>' + (open ? '<div class="disc-body">' + body + '</div>' : '') + '</div>';
+}
+const small = (svg, n) => svg.replace('<svg', '<svg width="' + n + '" height="' + n + '"');
+function renderNav(){
+  const v = S.view, nav = $('#sidebar');
+  let h = '<button class="nav-item home-link ' + (v.page==='home'?'active':'') + '" data-go="home"><span class="ico">' + I.home + '</span><span class="lbl">Your onboarding</span></button>';
+
+  // 1. GO!Pak enrollment: one disclosure per section
+  const gd = gopakDone();
+  h += '<div class="phase ' + (gd?'done':'') + '">' + (gd?'<span class="n">' + small(I.check,10) + '</span>':'') + (P().enroll?'GO!Pak enrollment':'Your setup') + '<span class="ct">' + gopakCount() + '/' + chapters().length + '</span></div>';
+  const secs = [];
+  chapters().forEach(c => { let s = secs.find(x => x.name === c.section); if(!s){ s = {name:c.section, list:[]}; secs.push(s); } s.list.push(c); });
+  const nextCh = chapters().find(c => !chDone(c.id));
+  secs.forEach(s => {
+    const d = s.list.filter(c => chDone(c.id)).length, all = d === s.list.length;
+    const hasActive = v.page==='chapter' && s.list.some(c => c.id === v.id);
+    const auto = hasActive || (v.page !== 'chapter' && !!nextCh && s.list.includes(nextCh));
+    const tag = s.name==='Billing services' ? '<span class="tag">Billing</span>' : s.name==='EHR' ? '<span class="tag ehr">EHR</span>' : '';
+    const body = s.list.map(c => {
+      const done = chDone(c.id), un = chUnlocked(c.id), act = v.page==='chapter' && v.id===c.id;
+      return '<button class="nav-item ' + (done?'done ':'') + (act?'active':'') + '" data-go="chapter:' + c.id + '" ' + (un?'':'disabled aria-disabled="true"') + (act?' aria-current="page"':'') + '><span class="ico">' + (done?I.check:un?I[c.icon]:I.lock) + '</span><span class="lbl">' + esc(c.title) + '</span></button>';
+    }).join('');
+    h += disc('s:' + s.name, auto, all?'done':'', esc(secName(s.name)) + tag, '<span class="meta ' + (all?'ok':'') + '">' + (all?small(I.check,10)+' ':'') + d + '/' + s.list.length + '</span>', body);
+  });
+
+  // 2. Training: every block is a chapter in the main nav
+  const td = trainingDone(), so = supportOpen();
+  const teamItem = '<button class="nav-item ' + (v.page==='team'?'active':'') + '" data-go="team"><span class="ico">' + I.users + '</span><span class="lbl">Team progress<span class="d">Who has finished training</span></span></button>';
+  if(!P().train){
+    h += '<div class="phase ' + (trainingDoneFor('admin')?'done':'') + '">' + (trainingDoneFor('admin')?'<span class="n">' + small(I.check,10) + '</span>':'') + 'Team training</div>' + teamItem;
+  } else {
+  h += '<div class="phase ' + (td?'done':'') + '">' + (td?'<span class="n">' + small(I.check,10) + '</span>':'') + 'Training<span class="ct">' + trainCount() + '/' + blocks().length + '</span></div>';
+  if(!trainingOpen()) h += '<div class="note" style="padding:0 10px 8px">' + (P().enroll ? 'Opens when your GO!Pak is complete.' : 'Opens when your setup is complete.') + '</div>';
+  const cur = trainingOpen() ? currentItem() : null;
+  blocks().forEach(b => {
+    const done = blockDone(b), un = blockUnlocked(b), bd = U().blocks[b.id];
+    const n = b.items.filter(it => U().items[it.id]).length;
+    const auto = !!cur && cur.b === b;
+    const meta = done ? '<span class="meta ok">' + small(I.check,10) + ' ' + n + '/' + b.items.length + '</span>' : un ? '<span class="meta">' + n + '/' + b.items.length + '</span>' : '';
+    const sub = (b.addon ? 'Added for ' + b.addon + ' \u00B7 ' : '') + (done ? (bd.outcome==='skip' ? 'Skipped the call' : 'Coach Q&amp;A booked') : 'About ' + b.mins + ' min');
+    const body = b.items.map(it => {
+      const iu = itemUnlocked(b, it), dn = U().items[it.id], act = v.page==='train' && cur && cur.it.id === it.id;
+      const ic = dn ? I.check : !iu ? I.lock : it.t==='v' ? I.play : it.t==='s' ? I.cursorHand : I.quiz;
+      const dur = it.t==='v' ? it.dur + (it.host?' · Host video':' · Video') : it.t==='s' ? 'Practice' : it.qs.length + ' questions';
+      return '<button class="nav-item ' + it.t + (dn?' done':'') + (act?' active':'') + '" data-item="' + it.id + '" ' + (iu?'':'disabled aria-disabled="true"') + (act?' aria-current="page"':'') + '><span class="ico">' + ic + '</span><span class="lbl">' + esc(it.title) + '<span class="d">' + dur + ' </span></span></button>';
+    }).join('') + (un ? '' : '<div class="note" style="padding:4px 10px 2px">Finish the block before this one to open it.</div>');
+    h += disc('b:' + b.id, auto, (done?'done ':'') + (un?'':'locked'), '<span class="bn">' + (done?small(I.check,11):un?b.n:small(I.lock,11)) + '</span><span class="bt">' + esc(b.title) + '<span class="d">' + sub + '</span></span>', meta, body);
+  });
+  if(P().enroll) h += '<div style="margin-top:6px">' + teamItem + '</div>';
+  }
+
+  // 3. Support
+  h += '<div class="phase ' + (so?'done':'') + '">' + (so?'<span class="n">' + small(I.check,10) + '</span>':'') + 'Support</div>';
+  h += '<button class="nav-item ' + (so?'done ':'') + (v.page==='support'?'active':'') + '" data-go="support"><span class="ico">' + (so?I.chat:I.lock) + '</span><span class="lbl">Help and support<span class="d">' + (so?'Unlocked':P().train?'Unlocks after training':'Opens after team training') + '</span></span></button>';
+  nav.innerHTML = h;
+}
+
+function render(){
+  clearTimers();
+  renderTop(); renderNav();
+  const v = S.view;
+  if(v.page==='chapter' && chapters().some(c=>c.id===v.id) && chUnlocked(v.id)) renderChapter(v.id);
+  else if(v.page==='train' && trainingOpen()) renderTraining();
+  else if(v.page==='support') renderSupport();
+  else if(v.page==='team' && P().enroll) renderTeam();
+  else { S.view = {page:'home'}; renderHome(); }
+  $('#protoBtn').innerHTML = I.sliders + 'Prototype';
+  renderProto();
+}
+
+/* ================= Home ================= */
+function nextStep(){
+  const c = chapters().find(c => !chDone(c.id));
+  if(c) return {label:c.title, sub:(P().enroll?'GO!Pak · ' + c.section:'Your setup') + ' · Chapter ' + (chapters().indexOf(c)+1) + ' of ' + chapters().length, go:'chapter:' + c.id, icon:I[c.icon]};
+  if(!P().train) return supportOpen() ? {label:'Ask a question or browse help', sub:'Support is open for your practice', go:'support', icon:I.chat}
+    : {label:'See your team’s training', sub:'Support opens when ' + PERSONAS.admin.name + ', your training lead, finishes', go:'team', icon:I.users};
+  const b = blocks().find(b => !blockDone(b));
+  if(b){ const it = b.items.find(x => !U().items[x.id]) || b.items[b.items.length-1];
+    return {label:it.title, sub:'Training · ' + (b.addon?b.title:'Block ' + b.n + ': ' + b.title), go:'train', item:it.id, icon:I.play}; }
+  return {label:'Ask a question or browse help', sub:'Support is unlocked for you', go:'support', icon:I.chat};
+}
+
+function teamRows(){
+  // Dana and Kayla reflect their real prototype progress. Luis is a static example.
+  const total = blocks().length;
+  const row = (pid, name, role, init, colors, done, note) => ({pid, name, role, init, colors, done, total, note});
+  return [
+    row('admin', PERSONAS.admin.name, PERSONAS.admin.role + ' · Training lead', 'DW', PERSONAS.admin.color, trainCountFor('admin')),
+    row('staff', PERSONAS.staff.name, PERSONAS.staff.role, 'KB', PERSONAS.staff.color, trainCountFor('staff')),
+    row(null, 'Luis Ortega', 'Billing specialist', 'LO', ['#e4f6ec','#11683a'], Math.min(2,total)),
+    row('owner', PERSONAS.owner.name, PERSONAS.owner.role, 'PP', PERSONAS.owner.color, null, 'Enrollment only')
+  ];
+}
+
+function stage(n, cls, title, desc, d, t, unit){
+  return '<div class="stage ' + cls + '"><div class="num">' + (d===t?small(I.check,14):small(n===1?I.doc:I.play,14)) + '</div><h3>' + title + '</h3><p>' + desc + '</p><div class="note">' + d + ' of ' + t + ' ' + unit + '</div><div class="bar"><i class="' + (d===t?'full':'') + '" style="width:' + pct(d,t) + '%"></i></div></div>';
+}
+function supportStage(open, desc){
+  return '<div class="stage ' + (open?'done':'') + '"><div class="num">' + (open?small(I.check,14):small(I.chat,14)) + '</div><h3>Support ' + (open?'<span class="chip green">Unlocked</span>':'<span class="chip">' + I.lock + 'Locked</span>') + '</h3><p>' + desc + '</p></div>';
+}
+
+function renderHome(){
+  const p = P(), pr = S.profile;
+  const gd = gopakCount(), gt = chapters().length, td = trainCount(), tt = blocks().length;
+  const ns = nextStep();
+  const nextCard = '<div class="next-card"><div class="ico">' + ns.icon + '</div><div class="grow"><div class="note">Up next</div><h2 style="margin:2px 0">' + esc(ns.label) + '</h2><div class="note">' + esc(ns.sub) + '</div></div>'
+    + '<button class="btn primary" data-go="' + ns.go + '"' + (ns.item?' data-item="'+ns.item+'"':'') + '>Continue ' + I.arrow + '</button></div>';
+  let head, stages, lower;
+
+  if(S.persona === 'staff'){
+    head = '<div class="kicker">Welcome, ' + esc(p.first) + '</div><h1>Your training, at your own pace</h1><p class="lede">' + esc(PERSONAS.admin.name) + ' has already enrolled ' + esc(pr.practice) + ' and signed its agreements. Your part is short: set up your login and computer, then work through your training blocks. Support opens for you when you finish.</p>';
+    stages = stage(1, gd===gt?'done':'current', 'Get set up', 'Set your password and check the computer you’ll use.', gd, gt, 'steps')
+      + stage(2, gd<gt?'':td===tt?'done':'current', 'Training', 'Short blocks of video, practice and a quick check. Score well to skip the live call.', td, tt, 'blocks')
+      + supportStage(supportOpen(), 'Opens for you as soon as you finish your training. No license number needed.');
+    const handled = CHAPTERS.filter(c => !c.all && (!c.when || c.when(pr)));
+    lower = '<div class="list-card"><div class="lc-head"><h3>Your training</h3><span class="note">Assigned by ' + esc(PERSONAS.admin.first) + '</span></div>'
+      + blocks().map(b => { const dn = blockDone(b), un = blockUnlocked(b); return '<div class="checkitem ' + (dn?'ok':'') + '"><span class="ico">' + (dn?I.check:un?I.grad:I.lock) + '</span><div class="grow"><b>' + (b.addon?'':'Block ' + b.n + ': ') + esc(b.title) + '</b><div class="sub">' + b.items.length + ' parts · about ' + b.mins + ' min' + (b.addon?' · Added for ' + b.addon:'') + '</div></div>' + (dn?'<span class="chip green">Done</span>':'') + '</div>'; }).join('') + '</div>'
+      + '<div class="list-card compact"><div class="lc-head"><h3>Handled by your practice admin</h3></div>'
+      + handled.map(c => '<div class="checkitem"><span class="ico" style="background:var(--surface-2);color:var(--ink-3)">' + I[c.icon] + '</span><div class="grow"><b style="font-weight:500">' + esc(c.title) + '</b></div><span class="note">' + esc(PERSONAS.admin.first) + '</span></div>').join('') + '</div>';
+  } else {
+    const days = [
+      ['Mon','enroll','Welcome'],['Tue','enroll','Agreements'],['Wed', pr.billing?'enroll':'train', pr.billing?'Billing setup':'Block 1'],['Thu','train','Block 1–2'],['Fri','train','Block 3'],
+      ['Mon','train','Block 4'],['Tue','train','Block 5'],['Wed', (pr.billing||pr.ehr)?'train':'', (pr.billing||pr.ehr)?'Add-ons':'Buffer'],['Thu','','Buffer'],['Fri','live','Go live']];
+    const kit = CHAPTERS.map(c => ({c, on:!c.when || c.when(pr)}));
+    const owner = S.persona === 'owner';
+    const team = teamRows().filter(r => r.done !== null), teamDone = team.filter(r => r.done === r.total).length;
+    head = '<div class="kicker">Welcome, ' + esc(p.first) + '</div><h1>Your practice is live in about two weeks</h1><p class="lede">' + (owner
+      ? 'You’ll confirm your practice details, sign the agreements and set up billing. Your staff take the training on their own, and you can follow their progress here.'
+      : 'Everything you need to start with ' + edLabel() + ' is here: your enrollment documents, your training and, once training is complete, Support. Work at your own pace. Your progress saves as you go.') + '</p>';
+    stages = stage(1, gd===gt?'done':'current', 'GO!Pak enrollment', 'Confirm your details once, sign your agreements and set up your computers.', gd, gt, 'chapters')
+      + (owner ? stage(2, gd<gt?'':teamDone===team.length?'done':'current', 'Team training', 'Your staff work through short blocks on their own schedule.', teamDone, team.length, 'people finished')
+               : stage(2, gd<gt?'':td===tt?'done':'current', 'Training', 'Short blocks of video, practice and a quick check. Score well to skip the live call.', td, tt, 'blocks'))
+      + supportStage(supportOpen(), owner ? 'Opens for your practice when ' + esc(PERSONAS.admin.first) + ', your training lead, finishes training.' : 'Opens automatically when you finish your training. No license number needed.');
+    lower = '<div class="card pad"><h3>Your two-week runway</h3><div class="note">A suggested pace. Finish sooner if you like.</div><div class="runway">'
+      + days.map((d,i) => '<div class="day ' + d[1] + '"><b>' + (i<5?'Wk 1':'Wk 2') + '</b>' + d[0] + '<span>' + d[2] + '</span></div>').join('')
+      + '</div><div class="legend"><span><i style="background:var(--blue-50);border:1px solid var(--blue-100)"></i>Enrollment</span><span><i style="background:var(--red-50);border:1px solid #f8d3d6"></i>Training</span><span><i style="background:var(--ok)"></i>Go live</span></div></div>'
+      + '<div class="card pad"><div class="row" style="justify-content:space-between"><h3>What’s in your GO!Pak</h3><span class="chip">' + I.layers + 'Assembled for your practice</span></div><div class="note" style="margin-bottom:12px">Chapters are included based on your billing services and EHR.</div><ul class="kit-list">'
+      + kit.map(k => '<li class="' + (k.on?(chDone(k.c.id)?'ok':''):'off') + '"><span class="dot">' + (k.on?(chDone(k.c.id)?I.check:I[k.c.icon]):'') + '</span><span class="t">' + esc(k.c.title) + '</span>' + (k.on?'':' <span class="chip" style="margin-left:auto">Not included</span>') + '</li>').join('')
+      + '</ul></div>';
+  }
+  main.innerHTML = '<div class="wrap fade">' + head + nextCard
+    + '<div class="card" style="margin-top:18px"><div class="stages">' + stages + '</div></div>'
+    + '<div class="grid2" style="margin-top:18px;align-items:start">' + lower + '</div>'
+    + '<p class="note" style="margin-top:22px">A prototype of the self-guided onboarding service, recreated from the original 2012 chapter-driven GO!Pak and block training concepts. Practice, people and content are illustrative.</p></div>';
+}
+
+/* ================= Team ================= */
+function renderTeam(){
+  const rows = teamRows();
+  main.innerHTML = '<div class="wrap fade" style="max-width:900px"><div class="kicker">Team training</div><h1>Who has finished training</h1>'
+  + '<p class="lede">Each person trains on their own schedule. Support opens for each of them when they finish, and for the practice when ' + esc(PERSONAS.admin.first) + ', your training lead, finishes.</p>'
+  + '<div class="list-card"><div class="lc-head"><h3>' + esc(S.profile.practice) + '</h3><span class="note">' + rows.filter(r => r.done !== null).length + ' people in training</span></div>'
+  + rows.map(r => {
+      const you = r.pid === S.persona;
+      const status = r.done === null ? '<span class="chip">' + esc(r.note) + '</span>' : r.done === r.total ? '<span class="chip green">' + I.unlock + 'Support open</span>' : r.done === 0 ? '<span class="chip">Not started</span>' : '<span class="chip blue">Block ' + (r.done+1) + ' of ' + r.total + '</span>';
+      const prog = r.done === null ? '<div class="note">No training assigned</div>' : '<div class="note">' + r.done + ' of ' + r.total + ' blocks</div><div class="bar"><i class="' + (r.done===r.total?'full':'') + '" style="width:' + pct(r.done, r.total) + '%"></i></div>';
+      return '<div class="member ' + (you?'you':'') + '"><span class="av" style="background:' + r.colors[0] + ';color:' + r.colors[1] + '">' + r.init + '</span><div class="who"><b>' + esc(r.name) + (you?' <span class="chip blue" style="padding:1px 7px">You</span>':'') + '</b><div class="sub">' + esc(r.role) + '</div></div><div class="prog">' + prog + '</div><div class="st">' + status + '</div></div>';
+    }).join('')
+  + '</div><p class="note" style="margin-top:14px">Dana and Kayla show their progress from this prototype. Switch to them in Prototype controls to move them forward.</p></div>';
+}
+
+/* ================= Chapters ================= */
+function chData(id){ U().ch[id] = U().ch[id] || {done:false, data:{}}; return U().ch[id].data; }
+
+function renderChapter(id){
+  const list = chapters(), idx = list.findIndex(c => c.id === id), c = list[idx];
+  const done = chDone(id);
+  let body = '';
+  switch(c.type){
+    case 'profile': body = chProfile(); break;
+    case 'login': body = chLogin(); break;
+    case 'sysreq': body = chSysreq(); break;
+    case 'agreement': body = chAgreement(c.id); break;
+    case 'contacts': body = chContacts(); break;
+    case 'installs': body = chInstalls(); break;
+    case 'claims': body = chClaims(); break;
+    case 'cred': body = chCred(); break;
+    case 'edi': body = chEdi(); break;
+    case 'ehr': body = chEhr(); break;
+    case 'runway': body = chRunway(); break;
+  }
+  main.innerHTML = '<div class="wrap fade" style="max-width:860px">'
+  + '<div class="chapter-head"><div><div class="kicker">' + esc(c.section) + ' · Chapter ' + (idx+1) + '</div><h1>' + esc(c.title) + '</h1></div>'
+  + '<div class="stepper">' + gopakCount() + ' of ' + list.length + ' complete<div class="bar"><i class="' + (gopakCount()===list.length?'full':'') + '" style="width:' + pct(gopakCount(), list.length) + '%"></i></div></div></div>'
+  + '<div class="card pad" style="margin-top:14px">' + body
+  + '<div class="chapter-actions">' + (idx>0?'<button class="btn" data-go="chapter:' + list[idx-1].id + '">' + I.back + 'Back</button>':'<button class="btn" data-go="home">' + I.back + 'Back</button>')
+  + (body.indexOf('required') > -1 ? '<span class="req-key"><i></i>Required</span>' : '') + '<div class="spacer"></div>' + (done?'<span class="chip green">' + I.check + 'Complete</span>':'')
+  + '<button class="btn primary" id="chNext" data-chapter="' + id + '">' + (idx===list.length-1?'Finish GO!Pak':'Continue') + I.arrow + '</button></div>'
+  + '</div>'
+  + '<div class="replaced">' + I.fax + '<div><b>Replaced in the paper GO!Pak:</b> ' + esc(c.replaced) + '</div></div>'
+  + '</div>';
+  bindChapter(c);
+  updateNext(c);
+}
+
+const VCHK = () => '<span class="vchk" aria-hidden="true">' + I.check + '</span>';
+function fieldValid(k, v){
+  v = v || '';
+  if(k === 'pw') return v.length >= 8;
+  if(k === 'pw2'){ const d = chData('login'); return v.length >= 8 && v === (d.pw||''); }
+  if(k === 'pnpi') return /^\d{10}$/.test(v);
+  if(k === 'initials') return v.trim().length >= 2;
+  return !!v.trim();
+}
+function refreshValid(){
+  main.querySelectorAll('input.required').forEach(i => { const f = i.closest('.field'); if(f) f.classList.toggle('is-valid', !i.disabled && fieldValid(i.dataset.f, i.value)); });
+}
+function fld(label, key, val, opts){
+  opts = opts || {};
+  const pre = opts.from ? '<span class="from">' + I.check + esc(opts.from) + '</span>' : '';
+  const type = opts.type || 'text';
+  const star = opts.req ? '<span class="req-star" aria-hidden="true">*</span>' : '';
+  const cls = opts.from || opts.ro ? 'prefilled' : opts.req ? 'required' : '';
+  if(type === 'select') return '<div class="field ' + (opts.full?'full':'') + '"><label for="f-' + key + '"><span>' + esc(label) + star + '</span>' + pre + '</label><select id="f-' + key + '" data-f="' + key + '" class="' + cls + '"' + (opts.req?' required':'') + '>' + opts.options.map(o => '<option ' + (o===val?'selected':'') + '>' + esc(o) + '</option>').join('') + '</select></div>';
+  return '<div class="field ' + (opts.full?'full':'') + '"><label for="f-' + key + '"><span>' + esc(label) + star + '</span>' + pre + '</label><input id="f-' + key + '" data-f="' + key + '" type="' + type + '" value="' + esc(val||'') + '" class="' + cls + '"' + (opts.req?' required aria-required="true"':'') + ' placeholder="' + esc(opts.ph||'') + '" autocomplete="off"' + (opts.ro?' readonly':'') + '>' + (cls==='required' ? VCHK() : '') + '</div>';
+}
+
+function chProfile(){
+  const p = S.profile;
+  return '<p class="lede" style="margin-bottom:16px">Welcome to ' + edLabel() + '. We already have your practice details from your sales agreement, so you won’t be asked for them again. Check them, then tell us which services you use. Your GO!Pak is assembled from your answers.</p>'
+  + '<div class="callout blue" style="margin-bottom:18px">' + I.check + '<div>Fields in blue came from your sales agreement. Every chapter that needs them fills them in for you.</div></div>'
+  + '<div class="form">'
+  + fld('Practice name','practice',p.practice,{from:'On file'}) + fld('Tax ID','taxId',p.taxId,{from:'On file'})
+  + fld('Practice address','address',p.address,{from:'On file',full:true})
+  + fld('Group NPI','npi',p.npi,{from:'On file'}) + fld('Main phone','phone',p.phone,{from:'On file'})
+  + '</div><div class="divider"></div>'
+  + '<h3>Your services</h3><p class="note" style="margin:0 0 6px">These decide which chapters and training blocks are in your GO!Pak.</p>'
+  + '<div class="toggle-row"><div class="grow"><b>Product</b><div class="sub">Set by your contract. Your training videos match it.</div></div><span class="chip blue">' + edLabel() + '</span></div>'
+  + '<div class="toggle-row"><div class="grow"><b>Billing services</b><div class="sub">Adds claims workflow, billing covenants, credentialing, EDI enrollment and a training block.</div></div><button type="button" class="switch" role="switch" data-sw="billing" aria-checked="' + p.billing + '" aria-label="Billing services"></button></div>'
+  + '<div class="toggle-row"><div class="grow"><b>EHR</b><div class="sub">Adds the EHR planner and an EMR charting block.</div></div><button type="button" class="switch" role="switch" data-sw="ehr" aria-checked="' + p.ehr + '" aria-label="EHR"></button></div>';
+}
+
+function chLogin(){
+  const d = chData('login');
+  return '<p class="lede" style="margin-bottom:16px">' + (P().enroll ? 'Your account is ready. Set a password to finish. You\u2019ll add the rest of your team in Training, Block 1.' : esc(PERSONAS.admin.name) + ' created your account. Set a password to finish.') + '</p>'
+  + '<div class="form">' + fld('Username','user',d.user||P().user,{req:true}) + fld('Account code','pid',d.pid||'RIVERSIDE',{req:true,ro:!P().enroll})
+  + fld('New password','pw',d.pw||'',{type:'password',ph:'At least 8 characters',req:true}) + fld('Confirm password','pw2',d.pw2||'',{type:'password',ph:'Type it again',req:true}) + '</div>'
+  + '<p class="note" id="pwNote" style="margin:10px 0 0"></p>';
+}
+
+function chSysreq(){
+  const d = chData('sysreq');
+  const ua = navigator.userAgent || '';
+  const os = /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Linux/.test(ua) ? 'Linux' : 'Your system';
+  const br = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Firefox\//.test(ua) ? 'Firefox' : 'Your browser';
+  const scr = (window.screen ? screen.width + ' \u00D7 ' + screen.height : 'Your screen');
+  const checks = [['Operating system', 'Detected: ' + os + '. Supported'],['Browser','Detected: ' + br + '. Up to date'],['Connection speed','Fast enough for training videos and the app'],['Screen','Detected: ' + scr + '. At least 1280 \u00D7 800']];
+  return '<p class="lede" style="margin-bottom:16px">We detect what this computer needs automatically, so there\u2019s nothing to look up or type. Run the check on each computer your staff will use.</p>'
+  + '<div class="checklist">' + checks.map((c,i) => '<div class="checkitem ' + (d.ran?'ok':'') + '" id="sr' + i + '"><span class="ico">' + (d.ran?I.check:I.monitor) + '</span><div class="grow"><b>' + c[0] + '</b><div class="sub">' + c[1] + '</div></div><span class="sr-status">' + (d.ran?'<span class="chip green">Passed</span>':'<span class="chip">Not checked</span>') + '</span></div>').join('') + '</div>'
+  + '<div class="row" style="margin-top:14px"><button class="btn" id="runCheck">' + I.monitor + (d.ran?'Run again':'Check this computer') + '</button><span class="note">Takes about five seconds.</span></div>';
+}
+
+function chAgreement(id){
+  const a = AGREEMENTS[id], d = chData(id), p = S.profile;
+  return '<p class="lede" style="margin-bottom:14px">Read the agreement, then sign it here. No printing or faxing needed. You can download a signed copy any time.</p>'
+  + '<div class="legal" id="legal" tabindex="0" aria-label="' + esc(a.name) + ' text"><h4>' + esc(a.name) + '</h4><p style="margin:0 0 8px">Between NueMD and <b>' + esc(p.practice) + '</b>, ' + esc(p.address) + ' (Tax ID ' + esc(p.taxId) + ').</p>'
+  + a.body.map(s => '<h4>' + esc(s[0]) + '</h4><p style="margin:0">' + esc(s[1]) + '</p>').join('') + '<p class="note" style="margin-top:14px">Sample text for this prototype. End of agreement.</p></div>'
+  + '<p class="note" id="scrollHint" style="margin:8px 0 0">' + (d.read?'':'Scroll to the end of the agreement to sign.') + '</p>'
+  + '<div class="sign"><label class="check ' + (d.read?'':'disabled ') + (d.agree?'on':'') + '" id="agreeLbl"><input type="checkbox" id="agree" ' + (d.agree?'checked':'') + ' ' + (d.read?'':'disabled') + '><span>' + esc(a.confirm) + '</span></label>'
+  + '<div class="field"><label for="f-initials"><span>Your initials<span class="req-star" aria-hidden="true">*</span></span></label><input id="f-initials" class="required" required aria-required="true" data-f="initials" value="' + esc(d.initials||'') + '" maxlength="4" autocomplete="off" ' + (d.read?'':'disabled') + '>' + VCHK() + '</div></div>'
+  + '<div id="stampSlot">' + (d.signedAt?stamp(d):'') + '</div>'
+  + '<div class="row" style="margin-top:12px"><button class="btn sm" id="dlCopy" ' + (d.signedAt?'':'disabled') + '>' + I.download + 'Download signed copy</button></div>';
+}
+function stamp(d){
+  return '<div class="stamp pop">' + I.pen + '<div style="flex:1"><div class="sigfont">' + esc(P().name) + '</div><div class="note" style="color:var(--ok-ink)">Signed electronically by ' + esc(P().name) + ' (' + esc(d.initials) + '), ' + esc(P().role) + ' · ' + esc(d.signedAt) + '</div></div></div>';
+}
+
+const TEAM = ['Dana Whitfield','Dr. Priya Patel','Luis Ortega','Kayla Brooks'];
+const ROLES = [
+  {id:'om', name:'Office manager', does:'Trains intake staff, checks patient and insurance entry, runs the front desk.', def:'Dana Whitfield', from:'From your sales agreement'},
+  {id:'dir', name:'Owner or administrator', does:'Upholds the fee schedule and reviews revenue each month.', def:'Dr. Priya Patel', from:'Signed your contract'},
+  {id:'lead', name:'Lead provider', does:'Answers coding questions and makes sure superbills are complete.', def:'Dr. Priya Patel', from:'From your sales agreement'},
+  {id:'liaison', name:'Billing liaison', does:'Relays payer and patient changes to your biller and checks tickets weekly.', def:'Luis Ortega', billing:true},
+  {id:'admin', name:'System administrator', does:'Adds users and sets permissions. One person per practice.', def:'Dana Whitfield'}
+];
+function chContacts(){
+  const p = S.profile, d = chData('contacts');
+  d.roles = d.roles || {}; d.train = d.train || {'Dana Whitfield':true, 'Kayla Brooks':true, 'Luis Ortega':true};
+  const opt = (sel, none) => (none ? '<option value="">' + none + '</option>' : '') + TEAM.map(n => '<option ' + (n===sel?'selected':'') + '>' + esc(n) + '</option>').join('');
+  const roles = ROLES.filter(r => !r.billing || p.billing);
+  return '<p class="lede" style="margin-bottom:16px">Tell us once who does what. Every team reads from this roster, so there’s no separate contact form and no call to confirm it.</p>'
+  + '<div class="list-card"><div class="lc-head"><h3>Roles</h3><span class="note">Filled in from what you’ve already told us</span></div>'
+  + '<div class="role-row role-head"><span>Role</span><span>Primary</span><span>Backup</span></div>'
+  + roles.map(r => { const v = d.roles[r.id] || {}; const prim = v.p || r.def;
+      return '<div class="role-row"><div><b>' + esc(r.name) + '</b>' + (r.billing?' <span class="tag" style="margin-left:4px">Billing</span>':'') + '<div class="sub">' + esc(r.does) + '</div>' + (r.from && !v.p ? '<span class="from">' + I.check + esc(r.from) + '</span>' : '') + '</div>'
+        + '<div class="field"><label class="sr" for="r-' + r.id + '">' + esc(r.name) + ' primary</label><select id="r-' + r.id + '" data-role="' + r.id + '" data-k="p" class="' + (r.from && !v.p ? 'prefilled' : '') + '">' + opt(prim) + '</select></div>'
+        + '<div class="field"><label class="sr" for="rb-' + r.id + '">' + esc(r.name) + ' backup</label><select id="rb-' + r.id + '" data-role="' + r.id + '" data-k="b">' + opt(v.b || '', 'No backup') + '</select></div></div>'; }).join('')
+  + '</div>'
+  + '<div class="list-card" style="margin-top:16px"><div class="lc-head"><h3>Who takes training</h3><span class="note">Each person gets their own login and only the setup steps they need</span></div>'
+  + TEAM.map(n => { const on = !!d.train[n]; const role = {'Dana Whitfield':'Office Manager','Dr. Priya Patel':'Physician owner','Luis Ortega':'Billing specialist','Kayla Brooks':'Front desk'}[n];
+      return '<label class="checkitem trainee ' + (on?'ok':'') + '"><span class="ico">' + (on?I.check:I.users) + '</span><div class="grow"><b>' + esc(n) + '</b><div class="sub">' + role + (on ? ' · Invite sent with their own login' : ' · Not taking training') + '</div></div><input type="checkbox" data-trainee="' + esc(n) + '" ' + (on?'checked':'') + ' aria-label="' + esc(n) + ' takes training"></label>'; }).join('')
+  + '</div>'
+  + '<div class="callout blue" style="margin-top:16px">' + I.users + '<div>Enrollment, Training, your billing team and Support all read from this roster. Scores and progress show up on Team progress automatically, so no one has to send them.</div></div>';
+}
+
+function chInstalls(){
+  const d = chData('installs');
+  const list = [['scan','Scanner driver','For scanning insurance cards and documents · Windows and Mac'],['label','Label printer driver','For patient and specimen labels'],['remote','Remote support tool','Lets Support see your screen, only when you invite them'],['pdf','PDF reader','Opens receipts, statements and reports']];
+  return '<p class="lede" style="margin-bottom:16px">Install these on each computer that needs them. Mark each one when it’s done, or mark it as not needed.</p>'
+  + '<div class="checklist">' + list.map(x => { const st = d[x[0]]; return '<div class="checkitem ' + (st?'ok':'') + '"><span class="ico">' + (st?I.check:I.download) + '</span><div class="grow"><b>' + x[1] + '</b><div class="sub">' + x[2] + '</div></div>'
+    + (st ? '<span class="chip green">' + (st==='na'?'Not needed':'Installed') + '</span><button class="btn sm ghost" data-inst="' + x[0] + '" data-v="">Undo</button>'
+          : '<button class="btn sm" data-inst="' + x[0] + '" data-v="done">' + I.download + 'Download</button><button class="btn sm ghost" data-inst="' + x[0] + '" data-v="na">Not needed</button>') + '</div>'; }).join('') + '</div>';
+}
+
+function chClaims(){
+  const steps = [['You','Enter the visit and its charges'],['Billing team','Scrub and submit the claim'],['Payer','Adjudicates and pays'],['Billing team','Post payment or work the denial'],['You','Review the monthly report']];
+  const you = ['Bill at your contracted fee schedule','Keep superbills legible and complete','Enter charges and diagnoses within two business days'];
+  const us = ['Check your setup for codes and credentials before go-live','Scrub every claim against payer rules for first-pass payment','Keep your code sets current and review revenue with you monthly'];
+  const col = (t, list) => '<div class="checkitem" style="align-items:flex-start"><div class="grow"><b>' + t + '</b><ul class="steps-list" style="margin-top:6px">' + list.map(x => '<li>' + x + '</li>').join('') + '</ul></div></div>';
+  return '<p class="lede" style="margin-bottom:16px">With billing services, our team handles claims for you. Here’s who does what, so nothing falls between us.</p>'
+  + '<div class="flow">' + steps.map((s,i) => '<div class="step"><b>' + (i+1) + ' · ' + s[0] + '</b>' + s[1] + '</div>').join('') + '</div>'
+  + '<div class="segs" style="grid-template-columns:1fr 1fr;margin-top:16px">' + col('Your practice', you) + col('Your billing team', us) + '</div>'
+  + '<div class="callout green" style="margin-top:16px">' + I.shield + '<div><b>Nothing to sign here.</b> The system enforces the rules that used to be promises: only providers with an NPI can be set up as billing providers, and a ticket can’t be sent without a diagnosis.</div></div>';
+}
+
+function chCred(){
+  const p = S.profile, d = chData('cred');
+  return '<p class="lede" style="margin-bottom:16px">Payers need your providers’ details before we can bill for them. Your practice details are already filled in. Add each provider’s individual details.</p>'
+  + '<div class="form">' + fld('Practice name','cp',p.practice,{from:'On file'}) + fld('Tax ID','ct',p.taxId,{from:'On file'}) + fld('Group NPI','cn',p.npi,{from:'On file'}) + fld('Address','ca',p.address,{from:'On file'}) + '</div>'
+  + '<div class="divider"></div><h3>Provider</h3><div class="form" style="margin-top:10px">'
+  + fld('Provider name','pn',d.pn||'',{ph:'e.g. Priya Patel, MD',req:true}) + fld('Individual NPI','pnpi',d.pnpi||'',{ph:'10 digits',req:true})
+  + fld('Specialty','ps',d.ps||'Family medicine',{type:'select',options:['Family medicine','Internal medicine','Pediatrics','Other']}) + fld('CAQH ID','pc',d.pc||'',{ph:'Optional'}) + '</div>'
+  + '<p class="note" style="margin:10px 0 0">Only providers with an individual NPI can be billing providers. You’ve told us you have ' + esc(p.providers) + ' providers. Add the others from Settings after training.</p>';
+}
+
+function chEdi(){
+  const d = chData('edi'), p = S.profile, cred = (U().ch.cred && U().ch.cred.data) || {};
+  d.payers = d.payers || {};
+  ['prof','sec','era','ever'].forEach(k => { if(d[k] === undefined) d[k] = true; });
+  ['inst','chouse'].forEach(k => { if(d[k] === undefined) d[k] = false; });
+  const sw = (k, t, sub) => '<div class="toggle-row"><div class="grow"><b>' + t + '</b><div class="sub">' + sub + '</div></div><button type="button" class="switch" role="switch" data-esw="' + k + '" aria-checked="' + !!d[k] + '" aria-label="' + esc(t) + '"></button></div>';
+  const payers = ['Medicare','Medicaid','Blue Cross Blue Shield','Tricare','Railroad Medicare','Commercial','DME'];
+  const onFile = [['State','Georgia · credentialed'],['Group NPI',p.npi],['Tax ID',p.taxId],['Provider NPI', cred.pnpi ? cred.pnpi + ' · ' + (cred.pn||'') : 'From credentialing'],['Contact', p.contact + ' · ' + p.email]];
+  return '<p class="lede" style="margin-bottom:16px">Tell us how you send claims and get paid. We’ll enroll you with each payer using the details you’ve already given us.</p>'
+  + '<div class="list-card"><div class="lc-head"><h3>Already on file</h3><span class="note">No need to enter these again</span></div>'
+  + onFile.map(r => '<div class="checkitem" style="padding:10px 18px"><span class="ico" style="width:28px;height:28px">' + I.check + '</span><div class="grow"><div class="sub">' + r[0] + '</div><b style="font-weight:500">' + esc(r[1]) + '</b></div></div>').join('') + '</div>'
+  + '<div class="card pad" style="margin-top:16px;padding-top:8px;padding-bottom:8px"><h3 style="margin-top:12px">Claims</h3>'
+  + sw('prof','Professional claims (CMS-1500)','Most practices send these.')
+  + (d.prof ? '<div style="padding:4px 0 14px"><div class="note" style="margin-bottom:8px">Which payers do you bill?<span class="req-star" style="color:var(--red)"> *</span></div><div class="payers">' + payers.map(x => '<label class="check ' + (d.payers[x]?'on':'') + '"><input type="checkbox" data-payer="' + esc(x) + '" ' + (d.payers[x]?'checked':'') + '><span>' + esc(x) + '</span></label>').join('') + '</div></div>' : '')
+  + sw('inst','Institutional claims (UB-04)','For facilities. Most physician practices leave this off.')
+  + sw('sec','Secondary claims','We’ll check which of your payers accept them electronically.')
+  + sw('chouse','Already using a clearinghouse','We’ll coordinate the switch so no claims are dropped.')
+  + '<h3 style="margin-top:18px">Payments and eligibility</h3>'
+  + sw('era','Electronic remittance (ERA)','Your ERAs keep going to your old system until each payer approves us. We’ll tell you when they switch.')
+  + sw('ever','Eligibility checks (eVerification)','Check coverage before each visit. We’ll contact payers about any extra requirements.')
+  + '</div>'
+  + (d.sent ? '<div class="callout green" style="margin-top:16px">' + I.send + '<div>Enrollment sent for ' + Object.keys(d.payers).filter(k=>d.payers[k]).length + ' payer types, signed by ' + esc(P().name) + '. Most payers approve in 2 to 4 weeks. You can train and see patients meanwhile.</div></div>'
+            : '<div class="row" style="margin-top:16px"><button class="btn primary" id="sendEdi">' + I.send + 'Send enrollment</button><span class="note">Sending confirms these details as ' + esc(P().name) + ', authorized representative. No initials on each line.</span></div>');
+}
+
+function chEhr(){
+  const d = chData('ehr');
+  return '<p class="lede" style="margin-bottom:16px">A few questions so your EHR opens with the right templates. This replaces the long EHR guide.</p>'
+  + '<div class="form">' + fld('Main specialty','es',d.es||'Family medicine',{type:'select',options:['Family medicine','Internal medicine','Pediatrics','Other']})
+  + fld('Providers who chart','ep',d.ep||S.profile.providers,{}) + fld('Visit templates to start with','et',d.et||'Well visit, Sick visit, Follow-up',{full:true})
+  + fld('Migrating charts from another system?','em',d.em||'No',{type:'select',options:['No','Yes, from paper','Yes, from another EHR']}) + '</div>';
+}
+
+function chRunway(){
+  const d = chData('runway');
+  if(!d.date){ d.date = defaultGoLive(); save(); }
+  const b = blocks();
+  return '<p class="lede" style="margin-bottom:16px">Your training is ' + b.length + ' short blocks you take at your own pace. Each block ends with a quick check. Score well and you skip the live call for that block. Need help? Book a short Q&A with a coach instead.</p>'
+  + '<div class="checklist">' + b.map(x => '<div class="checkitem"><span class="ico">' + I.grad + '</span><div class="grow"><b>Block ' + x.n + ': ' + esc(x.title) + '</b><div class="sub">' + x.items.length + ' parts · about ' + x.mins + ' min' + (x.addon?' · Added for ' + x.addon:'') + '</div></div></div>').join('') + '</div>'
+  + '<div class="divider"></div><div class="form">'
+  + (() => { const t = (U().ch.contacts && U().ch.contacts.data.train) || {'Dana Whitfield':true,'Kayla Brooks':true,'Luis Ortega':true}; const names = Object.keys(t).filter(k => t[k]); return '<div class="field full"><label>Taking training <span class="from">' + I.check + 'From Your team and roles</span></label><div class="callout blue" style="padding:10px 12px">' + I.users + '<div>' + esc(names.join(', ')) + '</div></div></div>'; })()
+  + fld('Target go-live date','date',d.date||defaultGoLive(),{type:'date',req:true})
+  + '<div class="field"><label>Pace</label><div class="callout" style="padding:10px 12px">' + I.clock + '<div>About ' + Math.round(b.reduce((a,x)=>a+x.mins,0)/60*10)/10 + ' hours in total. One block a day finishes in ' + b.length + ' days.</div></div></div></div>'
+  + '<div class="callout amber" style="margin-top:16px">' + I.lock + '<div>Support opens for each person automatically when they finish every block. No license number, no pledge to sign, and no fees for rescheduling a call.</div></div>';
+}
+function defaultGoLive(){ const d = new Date(); d.setDate(d.getDate()+14); return d.toISOString().slice(0,10); }
+
+function chapterValid(c){
+  const d = chData(c.id), p = S.profile;
+  switch(c.type){
+    case 'profile': return !!(p.practice && p.taxId && p.address);
+    case 'login': if(!d.user) d.user = P().user; if(!d.pid) d.pid = 'RIVERSIDE'; return (d.pw||'').length >= 8 && d.pw === d.pw2 && !!d.user.trim() && !!d.pid.trim();
+    case 'sysreq': return !!d.ran;
+    case 'agreement': return !!(d.agree && (d.initials||'').trim().length >= 2);
+    case 'contacts': return true;
+    case 'installs': return ['scan','label','remote','pdf'].every(k => d[k]);
+    case 'claims': return true;
+    case 'cred': return !!(d.pn && /^\d{10}$/.test(d.pnpi||''));
+    case 'edi': return !!d.sent;
+    case 'ehr': return true;
+    case 'runway': return !!(d.date);
+  }
+  return true;
+}
+function updateNext(c){
+  const btn = $('#chNext'); if(!btn) return;
+  btn.disabled = !chapterValid(c);
+  if(c.type === 'login'){ const d = chData('login'); const n = $('#pwNote'); if(n){ n.textContent = !d.pw ? '' : d.pw.length < 8 ? 'Use at least 8 characters.' : d.pw !== d.pw2 ? 'Passwords don’t match yet.' : 'Looks good.'; } }
+}
+
+function bindChapter(c){
+  const d = chData(c.id);
+  timers.push(setTimeout(refreshValid, 0));
+  main.querySelectorAll('[data-f]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const k = inp.dataset.f;
+      if(c.type === 'profile' && k in S.profile) S.profile[k] = inp.value; else d[k] = inp.value;
+      if(c.type === 'agreement' && k === 'initials'){ maybeSign(c.id); }
+      save(); updateNext(c); refreshValid();
+    });
+    inp.addEventListener('change', () => { if(inp.tagName==='SELECT'){ d[inp.dataset.f] = inp.value; save(); updateNext(c); } });
+  });
+  if(c.type === 'profile'){
+    main.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { S.profile.edition = b.dataset.ed; save(); render(); });
+    main.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { const k = b.dataset.sw; S.profile[k] = !S.profile[k]; save(); render(); toast(S.profile[k] ? 'Added ' + (k==='billing'?'billing services':'EHR') + ' chapters and training' : 'Removed ' + (k==='billing'?'billing services':'EHR') + ' chapters and training'); });
+  }
+  if(c.type === 'sysreq'){
+    $('#runCheck').onclick = () => {
+      d.ran = false; save(); updateNext(c);
+      [0,1,2,3].forEach(i => { const el = $('#sr'+i); el.classList.remove('ok'); el.querySelector('.ico').innerHTML = I.monitor; el.querySelector('.sr-status').innerHTML = '<span class="spin" aria-label="Checking"></span>'; });
+      [0,1,2,3].forEach(i => timers.push(setTimeout(() => { const el = $('#sr'+i); if(!el) return; el.classList.add('ok'); el.querySelector('.ico').innerHTML = I.check; el.querySelector('.sr-status').innerHTML = '<span class="chip green">Passed</span>'; if(i===3){ d.ran = true; save(); updateNext(c); toast('This computer is ready'); } }, 900 + i*900)));
+    };
+  }
+  if(c.type === 'agreement'){
+    const legal = $('#legal');
+    const onScroll = () => { if(!d.read && legal.scrollTop + legal.clientHeight >= legal.scrollHeight - 12){ d.read = true; save();
+      $('#agree').disabled = false; $('#f-initials').disabled = false; $('#agreeLbl').classList.remove('disabled'); $('#scrollHint').textContent = ''; refreshValid(); } };
+    legal.addEventListener('scroll', onScroll); onScroll();
+    $('#agree').onchange = e => { d.agree = e.target.checked; $('#agreeLbl').classList.toggle('on', d.agree); maybeSign(c.id); save(); updateNext(c); };
+    $('#dlCopy').onclick = () => toast('Signed copy saved as PDF');
+  }
+  if(c.type === 'contacts'){
+    main.querySelectorAll('[data-role]').forEach(sel => sel.onchange = () => { d.roles = d.roles || {}; const r = d.roles[sel.dataset.role] = d.roles[sel.dataset.role] || {}; r[sel.dataset.k] = sel.value; save(); render(); });
+    main.querySelectorAll('[data-trainee]').forEach(cb => cb.onchange = () => { d.train[cb.dataset.trainee] = cb.checked; save(); render(); toast(cb.checked ? 'Invite sent to ' + cb.dataset.trainee : cb.dataset.trainee + ' removed from training'); });
+  }
+  if(c.type === 'installs'){
+    main.querySelectorAll('[data-inst]').forEach(b => b.onclick = () => { d[b.dataset.inst] = b.dataset.v || false; save(); render(); });
+  }
+
+  if(c.type === 'edi'){
+    main.querySelectorAll('[data-payer]').forEach(b => b.onchange = () => { d.payers[b.dataset.payer] = b.checked; if(d.sent){ d.sent = false; } save(); render(); });
+    main.querySelectorAll('[data-esw]').forEach(b => b.onclick = () => { d[b.dataset.esw] = !d[b.dataset.esw]; if(d.sent){ d.sent = false; } save(); render(); });
+    const s = $('#sendEdi'); if(s){ s.disabled = d.prof && !Object.values(d.payers).some(Boolean); s.onclick = () => { d.sent = true; save(); render(); toast('EDI enrollment sent'); }; }
+  }
+  $('#chNext').onclick = () => {
+    const was = chDone(c.id);
+    const secList = chapters().filter(x => x.section === c.section);
+    const secWasDone = secList.every(x => chDone(x.id));
+    U().ch[c.id].done = true; save(); renderTop(); renderNav();
+    const list = chapters(), i = list.findIndex(x => x.id === c.id);
+    if(i === list.length - 1){
+      if(was && trainingOpen()) return go({page:'train'});
+      if(!P().train) celebrate({kind:'mid', title:'Enrollment complete', sub:'Your GO!Pak is done. Your staff can start training, and you can follow their progress.', cta:'See your team', icon:'check', then:() => go({page:'team'})});
+      else celebrate({kind:'mid', title:P().enroll ? 'Your GO!Pak is complete' : 'You\u2019re all set up', sub:'Training is open: ' + blocks().length + ' short blocks, each under an hour. Score well to skip the live calls.', cta:'Start training', icon:'check', then:() => go({page:'train'})});
+    } else {
+      const nx = list[i+1];
+      const secNow = secList.every(x => chDone(x.id));
+      if(was || secWasDone || !secNow){ if(!was) toast(c.title + ' saved'); return go({page:'chapter', id:nx.id}); }
+      celebrate({kind:'mid', kicker:'Section complete', title:secName(c.section) + ' is done', sub:'All ' + secList.length + ' pages are finished. Next up is ' + secName(nx.section) + ', starting with ' + nx.title + '.', cta:'Continue to ' + secName(nx.section), icon:'check', then:() => go({page:'chapter', id:nx.id})});
+    }
+  };
+}
+function maybeSign(id){
+  const d = chData(id);
+  const ok = d.agree && (d.initials||'').trim().length >= 2;
+  if(ok && !d.signedAt){ d.signedAt = new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'}); }
+  if(!ok){ d.signedAt = null; }
+  const slot = $('#stampSlot'); if(slot) slot.innerHTML = d.signedAt ? stamp(d) : '';
+  const dl = $('#dlCopy'); if(dl) dl.disabled = !d.signedAt;
+  save();
+}
+
+/* ================= Training ================= */
+function currentItem(){
+  const v = S.view;
+  if(v.item){ const f = findItem(v.item); if(f && blocks().includes(f.b) && itemUnlocked(f.b, f.it)) return f; }
+  for(const b of blocks()){ if(!blockDone(b)){ const it = b.items.find(x => !U().items[x.id]) || b.items[b.items.length-1]; return {b, it}; } }
+  const lb = blocks()[blocks().length-1]; return {b:lb, it:lb.items[lb.items.length-1]};
+}
+
+function renderTraining(){
+  const cur = currentItem();
+  main.innerHTML = '<div class="wrap fade" style="max-width:940px"><div id="stage"></div></div>';
+  const st = $('#stage');
+  if(cur.it.t === 'v') stageVideo(st, cur.b, cur.it);
+  else if(cur.it.t === 's') stageSkill(st, cur.b, cur.it);
+  else stageQuiz(st, cur.b, cur.it);
+}
+
+function head(b, it){
+  const idx = b.items.indexOf(it);
+  return '<div class="kicker">' + (b.addon?'Added for ' + b.addon:'Block ' + b.n) + ' · ' + esc(b.title) + ' · Part ' + (idx+1) + ' of ' + b.items.length + '</div><h1 style="margin-bottom:12px">' + esc(it.title) + '</h1>'
+    + '<div class="block-progress" aria-hidden="true">' + b.items.map((x,i) => '<i class="' + (U().items[x.id]?'done':i===idx?'cur':'') + '"></i>').join('') + '</div>';
+}
+function advance(b, it){
+  U().items[it.id] = true; save();
+  const i = b.items.indexOf(it);
+  if(i < b.items.length - 1){ S.view.item = b.items[i+1].id; }
+  save(); renderTop(); renderNav(); renderTraining();
+}
+
+function stageVideo(st, b, it){
+  const watched = !!U().items[it.id];
+  const brand = S.profile.edition === 'Xpress' ? 'NueMD Xpress' : 'NueMD';
+  st.innerHTML = '<div class="fade">' + head(b, it)
+  + '<div class="player" id="player">'
+  + '<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>' + brand + '</span></div><div class="body"><div class="side">' + [0,1,2,3,4,5,6].map(i => '<i class="' + (i===it.hl?'hl':'') + '"></i>').join('') + '</div>'
+  + '<div class="canvas"><i class="w6"></i><i class="w8"></i><i class="w4"></i><div class="tbl">' + Array(16).fill('<i></i>').join('') + '</div><i class="w8" style="margin-top:8px"></i><i class="w6"></i></div></div></div>'
+  + '<div class="focus-ring" id="ring" style="opacity:0"></div>'
+  + '<div class="cursor" id="cur" style="left:60%;top:60%">' + I.pointer + '</div>'
+  + (it.host ? '<div class="title-card" id="tcard"><div class="k">' + (b.addon?'Added for ' + b.addon:'Block ' + b.n) + '</div><div class="h">' + esc(it.title) + '</div></div>' : '')
+  + '<div class="caption" id="cap" style="display:none"></div>'
+  + '<button class="big-play" id="bigPlay" aria-label="Play video">' + I.play + '</button>'
+  + '<div class="controls"><button id="pp" aria-label="Play">' + I.play + '</button><div class="track"><i id="trk" style="width:' + (watched?100:0) + '%"></i></div><span class="time" id="tm">0:00 / ' + it.dur + '</span></div>'
+  + '</div>'
+  + '<div class="row" style="margin-top:14px;justify-content:space-between"><span class="note">' + (watched?'Watched. Rewatch any time, here or in Help.':'Videos are simulated in this prototype and play in about eight seconds.') + '</span>'
+  + '<div class="row"><button class="btn sm ghost" id="markW">' + (watched?'':'Mark as watched') + '</button><button class="btn primary" id="vNext" ' + (watched?'':'disabled') + '>Next ' + I.arrow + '</button></div></div>'
+  + '<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="steps">Steps</button><button role="tab" aria-selected="false" data-tab="about">Where else this appears</button></div>'
+  + '<div id="tabBody"></div></div>';
+  if(!watched) $('#markW').onclick = () => { U().items[it.id] = true; save(); renderTop(); renderNav(); renderTraining(); };
+  else $('#markW').remove();
+  $('#vNext').onclick = () => advance(b, it);
+  const tabs = { steps:'<ol class="steps-list">' + it.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol><div class="row" style="margin-top:12px"><button class="btn sm" id="printSteps">' + I.print + 'Print these steps</button></div><div class="source-note">' + I.layers + 'These steps and the video’s narration come from the same source as the Guru Guide.</div>',
+    about:'<div class="segs"><div class="checkitem"><span class="ico">' + I.grad + '</span><div class="grow"><b>Training</b><div class="sub">This playlist</div></div></div><div class="checkitem"><span class="ico">' + I.chat + '</span><div class="grow"><b>In-app help</b><div class="sub">After training</div></div></div><div class="checkitem"><span class="ico">' + I.book + '</span><div class="grow"><b>Guru Guide</b><div class="sub">Printable reference</div></div></div></div><p class="note" style="margin-top:10px">One short video, reused wherever someone needs it. When the screen changes, it’s updated once.</p>' };
+  const showTab = k => { $('#tabBody').innerHTML = tabs[k]; main.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab===k)); const ps = $('#printSteps'); if(ps) ps.onclick = () => toast('Steps sent to your printer'); };
+  main.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => showTab(x.dataset.tab));
+  showTab('steps');
+
+  // simulated playback
+  const total = 8000, tick = 100; let t = 0, playing = false, iv = null;
+  const durSec = it.dur.split(':').reduce((a,x) => a*60 + (+x), 0);
+  const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+  const spots = [[30,28,40,14],[30,46,62,30],[3,22,20,8],[30,78,50,12]];
+  const setFrame = () => {
+    const f = t/total, si = Math.min(it.steps.length-1, Math.floor(f*it.steps.length));
+    $('#trk').style.width = (f*100) + '%';
+    $('#tm').textContent = fmt(f*durSec) + ' / ' + it.dur;
+    const cap = $('#cap'); cap.style.display = 'block'; cap.textContent = it.steps[si];
+    const sp = spots[si % spots.length]; const ring = $('#ring');
+    ring.style.opacity = it.host && f < .25 ? 0 : 1;
+    ring.style.left = sp[0] + '%'; ring.style.top = sp[1] + '%'; ring.style.width = sp[2] + '%'; ring.style.height = sp[3] + '%';
+    const c = $('#cur'); c.style.left = (sp[0] + sp[2]*.7) + '%'; c.style.top = (sp[1] + sp[3]*.6) + '%';
+    const tc = $('#tcard'); if(tc) tc.style.display = f < .25 ? 'flex' : 'none';
+  };
+  const setPP = () => { $('#pp').innerHTML = playing ? I.pause : I.play; $('#pp').setAttribute('aria-label', playing?'Pause':'Play'); $('#bigPlay').style.display = playing ? 'none' : 'grid'; };
+  const play = () => { if(t >= total) t = 0; playing = true; setPP();
+    iv = setInterval(() => { t += tick; setFrame(); if(t >= total){ clearInterval(iv); playing = false; setPP();
+      if(!U().items[it.id]){ U().items[it.id] = true; save(); renderTop(); renderNav(); toast('Video complete'); $('#vNext').disabled = false; const mw = $('#markW'); if(mw) mw.remove(); } } }, tick); timers.push(iv); };
+  const pause = () => { playing = false; clearInterval(iv); setPP(); };
+  $('#bigPlay').onclick = play; $('#pp').onclick = () => playing ? pause() : play();
+}
+
+function stageSkill(st, b, it){
+  const sc = SKILL_SCREENS[it.screen]; const done = !!U().items[it.id];
+  st.innerHTML = '<div class="fade">' + head(b, it)
+  + '<div class="callout blue" style="margin-bottom:14px">' + I.cursorHand + '<div><b>' + esc(it.prompt) + '</b><br>Click the right spot on the screen. This is practice, so there’s no score.</div></div>'
+  + '<div class="sb-screen"><div class="chrome">' + esc(sc.chrome) + '</div><div class="sb-grid">'
+  + sc.spots.map(s => '<button class="hot ' + (done && s.id===it.answer?'right':'') + '" style="grid-column:span ' + s.span + '" data-spot="' + s.id + '"><b>' + esc(s.label) + '</b><i></i></button>').join('') + '</div></div>'
+  + '<p class="note" id="sbMsg" style="min-height:22px;margin:12px 0 0">' + (done?'Nice work. You found it.':'') + '</p>'
+  + '<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn primary" id="sNext" ' + (done?'':'disabled') + '>Next ' + I.arrow + '</button></div></div>';
+  main.querySelectorAll('[data-spot]').forEach(h => h.onclick = () => {
+    if(h.dataset.spot === it.answer){ h.classList.add('right'); $('#sbMsg').textContent = 'Nice work. You found it.'; U().items[it.id] = true; save(); $('#sNext').disabled = false; renderNav(); }
+    else { h.classList.remove('wrong'); void h.offsetWidth; h.classList.add('wrong'); $('#sbMsg').textContent = 'Not quite. Try another spot.'; }
+  });
+  $('#sNext').onclick = () => advance(b, it);
+}
+
+function stageQuiz(st, b, it){
+  const bd = U().blocks[b.id];
+  if(bd && bd.score != null && !S.view.retake) return quizResult(st, b, it);
+  const ans = {};
+  st.innerHTML = '<div class="fade">' + head(b, it)
+  + '<p class="lede" style="margin-bottom:18px">A quick check of what you just learned. Score 80% or higher and you can skip the live call for this block.</p>'
+  + '<div class="card pad">' + it.qs.map((q,qi) => '<div class="q"><p>' + (qi+1) + '. ' + esc(q.q) + '</p><div class="opts" role="radiogroup">' + q.o.map((o,oi) => '<button class="opt" role="radio" aria-checked="false" data-q="' + qi + '" data-o="' + oi + '"><span class="r"></span>' + esc(o) + '</button>').join('') + '</div></div>').join('')
+  + '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="submitQ" disabled>Submit answers ' + I.arrow + '</button></div></div></div>';
+  main.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+    const qi = +o.dataset.q; ans[qi] = +o.dataset.o;
+    main.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(x => { const sel = +x.dataset.o === ans[qi]; x.classList.toggle('sel', sel); x.setAttribute('aria-checked', sel); });
+    $('#submitQ').disabled = Object.keys(ans).length < it.qs.length;
+  });
+  $('#submitQ').onclick = () => {
+    const right = it.qs.filter((q,qi) => ans[qi] === q.a).length;
+    U().blocks[b.id] = {score:Math.round(right/it.qs.length*100), missed:it.qs.filter((q,qi) => ans[qi] !== q.a).map(q => q.topic), answers:ans};
+    S.view.retake = false; save(); quizResult(st, b, it);
+  };
+}
+
+function ring(p){
+  const r = 46, c = 2*Math.PI*r, col = p >= 80 ? 'var(--ok)' : 'var(--blue-600)';
+  return '<svg class="ring" viewBox="0 0 110 110" role="img" aria-label="Score ' + p + ' percent"><circle cx="55" cy="55" r="' + r + '" fill="none" stroke="var(--bg-2)" stroke-width="10"/><circle cx="55" cy="55" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c*(1-p/100)) + '" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">' + p + '%</text></svg>';
+}
+
+function quizResult(st, b, it){
+  const bd = U().blocks[b.id], pass = bd.score >= 80, list = blocks(), last = list.indexOf(b) === list.length - 1;
+  const slots = ['Tomorrow 9:30 AM','Tomorrow 1:00 PM','Thu 10:00 AM','Thu 3:30 PM'];
+  let h = '<div class="fade">' + head(b, it) + '<div class="card pad"><div class="score">' + ring(bd.score) + '<div><h2>' + (pass?'You’ve got this block.':'A few topics to review.') + '</h2><p class="muted" style="margin:0">'
+  + (pass ? 'You scored ' + bd.score + '%, so you can skip the live call for Block ' + b.n + '. Your coach’s time goes to the practices that need it.'
+          : 'You scored ' + bd.score + '%. A 15-minute Q&A with a coach will cover just what you missed: <b>' + esc(bd.missed.join(', ')) + '</b>.') + '</p></div></div>';
+  if(bd.outcome){
+    h += '<div class="callout ' + (bd.outcome==='skip'?'green':'blue') + '" style="margin-top:18px">' + (bd.outcome==='skip'?I.skip:I.headset) + '<div>' + (bd.outcome==='skip' ? 'Block complete. You skipped the live call.' : 'Block complete. Your coach Q&A is booked for <b>' + esc(bd.slot) + '</b>. It covers ' + esc((bd.missed.length?bd.missed:['your questions']).join(', ')) + '.') + '</div></div>'
+      + '<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" id="retake">Retake check</button>' + (last ? '<button class="btn primary" data-go="support">' + (trainingDone()?'Go to Support':'See Support') + I.arrow + '</button>' : '<button class="btn primary" id="nextBlock">Next block ' + I.arrow + '</button>') + '</div>';
+  } else {
+    h += '<div class="branch">'
+    + '<div class="opt-card ' + (pass?'rec':'') + '"><div class="row" style="margin-bottom:6px;min-height:24px">' + (pass?'<span class="chip blue">Recommended</span>':'') + '</div><h3 class="row" style="gap:8px">' + I.skip.replace('<svg','<svg width="16" height="16"') + 'Skip the call</h3><p class="note" style="margin:4px 0 14px">Mark this block complete and keep going at your own pace.</p><button class="btn ' + (pass?'primary':'') + '" id="doSkip" ' + (pass?'':'disabled title="Score 80% or higher to skip"') + '>Skip the call</button>' + (pass?'':'<p class="note" style="margin:8px 0 0">Available at 80% or higher. <button class="btn sm ghost" id="retake2" style="padding:0">Retake the check</button></p>') + '</div>'
+    + '<div class="opt-card ' + (pass?'':'rec') + '"><div class="row" style="margin-bottom:6px;min-height:24px">' + (pass?'':'<span class="chip blue">Recommended</span>') + '</div><h3 class="row" style="gap:8px">' + I.headset.replace('<svg','<svg width="16" height="16"') + 'Book a coach Q&A</h3><p class="note" style="margin:4px 0 0">15 minutes on ' + (pass?'any questions you still have':'what you missed') + '. Pick a time:</p><div class="slots">' + slots.map(s => '<button class="slot" aria-pressed="false" data-slot="' + s + '">' + s + '</button>').join('') + '</div><button class="btn blue" id="doQa" disabled>Book Q&A</button></div>'
+    + '</div>';
+  }
+  h += '</div>' + (bd.answers ? reviewAnswers(it, bd.answers) : '') + '</div>';
+  st.innerHTML = h;
+  const finish = (outcome, slot) => {
+    U().items[it.id] = true; U().blocks[b.id].outcome = outcome; U().blocks[b.id].slot = slot || null; save();
+    renderTop(); renderNav();
+    if(trainingDone()){
+      celebrate({kind:'big', kicker:'Training complete', title:'Support is unlocked', sub:'Support chat, every training video as in-app help, and the Guru Guide are open to you now. Call (800) 555-0199 any weekday, and our team will already see you as ready.', cta:'Open Support', then:() => go({page:'support'})});
+      return;
+    }
+    quizResult(st, b, it);
+    celebrate({kind:'small', title:(b.addon ? b.title : 'Block ' + b.n + ' complete'), sub:outcome==='skip' ? 'You scored ' + U().blocks[b.id].score + '% and skipped the live call.' : 'Your coach Q&A is booked for ' + slot + '.'});
+  };
+  const sk = $('#doSkip'); if(sk) sk.onclick = () => finish('skip');
+  let chosen = null;
+  main.querySelectorAll('[data-slot]').forEach(s => s.onclick = () => { chosen = s.dataset.slot; main.querySelectorAll('[data-slot]').forEach(x => x.setAttribute('aria-pressed', x===s)); $('#doQa').disabled = false; });
+  const qa = $('#doQa'); if(qa) qa.onclick = () => finish('qa', chosen);
+  const rt = () => { S.view.retake = true; U().blocks[b.id] = {}; U().items[it.id] = false; save(); renderTop(); renderNav(); renderTraining(); };
+  ['#retake','#retake2'].forEach(s => { const e = $(s); if(e) e.onclick = rt; });
+  const nb = $('#nextBlock'); if(nb) nb.onclick = () => { const nx = list[list.indexOf(b)+1]; S.view.item = nx.items[0].id; S.nav['b:' + nx.id] = true; save(); renderNav(); renderTraining(); window.scrollTo({top:0}); };
+}
+function reviewAnswers(it, ans){
+  return '<details class="faq" style="margin-top:14px"><summary>Review your answers</summary><div class="ans">' + it.qs.map((q,qi) => '<div class="q" style="margin-bottom:12px"><p style="font-size:14px">' + esc(q.q) + '</p><div class="opts">' + q.o.map((o,oi) => '<div class="opt ' + (oi===q.a?'good':oi===ans[qi]?'bad':'') + '"><span class="r"></span>' + esc(o) + (oi===q.a?' <span class="chip green" style="margin-left:auto">Correct</span>':oi===ans[qi]?' <span class="chip" style="margin-left:auto">Your answer</span>':'') + '</div>').join('') + '</div></div>').join('') + '</div></details>';
+}
+
+/* ================= Support ================= */
+function renderSupport(){
+  const open = supportOpen();
+  if(!open && S.persona === 'owner'){
+    main.innerHTML = '<div class="wrap fade"><div class="locked-hero"><div class="ico">' + I.lock + '</div><div style="flex:1"><div class="kicker" style="color:var(--ink-3)">Help and support</div><h1 style="margin:4px 0">Support opens when your training lead finishes</h1><p class="muted" style="margin:0">' + esc(PERSONAS.admin.name) + ' is ' + trainCountFor('admin') + ' of ' + blocks().length + ' blocks in. Most early questions are answered in training, so finishing first gets your team answers faster.</p></div><button class="btn primary" data-go="team">See your team ' + I.arrow + '</button></div></div>';
+    return;
+  }
+  if(!open){
+    const list = blocks();
+    main.innerHTML = '<div class="wrap fade"><div class="locked-hero"><div class="ico">' + I.lock + '</div><div style="flex:1"><div class="kicker" style="color:var(--ink-3)">Help and support</div><h1 style="margin:4px 0">Support opens when your training is complete</h1><p class="muted" style="margin:0">Most early questions are answered in training, so finishing first gets you answers faster. You’re ' + trainCount() + ' of ' + list.length + ' blocks in.</p></div>'
+    + (trainingOpen()?'<button class="btn primary" data-go="train">Continue training ' + I.arrow + '</button>':'<button class="btn primary" data-go="home">Finish your GO!Pak ' + I.arrow + '</button>') + '</div>'
+    + '<div class="card pad" style="margin-top:18px"><h3>What unlocks</h3><div class="segs" style="margin-top:12px">'
+    + ['Support chat with answers by topic','Every training video, as in-app help','The Guru Guide, the full product reference'].map((t,i) => '<div class="checkitem"><span class="ico">' + [I.chat,I.play,I.book][i] + '</span><div class="grow"><b>' + t + '</b></div></div>').join('')
+    + '</div><div class="divider"></div><div class="grid2">' + list.map(b => '<div class="row" style="gap:10px"><span class="chip ' + (blockDone(b)?'green':'') + '">' + (blockDone(b)?I.check:I.lock) + (b.addon?b.addon:'Block ' + b.n) + '</span><span class="note">' + esc(b.title) + '</span></div>').join('') + '</div></div></div>';
+    return;
+  }
+  const vids = HELP.map(h => findItem(h.vid)).filter(Boolean);
+  main.innerHTML = '<div class="wrap fade">'
+  + '<div class="unlock-hero"><div class="ico">' + I.unlock + '</div><div><h1>Support is unlocked</h1><p>' + (S.persona==='owner' ? esc(PERSONAS.admin.first) + ' finished training, so Support is open for ' + esc(S.profile.practice) + '.' : 'You finished training, so Support is open to you.') + '</p><div class="support-line"><a class="tel" href="tel:+18005550199">' + I.phone + '(800) 555-0199</a><span class="hrs">Mon\u2013Fri, 8 AM\u20138 PM ET<br>or use the chat below</span></div><div class="flag-note">' + I.check + (S.persona==='owner' ? esc(S.profile.practice) + ' shows as Available for support' : 'You show as Available for support') + ', so there\u2019s no number to quote when you call.</div></div></div>'
+  + '<div class="grid2" style="margin-top:18px;grid-template-columns:1.25fr 1fr">'
+  + '<div><div class="list-card faq-card"><div class="search">' + I.search + '<input id="helpQ" placeholder="Search help, for example \u201Celigibility\u201D" aria-label="Search help"></div><div id="faqList"></div></div>'
+  + '<div class="list-card" style="margin-top:18px"><div class="lc-head"><h3>Help library</h3><span class="note">Your training videos, now in-app help</span></div>' + vids.map(f => '<button class="vid-tile" data-item="' + f.it.id + '"' + (P().train?'':' data-ro="1"') + '><span class="th">' + I.play + '</span><span><span class="t">' + esc(f.it.title) + '</span><br><span class="s">' + f.it.dur + ' \u00B7 ' + (f.b.addon?f.b.addon:'Block ' + f.b.n) + '</span></span>' + I.chev.replace('<svg','<svg class="go-ico"') + '</button>').join('')
+  + '<div class="checkitem" style="border-top:1px solid var(--line);padding:14px 18px"><span class="ico">' + I.book + '</span><div class="grow"><b>The Guru Guide</b><div class="sub">The complete product reference, from the same source as every video and lesson.</div></div><button class="btn sm" id="guru">' + I.download + 'Open</button></div></div></div>'
+  + '<div class="card chat"><div style="padding:14px 16px;border-bottom:1px solid var(--line)" class="row"><span class="avatar" style="width:30px;height:30px;background:var(--blue-50);color:var(--blue-600)">' + I.headset.replace('<svg','<svg width="15" height="15"') + '</span><div><b>Support chat</b><div class="note">Typically replies in under 2 minutes</div></div></div>'
+  + '<div class="msgs" id="msgs"><div class="bubble them">Hi ' + esc(P().first) + ', ' + (P().train ? 'congratulations on finishing training.' : 'welcome to Support.') + ' What can we help with? Pick a common question or type your own.</div></div>'
+  + '<div class="suggest">' + HELP.slice(0,3).map((h,i) => '<button data-sug="' + i + '">' + esc(h.q) + '</button>').join('') + '</div>'
+  + '<form class="compose" id="compose"><input id="chatIn" placeholder="Type a question" aria-label="Message"><button class="btn primary sm" type="submit">' + I.send + '</button></form></div>'
+  + '</div></div>';
+  const drawFaq = q => {
+    const ql = (q||'').toLowerCase();
+    const res = HELP.filter(h => !ql || (h.q + ' ' + h.a + ' ' + h.topic).toLowerCase().includes(ql));
+    $('#faqList').innerHTML = res.length ? res.map(h => '<details class="faq"><summary>' + I.chev.replace('<svg','<svg class="chev"') + esc(h.q) + '<span class="chip">' + esc(h.topic) + '</span></summary><div class="ans">' + esc(h.a) + '<div class="row"><button class="btn sm" data-item="' + h.vid + '">' + I.play + 'Watch the video</button><button class="btn sm ghost" data-copy="' + esc(h.a) + '">' + I.copy + 'Copy answer</button></div></div></details>').join('') : '<p class="note empty">No matches. Ask in the chat and we\u2019ll answer, then add it here.</p>';
+    bindHelp();
+  };
+  const bindHelp = () => {
+    main.querySelectorAll('[data-item]').forEach(b => b.onclick = () => { if(b.dataset.ro){ toast('Playing \u201C' + findItem(b.dataset.item).it.title + '\u201D'); return; } go({page:'train', item:b.dataset.item}); });
+    main.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { try{ navigator.clipboard.writeText(b.dataset.copy); }catch(e){} toast('Answer copied'); });
+  };
+  drawFaq('');
+  $('#helpQ').oninput = e => drawFaq(e.target.value);
+  $('#guru').onclick = () => toast('Opening the Guru Guide');
+  const msgs = $('#msgs');
+  const say = (text) => {
+    msgs.insertAdjacentHTML('beforeend', '<div class="bubble me">' + esc(text) + '</div>');
+    const tl = text.toLowerCase();
+    const hit = HELP.find(h => h.q === text) || HELP.find(h => h.topic.toLowerCase().split(' ').some(w => tl.includes(w)) || h.q.toLowerCase().split(' ').filter(w => w.length > 5).some(w => tl.includes(w)));
+    timers.push(setTimeout(() => {
+      if(hit){ const f = findItem(hit.vid); msgs.insertAdjacentHTML('beforeend', '<div class="bubble them">' + esc(hit.a) + '<div class="vid">' + I.play + esc(f.it.title) + ' · ' + f.it.dur + '</div></div>'); }
+      else msgs.insertAdjacentHTML('beforeend', '<div class="bubble them">Thanks, ' + esc(P().first) + '. A Support specialist is joining this chat now and can see your account, so you won’t need to explain your setup.</div>');
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 700));
+    msgs.scrollTop = msgs.scrollHeight;
+  };
+  main.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => say(HELP[+b.dataset.sug].q));
+  $('#compose').onsubmit = e => { e.preventDefault(); const v = $('#chatIn').value.trim(); if(v){ say(v); $('#chatIn').value = ''; } };
+}
+
+/* ================= Global events ================= */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if(!g || g.disabled) return;
+  const [page, id] = g.dataset.go.split(':');
+  const v = {page}; if(id) v.id = id; if(g.dataset.item) v.item = g.dataset.item;
+  go(v);
+});
+$('#sidebar').addEventListener('click', e => {
+  const d = e.target.closest('[data-disc]');
+  if(d){ const k = d.dataset.disc; const isOpen = d.getAttribute('aria-expanded') === 'true'; S.nav[k] = !isOpen; save(); renderNav(); const again = $('#sidebar [data-disc="' + k + '"]'); if(again) again.focus(); return; }
+  const it = e.target.closest('[data-item]');
+  if(it && !it.disabled){ go({page:'train', item:it.dataset.item}); }
+});
+function closeMenu(){ const sb = $('#sidebar'); if(sb.classList.contains('open')){ sb.classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); } }
+$('#menuBtn').onclick = () => { const o = $('#sidebar').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
+$('#saveLater').onclick = () => { save(); toast('Saved. Pick up where you left off from any computer.'); };
+const pb = $('#protoBtn'), pp = $('#protoPanel');
+pb.onclick = () => { const o = pp.classList.toggle('open'); pb.setAttribute('aria-expanded', o); };
+function renderProto(){
+  const p = P();
+  pp.innerHTML = '<h4>Prototype controls</h4><p>Switch who’s signed in, or jump ahead. Progress saves in this browser. People and practice are illustrative.</p>'
+  + '<div class="lbl">Signed in as</div>'
+  + Object.keys(PERSONAS).map(k => { const x = PERSONAS[k]; return '<button type="button" data-persona="' + k + '" aria-pressed="' + (k===S.persona) + '"><span class="persona"><span class="pi">' + x.initials + '</span><span><b>' + esc(x.label) + ' · ' + esc(x.name) + '</b><span class="d">' + esc(x.desc) + '</span></span></span></button>'; }).join('')
+  + '<div class="lbl">Product (set by contract)</div><div class="edseg">' + ['NueMD','Xpress'].map(e => '<button type="button" data-edition="' + e + '" aria-pressed="' + (S.edition===e) + '">' + (e==='Xpress'?'NueMD Xpress':'NueMD') + '</button>').join('') + '</div>'
+  + '<p class="hint">Xpress uses the same training blocks for now. Edition-specific modules are placeholders until the module list is added.</p>'
+  + '<div class="lbl">Jump ahead as ' + esc(p.first) + '</div>'
+  + '<button type="button" data-proto="gopak">' + (p.enroll ? 'Complete the GO!Pak chapters' : 'Complete my setup') + '</button>'
+  + '<button type="button" data-proto="train" ' + (p.train?'':'disabled') + '>Complete all training but the last check</button>'
+  + '<button type="button" data-proto="all">' + (p.train ? 'Complete everything (Support unlocked)' : 'Complete enrollment and Dana’s training') + '</button>'
+  + '<div class="lbl">Reset</div><button type="button" data-proto="reset">Reset everyone to day one</button>';
+}
+pp.addEventListener('click', e => {
+  const per = e.target.closest('[data-persona]');
+  if(per){ S.persona = per.dataset.persona; S.nav = {}; S.view = {page:'home'}; save(); render(); toast('Signed in as ' + P().name); return; }
+  const ed = e.target.closest('[data-edition]');
+  if(ed){ S.edition = ed.dataset.edition; save(); render(); toast('Product set to ' + edLabel()); return; }
+  const b = e.target.closest('[data-proto]'); if(!b || b.disabled) return;
+  const k = b.dataset.proto;
+  const completeGopak = pid => { const keep = S.persona; S.persona = pid; chapters().forEach(c => { U().ch[c.id] = {done:true, data:Object.assign({read:true, agree:true, initials:P().initials, signedAt:'Day 2', ran:true, ack:true, sent:true, pn:'Priya Patel, MD', pnpi:'1932847562', date:defaultGoLive(), pw:'password1', pw2:'password1', scan:'done', label:'done', remote:'done', pdf:'done', payers:{'Medicare':true,'Commercial':true}, user:P().user, pid:'RIVERSIDE'}, (U().ch[c.id]||{}).data||{})}; }); S.persona = keep; };
+  const completeBlock = (pid, bl) => { bl.items.forEach(it => U(pid).items[it.id] = true); U(pid).blocks[bl.id] = {score:100, missed:[], outcome:'skip'}; };
+  if(k === 'reset'){ const per0 = S.persona, ed0 = S.edition; S = fresh(); S.persona = per0; S.edition = ed0; }
+  if(k === 'gopak'){ completeGopak(S.persona); S.view = {page: P().train ? 'train' : 'team'}; }
+  if(k === 'train'){ completeGopak(S.persona); const bl = blocks(); bl.slice(0,-1).forEach(x => completeBlock(S.persona, x)); const last = bl[bl.length-1]; last.items.slice(0,-1).forEach(it => U().items[it.id] = true); U().items[last.items[last.items.length-1].id] = false; delete U().blocks[last.id]; S.view = {page:'train', item:last.items[last.items.length-1].id}; S.nav = {}; }
+  if(k === 'all'){ completeGopak(S.persona); if(P().train) blocks().forEach(x => completeBlock(S.persona, x)); else { completeGopak('admin'); blocks().forEach(x => completeBlock('admin', x)); } S.view = {page:'support'}; S.nav = {}; }
+  save(); pp.classList.remove('open'); pb.setAttribute('aria-expanded', false); render(); toast(k === 'reset' ? 'Reset to day one' : 'Jumped ahead');
+});
+
+/* ================= Celebrations ================= */
+const reduceMotion = () => { try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+function confetti(count, spread){
+  if(reduceMotion()) return;
+  const cv = $('#confetti'), ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols = ['#5bb8e8','#167fbc','#e5232b','#1f9d57','#ffc531','#b3e0f6','#f4c3cd'];
+  const cx = innerWidth/2, cy = innerHeight*0.42;
+  const parts = Array.from({length:count}, () => { const a = -Math.PI/2 + (Math.random()-.5)*spread, v = 7 + Math.random()*9;
+    return {x:cx + (Math.random()-.5)*60, y:cy, vx:Math.cos(a)*v*(0.6+Math.random()*.8), vy:Math.sin(a)*v, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, w:6+Math.random()*6, h:4+Math.random()*5, c:cols[(Math.random()*cols.length)|0], round:Math.random()<.3}; });
+  const t0 = performance.now(); cancelAnimationFrame(confetti._raf);
+  const tick = now => {
+    const t = now - t0; ctx.clearRect(0,0,innerWidth,innerHeight);
+    parts.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t/2600); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if(p.round){ ctx.beginPath(); ctx.arc(0,0,p.h/1.6,0,Math.PI*2); ctx.fill(); } else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h * Math.abs(Math.cos(p.r*2)) + 1);
+      ctx.restore(); });
+    if(t < 2600) confetti._raf = requestAnimationFrame(tick); else ctx.clearRect(0,0,innerWidth,innerHeight);
+  };
+  confetti._raf = requestAnimationFrame(tick);
+}
+function celebrate(o){
+  const root = $('#celebrateRoot');
+  const checkSvg = '<svg class="cel-check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M25 43l11 11 23-24"/></svg>';
+  const lockSvg = '<div class="cel-lock" aria-hidden="true"><svg viewBox="0 0 84 84"><path class="shackle" d="M27 40V28a15 15 0 0130 0"/><rect class="body" x="18" y="38" width="48" height="36" rx="9"/><circle class="key" cx="42" cy="53" r="4.5"/><rect class="key" x="40" y="55" width="4" height="9" rx="2"/></svg></div>';
+  const big = o.kind === 'big', persist = o.kind !== 'small';
+  const steps = big ? '<div class="cel-steps">' + ['GO!Pak','Training','Support'].map((x,i) => '<span style="animation-delay:' + (1.2 + i*.18) + 's">' + I.check + x + '</span>').join('') + '</div>' : '';
+  root.innerHTML = '<div class="celebrate" role="dialog" aria-modal="true" aria-labelledby="celT"><div class="cel-card ' + (big?'big':'') + '">' + (big ? lockSvg : checkSvg)
+    + (o.kicker ? '<div class="kicker" style="margin-top:18px;position:relative">' + esc(o.kicker) + '</div>' : '') + '<h2 id="celT"' + (o.kicker?' style="margin-top:4px"':'') + '>' + esc(o.title) + '</h2><p>' + esc(o.sub || '') + '</p>' + steps
+    + (persist ? '<button class="btn primary" id="celGo">' + esc(o.cta || 'Continue') + I.arrow + '</button>' : '<div class="skip-hint">Continuing…</div>') + '</div></div>';
+  let closed = false;
+  const close = () => { if(closed) return; closed = true; const el = root.firstChild; if(el) el.classList.add('out'); setTimeout(() => { root.innerHTML = ''; if(o.then) o.then(); }, 230); };
+  confetti(big ? 220 : o.kind === 'mid' ? 140 : 70, big ? Math.PI*1.3 : Math.PI*0.9);
+  if(big) setTimeout(() => confetti(160, Math.PI*1.6), 1050);
+  const goBtn = $('#celGo');
+  if(goBtn){ goBtn.onclick = close; setTimeout(() => goBtn.focus(), 50); }
+  else { root.firstChild.onclick = close; setTimeout(close, 1500); }
+  const onKey = ev => { if(ev.key === 'Escape' || (!persist && ev.key === 'Enter')){ close(); document.removeEventListener('keydown', onKey); } };
+  document.addEventListener('keydown', onKey);
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && pp.classList.contains('open')){ pp.classList.remove('open'); pb.setAttribute('aria-expanded', false); pb.focus(); } });
+
+render();
+})();
+</script>
+</body>
+</html>

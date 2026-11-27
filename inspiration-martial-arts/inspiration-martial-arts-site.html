@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspiration Martial Arts — Site Prototype</title>
+<meta name="color-scheme" content="light dark">
+<script>/* Theme bootstrap: runs before paint so there's no flash. Pref: auto | light | dark */
+(function(){var t;try{t=localStorage.getItem("ima-theme")}catch(e){}t=t||"auto";var d=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-theme-pref",t)})();</script>
+<meta name="description" content="Interactive prototype of the Inspiration Martial Arts multi-location website, built for a portfolio case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens (mirrors the Inspiration Martial Arts Webflow variables) ===== */
+:root{
+  --font-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Red Hat Display","Red Hat Text",system-ui,sans-serif;
+  --font-mono:"Red Hat Mono",ui-monospace,monospace;
+  --h1:3.25rem;--h2:2.625rem;--h3:2.25rem;--h4:1.875rem;--h5:1.625rem;--h6:1.375rem;
+
+  --gray-00:#fbfcfc;--gray-05:#ecefef;--gray-10:#dadee0;--gray-20:#c5cdcf;--gray-30:#adb6ba;--gray-40:#979fa4;--gray-50:#83898e;--gray-60:#6f7379;--gray-70:#5c5f64;--gray-80:#494b50;--gray-90:#37373b;--gray-95:#2c2d30;--gray-99:#232427;
+  --frost-05:#e8f0f3;--frost-10:#d8e6ea;--frost-20:#b8d0d8;--frost-50:#758b99;--frost-90:#343745;
+  --blue-05:#e5f0f5;--blue-10:#cae2ea;--blue-60:#3b76af;--blue-80:#334a7b;--blue-95:#232a52;
+  --green-10:#acead4;--green-80:#035552;
+  --gold-05:#f8edd2;--gold-10:#f2dca9;--gold-70:#81560f;
+  --red-05:#ffeae6;--red-10:#ffd3cb;--red-60:#e80000;--red-70:#c10000;--red-80:#9b0101;
+
+  --brand-brick:#940201;--brand-red:#d32f2f;--brand-onyx:#13182b;--brand-volt:#dee800;--brand-indigo:#3b4cc0;
+  --brand-silver:#c7c8cd;--gm-smoke:#686367;--gm-gold:#e6ba4b;--accent-orange:#bc8e4f;--accent-slate:#9fbec8;
+  --fuji-blue:#39658d;--fuji-aqua:#88f2d8;--volt-light:#f6f99a;
+
+  --bg-primary:var(--gray-00);--bg-secondary:var(--gray-10);--bg-tertiary:#758b99;--bg-alt:var(--gray-95);
+  --text-primary:var(--gray-99);--text-secondary:var(--gray-90);--text-alt:var(--gray-00);
+  --link:var(--brand-indigo);--link-hover:#1698d9;
+  --border:var(--gray-40);
+
+  --base-width:1320px;
+  --container:min(var(--base-width),calc(98vw - 6rem));
+  --radius-s:.5rem;--radius-m:1rem;--radius-l:1.5rem;
+  --shadow-1:1px 2px 4px 0 rgba(0,0,0,.2);
+  --shadow-2:0 2px 6px 1px hsla(227.5,38.71%,12.16%,.4);
+  --shadow-card:0 2px 2px 0 rgba(19,24,43,.2);
+  --nav-h:4.25rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--link-hover)}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);margin:0 0 .5em;line-height:1.05;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:var(--h4)}h4{font-size:var(--h6)}
+p{margin:0 0 1em}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--link-hover);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== Utilities (u_*) ===== */
+.u_wrapper{width:var(--container);margin-inline:auto}
+.u_eyebrow{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brick-text);font-weight:500;margin-bottom:.75rem;display:inline-flex;gap:.5rem;align-items:center}
+.u_eyebrow:before{content:"";width:1.5rem;height:2px;background:currentColor}
+.u_dek{font-size:1.25rem;color:var(--text-secondary);max-width:44rem}
+.u_center{text-align:center}.u_center .u_dek{margin-inline:auto}
+.section{padding-block:clamp(3rem,7vw,6rem)}
+.section--tight{padding-block:clamp(2rem,4vw,3.5rem)}
+.bg-frost{background:var(--surface-sunken)}
+.bg-gray{background:var(--surface-3)}
+.bg-onyx{background:var(--brand-onyx);color:var(--gray-05)}
+.bg-onyx h2,.bg-onyx h3,.bg-onyx h4{color:#fff}
+.bg-offerings{background:var(--blue-05) radial-gradient(circle farthest-corner at 47% 53%,hsla(208,42%,39%,0) 9%,rgba(59,76,192,.22));color:var(--ink)}
+.bg-schedule{background:var(--bg-tertiary) radial-gradient(circle farthest-corner at 50% 50%,hsla(0,0%,100%,0),hsla(227.5,38.71%,12.16%,.75));color:#fff}
+.bg-schedule h2{color:#fff}.bg-schedule .u_eyebrow{color:var(--brand-volt)}.bg-schedule .u_dek{color:var(--frost-10)}
+.grid{display:grid;gap:1.5rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.split--wide{grid-template-columns:1.15fr .85fr}
+.stack>*+*{margin-top:1rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .7rem;border-radius:99px;background:var(--chip-bg);font-size:.8125rem;font-weight:600;color:var(--ink-2)}
+.chip--volt{background:var(--brand-volt);color:var(--brand-onyx)}
+.chip--red{background:var(--red-tint);color:var(--brick-text)}
+
+/* ===== Buttons (cta__button) ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.625rem 1.5rem;border-radius:var(--radius-s);background:var(--red-60);color:#fff;font-weight:600;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;border:0;text-decoration:none;box-shadow:var(--shadow-1);transition:background-color 80ms ease-out,transform 120ms ease-out}
+.btn:hover{background:var(--red-70);color:#fff}
+.btn:active{transform:translateY(1px);background:var(--brand-brick)}
+.btn--lg{padding:.875rem 1.875rem;font-size:1.125rem}
+.btn--volt{background:var(--brand-volt);color:var(--brand-onyx)}.btn--volt:hover{background:#c9d300;color:var(--brand-onyx)}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--brand-onyx)}.btn--ghost:hover{background:var(--brand-onyx);color:#fff}
+.btn--ghost-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}.btn--ghost-light:hover{background:#fff;color:var(--brand-onyx)}
+.btn--onyx{background:var(--brand-onyx)}.btn--onyx:hover{background:var(--blue-95)}
+.btn--sm{padding:.4rem 1rem;font-size:.9375rem}
+.link-arrow{font-weight:600;text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
+.link-arrow:after{content:"→";transition:transform .15s}.link-arrow:hover:after{transform:translateX(3px)}
+
+/* ===== Announcement + Navbar ===== */
+.announce{background:var(--brand-onyx);color:var(--gray-05);font-size:.875rem;text-align:center;padding:.45rem 1rem;position:relative;z-index:101}
+.announce b{color:var(--brand-volt)}
+.announce a{color:#fff;font-weight:600}
+.navbar{position:sticky;top:0;z-index:100;background:var(--brand-red) linear-gradient(180deg,hsla(0,99%,29%,0) 51%,rgba(148,2,1,.5) 83%);box-shadow:var(--shadow-2);padding-block:4px}
+.nav__container{width:var(--container);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-h)}
+.nav__brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#fff;transition:filter .12s}
+.nav__brand:hover{filter:brightness(1.1);color:#fff}
+.nav__brand svg{width:46px;height:46px;flex:none}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark b{font-family:var(--font-head);font-weight:900;font-size:1.3rem;letter-spacing:.02em}
+.wordmark span{font-family:var(--font-head);font-weight:600;font-size:.66rem;letter-spacing:.32em;opacity:.9;margin-top:.2rem}
+.nav__menu{display:flex;align-items:center;gap:.25rem}
+.nav__link{position:relative;padding:.625rem 1rem;border-radius:var(--radius-s);color:var(--gray-00);font-weight:500;text-decoration:none;background:none;border:0;cursor:pointer;display:flex;gap:.4rem;align-items:center;transition:background-color .12s ease-out}
+.nav__link:hover,.nav__link[aria-expanded=true]{background:rgba(0,0,0,.18);color:#fff}
+.nav__link.is-active{box-shadow:inset 0 -3px 0 var(--brand-volt)}
+.nav__link .caret{width:.6rem;transition:transform .15s}
+.nav__link[aria-expanded=true] .caret{transform:rotate(180deg)}
+.nav__dd{position:relative}
+.nav__dropdown{position:absolute;top:calc(100% + .5rem);left:0;min-width:17rem;background:var(--gray-99);border-radius:var(--radius-m);padding:.5rem;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .15s,transform .15s}
+.nav__dd.open .nav__dropdown{opacity:1;transform:none;pointer-events:auto}
+.nav__dropdown a{display:flex;flex-direction:column;padding:.6rem .9rem;border-radius:var(--radius-s);color:var(--gray-00);text-decoration:none}
+.nav__dropdown a small{color:var(--gray-30);font-size:.8125rem}
+.nav__dropdown a:hover{background:rgba(255,255,255,.08)}
+.nav__dropdown hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:.35rem .5rem}
+.nav__cta{margin-left:.75rem}
+.nav__toggle{display:none;background:none;border:0;color:#fff;padding:.5rem;cursor:pointer}
+.nav__toggle svg{width:28px;height:28px}
+
+/* ===== Hero (section--Home__hero) ===== */
+.hero{position:relative;background:linear-gradient(180deg,#000,#545454 13%,#fff);overflow:hidden;isolation:isolate}
+.hero__images{position:absolute;inset:-6% 0 0 0;display:flex;z-index:-1}
+.hero__img{flex:1;border-inline:.25rem solid var(--bg-alt);overflow:hidden;position:relative}
+.hero__img svg{width:100%;height:100%;object-fit:cover;filter:brightness(1.05) sepia(.12)}
+.hero__sheen{position:absolute;inset:0;background:linear-gradient(90deg,hsla(227.5,38.71%,10%,.72) 0%,hsla(227.5,38.71%,10%,.35) 45%,hsla(227.5,38.71%,10%,0) 65%),linear-gradient(180deg,hsla(227.5,13%,14%,0) 15%,hsla(227.5,38.71%,12.16%,.55) 45%,hsla(227.5,38.71%,12.16%,.92));z-index:-1}
+.hero__grid{width:var(--container);margin-inline:auto;display:grid;grid-template-columns:1fr minmax(20rem,30rem);gap:3rem;align-items:end;min-height:min(42rem,calc(100vh - 7rem));padding-block:5rem 3rem}
+.hero__hed{color:#fff;font-size:clamp(2.75rem,5.2vw,4.25rem);line-height:.95;letter-spacing:-.025em;text-shadow:var(--shadow-1);margin-bottom:1rem;max-width:14ch}
+.hero__dek{color:var(--gray-05);font-size:1.25rem;max-width:34rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hero__badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.hero__badges .chip{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px)}
+
+/* ===== Form card (hero__form-card / dialog) ===== */
+.form-card{background:var(--surface);border-radius:var(--radius-m);padding:1.25rem 1.75rem 1rem;box-shadow:0 20px 50px rgba(19,24,43,.35);position:relative;z-index:2}
+.form-card h2,.form-card h3{font-size:1.5rem;margin-bottom:.25rem}
+.form-card .sub{font-size:.9375rem;color:var(--ink-3);margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}
+.field label,.legend{font-weight:600;font-size:.9375rem;color:var(--ink-2)}
+.text-field{font:inherit;padding:.6rem .8rem;border:1px solid var(--line-2);border-radius:var(--radius-s);background:var(--surface);color:var(--text-primary);transition:border-color .12s,box-shadow .12s,background-color .2s;width:100%}
+.text-field:focus{outline:0;border-color:var(--brand-indigo);box-shadow:0 0 0 3px rgba(59,76,192,.2)}
+.field.invalid .text-field{border-color:var(--red-70);background:var(--red-tint)}
+.field .err{display:none;font-size:.8125rem;color:var(--err);font-weight:600}
+.field.invalid .err{display:block}
+.choice-group{display:flex;flex-wrap:wrap;gap:.4rem}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .8rem;border:1px solid var(--line-2);border-radius:99px;font-size:.875rem;font-weight:600;color:var(--ink-2);background:var(--surface);transition:all .12s;cursor:pointer}
+.choice input:checked+span{background:var(--brand-onyx);border-color:var(--brand-onyx);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--link-hover);outline-offset:2px}
+.form-row{display:flex;gap:.75rem}.form-row>*{flex:1}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.5rem;font-size:.75rem;color:var(--ink-3)}
+.success{text-align:center;padding:1.5rem .5rem}
+.success__icon{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--ok-tint);display:grid;place-items:center;color:var(--ok)}
+.success__icon svg{width:34px;height:34px}
+
+/* ===== Intro / Pains / Needs (section--Home__villain) ===== */
+.intro{background:var(--brand-onyx);color:#fff;padding-block:3rem}
+.intro h2{color:#fff;font-size:var(--h3);max-width:22ch}
+.intro p{color:var(--frost-10);font-size:1.25rem;max-width:48rem;margin:0}
+.intro__inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.stat{border-left:3px solid var(--brand-volt);padding-left:1rem}
+.stat b{display:block;font-family:var(--font-head);font-size:2.75rem;font-weight:900;line-height:1;color:#fff}
+.stat span{font-size:.875rem;color:var(--frost-20)}
+.villain__row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.villain__row+.villain__row{margin-top:clamp(3rem,6vw,5rem)}
+.villain__row--rev .villain__art{order:2}
+.villain__art{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow-card)}
+.villain__art svg{width:100%;height:100%}
+.pains__list{list-style:none;padding:0;margin:0 0 1.25rem;display:grid;gap:.6rem}
+.pains__list li{display:flex;gap:.75rem;align-items:center;font-weight:600;font-size:1.125rem}
+.pains__list li i{flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--brand-volt);color:var(--brand-onyx);display:grid;place-items:center;font-style:normal;font-size:.875rem;font-weight:800}
+
+/* ===== Offerings ===== */
+.offer{padding:1.75rem;border-radius:var(--radius-m);background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-border);box-shadow:var(--shadow-card)}
+.offer__icon{width:3.5rem;height:3.5rem;border-radius:var(--radius-m);background:var(--brand-onyx);display:grid;place-items:center;margin-bottom:1rem}
+.offer__icon svg{width:2rem;height:2rem}
+.offer h3{font-size:var(--h6);margin-bottom:.5rem}
+.offer p{margin:0;color:var(--ink-2)}
+
+/* ===== Program cards ===== */
+.pcard{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-m);overflow:hidden;box-shadow:var(--shadow-card);text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(19,24,43,.18);color:inherit}
+.pcard__art{aspect-ratio:4/3;position:relative}
+.pcard__art svg{width:100%;height:100%}
+.pcard__age{position:absolute;top:.75rem;left:.75rem}
+.pcard__body{padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.pcard__body h3{font-size:1.5rem;margin:0}
+.pcard__body p{font-size:.9375rem;color:var(--ink-3);margin:0;flex:1}
+
+/* ===== Testimonials (testimonial__*) ===== */
+.testimonial__wrapper{background:var(--surface-3);padding-block:clamp(2.5rem,5vw,4rem)}
+.testimonial__card{background:var(--surface);border-radius:var(--radius-m);box-shadow:var(--shadow-card);display:flex;gap:1.5rem;overflow:hidden}
+.testimonial__content{flex:1;padding:2.5rem 2rem 2rem 3.5rem;position:relative;min-height:17rem}
+.testimonial__content:before{content:"“";position:absolute;left:1rem;top:.5rem;font-family:var(--font-head);font-size:6rem;line-height:1;color:var(--brand-red);opacity:.25}
+.slides{position:relative}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.slide.on{opacity:1;transform:none;position:relative;pointer-events:auto}
+.testimonial__text{font-size:1.3rem;line-height:1.35;color:var(--ink);margin-bottom:1.25rem;font-weight:500}
+.testimonial__credit{font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:.875rem}
+.testimonial__credit small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-3);font-size:.8125rem}
+.stars{color:var(--gm-gold);font-size:1.5rem;letter-spacing:-.05em;line-height:1;margin-bottom:.75rem}
+.testimonial__asset{width:37%;min-height:100%;position:relative}
+.testimonial__asset svg{position:absolute;inset:0;width:100%;height:100%}
+.slider-ctrl{display:flex;align-items:center;gap:.75rem;margin-top:1.5rem}
+.dots{display:flex;gap:.4rem}
+.dot{width:.6rem;height:.6rem;border-radius:99px;background:var(--line-2);border:0;padding:0;cursor:pointer;transition:all .2s}
+.dot.on{width:1.75rem;background:var(--brand-red)}
+.arrow{width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.arrow:hover{background:var(--brand-onyx);color:#fff}
+.tcard{background:var(--surface);border-radius:var(--radius-m);padding:1.5rem;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:.75rem;break-inside:avoid;margin-bottom:1.5rem}
+.tcard p{margin:0;font-size:1.0625rem;color:var(--ink)}
+.tcard .meta{display:flex;align-items:center;gap:.75rem;margin-top:auto}
+.tcard .meta svg{width:42px;height:42px;border-radius:50%}
+.masonry{columns:3;column-gap:1.5rem}
+
+/* ===== CTA (pitch) ===== */
+.cta{position:relative;overflow:hidden;background:var(--bg-primary)}
+.cta__inner{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.cta__art{position:relative;min-height:26rem}
+.cta__art svg{position:absolute;inset:0;width:100%;height:100%}
+.cta__content{padding:clamp(2.5rem,6vw,5rem) clamp(1.5rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cta__dek{color:var(--brick-text);font-size:1.75rem;line-height:1.2;font-weight:700;font-family:var(--font-head);margin-bottom:1.25rem}
+.price-tag{display:inline-flex;align-items:baseline;gap:.25rem;background:var(--brand-volt);color:var(--brand-onyx);padding:.25rem .75rem;border-radius:var(--radius-s);font-family:var(--font-head);font-weight:900;transform:rotate(-2deg)}
+
+/* ===== Page heroes (location / program / about) ===== */
+.phero{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:var(--brand-onyx)}
+.phero__bg{position:absolute;inset:0;z-index:-1}
+.phero__bg svg{width:100%;height:100%}
+.phero__bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,24,43,.94) 0%,rgba(19,24,43,.72) 45%,rgba(19,24,43,.15) 100%)}
+.phero__inner{width:var(--container);margin-inline:auto;padding-block:clamp(3rem,7vw,5.5rem);display:grid;grid-template-columns:1fr minmax(18rem,27rem);gap:3rem;align-items:center}
+.phero__inner--solo{grid-template-columns:minmax(0,46rem)}
+.phero h1{color:#fff;font-size:clamp(2.25rem,4.4vw,3.5rem);text-shadow:var(--shadow-1)}
+.phero .u_eyebrow{color:var(--brand-volt)}
+.phero p.lead{font-size:1.2rem;color:var(--frost-10);max-width:40rem}
+.phero__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.crumbs{font-size:.875rem;margin-bottom:1rem;color:var(--frost-20)}
+.crumbs a{color:var(--frost-10)}
+.quickfacts{display:grid;gap:.75rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-m);padding:1.25rem 1.5rem;backdrop-filter:blur(8px)}
+.quickfacts div{display:flex;gap:.75rem;align-items:flex-start}
+.quickfacts svg{width:20px;height:20px;flex:none;margin-top:.15rem;color:var(--brand-volt)}
+.quickfacts a{color:#fff}
+
+/* ===== Location cards / finder ===== */
+.lcard{background:var(--surface);border-radius:var(--radius-m);box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.lcard.highlight{box-shadow:0 0 0 3px var(--brand-volt),0 14px 30px rgba(19,24,43,.2);transform:translateY(-4px)}
+.lcard__art{aspect-ratio:16/9;position:relative}
+.lcard__art svg{width:100%;height:100%}
+.lcard__body{padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.lcard__body h3{font-size:1.625rem;margin:0}
+.lcard__meta{font-size:.9375rem;color:var(--ink-3);display:grid;gap:.25rem}
+.lcard__actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.5rem;flex-wrap:wrap}
+.finder{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;background:var(--surface);border-radius:var(--radius-m);padding:1rem 1.25rem;box-shadow:var(--shadow-card);margin-bottom:2rem}
+.finder label{font-weight:700}
+.finder select{min-width:14rem;width:auto}
+.finder__result{font-size:.9375rem;color:var(--ink-3)}
+.finder__result b{color:var(--ink)}
+.status-open{color:var(--ok);font-weight:700}
+.status-closed{color:var(--ink-3);font-weight:700}
+
+/* ===== Schedule ===== */
+.split>*,.intro__inner>*,.villain__row>*,.cta__inner>*,.quiz>*,.reveal{min-width:0}
+.sched{background:var(--surface);color:var(--text-primary);border-radius:var(--radius-m);box-shadow:0 12px 30px rgba(0,0,0,.25);overflow:hidden}
+.sched__tabs{display:flex;background:var(--brand-onyx);overflow-x:auto}
+.sched__tab{flex:1;min-width:5.5rem;padding:.9rem .5rem;background:none;border:0;color:var(--frost-20);font-weight:700;cursor:pointer;position:relative;font-family:var(--font-head);letter-spacing:.02em}
+.sched__tab small{display:block;font-weight:500;font-family:var(--font-body);font-size:.75rem;letter-spacing:0;opacity:.8}
+.sched__tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sched__tab[aria-selected=true]{color:var(--ink);background:var(--surface)}
+.sched__tab .today{position:absolute;top:.35rem;right:.35rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--brand-volt)}
+.sched__filters{display:flex;gap:.4rem;flex-wrap:wrap;padding:1rem 1.25rem;border-bottom:1px solid var(--line);align-items:center}
+.sched__filters .legend{margin-right:.25rem}
+.sched__list{padding:.5rem 1.25rem 1.25rem;min-height:12rem}
+.sclass{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px dashed var(--line);animation:fadeUp .3s both}
+.sclass:last-child{border-bottom:0}
+.sclass__time{font-family:var(--font-mono);font-weight:500;font-size:.9375rem;color:var(--ink-2)}
+.sclass__name{font-weight:700;font-size:1.0625rem;display:flex;align-items:center;gap:.5rem}
+.sclass__name small{display:block;font-weight:500;color:var(--ink-3);font-size:.8125rem}
+.swatch{width:.75rem;height:.75rem;border-radius:3px;flex:none}
+.sched__empty{padding:2.5rem 1rem;text-align:center;color:var(--ink-3)}
+.sched__hours{font-size:.8125rem;color:var(--ink-3);padding:0 1.25rem 1rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Staff ===== */
+.person{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.person__pic{width:10rem;height:10rem;border-radius:50%;overflow:hidden;margin-bottom:.75rem;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--belt,var(--brand-onyx)),var(--shadow-card)}
+.person__pic svg{width:100%;height:100%}
+.person h3{font-size:1.25rem;margin:0}
+.person .role{font-size:.875rem;color:var(--brick-text);font-weight:700;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.person p{font-size:.9375rem;color:var(--ink-3);margin:.25rem 0 0;max-width:22rem}
+.leader{display:grid;grid-template-columns:14rem 1fr;gap:2rem;align-items:center;background:var(--surface);border-radius:var(--radius-l);padding:1.5rem;box-shadow:var(--shadow-card)}
+.leader .person__pic{width:14rem;height:14rem;margin:0}
+
+/* ===== Map / contact ===== */
+.mapbox{border-radius:var(--radius-m);overflow:hidden;box-shadow:var(--shadow-card);aspect-ratio:4/3;position:relative;background:var(--surface-sunken)}
+.mapbox svg{width:100%;height:100%}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.contact-list li{display:flex;gap:1rem;align-items:flex-start}
+.contact-list .ic{width:2.5rem;height:2.5rem;border-radius:var(--radius-s);background:var(--brand-onyx);color:var(--brand-volt);display:grid;place-items:center;flex:none}
+.contact-list .ic svg{width:20px;height:20px}
+.contact-list b{display:block}
+.hours{width:100%;border-collapse:collapse;font-size:.9375rem}
+.hours td{padding:.35rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-family:var(--font-mono);font-size:.875rem}
+.hours tr.is-today td{font-weight:700;color:var(--brick-text)}
+
+/* ===== Gallery ===== */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:11rem;gap:.75rem}
+.gallery button{border:0;padding:0;border-radius:var(--radius-s);overflow:hidden;cursor:zoom-in;position:relative;background:var(--line)}
+.gallery button svg{width:100%;height:100%;transition:transform .4s}
+.gallery button:hover svg{transform:scale(1.05)}
+.gallery button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery button:nth-child(6){grid-column:span 2}
+.gallery figcaption{position:absolute;left:.5rem;bottom:.5rem;background:rgba(19,24,43,.75);color:#fff;font-size:.75rem;padding:.2rem .5rem;border-radius:4px}
+
+/* ===== Benefits / features ===== */
+.benefit{display:flex;gap:1rem;align-items:flex-start}
+.benefit__n{flex:none;width:3rem;height:3rem;border-radius:var(--radius-s);background:var(--brand-red);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:1.25rem;box-shadow:var(--shadow-1)}
+.benefit h3{font-size:1.25rem;margin-bottom:.35rem}
+.benefit p{margin:0;color:var(--ink-2);font-size:.9875rem}
+.feature-art{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow-card)}
+.feature-art svg{width:100%;height:100%}
+.availability{display:grid;gap:.75rem}
+.avail{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--surface);border-radius:var(--radius-m);box-shadow:var(--shadow-card)}
+.avail b{font-family:var(--font-head);font-size:1.125rem}
+.avail small{display:block;color:var(--ink-3)}
+
+/* ===== FAQ ===== */
+.faq{border-top:1px solid var(--line-2)}
+.faq__item{border-bottom:1px solid var(--line-2)}
+.faq__q{width:100%;text-align:left;background:none;border:0;padding:1.25rem 0;display:flex;justify-content:space-between;gap:1rem;cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:1.1875rem;color:var(--ink)}
+.faq__q:hover{color:var(--brick-text)}
+.faq__q i{flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;font-style:normal;transition:transform .2s,background .2s}
+.faq__q[aria-expanded=true] i{transform:rotate(45deg);background:var(--brand-volt)}
+.faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.faq__a>div{overflow:hidden}
+.faq__a p{padding-bottom:1.25rem;margin:0;color:var(--ink-2);max-width:48rem}
+.faq__q[aria-expanded=true]+.faq__a{grid-template-rows:1fr}
+
+/* ===== Belts / curriculum ===== */
+.belts{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.belt-btn{border:0;cursor:pointer;height:2.75rem;padding:0 1rem;border-radius:var(--radius-s);font-weight:700;font-size:.875rem;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:transform .15s,box-shadow .15s}
+.belt-btn[aria-pressed=true]{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 6px 0 -2px var(--brand-onyx)}
+.belt-panel{display:grid;grid-template-columns:12rem 1fr;gap:2rem;background:var(--surface);border-radius:var(--radius-l);padding:2rem;box-shadow:var(--shadow-card);align-items:center;animation:fadeUp .3s both}
+.belt-panel svg{width:100%}
+.belt-panel ul{margin:.5rem 0 0;padding-left:1.1rem}
+.progress{height:.5rem;background:var(--line);border-radius:99px;overflow:hidden;margin-top:1rem}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-red),var(--brand-volt));transition:width .4s}
+
+/* ===== Timeline / journey ===== */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:j;position:relative}
+.journey:before{content:"";position:absolute;top:1.5rem;left:6%;right:6%;height:3px;background:repeating-linear-gradient(90deg,var(--gray-30) 0 8px,transparent 8px 14px)}
+.jstep{position:relative;text-align:left;padding-top:4rem}
+.jstep:before{counter-increment:j;content:counter(j);position:absolute;top:0;left:0;width:3rem;height:3rem;border-radius:50%;background:var(--brand-onyx);color:var(--brand-volt);display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:1.25rem;box-shadow:0 0 0 6px var(--bg,#fff)}
+.jstep h3{font-size:1.25rem;margin-bottom:.35rem}
+.jstep .when{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brick-text)}
+.jstep p{font-size:.9375rem;color:var(--ink-2);margin:0}
+
+/* ===== Video cards ===== */
+.vcard{background:var(--surface);border-radius:var(--radius-m);overflow:hidden;box-shadow:var(--shadow-card);text-align:left;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s}
+.vcard:hover{transform:translateY(-4px)}
+.vcard__thumb{position:relative;aspect-ratio:16/10}
+.vcard__thumb svg{width:100%;height:100%}
+.vcard__play{position:absolute;inset:0;display:grid;place-items:center}
+.vcard__play i{width:3.5rem;height:3.5rem;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.vcard:hover .vcard__play i{transform:scale(1.1)}
+.vcard__play svg{width:1.25rem;height:1.25rem;margin-left:3px;color:var(--brand-red)}
+.vcard__dur{position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.7);color:#fff;font-family:var(--font-mono);font-size:.75rem;padding:.1rem .4rem;border-radius:4px}
+.vcard__body{padding:1rem 1.25rem 1.25rem}
+.vcard__body b{font-family:var(--font-head);font-size:1.125rem;display:block;color:var(--ink)}
+.vcard__body small{color:var(--ink-3)}
+
+/* ===== Steps (trial wizard) ===== */
+.wizard{background:var(--surface);border-radius:var(--radius-l);box-shadow:0 20px 50px rgba(19,24,43,.18);overflow:hidden}
+.wizard__head{display:flex;background:var(--surface-3);border-bottom:1px solid var(--line)}
+.wstep{flex:1;padding:1rem;font-size:.875rem;font-weight:700;color:var(--ink-3);display:flex;align-items:center;gap:.5rem;justify-content:center}
+.wstep i{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--line-2);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8125rem}
+.wstep.on{color:var(--ink)}.wstep.on i{background:var(--brand-red)}
+.wstep.done i{background:var(--green-80)}
+.wizard__body{padding:2rem}
+.wpane{display:none;animation:fadeUp .3s both}.wpane.on{display:block}
+.wizard__nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+.optcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem}
+.optcard{position:relative}
+.optcard input{position:absolute;opacity:0;inset:0}
+.optcard span{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem;border:2px solid var(--line);border-radius:var(--radius-m);cursor:pointer;transition:all .15s;height:100%}
+.optcard span b{font-family:var(--font-head);font-size:1.125rem;color:var(--ink)}
+.optcard span small{color:var(--ink-3);font-size:.8125rem}
+.optcard input:checked+span{border-color:var(--brand-red);background:var(--red-tint);box-shadow:0 4px 12px rgba(211,47,47,.15)}
+.optcard input:focus-visible+span{outline:3px solid var(--link-hover);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.6rem}
+.slot{border:1px solid var(--line-2);background:var(--surface);border-radius:var(--radius-s);padding:.6rem .75rem;text-align:left;cursor:pointer;font-size:.875rem}
+.slot b{display:block;font-family:var(--font-head);font-size:1rem}
+.slot:hover{border-color:var(--brand-onyx)}
+.slot[aria-pressed=true]{background:var(--brand-onyx);color:#fff;border-color:var(--brand-onyx)}
+.trust{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.5rem;font-size:.875rem;color:var(--ink-3)}
+.trust span{display:flex;gap:.4rem;align-items:center}
+.trust svg{width:18px;height:18px;color:var(--ok)}
+
+/* ===== Quiz ===== */
+.quiz{background:var(--brand-onyx);color:#fff;border-radius:var(--radius-l);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.quiz h2{color:#fff;font-size:var(--h4)}
+.quiz input[type=range]{width:100%;accent-color:var(--brand-volt)}
+.quiz__age{font-family:var(--font-head);font-weight:900;font-size:4rem;line-height:1;color:var(--brand-volt)}
+.quiz__result{background:rgba(255,255,255,.08);border-radius:var(--radius-m);padding:1.25rem;min-height:9rem}
+.quiz__result b{font-family:var(--font-head);font-size:1.5rem;display:block;color:#fff}
+.quiz__result p{color:var(--frost-10);font-size:.9375rem;margin:.35rem 0 .75rem}
+
+/* ===== Footer ===== */
+.footer{background:var(--bg-alt);color:var(--gray-10);padding-top:3.5rem;font-size:.9375rem}
+.footer__grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer h4{color:#fff;font-size:1rem;letter-spacing:.02em;margin-bottom:.75rem}
+.footer a{color:var(--gray-30);text-decoration:none;transition:color 80ms}
+.footer a:hover{color:#fff}
+.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.footer__loc{display:grid;gap:.15rem;margin-bottom:1rem}
+.footer__loc b{color:#fff}
+.footer__bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.25rem;color:var(--gray-40);font-size:.8125rem}
+.social{display:flex;gap:.5rem;margin-top:1rem}
+.social a{width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.social a:hover{background:var(--brand-red)}
+.social svg{width:16px;height:16px}
+.news{display:flex;gap:.5rem;margin-top:.75rem}
+.news input{flex:1;min-width:0;padding:.55rem .75rem;border-radius:var(--radius-s);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:1rem;background:rgba(19,24,43,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal__panel{width:min(32rem,100%);max-height:calc(100vh - 2rem);overflow:auto;transform:translateY(12px) scale(.98);transition:transform .25s}
+.modal.open .modal__panel{transform:none}
+.modal__panel--wide{width:min(56rem,100%)}
+.modal__close{position:absolute;top:.75rem;right:.75rem;width:2.25rem;height:2.25rem;border-radius:50%;border:0;background:var(--chip-bg);cursor:pointer;font-size:1.25rem;line-height:1;z-index:3}
+.modal__close:hover{background:var(--line)}
+.video{background:#000;border-radius:var(--radius-m);overflow:hidden;position:relative}
+.video__stage{aspect-ratio:16/9;position:relative}
+.video__stage svg{width:100%;height:100%}
+.video__caption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:.4rem .9rem;border-radius:6px;font-size:1.125rem;max-width:86%;text-align:center;font-weight:600;transition:opacity .3s}
+.video__bar{display:flex;align-items:center;gap:.75rem;padding:.6rem .9rem;background:#111;color:#fff;font-family:var(--font-mono);font-size:.75rem}
+.video__bar button{background:none;border:0;color:#fff;cursor:pointer;padding:0;display:grid}
+.video__bar button svg{width:18px;height:18px}
+.video__track{flex:1;height:4px;background:#444;border-radius:99px;overflow:hidden}
+.video__track i{display:block;height:100%;width:0;background:var(--brand-red)}
+.video__meta{background:var(--surface);padding:1.25rem 1.5rem}
+.video__meta h3{font-size:1.375rem;margin-bottom:.25rem}
+.lightbox .modal__panel{width:min(64rem,100%)}
+.lightbox svg{width:100%;border-radius:var(--radius-m)}
+
+/* ===== Toast / prototype badge / back to top ===== */
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--brand-onyx);color:#fff;padding:.75rem 1.25rem;border-radius:var(--radius-s);box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:400;transition:transform .3s;font-weight:600;display:flex;gap:.6rem;align-items:center;max-width:calc(100vw - 2rem)}
+.toast.on{transform:translate(-50%,0)}
+.toast i{color:var(--brand-volt);font-style:normal}
+.proto{position:fixed;left:1rem;bottom:1rem;z-index:250;background:rgba(19,24,43,.92);color:var(--gray-10);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;padding:.4rem .7rem;border-radius:99px;display:flex;gap:.5rem;align-items:center;backdrop-filter:blur(6px)}
+.proto i{width:.5rem;height:.5rem;border-radius:50%;background:var(--brand-volt);display:block}
+.proto button{background:none;border:0;color:var(--gray-40);cursor:pointer;padding:0 0 0 .25rem;font:inherit}
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:250;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--brand-red);color:#fff;box-shadow:var(--shadow-2);cursor:pointer;opacity:0;transform:translateY(10px);transition:all .2s;pointer-events:none;display:grid;place-items:center}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.mobile-cta{display:none}
+
+/* ===== Reveal ===== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ===== Page transitions ===== */
+#app{min-height:60vh}
+#app.leaving{opacity:0;transition:opacity .12s}
+#app.entering{animation:fadeUp .35s both}
+
+/* ===== Responsive ===== */
+@media (max-width:991px){
+  :root{--h1:2.75rem;--h2:2.375rem;--h3:2rem;--h4:1.75rem;--h5:1.5rem;--h6:1.25rem;--container:calc(100vw - 3rem)}
+  .nav__toggle{display:block}
+  .nav__menu{position:fixed;top:0;right:0;bottom:0;width:min(22rem,88vw);background:var(--gray-99);flex-direction:column;align-items:stretch;padding:5rem 1rem 1.5rem;gap:.25rem;transform:translateX(100%);transition:transform .25s;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);z-index:120}
+  body.menu-open .nav__menu{transform:none}
+  body.menu-open:after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110}
+  .nav__toggle{position:relative;z-index:130}
+  .nav__dropdown{position:static;opacity:1;transform:none;pointer-events:auto;box-shadow:none;background:none;padding:0 0 0 .75rem;display:none}
+  .nav__dd.open .nav__dropdown{display:block}
+  .nav__cta{margin:1rem 0 0}
+  .hero__grid,.phero__inner,.split,.split--wide,.intro__inner,.villain__row,.cta__inner,.quiz,.belt-panel,.leader{grid-template-columns:1fr}
+  .villain__row--rev .villain__art{order:0}
+  .hero__grid{padding-top:14rem;min-height:0}
+  .hero__sheen{background:linear-gradient(180deg,hsla(227.5,13%,14%,.1) 0%,hsla(227.5,38.71%,12.16%,.7) 30%,hsla(227.5,38.71%,12.16%,.94) 55%)}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey{grid-template-columns:1fr 1fr;row-gap:2rem}.journey:before{display:none}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .masonry{columns:2}
+  .testimonial__asset{display:none}
+  .cta__art{min-height:16rem}
+  .leader .person__pic{width:10rem;height:10rem}
+}
+@media (max-width:767px){
+  :root{--container:calc(100vw - 2rem)}
+  body{font-size:1rem}
+  .g2,.g3,.g4,.stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:2rem}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:8rem}
+  .gallery button:nth-child(6){grid-column:span 1}
+  .masonry{columns:1}
+  .footer__grid{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr}
+  .sclass{grid-template-columns:1fr auto;row-gap:.25rem}.sclass__time{grid-column:1/-1}
+  .testimonial__content{padding:2.5rem 1.5rem 1.5rem 2rem}
+  .testimonial__text{font-size:1.125rem}
+  .form-row{flex-direction:column;gap:0}
+  .wizard__body{padding:1.25rem}
+  .wstep span{display:none}
+  .wordmark b{font-size:1.05rem}.wordmark span{font-size:.56rem}
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:240;background:var(--surface);padding:.6rem 1rem;box-shadow:0 -4px 16px rgba(0,0,0,.12);gap:.5rem}
+  .mobile-cta .btn{flex:1}
+  .proto{bottom:4.5rem}.totop{bottom:4.5rem}
+  .footer{padding-bottom:4rem}
+  .announce{font-size:.8125rem}
+}
+
+/* =====================================================================
+   v2 LAYER: semantic theme tokens, elevation + z-index scale, aurora
+   glass, micro-interactions, dark mode, nearest-location UI, prototype
+   tools. Light values first; dark values under [data-theme=dark].
+   ===================================================================== */
+:root{
+  --surface:#fff;--surface-3:var(--gray-05);--surface-sunken:var(--frost-05);--field:#fff;--chip-bg:var(--gray-05);
+  --glass:rgba(255,255,255,.6);--glass-strong:rgba(255,255,255,.8);--glass-border:rgba(255,255,255,.75);
+  --ink:var(--brand-onyx);--ink-2:var(--gray-80);--ink-3:var(--gray-70);
+  --line:var(--gray-10);--line-2:var(--gray-20);
+  --brick-text:var(--brand-brick);--red-tint:var(--red-05);--ok:var(--green-80);--ok-tint:var(--green-10);--err:var(--red-70);
+  --choice-on:var(--brand-onyx);--choice-on-ink:#fff;--onyx-ui:var(--brand-onyx);
+  /* Elevation: 1 resting, 2 cards, 3 raised/hover/sticky, 4 overlays (menus, drawer, toast, modal) */
+  --sh:222 40% 12%;
+  --elev-1:0 1px 1px hsl(var(--sh)/.04),0 1px 3px hsl(var(--sh)/.06);
+  --elev-2:0 1px 2px hsl(var(--sh)/.05),0 4px 10px -2px hsl(var(--sh)/.07),0 14px 28px -12px hsl(var(--sh)/.16);
+  --elev-3:0 2px 4px hsl(var(--sh)/.05),0 12px 24px -6px hsl(var(--sh)/.12),0 32px 60px -18px hsl(var(--sh)/.28);
+  --elev-4:0 4px 8px hsl(var(--sh)/.07),0 24px 48px -12px hsl(var(--sh)/.26),0 60px 110px -30px hsl(var(--sh)/.42);
+  --hi:inset 0 1px 0 rgba(255,255,255,.55);
+  --shadow-card:var(--elev-2);--shadow-2:var(--elev-2);
+  /* Z-index scale */
+  --z-raised:2;--z-nav:100;--z-float:240;--z-drawer:260;--z-modal:300;--z-toast:400;
+  /* Aurora */
+  --au-1:rgba(59,76,192,.20);--au-2:rgba(211,47,47,.14);--au-3:rgba(222,232,0,.26);--au-4:rgba(136,242,216,.30);
+  --ease-spring:cubic-bezier(.2,.9,.3,1.25);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg-primary:#0b0f1b;--text-primary:#dfe4ec;--text-secondary:#c2cad6;
+  --surface:#141a2b;--surface-3:#0f1424;--surface-sunken:#101828;--field:#0e1322;--chip-bg:rgba(255,255,255,.07);
+  --glass:rgba(26,33,56,.5);--glass-strong:rgba(22,28,47,.78);--glass-border:rgba(255,255,255,.08);
+  --ink:#f3f5f9;--ink-2:#bec6d3;--ink-3:#8f99aa;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);
+  --brick-text:#ff917f;--red-tint:rgba(232,0,0,.14);--ok:#5fe0b5;--ok-tint:rgba(95,224,181,.13);--err:#ff917f;
+  --link:#9ba8ff;--link-hover:#73d4ff;
+  --choice-on:var(--brand-volt);--choice-on-ink:var(--brand-onyx);--onyx-ui:#252e55;
+  --elev-1:0 1px 2px rgba(0,0,0,.45);
+  --elev-2:0 1px 2px rgba(0,0,0,.4),0 10px 26px -10px rgba(0,0,0,.6);
+  --elev-3:0 2px 6px rgba(0,0,0,.45),0 22px 46px -14px rgba(0,0,0,.7);
+  --elev-4:0 4px 12px rgba(0,0,0,.5),0 40px 90px -24px rgba(0,0,0,.8);
+  --hi:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.05);
+  --au-1:rgba(91,108,255,.26);--au-2:rgba(232,0,0,.18);--au-3:rgba(222,232,0,.10);--au-4:rgba(136,242,216,.14);
+}
+[hidden]{display:none!important}
+body{transition:background-color .3s}
+.theme-anim,.theme-anim *{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtReveal .65s cubic-bezier(.4,0,.2,1)}
+@keyframes vtReveal{from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,0))}to{clip-path:circle(160vmax at var(--vt-x,50%) var(--vt-y,0))}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes popIn{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(95,224,181,.5)}100%{box-shadow:0 0 0 22px rgba(95,224,181,0)}}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0) scale(1)}50%{transform:translate3d(3%,-4%,0) rotate(6deg) scale(1.08)}100%{transform:translate3d(-4%,3%,0) rotate(-5deg) scale(1.02)}}
+@keyframes drawerIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* ----- Aurora glass backgrounds ----- */
+.bg-offerings,.bg-gray,.bg-frost,.testimonial__wrapper,.intro,.bg-onyx,.quiz,.bg-schedule{position:relative;isolation:isolate;overflow:clip}
+.bg-offerings::before,.bg-gray::before,.bg-frost::before,.testimonial__wrapper::before,.intro::before,.bg-onyx::before,.quiz::before,.bg-schedule::before{
+  content:"";position:absolute;inset:-25% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(36% 42% at 16% 26%,var(--au-1),transparent 70%),radial-gradient(30% 40% at 84% 18%,var(--au-2),transparent 70%),radial-gradient(40% 46% at 64% 88%,var(--au-3),transparent 70%),radial-gradient(28% 36% at 30% 82%,var(--au-4),transparent 70%);
+  filter:blur(28px) saturate(1.2);animation:aurora 26s ease-in-out infinite alternate;will-change:transform}
+.bg-offerings::after,.bg-gray::after,.testimonial__wrapper::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(hsl(var(--sh)/.08) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+.intro,.bg-onyx,.quiz,.bg-schedule{--au-1:rgba(91,108,255,.38);--au-2:rgba(232,0,0,.30);--au-3:rgba(222,232,0,.14);--au-4:rgba(136,242,216,.2)}
+.bg-schedule::before{opacity:.8}
+.quiz{box-shadow:var(--elev-3)}
+.quiz__result{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* ----- Surfaces & elevation ----- */
+.pcard,.lcard,.tcard,.vcard,.testimonial__card,.leader,.belt-panel,.avail{box-shadow:var(--elev-2),var(--hi)}
+.offer{box-shadow:var(--elev-2),var(--hi)}
+.finder,.tcard,.testimonial__card{background:var(--glass-strong);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-border)}
+.form-card{box-shadow:var(--elev-4),var(--hi)}
+.hero .form-card{border:1px solid var(--glass-border)}
+.wizard{box-shadow:var(--elev-3),var(--hi)}
+.sched{box-shadow:var(--elev-4)}
+.mapbox,.feature-art,.villain__art{box-shadow:var(--elev-3)}
+.text-field{background:var(--field)}
+.text-field:hover{border-color:var(--ink-3)}
+.text-field:focus{border-color:var(--brand-indigo);box-shadow:0 0 0 4px rgba(59,76,192,.18)}
+[data-theme=dark] .text-field:focus{border-color:var(--link);box-shadow:0 0 0 4px rgba(155,168,255,.18)}
+
+/* ----- Micro-interactions ----- */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:background-color .15s,color .15s,transform .25s var(--ease-spring),box-shadow .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s var(--ease-out)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(232,0,0,.6)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.06s}
+.btn--volt:hover{box-shadow:0 8px 20px -8px rgba(186,196,0,.85)}
+.btn--ghost::before,.btn--ghost-light::before{display:none}
+.btn--ghost:hover,.btn--onyx:hover,.btn--ghost-light:hover{box-shadow:var(--elev-2)}
+.btn:disabled{opacity:.75;cursor:progress;transform:none}
+[data-theme=dark] .btn--ghost{box-shadow:inset 0 0 0 2px var(--ink)}
+[data-theme=dark] .btn--ghost:hover{background:var(--ink);color:var(--bg-primary)}
+[data-theme=dark] .btn--onyx{background:#2a3566}[data-theme=dark] .btn--onyx:hover{background:#34407a}
+.link-arrow{background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s var(--ease-out)}
+.link-arrow:hover{background-size:calc(100% - 1.1em) 1.5px}
+
+.offer,.pcard,.lcard,.vcard,.tcard{position:relative}
+.offer::after,.pcard::after,.lcard::after,.vcard::after,.tcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%)}
+[data-theme=dark] .offer::after,[data-theme=dark] .pcard::after,[data-theme=dark] .lcard::after,[data-theme=dark] .vcard::after,[data-theme=dark] .tcard::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(155,168,255,.12),transparent 45%)}
+.offer:hover::after,.pcard:hover::after,.lcard:hover::after,.vcard:hover::after,.tcard:hover::after{opacity:1}
+.pcard,.lcard,.vcard{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out)}
+.pcard:hover,.lcard:hover,.vcard:hover{transform:translateY(-5px);box-shadow:var(--elev-3),var(--hi)}
+.offer{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out)}
+.offer:hover{transform:translateY(-3px);box-shadow:var(--elev-3),var(--hi)}
+.pcard__art,.lcard__art,.vcard__thumb{overflow:hidden}
+.pcard__art>svg,.pcard__art>img,.lcard__art>svg,.lcard__art>img,.vcard__thumb>svg,.vcard__thumb>img{transition:transform .7s var(--ease-out)}
+.pcard:hover .pcard__art>svg,.pcard:hover .pcard__art>img,.lcard:hover .lcard__art>svg,.lcard:hover .lcard__art>img,.vcard:hover .vcard__thumb>svg,.vcard:hover .vcard__thumb>img{transform:scale(1.05)}
+.offer__icon{transition:transform .4s var(--ease-spring)}
+.offer:hover .offer__icon{transform:rotate(-8deg) scale(1.08)}
+
+.choice span{background:var(--field);transition:background-color .15s,border-color .15s,color .15s,box-shadow .2s}
+.choice:hover span{border-color:var(--ink-3)}
+.choice input:checked+span{background:var(--choice-on);border-color:var(--choice-on);color:var(--choice-on-ink);animation:pop .32s var(--ease-spring);box-shadow:var(--elev-1)}
+.choice input:checked+span .dist{color:inherit;opacity:.75}
+.slot{background:var(--field);color:var(--text-primary);transition:transform .2s var(--ease-spring),border-color .15s,box-shadow .2s}
+.slot:hover{transform:translateY(-2px);box-shadow:var(--elev-2)}
+.slot[aria-pressed=true]{background:var(--choice-on);border-color:var(--choice-on);color:var(--choice-on-ink);animation:pop .3s var(--ease-spring)}
+.optcard span{position:relative;background:var(--field);transition:border-color .15s,background-color .15s,transform .25s var(--ease-spring),box-shadow .25s}
+.optcard span:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--elev-2)}
+.optcard span::after{content:"✓";position:absolute;top:.6rem;right:.6rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--brand-red);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease-spring)}
+.optcard input:checked+span::after{transform:scale(1)}
+.wstep i{transition:background-color .3s,transform .35s var(--ease-spring),box-shadow .3s}
+.wstep.on i{transform:scale(1.12);box-shadow:0 0 0 4px rgba(232,0,0,.16)}
+.wstep.done{cursor:pointer}
+.success__icon{animation:pop .5s var(--ease-spring) both,ring 1.4s .35s ease-out}
+.success__icon svg path{stroke-dasharray:22;stroke-dashoffset:22;animation:draw .5s .3s var(--ease-out) forwards}
+.faq__q{transition:color .15s}
+.sched__tab{transition:color .2s,background-color .2s}
+.dot{transition:width .35s var(--ease-spring),background-color .2s}
+.arrow{transition:background-color .15s,color .15s,transform .2s var(--ease-spring)}
+.arrow:hover{transform:scale(1.08)}
+[data-theme=dark] .arrow:hover{background:var(--ink);color:var(--bg-primary)}
+.belt-btn:hover{transform:translateY(-2px)}
+
+/* ----- Navbar: glass layer on a pseudo-element (keeps the mobile drawer's fixed positioning intact) ----- */
+.navbar{background:none;z-index:var(--z-nav);transition:padding .3s var(--ease-out),box-shadow .3s}
+.navbar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand-red) linear-gradient(180deg,hsla(0,99%,29%,0) 51%,rgba(148,2,1,.5) 83%);transition:background-color .3s}
+.navbar.scrolled{padding-block:0;box-shadow:0 10px 30px -12px rgba(148,2,1,.6)}
+.navbar.scrolled::before{background-color:rgba(211,47,47,.86);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+.nav__container{transition:min-height .3s var(--ease-out)}
+.navbar.scrolled .nav__container{min-height:3.6rem}
+.nav__brand svg{transition:transform .5s var(--ease-spring)}
+.nav__brand:hover svg{transform:rotate(-14deg) scale(1.06)}
+.nav__progress{position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--brand-volt),#fbff9e);box-shadow:0 0 12px rgba(222,232,0,.7);pointer-events:none;z-index:2}
+.nav__link{transition:background-color .2s,color .2s}
+.nav__link::after{content:"";position:absolute;left:1rem;right:1rem;bottom:.3rem;height:2px;border-radius:2px;background:var(--brand-volt);transform:scaleX(0);transform-origin:50% 50%;transition:transform .3s var(--ease-out)}
+.nav__link:hover::after,.nav__link.is-active::after{transform:scaleX(1)}
+.nav__link.is-active{box-shadow:none}
+.nav__dd .nav__link::after{right:2.1rem}
+.theme-toggle::after{display:none}
+.theme-ic{display:grid;width:20px;height:20px}
+.theme-ic svg{width:20px;height:20px;transition:transform .5s var(--ease-spring)}
+.theme-toggle:hover .theme-ic svg{transform:rotate(30deg) scale(1.1)}
+.nav__dropdown{background:rgba(26,28,34,.86);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.08);box-shadow:var(--elev-4);transform:translateY(-6px) scale(.97);transform-origin:top left;transition:opacity .18s,transform .3s var(--ease-spring)}
+.nav__dropdown a{transition:background-color .15s,padding-left .2s var(--ease-out)}
+.nav__dropdown a:hover{padding-left:1.15rem}
+.nav__dropdown .dist{color:var(--brand-volt);font-weight:600}
+.nav__dropdown a .chip{align-self:flex-start}
+[data-theme=dark] .navbar::before{background-color:#b42222}
+[data-theme=dark] .navbar.scrolled::before{background-color:rgba(160,24,24,.84)}
+[data-theme=dark] .announce{background:#05070e}
+@media (min-width:992px){.theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.theme-toggle{padding:.625rem .7rem}}
+
+/* ----- Section & component tweaks for dark mode ----- */
+[data-theme=dark] .bg-offerings{background:var(--surface-3);color:var(--ink)}
+[data-theme=dark] .intro,[data-theme=dark] .bg-onyx,[data-theme=dark] .quiz{background:#10152e}
+[data-theme=dark] .bg-schedule{background:#1d2840 radial-gradient(circle farthest-corner at 50% 50%,hsla(0,0%,100%,0),rgba(5,8,18,.75))}
+[data-theme=dark] .footer{background:#070a12}
+[data-theme=dark] .hero{background:#000}
+[data-theme=dark] .phero{background:#05070e}
+[data-theme=dark] #app svg[data-asset],[data-theme=dark] .asset-img{filter:brightness(.88) saturate(.95)}
+[data-theme=dark] .mapbox svg{filter:invert(.9) hue-rotate(180deg) saturate(.7) brightness(.95)}
+[data-theme=dark] .sched__tabs{background:#080c18}
+[data-theme=dark] .contact-list .ic,[data-theme=dark] .offer__icon,[data-theme=dark] .jstep:before{background:var(--onyx-ui)}
+[data-theme=dark] .person__pic{box-shadow:0 0 0 4px var(--surface),0 0 0 6px color-mix(in srgb,var(--belt,#13182b) 55%,#8f99aa),var(--elev-2)}
+[data-theme=dark] .modal__close{color:var(--ink)}
+[data-theme=dark] .modal{background:rgba(3,5,12,.72)}
+[data-theme=dark] .belt-panel svg path,[data-theme=dark] .belt-panel svg rect{stroke:#8f99aa}
+
+/* ----- Mobile drawer (fixes taps: the menu now sits above its own overlay) ----- */
+@media (max-width:991px){
+  body.menu-open .navbar{z-index:var(--z-drawer)}
+  body.menu-open:after{background:rgba(6,8,16,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadeIn .25s both}
+  body.menu-open .mobile-cta,body.menu-open .proto,body.menu-open .totop{opacity:0;pointer-events:none}
+  .nav__menu{background:rgba(24,26,33,.92);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-left:1px solid rgba(255,255,255,.08);box-shadow:var(--elev-4);transition:transform .4s var(--ease-out),visibility 0s .4s;visibility:hidden}
+  body.menu-open .nav__menu{visibility:visible;transition:transform .4s var(--ease-out),visibility 0s}
+  body.menu-open .nav__menu>*{animation:drawerIn .45s var(--ease-out) both}
+  body.menu-open .nav__menu>*:nth-child(2){animation-delay:.04s}body.menu-open .nav__menu>*:nth-child(3){animation-delay:.08s}body.menu-open .nav__menu>*:nth-child(4){animation-delay:.12s}body.menu-open .nav__menu>*:nth-child(5){animation-delay:.16s}body.menu-open .nav__menu>*:nth-child(6){animation-delay:.2s}
+  .nav__link{width:100%;justify-content:space-between;padding:.85rem 1rem;font-size:1.0625rem}
+  .nav__link::after{display:none}
+  .nav__link.is-active{background:rgba(255,255,255,.08);box-shadow:inset 3px 0 0 var(--brand-volt)}
+  .nav__dropdown{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;transform:none}
+  .nav__dropdown a:hover{padding-left:.9rem}
+  .theme-toggle{justify-content:flex-start;gap:.75rem;margin-top:.5rem;border-top:1px solid rgba(255,255,255,.08);border-radius:0;padding-top:1rem}
+  .nav__toggle{border-radius:var(--radius-s);transition:background-color .15s}
+  body.menu-open .nav__toggle{position:fixed;top:.85rem;right:1rem;background:rgba(255,255,255,.08)}
+  .nav__menu{padding-top:4.75rem}
+  .nav__toggle:hover{background:rgba(0,0,0,.15)}
+  #burger{transition:d .3s var(--ease-out)}
+}
+@media (max-width:767px){
+  .mobile-cta{background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid var(--glass-border);box-shadow:0 -10px 30px -12px hsl(var(--sh)/.25);transition:opacity .2s}
+  .finder__or{display:none}
+}
+
+/* ----- Toast, modal, floating controls ----- */
+.toast{background:rgba(19,24,43,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);box-shadow:var(--elev-4);transition:transform .5s var(--ease-spring);border-radius:var(--radius-m)}
+.modal{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal__panel{transition:transform .35s var(--ease-spring)}
+.modal__panel>.form-card,.video,.lightbox svg{box-shadow:var(--elev-4)}
+.totop{box-shadow:var(--elev-3);transition:opacity .2s,transform .35s var(--ease-spring),background-color .15s}
+.totop:hover{transform:translateY(-3px)}
+
+/* ----- Nearest-location UI ----- */
+.geo-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:99px;border:1px solid var(--line-2);background:var(--field);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;box-shadow:var(--elev-1);transition:transform .25s var(--ease-spring),box-shadow .2s,border-color .2s}
+.geo-btn:hover{transform:translateY(-1px);box-shadow:var(--elev-2);border-color:var(--link)}
+.geo-btn:active{transform:scale(.97)}
+.geo-btn svg,.geo svg,.geo-link svg{width:16px;height:16px;flex:none;color:var(--brand-red)}
+.geo-btn svg{animation:pinBob 2.4s ease-in-out infinite}
+.geo{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .45rem .45rem .85rem;border-radius:99px;font-size:.9rem;background:var(--chip-bg);color:var(--ink-2);animation:popIn .35s var(--ease-spring);max-width:100%}
+.geo>span{min-width:0}
+.geo b{color:var(--ink)}
+.geo--ok{background:var(--ok-tint)}.geo--ok svg{color:var(--ok)}
+.geo--busy{padding-right:.9rem}
+.geo--off{padding-right:.9rem}
+.geo__sim{color:var(--ink-3);font-size:.8rem}
+.geo__x{flex:none;border:0;background:transparent;color:var(--ink-3);width:1.7rem;height:1.7rem;border-radius:50%;cursor:pointer;font-size:1.15rem;line-height:1;transition:background-color .15s}
+.geo__x:hover{background:var(--line)}
+.geo__spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--brand-red);animation:spin .8s linear infinite;flex:none}
+.geo-on-dark .geo,.geo-on-dark .geo-btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.geo-on-dark .geo b{color:#fff}.geo-on-dark .geo__sim,.geo-on-dark .geo__x{color:var(--frost-20)}
+.geo-on-dark svg{color:var(--brand-volt)!important}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.legend-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.geo-link{display:inline-flex;align-items:center;gap:.3rem;background:none;border:0;padding:.15rem .4rem;border-radius:.4rem;color:var(--link);font:600 .8125rem var(--font-body);cursor:pointer;transition:background-color .15s}
+.geo-link:hover{background:var(--chip-bg)}
+.dist{font-size:.75rem;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.choice .dist{margin-left:.15rem;font-weight:500;opacity:.85}
+.dist.is-nearest{color:var(--ok)}
+.lcard .dist{font-size:.8125rem}
+.lcard .dist.is-nearest,.optcard .dist.is-nearest{background:var(--ok-tint);padding:.1rem .55rem;border-radius:99px;align-self:flex-start;margin-top:.2rem}
+.lcard.is-nearest{box-shadow:0 0 0 2px var(--ok),var(--elev-3)}
+.geo-pop span{animation:pop .45s var(--ease-spring)}
+.finder__or{color:var(--ink-3);font-size:.875rem}
+.finder select{background:var(--field)}
+
+/* ----- Photo swap-in + asset ID labels ----- */
+.asset-img{width:100%;height:100%;object-fit:cover;display:block}
+.testimonial__asset>.asset-img,.cta__art>.asset-img{position:absolute;inset:0}
+.lightbox .asset-img{height:auto;border-radius:var(--radius-m)}
+.asset-img[data-asset^="gallery-"][data-asset$="-6"]{object-position:50% 20%}
+.lightbox .asset-img[data-asset]{object-position:50% 50%}
+.asset-tag{position:absolute;top:.5rem;left:.5rem;z-index:6;background:var(--brand-volt);color:var(--brand-onyx);font:600 .6875rem/1.25 var(--font-mono);padding:.2rem .45rem;border-radius:.3rem;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;animation:popIn .25s var(--ease-spring)}
+.person__pic .asset-tag{top:auto;bottom:16%;left:50%;transform:translateX(-50%);animation:none}
+.phero__bg .asset-tag{top:auto;bottom:.75rem;left:auto;right:.75rem}
+
+/* ----- Prototype tools ----- */
+.proto{padding:.25rem .3rem .25rem .7rem;border:1px solid rgba(255,255,255,.08);box-shadow:var(--elev-3);z-index:var(--z-float)}
+.proto__btn{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;display:flex;gap:.5rem;align-items:center;cursor:pointer;padding:.15rem 0}
+.proto__btn:hover{color:#fff}
+.proto__x{background:none;border:0;color:var(--gray-40);cursor:pointer;padding:0 .3rem;font:inherit}
+.proto__panel{position:absolute;left:0;bottom:calc(100% + .5rem);width:min(18rem,calc(100vw - 2rem));background:rgba(19,24,43,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-m);padding:1rem;display:grid;gap:.8rem;font-family:var(--font-body);font-size:.8125rem;letter-spacing:0;color:var(--gray-10);box-shadow:var(--elev-4);transform-origin:bottom left;animation:popIn .25s var(--ease-spring)}
+.proto__panel b{color:#fff;font-size:.875rem}
+.proto__panel label{display:block;font-weight:600}
+.proto__panel select{display:block;width:100%;margin-top:.35rem;font:inherit;padding:.45rem .5rem;border-radius:.45rem;background:#0e1322;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.proto__panel .switch{display:flex;gap:.5rem;align-items:center;cursor:pointer}
+.proto__panel .switch input{accent-color:var(--brand-volt);width:1rem;height:1rem}
+.proto__panel small{color:var(--gray-40)}
+</style>
+</head>
+<body>
+<a href="#main" class="sr" style="position:absolute">Skip to content</a>
+<div class="announce" role="note">Now enrolling at all 3 locations: <b>2 weeks for $20</b>, uniform included. <a href="#/trial" data-link>Claim your trial →</a></div>
+
+<header class="navbar" id="navbar">
+  <div class="nav__progress" id="navprog" aria-hidden="true"></div>
+  <div class="nav__container">
+    <a href="#/" class="nav__brand" data-link aria-label="Inspiration Martial Arts home">
+      <span id="logo-mark"></span>
+      <span class="wordmark"><b>INSPIRATION</b><span>MARTIAL ARTS</span></span>
+    </a>
+    <nav class="nav__menu" id="navmenu" aria-label="Primary">
+      <div class="nav__dd" data-dd>
+        <button class="nav__link" aria-expanded="false" aria-haspopup="true" data-route-group="locations">Locations <svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="nav__dropdown" id="dd-locations"></div>
+      </div>
+      <div class="nav__dd" data-dd>
+        <button class="nav__link" aria-expanded="false" aria-haspopup="true" data-route-group="programs">Programs <svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="nav__dropdown" id="dd-programs"></div>
+      </div>
+      <div class="nav__dd" data-dd>
+        <button class="nav__link" aria-expanded="false" aria-haspopup="true" data-route-group="about">About <svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="nav__dropdown">
+          <a href="#/about" data-link>Our school<small>Mission, FAQs &amp; contact</small></a>
+          <a href="#/about/history" data-link>History<small>40 years on the mat</small></a>
+          <a href="#/about/leadership" data-link>Leadership<small>Grand master &amp; senior staff</small></a>
+          <a href="#/about/curriculum" data-link>Curriculum<small>Belts, testing &amp; tournaments</small></a>
+          <hr><a href="#/first-class" data-link>Your first class<small>What to expect, week by week</small></a>
+        </div>
+      </div>
+      <a href="#/testimonials" class="nav__link" data-link data-route-group="testimonials">Reviews</a>
+      <button class="nav__link theme-toggle" id="theme-toggle" type="button" aria-label="Color theme"><span class="theme-ic" aria-hidden="true"></span><span class="theme-label">Theme</span></button>
+      <a href="#/trial" class="btn btn--volt nav__cta" data-link>Try 2 weeks for $20</a>
+    </nav>
+    <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path id="burger" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main"><div id="app" aria-live="polite"></div></main>
+
+<footer class="footer">
+  <div class="u_wrapper">
+    <div class="footer__grid" id="footer-grid"></div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Inspiration Martial Arts. All rights reserved.</span>
+      <span><a href="#/about" data-link>Privacy</a> · <a href="#/about" data-link>Terms</a> · <a href="#/about" data-link>Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn--ghost" href="#/locations" data-link>Find a location</a><a class="btn" href="#/trial" data-link>Book a trial</a></div>
+<div class="proto" id="proto">
+  <button class="proto__btn" type="button" data-action="proto-tools" aria-expanded="false" aria-controls="proto-panel"><i></i>PROTOTYPE · tools</button><button class="proto__x" type="button" aria-label="Hide prototype label" data-action="hide-proto">✕</button>
+  <div class="proto__panel" id="proto-panel" hidden>
+    <b>Prototype tools</b>
+    <label for="geo-sim">Simulated location
+      <select id="geo-sim">
+        <option value="device">Use this device's location</option>
+        <option value="acworth">Acworth, GA (near Kennesaw)</option>
+        <option value="alpharetta">Alpharetta, GA (near Johns Creek)</option>
+        <option value="cumming">Cumming, GA (near Free Home)</option>
+        <option value="off">Location services turned off</option>
+      </select></label>
+    <label class="switch"><input type="checkbox" id="asset-ids"> Show image asset IDs</label>
+    <small>Portfolio case study prototype. Not the live site.</small>
+  </div>
+</div>
+<button class="totop" id="totop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 14l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status"><i>✓</i><span></span></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal__panel" id="modal-panel"></div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+/* =====================================================================
+   DATA — adapted from the Inspiration Martial Arts Webflow CMS
+   (Locations, People, Days, Age Groups). Phone numbers and emails are
+   placeholders for the prototype.
+   ===================================================================== */
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const PROG={
+  ld:{name:"Little Dragons",age:"Ages 4–6",color:"#e6ba4b"},
+  kids:{name:"Kids",age:"Ages 7–12",color:"#3b4cc0"},
+  teens:{name:"Teens & Adults",age:"Ages 13+",color:"#d32f2f"}
+};
+const LOCATIONS=[
+ {slug:"kennesaw",name:"Kennesaw",since:"1985",sort:2,flagship:true,
+  street:"3895 Cherokee St., Unit #410",city:"Kennesaw",zip:"30144",phone:"(770) 555-0184",email:"kennesaw@inspiration-ma.example",
+  serves:["Acworth","Woodstock","West Cobb"],schools:["Kennesaw Elem.","Big Shanty Elem.","Awtrey Middle"],
+  lat:34.04957,lng:-84.60299,manager:"chad-hill",chief:"harper-zinicola",
+  headline:"Taekwondo classes in Kennesaw, GA",
+  sub:"Our original school, training families on Cherokee Street for 40 years. Convenient for students in Acworth, West Cobb, and surrounding areas.",
+  hours:[["1:00","8:30"],["1:00","8:15"],["1:00","8:30"],["1:00","8:15"],["1:00","7:30"]],
+  sched:{Monday:{kids:["4:30","5:15"],teens:["7:30","8:30"]},Tuesday:{ld:["5:00","5:30"]},Wednesday:{kids:["6:45","7:30"],teens:["7:30","8:30"]},Thursday:{ld:["4:00","4:30"]},Friday:{ld:["4:30","5:00"],kids:["5:00","5:45"],teens:["6:30","7:30"]}},
+  hue:"brick"},
+ {slug:"johns-creek",name:"Johns Creek",since:"2019",sort:1,
+  street:"6000 Medlock Bridge Pkwy, Unit E-1000",city:"Johns Creek",zip:"30022",phone:"(678) 555-0143",email:"johnscreek@inspiration-ma.example",
+  serves:["Duluth","Norcross","North Fulton"],schools:["Medlock Bridge Elem.","State Bridge Crossing Elem.","Taylor Road Middle"],
+  lat:34.03252,lng:-84.18785,manager:"jonathan-chapovsky",chief:"magnus-ashley",
+  headline:"Taekwondo classes in Johns Creek, GA",
+  sub:"Join our martial arts community in Johns Creek. Convenient for students in Duluth, north Fulton, and surrounding areas.",
+  hours:[["3:00","9:00"],["3:00","9:00"],["3:00","9:00"],["3:00","9:00"],["3:00","9:00"]],
+  sched:{Monday:{ld:["4:00","4:30"],kids:["4:30","5:15"],teens:["7:45","8:30"]},Tuesday:{ld:["6:30","7:00"],kids:["6:30","7:15"]},Wednesday:{ld:["4:00","4:30"],kids:["4:30","5:15"],teens:["7:00","7:45"]},Thursday:{ld:["6:00","6:30"],kids:["6:30","7:15"],teens:["7:30","8:15"]},Friday:{teens:["7:15","8:00"]}},
+  hue:"indigo"},
+ {slug:"free-home",name:"Free Home",since:"2025",sort:3,isNew:true,
+  street:"12420 Cumming Hwy., Unit 302",city:"Canton",zip:"30115",phone:"(678) 555-0158",email:"freehome@inspiration-ma.example",
+  serves:["Cumming","Canton","Cherokee County"],schools:["Free Home Elem.","Macedonia Elem.","Creekland Middle"],
+  lat:34.23761,lng:-84.29132,manager:"josh-chapovsky",chief:"emily-crabtree",
+  headline:"Taekwondo classes in Free Home, GA",
+  sub:"Our newest dojang. Convenient for students in Cumming, Canton, and surrounding areas.",
+  hours:[["1:00","8:00"],["1:00","8:00"],["1:00","8:00"],["1:00","8:00"],["1:00","5:30"]],
+  sched:{Monday:{ld:["5:15","5:45"],kids:["5:45","6:30"]},Tuesday:{kids:["4:30","5:15"],teens:["7:15","8:00"]},Wednesday:{ld:["4:30","5:00"],teens:["7:00","7:45"]},Thursday:{ld:["4:30","5:00"],kids:["6:15","7:00"],teens:["7:00","7:45"]},Friday:{}},
+  hue:"green"}
+];
+const PEOPLE={
+ "greg-arcemont":{name:"Grand Master Greg Arcemont",short:"GM Arcemont",title:"Chief of Instruction",rank:"9th Degree Black Belt",belt:"#e6ba4b",tone:2,hair:"bald",
+   bio:"Grand Master Arcemont opened the Kennesaw school in 1985 and has taught every generation since. He still teaches weekly classes, from Little Dragons to black belt candidates."},
+ "jonathan-chapovsky":{name:"Master Jonathan Chapovsky",short:"Master Chapovsky",title:"Owner",rank:"6th Degree Black Belt",belt:"#13182b",tone:1,hair:"short",
+   bio:"Jonathan founded Inspiration Martial Arts to bring a modern, family-first experience to traditional taekwondo. He manages the Johns Creek school.",loc:"Johns Creek Manager"},
+ "josh-chapovsky":{name:"Josh Chapovsky",title:"Regional Developer",rank:"4th Degree Black Belt",belt:"#13182b",tone:1,hair:"curly",
+   bio:"Josh leads growth across the region and opened our Free Home location. Ask him about our tournament team.",loc:"Free Home Manager"},
+ "emily-crabtree":{name:"Emily Crabtree",title:"Regional Program Director",rank:"3rd Degree Black Belt",belt:"#13182b",tone:0,hair:"long",
+   bio:"Emily designs our class plans and instructor training, so every location teaches the same curriculum the same way.",loc:"Free Home Chief Instructor"},
+ "chad-hill":{name:"Senior Master Chad Hill",title:"School Manager",rank:"5th Degree Black Belt",belt:"#13182b",tone:3,hair:"short",
+   bio:"A Kennesaw student since age nine, Senior Master Hill now runs the school where he earned his first belt.",loc:"Kennesaw Manager"},
+ "harper-zinicola":{name:"Harper Zinicola",title:"Chief Instructor",rank:"2nd Degree Black Belt",belt:"#13182b",tone:0,hair:"pony",
+   bio:"Harper leads our Little Dragons and Kids classes with endless energy and a whistle she rarely needs.",loc:"Kennesaw Chief Instructor"},
+ "magnus-ashley":{name:"Magnus Ashley",title:"Chief Instructor",rank:"2nd Degree Black Belt",belt:"#13182b",tone:1,hair:"short",
+   bio:"Magnus coaches sparring and forms, and helps teens prepare for their first tournament.",loc:"Johns Creek Chief Instructor"},
+ "michael-crowe":{name:"Michael Crowe",title:"Instructor",rank:"1st Degree Black Belt",belt:"#13182b",tone:0,hair:"short",
+   bio:"Michael came back to train as an adult and now assists with adult and teen classes."}
+};
+const PROGRAMS=[
+ {slug:"little-dragons",key:"ld",name:"Little Dragons",age:"Ages 4–6",min:4,max:6,pose:"stand",
+  summary:"Specialized classes for our youngest students. Watch them learn to listen, focus, and move with confidence in a fun, structured setting.",
+  hero:"Fun and structured learning for ages 4 to 6",
+  heroP:"Little Dragons uses an age-appropriate curriculum built around foundational physical and behavioral skills. Alongside basic technique, we emphasize listening, self-control, and following directions.",
+  s1h:"Boost confidence and coordination for your little ones",
+  s1p:"Taekwondo for Little Dragons helps young children build a strong foundation in discipline, respect, and focus. Your child will gain confidence, make new friends, and have fun in a safe, supportive environment designed for how 4-to-6-year-olds actually learn.",
+  benefits:[["Life skills","Improve discipline, respect, and focus in a fun environment. Children learn to follow directions and work well with others."],["Confidence","Achievable milestones help children set and reach goals. It's also the pathway into our Kids classes at age 7."],["Socialization","A positive setting where children make friends and practice social skills, class after class."],["Physical activity","Drills that build balance, coordination, flexibility, and strength in growing bodies."]],
+  tHead:"Happy parents, happy kids",cta:"Enroll your Little Dragon"},
+ {slug:"kids",key:"kids",name:"Kids",age:"Ages 7–12",min:7,max:12,pose:"kick",
+  summary:"Action-packed classes that build fitness, character, and the confidence to stand up to peer pressure.",
+  hero:"Give your child a kick start in life",
+  heroP:"Our Kids program is designed for social, physical, emotional, and attitudinal growth. The curriculum works hand-in-hand with family and school to build self-discipline, self-confidence, awareness, and goal-setting.",
+  s1h:"Self-defense for building confidence and discipline",
+  s1p:"From a newfound love of fitness to steady discipline and real self-confidence, our Kids classes have so much to offer. Our goal is to help your child feel so good about who they are that peer pressure loses its grip. We build children up from the inside first.",
+  benefits:[["Physical fitness","Off-the-chart fitness for a strong, healthy body that can handle the demands of everyday life."],["Character development","Leadership skills and character that set your child apart from the crowd."],["Self-esteem","Practical self-defense skills to handle bullies, peer pressure, and more."],["Discipline","Concentration and focus that carry over into homework, grades, and performance at school."]],
+  tHead:"Transformative tales from moms & dads",cta:"Sign up for a trial class"},
+ {slug:"teens",key:"teens",name:"Teens",age:"Ages 13–17",min:13,max:17,pose:"jump",
+  summary:"A real workout and real skills, with role models who get it. Teens train in our Teens & Adults classes alongside peers.",
+  hero:"Level up your life with martial arts training",
+  heroP:"Ready to take your fitness and confidence to the next level? Our teen students build strength and learn self-defense with supportive peers and role models, in classes that fit around school and activities.",
+  s1h:"Boost your confidence and learn to excel",
+  s1p:"Tailored to the needs and schedules of teenagers, our program fosters personal growth and resilience. Whether you want a new hobby, a great workout, or the road to black belt, training here is a challenge worth taking on.",
+  benefits:[["Physical fitness","High-energy workouts that improve strength, flexibility, and coordination for every ability level."],["Self-confidence","Practical self-defense that prepares teens to stay safe in any situation."],["Focus & discipline","Supportive instructors help teens set goals, build self-control, and believe in themselves."],["Community","New friendships and teamwork in a constructive setting, away from screens."]],
+  tHead:"Stoked moms & dads",cta:"Join our teen program"},
+ {slug:"adults",key:"teens",name:"Adults",age:"Ages 18+",min:18,max:99,pose:"punch",
+  summary:"A challenging workout, a genuine stress-reliever, and practical self-defense for every fitness level. It's never too late.",
+  hero:"Martial arts for fitness & self-defense",
+  heroP:"Our classes are an exceptional way for adults to improve fitness, gain self-defense skills, and feel better overall. Beginners and returning black belts train side by side, at their own pace.",
+  s1h:"Why choose traditional martial arts for exercise?",
+  s1p:"Our instructors give personal attention every time you step on the mat. Whether you want to earn a black belt, explore a new hobby, or just find a workout you'll actually keep doing, we'll help you get there. Many of our adult students are parents who train alongside their kids.",
+  benefits:[["Physical health","Build strength, endurance, flexibility, and coordination through a rigorous, scalable workout."],["Self-defense","Gain the confidence and decision-making to protect yourself and the people you love."],["Reduce stress","An hour where work and email can't follow you. Leave clearer and calmer than you came in."],["Community","A weekly group of supportive peers to share the journey with. Expect high-fives."]],
+  tHead:"Stories from satisfied students",cta:"Start your journey today"}
+];
+const TESTIMONIALS=[
+ {q:"The instructors are amazing. The school has a great family environment. It is a great sport and activity the whole family can enjoy. I recommend this school to any kid and parent that wants to get closer or get in shape as a family.",n:"Chris Woods",loc:"johns-creek",prog:"adults",role:"Parent & student"},
+ {q:"Everyone at the school is very supportive and encouraging. The program is well structured and organized. I have seen my daughter grow so much in taking more responsibility, developing more confidence and discipline, and learning to set goals and achieve them.",n:"Andrea Lewis",loc:"kennesaw",prog:"kids",role:"Parent"},
+ {q:"Mr. C and the entire team are so amazing! I can't sing enough high praises about this school. I know lots of businesses will claim they're “like family,” but at IMA, it's actually true.",n:"Marie Dilbeck",loc:"johns-creek",prog:"kids",role:"Parent"},
+ {q:"Our children have learned leadership skills and improved in both their fitness and their confidence. It is rare for someone with such a high rank to work with younger children, and Grand Master Arcemont does so with enthusiasm.",n:"Rebecca Clegorne",loc:"kennesaw",prog:"little-dragons",role:"Parent"},
+ {q:"My son was so shy he hid behind my legs at the trial class. Three months later he's counting out loud in Korean and helping the new kids line up.",n:"Priya S.",loc:"free-home",prog:"little-dragons",role:"Parent"},
+ {q:"I trained as a kid and came back at 41. I'm sore sometimes, but it's the best hour of my week and my kids think I'm a superhero.",n:"Daniel R.",loc:"kennesaw",prog:"adults",role:"Adult student"},
+ {q:"The front desk texted us before our first class with exactly what to wear and where to park. Small thing, huge relief for a nervous parent.",n:"Tasha M.",loc:"johns-creek",prog:"kids",role:"Parent"},
+ {q:"My teenager actually puts her phone down for this. She earned her green belt last month and hasn't stopped talking about sparring.",n:"Kevin L.",loc:"free-home",prog:"teens",role:"Parent"},
+ {q:"As a teen it's cool that we train with adults. Nobody treats you like a little kid, and the black belts actually help you.",n:"Jordan A.",loc:"kennesaw",prog:"teens",role:"Teen student"}
+];
+const FAQS=[
+ ["What does the 2-week trial include?","Two weeks of unlimited classes in your program for $20, plus a uniform you keep. There's no contract and no obligation to enroll afterward."],
+ ["My child has never done martial arts. Is that okay?","Absolutely. Nearly every student starts with zero experience. Beginner classes are built for brand-new students, and instructors pair newcomers with experienced classmates."],
+ ["What should we wear to the first class?","Comfortable athletic clothes are perfect for day one. We train barefoot, so skip the jewelry. You'll receive your uniform during your first visit."],
+ ["Can parents watch?","Yes, and we encourage it. Every location has a viewing area. Your job is simple: smile, encourage, and watch your kid have a blast."],
+ ["Can adults and kids train together?","Teens and adults share classes. Many parents train in the adult class while their children are in Little Dragons or Kids classes at the same time or right before."],
+ ["Is taekwondo safe?","Safety comes first. Beginners learn technique without contact, and sparring is introduced gradually with protective gear and close supervision."],
+ ["How often should my child come?","Two classes a week is the sweet spot for steady progress. The first 8 weeks matter most: stick with it and you'll see a real change."],
+ ["Do you offer family or sibling discounts?","Yes. Ask the front desk about family memberships when you visit for your trial."]
+];
+const BELTS=[
+ {n:"White",c:"#f5f5f2",t:"#13182b",wk:"Start",learn:["Bowing in and dojang etiquette","Ready stance and basic blocks","Front kick and low block","Counting to ten in Korean"]},
+ {n:"Orange",c:"#f08a24",t:"#13182b",wk:"~2 months",learn:["First form (poomsae)","Roundhouse kick","Basic self-defense escapes","Focus drills and listening games"]},
+ {n:"Yellow",c:"#f3d12a",t:"#13182b",wk:"~4 months",learn:["Second form","Side kick technique","Combination drills","Introduction to board breaking"]},
+ {n:"Camo",c:"#6b7a3c",t:"#fff",wk:"~6 months",learn:["Third form","Footwork and distance","Partner self-defense","Leadership: helping newer students"]},
+ {n:"Green",c:"#2e8b57",t:"#fff",wk:"~9 months",learn:["Fourth form","Controlled sparring with gear","Spinning techniques","Tournament readiness"]},
+ {n:"Purple",c:"#6a3fa0",t:"#fff",wk:"~12 months",learn:["Fifth form","Advanced combinations","Weapons introduction","Goal-setting journal"]},
+ {n:"Blue",c:"#2f5fb3",t:"#fff",wk:"~15 months",learn:["Sixth form","Jumping kicks","Sparring strategy","Assistant-instructor shadowing"]},
+ {n:"Brown",c:"#7a4a26",t:"#fff",wk:"~18 months",learn:["Seventh form","Multiple-attacker defense","Advanced breaking","Community service project"]},
+ {n:"Red",c:"#c10000",t:"#fff",wk:"~21 months",learn:["Eighth form","Teaching a beginner drill","Board review with masters","Pre-black-belt essay"]},
+ {n:"Black",c:"#13182b",t:"#e6ba4b",wk:"~2–3 years",learn:["Black belt test before the grand master","All forms and self-defense","Breaking and sparring demonstration","A lifelong beginning, not an ending"]}
+];
+const VIDEOS=[
+ {id:"expect",title:"What to expect at your first class",stage:"Warm welcome",dur:"1:12",pose:"stand",lines:["This place isn't about being perfect — just showing up is the win.","Here's what I wish I knew before my first class.","You'll see kids in uniforms, bowing in — don't worry, you'll get it.","Parents, your job is simple: smile, encourage, and watch your kid have a blast.","We'll take care of the rest."]},
+ {id:"parent",title:"How to be a black belt parent",stage:"Warm welcome",dur:"0:58",pose:"bow",lines:["Getting your kid here on time = black belt energy.","Keeping the uniform clean? Bonus points.","Ask questions, cheer them on — that's the good stuff.","You don't need to know martial arts to be part of this team."]},
+ {id:"eight",title:"The first 8 weeks: why it matters",stage:"Weeks 1–4",dur:"1:05",pose:"punch",lines:["This is the stretch where most people fall off — don't.","Martial arts isn't a sprint — it's a build.","Every week, you're stacking confidence and skill.","Stick it out for 8. You'll see a change — I promise."]},
+ {id:"adult",title:"Why I came back to train as an adult",stage:"Weeks 1–4",dur:"1:20",pose:"kick",lines:["I used to train as a kid — came back later, and it was the best decision I made.","Yeah, I'm sore sometimes. But it's worth it.","It's not just a workout — it's how I lead my family now.","Your kids watch how you show up. This is how I show up."]},
+ {id:"week5",title:"Why week 5 is where the magic happens",stage:"Weeks 5–8",dur:"0:47",pose:"jump",lines:["This is where your training starts to feel like yours.","Things click. You start to move different. Carry yourself different.","You'll be tempted to skip. Don't. This is where black belts are made."]},
+ {id:"reluctant",title:"What to say when your kid doesn't want to come",stage:"Weeks 5–8",dur:"1:02",pose:"stand",lines:["Been there. Every parent has.","It's not about forcing — it's about reframing.","Tell them: ‘You don't have to feel ready. You just have to show up.’","Once they're on the mat, they're fine. The battle's in the car."]}
+];
+
+/* =====================================================================
+   ILLUSTRATION ENGINE — generates on-brand SVG scenes in place of photos
+   ===================================================================== */
+/* ---------------------------------------------------------------------
+   PHOTO SWAP-IN. Every illustration has a stable asset ID (see the asset
+   list Markdown). Map an ID to an image URL or data: URI here and the
+   prototype renders that photo instead of the illustration.
+   e.g. "home-hero-1":"assets/home-hero-1.jpg"
+   --------------------------------------------------------------------- */
+const ASSET_SRC={
+ "home-hero-1":"assets/home-hero-1.webp",
+ "home-hero-2":"assets/home-hero-2.webp",
+ "home-hero-3":"assets/home-hero-3.webp",
+ "home-pain-screens":"assets/home-pain-screens.webp",
+ "home-pain-confidence":"assets/home-pain-confidence.webp",
+ "program-card-little-dragons":"assets/program-card-little-dragons.webp",
+ "program-card-kids":"assets/program-card-kids.webp",
+ "program-card-teens":"assets/program-card-teens.webp",
+ "program-card-adults":"assets/program-card-adults.webp",
+ "testimonial-aside":"assets/testimonial-aside.webp",
+ "cta-home":"assets/cta-home.webp",
+ "cta-locations":"assets/cta-locations.webp",
+ "cta-programs":"assets/cta-programs.webp",
+ "cta-program-little-dragons":"assets/cta-program-little-dragons.webp",
+ "cta-program-adults":"assets/cta-program-adults.webp",
+ "cta-history":"assets/cta-history.webp",
+ "cta-curriculum":"assets/cta-curriculum.webp",
+ "cta-first-class":"assets/cta-first-class.webp",
+ "cta-program-kids":"assets/cta-program-kids.webp",
+ "cta-program-teens":"assets/cta-program-teens.webp",
+ "cta-leadership":"assets/cta-leadership.webp",
+ "hero-locations":"assets/hero-locations.webp",
+ "location-kennesaw-exterior":"assets/location-kennesaw-exterior.webp",
+ "location-johns-creek-exterior":"assets/location-johns-creek-exterior.webp",
+ "location-free-home-exterior":"assets/location-free-home-exterior.webp",
+ "locations-feature":"assets/locations-feature.webp",
+ "gallery-kennesaw-1":"assets/gallery-kennesaw-1.webp",
+ "gallery-kennesaw-2":"assets/gallery-kennesaw-2.webp",
+ "gallery-kennesaw-3":"assets/gallery-kennesaw-3.webp",
+ "gallery-kennesaw-4":"assets/gallery-kennesaw-4.webp",
+ "gallery-kennesaw-5":"assets/gallery-kennesaw-5.webp",
+ "gallery-kennesaw-6":"assets/gallery-kennesaw-6.webp",
+ "gallery-johns-creek-1":"assets/gallery-johns-creek-1.webp",
+ "gallery-johns-creek-2":"assets/gallery-johns-creek-2.webp",
+ "gallery-johns-creek-3":"assets/gallery-johns-creek-3.webp",
+ "gallery-johns-creek-4":"assets/gallery-johns-creek-4.webp",
+ "gallery-johns-creek-5":"assets/gallery-johns-creek-5.webp",
+ "gallery-johns-creek-6":"assets/gallery-johns-creek-6.webp",
+ "gallery-free-home-1":"assets/gallery-free-home-1.webp",
+ "gallery-free-home-2":"assets/gallery-free-home-2.webp",
+ "gallery-free-home-3":"assets/gallery-free-home-3.webp",
+ "gallery-free-home-4":"assets/gallery-free-home-4.webp",
+ "gallery-free-home-5":"assets/gallery-free-home-5.webp",
+ "gallery-free-home-6":"assets/gallery-free-home-6.webp",
+ "staff-greg-arcemont":"assets/staff-greg-arcemont.webp",
+ "staff-jonathan-chapovsky":"assets/staff-jonathan-chapovsky.webp",
+ "staff-josh-chapovsky":"assets/staff-josh-chapovsky.webp",
+ "staff-emily-crabtree":"assets/staff-emily-crabtree.webp",
+ "staff-chad-hill":"assets/staff-chad-hill.webp",
+ "staff-harper-zinicola":"assets/staff-harper-zinicola.webp",
+ "staff-magnus-ashley":"assets/staff-magnus-ashley.webp",
+ "staff-michael-crowe":"assets/staff-michael-crowe.webp",
+ "hero-programs":"assets/hero-programs.webp",
+ "hero-program-little-dragons":"assets/hero-program-little-dragons.webp",
+ "hero-program-kids":"assets/hero-program-kids.webp",
+ "hero-program-teens":"assets/hero-program-teens.webp",
+ "hero-program-adults":"assets/hero-program-adults.webp",
+ "program-little-dragons-feature":"assets/program-little-dragons-feature.webp",
+ "program-kids-feature":"assets/program-kids-feature.webp",
+ "program-teens-feature":"assets/program-teens-feature.webp",
+ "program-adults-feature":"assets/program-adults-feature.webp",
+ "hero-about":"assets/hero-about.webp",
+ "about-card-history":"assets/about-card-history.webp",
+ "about-card-leadership":"assets/about-card-leadership.webp",
+ "about-card-curriculum":"assets/about-card-curriculum.webp",
+ "hero-history":"assets/hero-history.webp",
+ "hero-leadership":"assets/hero-leadership.webp",
+ "hero-curriculum":"assets/hero-curriculum.webp",
+ "hero-reviews":"assets/hero-reviews.webp",
+ "hero-first-class":"assets/hero-first-class.webp",
+ "hero-trial":"assets/hero-trial.webp",
+ "video-expect":"assets/video-expect.webp",
+ "video-parent":"assets/video-parent.webp",
+ "video-eight":"assets/video-eight.webp",
+ "video-adult":"assets/video-adult.webp",
+ "video-week5":"assets/video-week5.webp",
+ "video-reluctant":"assets/video-reluctant.webp"
+};
+function photo(id,alt){return `<img class="asset-img" src="${ASSET_SRC[id]}" alt="${String(alt||"").replace(/"/g,"&quot;")}" data-asset="${id}" loading="lazy" decoding="async">`}
+const PAL={
+ brick:["#940201","#d32f2f","#13182b"],indigo:["#232a52","#3b4cc0","#13182b"],green:["#035552","#289884","#13182b"],
+ gold:["#81560f","#e6ba4b","#13182b"],onyx:["#13182b","#334a7b","#0b0e1a"],slate:["#546070","#9fbec8","#13182b"],red:["#c10000","#ff7261","#620100"]
+};
+const SKIN=["#f1c7a5","#d9a07a","#a86b45","#6e4128"];
+const HAIR=["#2b1d14","#5a3a22","#14110f","#a3702f"];
+let uid=0;
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const P={ // poses: points relative to hip (0,0); y up is negative
+ stand:{head:[0,-80],sh:[0,-60],arms:[[[0,-58],[-16,-36],[-9,-22]],[[0,-58],[16,-36],[9,-22]]],legs:[[[0,0],[-10,30],[-16,60]],[[0,0],[10,30],[16,60]]]},
+ bow:{head:[22,-66],sh:[16,-52],arms:[[[16,-52],[12,-28],[8,-8]],[[16,-52],[20,-28],[14,-8]]],legs:[[[0,0],[-4,30],[-6,60]],[[0,0],[4,30],[6,60]]]},
+ kick:{head:[-36,-70],sh:[-26,-52],arms:[[[-26,-52],[-48,-40],[-40,-24]],[[-26,-52],[-6,-50],[6,-60]]],legs:[[[0,0],[-6,30],[-12,60]],[[0,0],[34,-6],[66,-14]]]},
+ punch:{head:[6,-80],sh:[4,-60],arms:[[[4,-58],[30,-58],[58,-58]],[[4,-58],[-14,-40],[-8,-24]]],legs:[[[0,0],[22,26],[34,60]],[[0,0],[-20,28],[-38,60]]]},
+ jump:{head:[-14,-76],sh:[-10,-56],arms:[[[-10,-56],[-30,-76],[-38,-94]],[[-10,-56],[8,-74],[14,-92]]],legs:[[[0,0],[30,-16],[62,-30]],[[0,0],[-8,28],[-34,22]]]},
+ guard:{head:[-4,-80],sh:[-2,-60],arms:[[[-2,-58],[14,-50],[18,-66]],[[-2,-58],[-16,-48],[-6,-62]]],legs:[[[0,0],[16,28],[26,60]],[[0,0],[-14,30],[-26,60]]]}
+};
+function pl(pts,ox,oy,s){return "M"+pts.map(p=>(ox+p[0]*s).toFixed(1)+" "+(oy+p[1]*s).toFixed(1)).join(" L")}
+function figure(x,y,s,pose,o={}){
+ const p=P[pose]||P.stand,skin=o.skin||SKIN[0],belt=o.belt||"#13182b",gi=o.gi||"#fbfcfc",line=o.line||"#13182b",w=13*s,ow=w+4*s;
+ let g="";
+ const limbs=[...p.legs,...p.arms];
+ // outline layer
+ limbs.forEach(l=>g+=`<path d="${pl(l,x,y,s)}" stroke="${line}" stroke-width="${ow}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ g+=`<path d="${pl([[0,0],p.sh],x,y,s)}" stroke="${line}" stroke-width="${ow+8*s}" fill="none" stroke-linecap="round"/>`;
+ // gi layer
+ p.legs.forEach(l=>g+=`<path d="${pl(l,x,y,s)}" stroke="${gi}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ g+=`<path d="${pl([[0,0],p.sh],x,y,s)}" stroke="${gi}" stroke-width="${w+8*s}" fill="none" stroke-linecap="round"/>`;
+ p.arms.forEach(l=>g+=`<path d="${pl(l,x,y,s)}" stroke="${gi}" stroke-width="${w*.9}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ // hands & feet
+ p.arms.forEach(l=>{const e=l[l.length-1];g+=`<circle cx="${x+e[0]*s}" cy="${y+e[1]*s}" r="${5*s}" fill="${skin}" stroke="${line}" stroke-width="${1.6*s}"/>`});
+ // belt
+ const dx=p.sh[0]*.18,dy=p.sh[1]*.18;
+ g+=`<path d="${pl([[-9+dx,dy],[9+dx,dy]],x,y,s)}" stroke="${belt}" stroke-width="${5*s}" stroke-linecap="round"/>`;
+ g+=`<path d="${pl([[4+dx,dy],[8+dx,dy+14]],x,y,s)}" stroke="${belt}" stroke-width="${3.4*s}" stroke-linecap="round"/>`;
+ // lapel
+ g+=`<path d="${pl([[p.sh[0]-6,p.sh[1]+2],[dx*1.5,dy-10],[p.sh[0]+6,p.sh[1]+2]],x,y,s)}" stroke="${line}" stroke-width="${1.4*s}" fill="none" opacity=".5"/>`;
+ // head
+ const hx=x+p.head[0]*s,hy=y+p.head[1]*s;
+ g+=`<circle cx="${hx}" cy="${hy}" r="${11*s}" fill="${skin}" stroke="${line}" stroke-width="${2*s}"/>`;
+ g+=`<path d="M${hx-11*s} ${hy-1*s} a${11*s} ${11*s} 0 0 1 ${22*s} 0 q-${11*s} -${5*s} -${22*s} 0z" fill="${o.hair||HAIR[0]}"/>`;
+ if(o.pony)g+=`<path d="M${hx+9*s} ${hy-4*s} q${10*s} ${2*s} ${8*s} ${14*s}" stroke="${o.hair||HAIR[0]}" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`;
+ return `<g>${g}</g>`;
+}
+function scene(opt={}){
+ if(opt.id&&ASSET_SRC[opt.id])return photo(opt.id,opt.label||"Taekwondo students training");
+ const id="s"+(++uid),W=opt.w||800,H=opt.h||600,r=rng(opt.seed||1),pal=PAL[opt.hue||"brick"];
+ const bgA=pal[0],bgB=pal[1],dark=pal[2];
+ let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${opt.label||"Illustration of taekwondo students training"}"${opt.id?` data-asset="${opt.id}"`:""} xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bgB}"/><stop offset="1" stop-color="${bgA}"/></linearGradient>
+ <radialGradient id="${id}r" cx=".7" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="2" height="14" fill="#fff" opacity=".05"/></pattern></defs>
+ <rect width="${W}" height="${H}" fill="url(#${id}g)"/><rect width="${W}" height="${H}" fill="url(#${id}p)"/>`;
+ // sun + brush stroke
+ const sx=W*(.55+r()*.3),sy=H*(.22+r()*.15),sr=Math.min(W,H)*(.22+r()*.1);
+ svg+=`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${opt.sun||"#dee800"}" opacity="${opt.sunOp||.85}"/>`;
+ svg+=`<circle cx="${sx}" cy="${sy}" r="${sr*1.35}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
+ svg+=`<rect width="${W}" height="${H}" fill="url(#${id}r)"/>`;
+ svg+=`<path d="M${-20} ${H*.62} C ${W*.3} ${H*.5}, ${W*.6} ${H*.72}, ${W+20} ${H*.58}" stroke="${dark}" stroke-opacity=".25" stroke-width="${H*.12}" fill="none" stroke-linecap="round"/>`;
+ // floor (mat)
+ const fy=H*(opt.floor||.82);
+ svg+=`<rect y="${fy}" width="${W}" height="${H-fy}" fill="${dark}" opacity=".85"/>`;
+ for(let i=0;i<8;i++){svg+=`<path d="M${W/2} ${fy} L ${-W*.6+i*W*.32} ${H}" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>`}
+ svg+=`<rect y="${fy}" width="${W}" height="3" fill="#fff" opacity=".18"/>`;
+ // banner flags (dojang wall)
+ if(opt.flags!==false){svg+=`<g opacity=".9"><rect x="${W*.06}" y="${H*.1}" width="${W*.09}" height="${H*.16}" fill="#fff"/><circle cx="${W*.105}" cy="${H*.18}" r="${H*.035}" fill="#c10000"/><path d="M${W*.105} ${H*.145} a${H*.035} ${H*.035} 0 0 1 0 ${H*.07}" fill="#334a7b"/>
+ <rect x="${W*.17}" y="${H*.1}" width="${W*.13}" height="${H*.16}" fill="#fff"/><rect x="${W*.17}" y="${H*.1}" width="${W*.13}" height="${H*.032}" fill="#c10000"/><rect x="${W*.17}" y="${H*.163}" width="${W*.13}" height="${H*.032}" fill="#c10000"/><rect x="${W*.17}" y="${H*.226}" width="${W*.13}" height="${H*.032}" fill="#c10000"/><rect x="${W*.17}" y="${H*.1}" width="${W*.055}" height="${H*.09}" fill="#3c3b6e"/></g>`}
+ // figures
+ const figs=opt.figs||[{pose:"kick"}];
+ const n=figs.length;
+ figs.forEach((f,i)=>{
+  const s=(f.s||opt.s||(n>3?1.3:n>1?1.9:2.6))*(H/600);
+  const x=f.x!=null?f.x*W:W*((i+1)/(n+1))+(r()-.5)*W*.04;
+  const y=fy-60*s+(f.dy||0)*s;
+  const tone=f.tone!=null?f.tone:Math.floor(r()*4);
+  svg+=`<ellipse cx="${x}" cy="${fy+4}" rx="${26*s}" ry="${4*s}" fill="#000" opacity=".25"/>`;
+  svg+=figure(x,y,s,f.pose||"stand",{skin:SKIN[tone],hair:HAIR[Math.floor(r()*4)],belt:f.belt||["#13182b","#f3d12a","#2e8b57","#f08a24","#2f5fb3","#c10000"][Math.floor(r()*6)],pony:r()>.6});
+ });
+ if(opt.boards){const bx=W*.82,by=fy-H*.42;svg+=`<g transform="rotate(-8 ${bx} ${by})"><rect x="${bx-6}" y="${by-40}" width="12" height="80" rx="3" fill="#c5964f" stroke="#572f00" stroke-width="2"/><path d="M${bx-6} ${by} l12 -4" stroke="#572f00" stroke-width="2"/></g>`}
+ if(opt.caption)svg+=`<text x="${W-16}" y="${H-14}" text-anchor="end" font-family="Red Hat Mono, monospace" font-size="${H*.028}" fill="#fff" opacity=".7">${opt.caption}</text>`;
+ return svg+"</svg>";
+}
+function portrait(key,opt={}){
+ const p=PEOPLE[key]||{};if(ASSET_SRC["staff-"+key])return photo("staff-"+key,`Portrait of ${p.name}`);
+ const id="pt"+(++uid),r=rng(key.length*7+(p.tone||0));
+ const skin=SKIN[p.tone||0],hair=HAIR[Math.floor(r()*3)],bg=opt.bg||["#e5f0f5","#f8edd2","#ffeae6","#d8e6ea"][Math.floor(r()*4)];
+ let hairPath="";
+ if(p.hair==="long")hairPath=`<path d="M58 70 q-4 -44 42 -46 q46 2 42 46 l4 52 q-14 8 -22 -6 l-2 -40 h-44 l-2 40 q-8 14 -22 6z" fill="${hair}"/>`;
+ else if(p.hair==="pony")hairPath=`<path d="M60 70 q0 -42 40 -44 q40 2 40 44 q-8 -22 -40 -24 q-32 2 -40 24z" fill="${hair}"/><path d="M136 60 q22 10 12 50" stroke="${hair}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+ else if(p.hair==="curly")hairPath=`<g fill="${hair}">${[...Array(9)].map((_,i)=>`<circle cx="${62+i*9.5}" cy="${46+Math.sin(i)*6}" r="12"/>`).join("")}</g>`;
+ else if(p.hair==="bald")hairPath=`<path d="M60 74 q-2 -10 6 -14" stroke="#9a9a9a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M140 74 q2 -10 -6 -14" stroke="#9a9a9a" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ else hairPath=`<path d="M60 68 q2 -40 40 -42 q38 2 40 42 q-10 -20 -40 -20 q-30 0 -40 20z" fill="${hair}"/>`;
+ const beltC=p.belt||"#13182b";
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait of ${p.name||"instructor"}" data-asset="staff-${key}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+ <rect width="200" height="200" fill="url(#${id})"/><circle cx="150" cy="44" r="30" fill="#dee800" opacity=".5"/>
+ <path d="M24 210 q6 -70 76 -74 q70 4 76 74z" fill="#fbfcfc" stroke="#13182b" stroke-width="3"/>
+ <path d="M72 140 L100 186 L128 140" fill="none" stroke="#13182b" stroke-width="3"/><path d="M100 186 L100 210" stroke="#13182b" stroke-width="2" opacity=".4"/>
+ <rect x="88" y="118" width="24" height="26" fill="${skin}"/>
+ <ellipse cx="100" cy="78" rx="38" ry="44" fill="${skin}" stroke="#13182b" stroke-width="3"/>
+ ${hairPath}
+ <circle cx="86" cy="80" r="3.5" fill="#13182b"/><circle cx="114" cy="80" r="3.5" fill="#13182b"/>
+ <path d="M86 98 q14 12 28 0" stroke="#13182b" stroke-width="3" fill="none" stroke-linecap="round"/>
+ ${p.hair==="bald"?`<path d="M80 104 q20 22 40 0 q-2 18 -20 20 q-18 -2 -20 -20z" fill="#bdbdbd"/>`:""}
+ <rect x="128" y="160" width="44" height="12" rx="3" fill="${beltC}" transform="rotate(-20 150 166)"/>
+ </svg>`;
+}
+function storefront(loc){
+ const aid=`location-${loc.slug}-exterior`;if(ASSET_SRC[aid])return photo(aid,`The ${loc.name} school storefront`);
+ const pal=PAL[loc.hue],id="sf"+(++uid);
+ return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the ${loc.name} school storefront" data-asset="location-${loc.slug}-exterior">
+ <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbec8"/><stop offset="1" stop-color="#e8f0f3"/></linearGradient></defs>
+ <rect width="800" height="450" fill="url(#${id})"/><circle cx="640" cy="90" r="50" fill="#f8edd2"/>
+ <path d="M0 250 q120 -60 240 -20 t260 -10 t300 10 v220 H0z" fill="#86a2af" opacity=".5"/>
+ <rect x="60" y="150" width="680" height="230" fill="#ecefef" stroke="#13182b" stroke-width="3"/>
+ <rect x="60" y="130" width="680" height="34" fill="#c5cdcf" stroke="#13182b" stroke-width="3"/>
+ <rect x="230" y="170" width="340" height="56" rx="6" fill="${pal[1]}" stroke="#13182b" stroke-width="3"/>
+ <text x="400" y="207" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="900" font-size="26" fill="#fff" letter-spacing="2">INSPIRATION</text>
+ <rect x="110" y="245" width="170" height="135" fill="#cae2ea" stroke="#13182b" stroke-width="3"/><rect x="520" y="245" width="170" height="135" fill="#cae2ea" stroke="#13182b" stroke-width="3"/>
+ <rect x="330" y="245" width="140" height="135" fill="#334a7b" stroke="#13182b" stroke-width="3"/><line x1="400" y1="245" x2="400" y2="380" stroke="#13182b" stroke-width="3"/>
+ <g opacity=".85">${figure(170,350,.9,"kick",{skin:SKIN[1]})}${figure(620,350,.9,"punch",{skin:SKIN[2],belt:"#f3d12a"})}</g>
+ <rect x="110" y="245" width="170" height="135" fill="#fff" opacity=".25"/><rect x="520" y="245" width="170" height="135" fill="#fff" opacity=".25"/>
+ <text x="400" y="300" text-anchor="middle" font-family="Red Hat Text, sans-serif" font-weight="700" font-size="14" fill="#dee800">OPEN</text>
+ <rect y="380" width="800" height="70" fill="#5c5f64"/><g stroke="#fbfcfc" stroke-width="4" stroke-dasharray="40 30"><line x1="0" y1="420" x2="800" y2="420"/></g>
+ <text x="400" y="248" text-anchor="middle" font-family="Red Hat Mono, monospace" font-size="12" fill="#13182b">${loc.name.toUpperCase()} · EST. ${loc.since}</text>
+ </svg>`;
+}
+function mapArt(loc){
+ const r=rng(loc.lat*100|0);let roads="";
+ for(let i=0;i<7;i++){const y=40+i*55+r()*20;roads+=`<path d="M-10 ${y} C 200 ${y+r()*60-30}, 400 ${y+r()*60-30}, 810 ${y+r()*40-20}" stroke="#fff" stroke-width="${4+r()*4}" fill="none"/>`}
+ for(let i=0;i<6;i++){const x=60+i*130+r()*30;roads+=`<path d="M${x} -10 C ${x+r()*60-30} 200, ${x+r()*60-30} 400, ${x+r()*40-20} 610" stroke="#fff" stroke-width="${3+r()*3}" fill="none"/>`}
+ return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing the ${loc.name} location">
+ <rect width="800" height="600" fill="#e8f0f3"/>
+ <ellipse cx="${120+r()*100}" cy="${420+r()*80}" rx="140" ry="80" fill="#acead4" opacity=".7"/><ellipse cx="${620+r()*80}" cy="${120+r()*60}" rx="110" ry="70" fill="#acead4" opacity=".7"/>
+ <path d="M${500+r()*80} 600 q-40 -200 60 -330 t140 -280" stroke="#add2df" stroke-width="22" fill="none" opacity=".9"/>
+ ${roads}
+ <path d="M-10 ${300+r()*40} C 250 ${250}, 520 ${380}, 810 ${280}" stroke="#ebc773" stroke-width="12" fill="none"/>
+ <path d="M-10 ${300+r()*40} C 250 ${250}, 520 ${380}, 810 ${280}" stroke="#dcae4c" stroke-width="2" fill="none" stroke-dasharray="14 10"/>
+ <g transform="translate(400 300)"><circle r="46" fill="#d32f2f" opacity=".15"><animate attributeName="r" values="20;60;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".35;0;.35" dur="2.4s" repeatCount="indefinite"/></circle>
+ <path d="M0 0 C -30 -34 -30 -70 0 -70 C 30 -70 30 -34 0 0z" fill="#d32f2f" stroke="#13182b" stroke-width="3"/><circle cy="-48" r="10" fill="#fff"/></g>
+ <g transform="translate(400 240)"><rect x="-110" y="-74" width="220" height="40" rx="8" fill="#13182b"/><text y="-48" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="16" fill="#fff">IMA ${loc.name}</text></g>
+ <text x="20" y="580" font-family="Red Hat Mono, monospace" font-size="12" fill="#546070">${loc.lat.toFixed(3)}, ${loc.lng.toFixed(3)} · Illustrative map</text>
+ </svg>`;
+}
+function iconSvg(name){
+ const I={
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#dee800"/>',
+  shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#dee800"/><path d="M8 12l3 3 5-6" stroke="#13182b" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="#dee800"/>',
+  pin:'<path d="M12 22s7-7.2 7-12.5A7 7 0 005 9.5C5 14.8 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/>',
+  phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>',
+  clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+  pause:'<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>',
+  fb:'<path d="M14 8h3V4h-3a4 4 0 00-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" fill="currentColor"/>',
+  ig:'<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/>',
+  yt:'<rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+  car:'<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="8" cy="13" r="1" fill="currentColor"/><circle cx="16" cy="13" r="1" fill="currentColor"/>'
+ };
+ return `<svg viewBox="0 0 24 24" aria-hidden="true">${I[name]||""}</svg>`;
+}
+const LOGO=`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#13182b" stroke="#fbfcfc" stroke-width="2"/><circle cx="24" cy="24" r="17" fill="none" stroke="#dee800" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M24 9c5 6 7 9 7 14a7 7 0 01-14 0c0-3 1.5-5 3-6.5 0 3 1.5 4.5 3 4.5-1-4 0-8 1-12z" fill="#d32f2f"/><path d="M24 20c2 2.5 3 4 3 6a3 3 0 01-6 0c0-1.5 1-3 3-6z" fill="#dee800"/>
+<path d="M14 35h20" stroke="#fbfcfc" stroke-width="3" stroke-linecap="round"/><path d="M27 35l3 5M21 35l-2 5" stroke="#fbfcfc" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const locBy=s=>LOCATIONS.find(l=>l.slug===s);
+const progBy=s=>PROGRAMS.find(p=>p.slug===s);
+const todayIdx=()=>{const d=new Date().getDay();return d>=1&&d<=5?d-1:-1};
+const pm=t=>t+" pm";
+function isOpenNow(loc){const i=todayIdx();if(i<0)return false;const [a,b]=loc.hours[i];const toM=t=>{const [h,m]=t.split(":").map(Number);return (h+12)*60+m};const n=new Date(),m=n.getHours()*60+n.getMinutes();return m>=toM(a)&&m<=toM(b)}
+function stars(n=5){return `<div class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}</div>`}
+function toast(msg){const t=$("#toast");$("span",t).textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2800)}
+const state={trial:{ages:[],loc:"",prog:"",slot:null},sched:{}};
+
+/* =====================================================================
+   SHARED COMPONENTS
+   ===================================================================== */
+function trialForm(opt={}){
+ const id="f"+(++uid);
+ return `<form class="form-card trial-form" novalidate data-form="quick" id="${id}"${opt.loc?' data-user-loc="1"':""}>
+  <h2>${opt.title||"Start with 2 weeks for $20"}</h2>
+  <p class="sub">${opt.sub||"Uniform included. No contract. We'll text you within one business day to pick your first class."}</p>
+  <div class="field"><label for="${id}n">Name</label><input class="text-field" id="${id}n" name="name" autocomplete="name" required><span class="err">Please tell us your name.</span></div>
+  <div class="form-row">
+   <div class="field"><label for="${id}e">Email</label><input class="text-field" id="${id}e" name="email" type="email" autocomplete="email" required><span class="err">Enter a valid email.</span></div>
+   <div class="field"><label for="${id}p">Phone</label><input class="text-field" id="${id}p" name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555"><span class="err">Enter a 10-digit phone.</span></div>
+  </div>
+  <div class="field" data-group="ages"><span class="legend">For which age(s)?</span><div class="choice-group">
+   ${[["ld","Pre-K/K (4–6)"],["kids","Elem. (7–12)"],["teens","MS/HS (13–17)"],["adults","Adult"]].map(([v,l])=>`<label class="choice"><input type="checkbox" name="ages" value="${v}" ${opt.age===v?"checked":""}><span>${l}</span></label>`).join("")}
+  </div><span class="err">Pick at least one.</span></div>
+  <div class="field" data-group="loc"><div class="legend-row"><span class="legend">Which location?</span><button type="button" class="geo-link" data-action="locate">${iconSvg("pin")}Find nearest</button></div><div class="choice-group">
+   ${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<label class="choice"><input type="radio" name="loc" value="${l.slug}" ${opt.loc===l.slug?"checked":""}><span>${l.name}<small class="dist" data-dist-for="${l.slug}" hidden></small></span></label>`).join("")}
+  </div><span class="err">Choose a location.</span></div>
+  <div class="form-foot"><span>Protected by reCAPTCHA. We never share your info.</span><button class="btn" type="submit">Get my trial</button></div>
+ </form>`;
+}
+function successHTML(name,loc){
+ const l=locBy(loc);
+ return `<div class="success"><div class="success__icon">${iconSvg("check")}</div><h3>We got it${name?", "+esc(name.split(" ")[0]):""}!</h3>
+ <p>${l?`The ${l.name} front desk will text you shortly to confirm your first class.`:"We'll be in touch shortly."} While you wait, here's what to expect.</p>
+ <a class="btn btn--onyx" href="#/first-class" data-link>See your first-class guide</a></div>`;
+}
+function testimonialSlider(list,opt={}){
+ const items=list.length?list:TESTIMONIALS.slice(0,4);
+ return `<section class="testimonial__wrapper"><div class="u_wrapper">
+ ${opt.head?`<div class="u_center reveal" style="margin-bottom:2rem"><span class="u_eyebrow">Reviews</span><h2>${opt.head}</h2></div>`:""}
+ <div class="testimonial__card reveal" data-slider>
+  <div class="testimonial__content"><div class="slides">
+   ${items.map((t,i)=>`<figure class="slide ${i?"":"on"}" style="margin:0">${stars()}<blockquote class="testimonial__text" style="margin:0 0 1.25rem">${esc(t.q)}</blockquote><figcaption class="testimonial__credit">${esc(t.n)}, ${locBy(t.loc).name}<small>${t.role} · ${progBy(t.prog)?.name||""}</small></figcaption></figure>`).join("")}
+  </div>
+  <div class="slider-ctrl"><button class="arrow" data-slide="-1" aria-label="Previous review">‹</button><div class="dots">${items.map((_,i)=>`<button class="dot ${i?"":"on"}" data-dot="${i}" aria-label="Show review ${i+1}"></button>`).join("")}</div><button class="arrow" data-slide="1" aria-label="Next review">›</button>
+  <a href="#/testimonials" class="link-arrow" data-link style="margin-left:auto">All reviews</a></div></div>
+  <div class="testimonial__asset">${scene({id:"testimonial-aside",seed:31,hue:"slate",figs:[{pose:"bow",tone:1},{pose:"bow",tone:3,s:1.3,belt:"#f3d12a"}],label:"Illustration of a parent and child bowing"})}</div>
+ </div></div></section>`;
+}
+function ctaBlock(opt={}){
+ return `<section class="cta"><div class="cta__inner">
+  <div class="cta__art">${scene({id:opt.id||"cta-home",seed:opt.seed||7,hue:opt.hue||"brick",figs:[{pose:"jump",tone:2}],boards:true,label:"Illustration of a student doing a flying kick"})}</div>
+  <div class="cta__content reveal"><span class="u_eyebrow">New students</span><h2>${opt.h||"Your first step starts now!"}</h2>
+   <p class="cta__dek"><span class="price-tag">2 weeks · $20</span> &nbsp;uniform included</p>
+   <p>${opt.p||"Kick off your martial arts journey with our 2-week offer. Experience the benefits first-hand and see why our students gain confidence, fitness, and lifelong skills."}</p>
+   <div class="phero__actions" style="margin-top:.5rem"><a class="btn btn--lg" href="#/trial${opt.q||""}" data-link>Claim your 2-week trial!</a><a class="btn btn--ghost" href="#/first-class" data-link>What to expect</a></div>
+  </div></div></section>`;
+}
+function scheduleWidget(loc,opt={}){
+ const id="sc-"+loc.slug+"-"+(++uid);
+ const ti=todayIdx(),start=ti>=0&&Object.keys(loc.sched[DAYS[ti]]||{}).length?ti:DAYS.findIndex(d=>Object.keys(loc.sched[d]||{}).length);
+ return `<div class="sched" data-sched="${loc.slug}" data-day="${start}" data-filter="${opt.filter||"all"}" id="${id}">
+  <div class="sched__tabs" role="tablist" aria-label="Day of week">${DAYS.map((d,i)=>`<button class="sched__tab" role="tab" aria-selected="${i===start}" data-day-btn="${i}">${d.slice(0,3)}<small>${Object.keys(loc.sched[d]||{}).length} class${Object.keys(loc.sched[d]||{}).length===1?"":"es"}</small>${i===ti?'<i class="today" title="Today"></i>':""}</button>`).join("")}</div>
+  <div class="sched__filters"><span class="legend">Show:</span>${[["all","All programs"],["ld","Little Dragons"],["kids","Kids"],["teens","Teens & Adults"]].map(([v,l])=>`<label class="choice"><input type="radio" name="${id}-f" value="${v}" ${v===(opt.filter||"all")?"checked":""} data-filter-btn><span>${v!=="all"?`<i class="swatch" style="background:${PROG[v].color}"></i>`:""}${l}</span></label>`).join("")}</div>
+  <div class="sched__list" role="tabpanel"></div>
+  <div class="sched__hours"></div>
+ </div>`;
+}
+function renderSched(el){
+ const loc=locBy(el.dataset.sched),day=+el.dataset.day,f=el.dataset.filter,d=DAYS[day],s=loc.sched[d]||{};
+ const rows=Object.entries(s).filter(([k])=>f==="all"||f===k).sort((a,b)=>{const t=x=>{const [h,m]=x.split(":").map(Number);return h*60+m};return t(a[1][0])-t(b[1][0])});
+ $(".sched__list",el).innerHTML=rows.length?rows.map(([k,[a,b]],i)=>`<div class="sclass" style="animation-delay:${i*50}ms"><span class="sclass__time">${a}–${b} pm</span><span class="sclass__name"><i class="swatch" style="background:${PROG[k].color}"></i><span>${PROG[k].name} <small>${PROG[k].age} · Beginner friendly</small></span></span><a class="btn btn--sm" href="#/trial?loc=${loc.slug}&prog=${k}&day=${day}" data-link>Try this class</a></div>`).join(""):`<div class="sched__empty">No ${f==="all"?"":PROG[f].name+" "}classes on ${d}. Try another day${f!=="all"?" or show all programs":""}.</div>`;
+ $(".sched__hours",el).innerHTML=`${icon("clock")} Front desk open ${d} ${loc.hours[day][0]}–${loc.hours[day][1]} pm`;
+ $$("[data-day-btn]",el).forEach(b=>b.setAttribute("aria-selected",+b.dataset.dayBtn===day));
+}
+function icon(n){return `<span style="display:inline-block;width:14px;height:14px;vertical-align:-2px">${iconSvg(n)}</span>`}
+function personCard(key,role){
+ const p=PEOPLE[key];
+ return `<div class="person reveal"><div class="person__pic" style="--belt:${p.belt}">${portrait(key)}</div><span class="role">${role||p.title}</span><h3>${p.name}</h3><small style="color:var(--ink-3)">${p.rank}</small><p>${p.bio}</p></div>`;
+}
+function faqList(items){
+ return `<div class="faq">${items.map(([q,a],i)=>`<div class="faq__item"><button class="faq__q" aria-expanded="false" id="fq${i}">${q}<i aria-hidden="true">+</i></button><div class="faq__a" role="region" aria-labelledby="fq${i}"><div><p>${a}</p></div></div></div>`).join("")}</div>`;
+}
+function pageHero(o){
+ return `<section class="phero"><div class="phero__bg">${o.art}</div><div class="phero__inner ${o.side?"":"phero__inner--solo"}">
+  <div>${o.crumbs?`<div class="crumbs">${o.crumbs}</div>`:""}${o.eyebrow?`<span class="u_eyebrow">${o.eyebrow}</span>`:""}<h1>${o.h}</h1>${o.p?`<p class="lead">${o.p}</p>`:""}${o.actions?`<div class="phero__actions">${o.actions}</div>`:""}</div>
+  ${o.side||""}</div></section>`;
+}
+
+/* =====================================================================
+   PAGES
+   ===================================================================== */
+const PAGES={};
+PAGES.home=()=>`
+<section class="hero">
+ <div class="hero__images" aria-hidden="true">
+  <div class="hero__img">${scene({id:"home-hero-1",seed:3,hue:"brick",figs:[{pose:"kick",tone:1}],w:500,h:800,floor:.86})}</div>
+  <div class="hero__img">${scene({id:"home-hero-2",seed:5,hue:"indigo",figs:[{pose:"stand",tone:0,s:2,belt:"#f3d12a"},{pose:"stand",tone:3,s:2.4}],w:500,h:800,floor:.86,flags:false})}</div>
+  <div class="hero__img">${scene({id:"home-hero-3",seed:8,hue:"gold",figs:[{pose:"punch",tone:2}],w:500,h:800,floor:.86,flags:false})}</div>
+ </div>
+ <div class="hero__sheen"></div>
+ <div class="hero__grid">
+  <div><h1 class="hero__hed">Unlock your potential through martial arts</h1>
+   <p class="hero__dek">Taekwondo for kids, teens, and adults in Kennesaw, Johns Creek, and Free Home. Four decades of teaching, three welcoming schools, one family.</p>
+   <div class="hero__badges"><span class="chip">★ 4.9 from 300+ families</span><span class="chip">Est. 1985</span><span class="chip">Beginners welcome</span></div></div>
+  ${trialForm()}
+ </div>
+</section>
+<section class="intro"><div class="u_wrapper intro__inner">
+ <div class="reveal"><h2>Build confidence, discipline, and focus — together!</h2><p>At Inspiration Martial Arts, we empower students of all ages to achieve their best selves through dynamic training, personalized mentoring, and a supportive community.</p></div>
+ <div class="stats reveal"><div class="stat"><b data-count="40">40</b><span>years teaching north Atlanta</span></div><div class="stat"><b data-count="3">3</b><span>locations, one curriculum</span></div><div class="stat"><b>9<sup style="font-size:.45em">th</sup></b><span>degree grand master on staff</span></div></div>
+</div></section>
+<section class="section"><div class="u_wrapper">
+ <div class="villain__row reveal"><div class="villain__art">${scene({id:"home-pain-screens",seed:12,hue:"slate",figs:[{pose:"stand",tone:0,s:2.2}],sun:"#88f2d8",label:"Illustration of a child ready to train"})}</div>
+  <div><span class="u_eyebrow">Sound familiar?</span><h2>Has your child lost interest in the world beyond their screens?</h2>
+  <ul class="pains__list"><li><i>✓</i>No motivation</li><li><i>✓</i>Always on devices</li><li><i>✓</i>Hard to make friends</li></ul>
+  <p>If it feels like every day is a battle against endless scrolling and distractions, you're not alone. For 40 years, families have trusted us to help children cultivate focus and find new passions, no matter how challenging it seems.</p></div></div>
+ <div class="villain__row villain__row--rev reveal"><div class="villain__art">${scene({id:"home-pain-confidence",seed:14,hue:"green",figs:[{pose:"guard",tone:2,belt:"#2e8b57"},{pose:"guard",tone:1,belt:"#f08a24"}],label:"Illustration of two kids practicing together"})}</div>
+  <div><span class="u_eyebrow">We can help</span><h2>Is your child struggling with confidence or feeling left out?</h2>
+  <ul class="pains__list"><li><i>✓</i>Hard to make new friends</li><li><i>✓</i>Feeling shy or unsure</li><li><i>✓</i>Needs to build resilience and self-esteem</li></ul>
+  <p>Every child deserves to feel seen, valued, and confident in who they are. We've guided generations of children to break out of their shell, believe in themselves, and form genuine connections that last a lifetime.</p>
+  <a class="link-arrow" href="#/programs" data-link>Find the right program</a></div></div>
+</div></section>
+<section class="section bg-offerings"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">What your family gets</span><h2>More than kicks and punches</h2></div>
+ <div class="grid g3">
+  <div class="offer reveal"><div class="offer__icon">${iconSvg("bolt")}</div><h3>Boost fitness, focus, and energy</h3><p>Fun, fast-paced classes keep kids moving, developing coordination and physical confidence while sharpening their ability to concentrate, set goals, and follow through.</p></div>
+  <div class="offer reveal"><div class="offer__icon">${iconSvg("shield")}</div><h3>Learn safety skills for life</h3><p>Students learn proven self-defense techniques and personal boundaries in a safe, supportive setting, so they're prepared to protect themselves and others, and to stand up for what's right.</p></div>
+  <div class="offer reveal"><div class="offer__icon">${iconSvg("heart")}</div><h3>Grow with mentors who care</h3><p>Our instructors are committed to every child's success. We guide students not just in martial arts, but in life skills, healthy habits, and a positive mindset for the future.</p></div>
+ </div>
+</div></section>
+<section class="section"><div class="u_wrapper">
+ <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem"><div><span class="u_eyebrow">Programs</span><h2 style="margin:0">Classes for every age</h2></div><a class="link-arrow" href="#/programs" data-link>Compare programs</a></div>
+ <div class="grid g4">${PROGRAMS.map((p,i)=>programCard(p,i)).join("")}</div>
+</div></section>
+${testimonialSlider(TESTIMONIALS.slice(0,4))}
+<section class="section"><div class="u_wrapper">
+ <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem"><div><span class="u_eyebrow">Locations</span><h2 style="margin:0">Three schools, one family</h2></div><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div data-geo-bar></div><a class="link-arrow" href="#/locations" data-link>All locations</a></div></div>
+ <div class="grid g3">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(locCard).join("")}</div>
+</div></section>
+${ctaBlock()}`;
+
+function programCard(p,i){
+ return `<a class="pcard reveal" href="#/programs/${p.slug}" data-link style="transition-delay:${i*60}ms"><div class="pcard__art">${scene({id:`program-card-${p.slug}`,seed:20+i,hue:["gold","indigo","red","onyx"][i],figs:[{pose:p.pose,tone:i%4,s:p.key==="ld"?2:2.3}],w:600,h:450,flags:false})}<span class="chip chip--volt pcard__age">${p.age}</span></div>
+ <div class="pcard__body"><h3>${p.name}</h3><p>${p.summary}</p><span class="link-arrow" style="color:var(--link)">Learn more</span></div></a>`;
+}
+function locCard(l){
+ const open=isOpenNow(l);
+ return `<article class="lcard reveal" data-loc-card="${l.slug}"><div class="lcard__art">${storefront(l)}</div><div class="lcard__body">
+  <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">${l.isNew?'<span class="chip chip--volt">New</span>':""}${l.flagship?'<span class="chip chip--red">Original school</span>':""}<span class="${open?"status-open":"status-closed"}" style="font-size:.8125rem">● ${open?"Open now":"Closed now"}</span><span class="dist" data-dist-for="${l.slug}" data-dist-fmt="card" hidden></span></div>
+  <h3>${l.name}</h3>
+  <div class="lcard__meta"><span>${icon("pin")} ${l.street}, ${l.city}, GA ${l.zip}</span><span>${icon("phone")} ${l.phone}</span><span>Serving ${l.serves.join(", ")}</span></div>
+  <div class="lcard__actions"><a class="btn btn--sm" href="#/locations/${l.slug}" data-link>View schedule</a><a class="btn btn--sm btn--ghost" href="#/trial?loc=${l.slug}" data-link>Book a trial</a></div>
+ </div></article>`;
+}
+
+PAGES.locations=()=>{
+ const towns={"Kennesaw":"kennesaw","Acworth":"kennesaw","Woodstock":"kennesaw","Marietta":"kennesaw","West Cobb":"kennesaw","Johns Creek":"johns-creek","Duluth":"johns-creek","Norcross":"johns-creek","Alpharetta":"johns-creek","Suwanee":"johns-creek","Free Home":"free-home","Canton":"free-home","Cumming":"free-home","Ball Ground":"free-home"};
+ return `${pageHero({art:scene({id:"hero-locations",seed:40,hue:"indigo",figs:[{pose:"stand",tone:0},{pose:"bow",tone:2},{pose:"stand",tone:3},{pose:"bow",tone:1}]}),eyebrow:"Locations",h:"Find taekwondo classes near you",p:"Three schools across north metro Atlanta, each with its own schedule, staff, and front desk, all teaching the same proven curriculum.",crumbs:`<a href="#/" data-link>Home</a> / Locations`})}
+ <section class="section bg-gray"><div class="u_wrapper">
+  <div class="finder reveal"><label for="town">Where do you live?</label><select class="text-field" id="town" data-finder><option value="">Choose your town…</option>${Object.keys(towns).sort().map(t=>`<option value="${towns[t]}">${t}</option>`).join("")}</select><span class="finder__or">or</span><div data-geo-bar></div><span class="finder__result" id="finder-result"></span></div>
+  <div class="grid g3">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(locCard).join("")}</div>
+ </div></section>
+ <section class="section"><div class="u_wrapper split">
+  <div class="reveal"><span class="u_eyebrow">Same standards everywhere</span><h2>One curriculum, three neighborhoods</h2><p class="u_dek">Rank you earn in Kennesaw counts in Johns Creek and Free Home. Moving across town? Visiting grandparents? Train at any location on your membership.</p><a class="link-arrow" href="#/about/curriculum" data-link>See how belts work</a></div>
+  <div class="feature-art reveal">${scene({id:"locations-feature",seed:44,hue:"green",figs:[{pose:"punch",tone:3},{pose:"punch",tone:0,belt:"#2f5fb3"},{pose:"punch",tone:2,belt:"#f3d12a"}],s:1.5})}</div>
+ </div></section>
+ ${ctaBlock({id:"cta-locations",seed:9,hue:"indigo"})}`;
+};
+
+PAGES.location=(slug)=>{
+ const l=locBy(slug);if(!l)return PAGES.notfound();
+ const ti=todayIdx(),tLocal=TESTIMONIALS.filter(t=>t.loc===slug);
+ return `${pageHero({art:storefront(l),crumbs:`<a href="#/" data-link>Home</a> / <a href="#/locations" data-link>Locations</a> / ${l.name}`,eyebrow:`Inspiration Martial Arts · ${l.name}`,h:l.headline+" — join our community!",p:l.sub,
+  actions:`<a class="btn btn--lg btn--volt" href="#trial-${slug}" data-scroll>Claim your 2-week trial</a><a class="btn btn--ghost-light" href="#sched-${slug}" data-scroll>See class times</a>`,
+  side:`<div class="quickfacts"><div>${iconSvg("pin")}<span>${l.street}<br>${l.city}, GA ${l.zip}</span></div><div>${iconSvg("phone")}<a href="#" data-action="call" data-num="${l.phone}">${l.phone}</a></div><div>${iconSvg("clock")}<span>${ti>=0?`Today ${l.hours[ti][0]}–${l.hours[ti][1]} pm · <b class="${isOpenNow(l)?"status-open":""}" style="color:${isOpenNow(l)?"var(--fuji-aqua)":"var(--gray-30)"}">${isOpenNow(l)?"Open now":"Closed now"}</b>`:"Closed weekends · Open Mon–Fri"}</span></div><div>${iconSvg("car")}<span>Free parking in front. Viewing area for parents.</span></div><div data-dist-wrap hidden>${iconSvg("pin")}<span data-dist-for="${l.slug}" data-dist-fmt="long"></span></div></div>`})}
+ <section class="section bg-schedule" id="sched-${slug}"><div class="u_wrapper split split--wide" style="align-items:start">
+  <div class="reveal">${scheduleWidget(l)}</div>
+  <div class="reveal"><span class="u_eyebrow">Class schedule</span><h2>Flexible times for busy lives</h2><p class="u_dek">Pick any beginner-friendly class to start your trial. Most families train twice a week. Tap a day to see what's on.</p>
+   <ul class="pains__list" style="margin-top:1.5rem"><li><i>✓</i>Classes are 30–60 minutes</li><li><i>✓</i>Parents and siblings welcome to watch</li><li><i>✓</i>Adults can train while kids are in class</li></ul></div>
+ </div></section>
+ <section class="section"><div class="u_wrapper">
+  <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">Instructors &amp; staff</span><h2>Meet your ${l.name} team</h2></div>
+  <div class="grid g3">${personCard(l.manager,"School manager")}${personCard(l.chief,"Chief instructor")}${personCard("greg-arcemont","Visiting grand master")}</div>
+ </div></section>
+ ${testimonialSlider(tLocal.length?tLocal:TESTIMONIALS.slice(0,3),{head:`What ${l.name} families say`})}
+ <section class="section"><div class="u_wrapper">
+  <div class="reveal" style="margin-bottom:1.5rem"><span class="u_eyebrow">Inside the dojang</span><h2>Life at ${l.name}</h2></div>
+  <div class="gallery reveal">${[["kick",["brick"]],["stand",["indigo"]],["punch",["gold"]],["jump",["red"]],["guard",["green"]],["bow",["slate"]]].map(([pose,[hue]],i)=>`<button data-lightbox="${i}" data-asset-id="gallery-${slug}-${i+1}" data-seed="${60+i+slug.length}" data-hue="${hue}" data-pose="${pose}" aria-label="Open photo ${i+1}">${scene({id:`gallery-${slug}-${i+1}`,seed:60+i+slug.length,hue,figs:i===5?[{pose},{pose},{pose}]:[{pose}],w:600,h:450,flags:i%2===0})}<figcaption>${["Board breaking","Bow-in","Forms practice","Flying kicks","Partner drills","Belt ceremony"][i]}</figcaption></button>`).join("")}</div>
+ </div></section>
+ <section class="section bg-gray" id="trial-${slug}"><div class="u_wrapper split" style="align-items:start">
+  <div class="reveal stack"><span class="u_eyebrow">Visit us</span><h2>Find us in ${l.city}</h2>
+   <div class="mapbox">${mapArt(l)}</div>
+   <ul class="contact-list"><li><span class="ic">${iconSvg("pin")}</span><span><b>Address</b>${l.street}, ${l.city}, GA ${l.zip}<br><a href="#" data-action="directions">Get directions</a></span></li>
+   <li><span class="ic">${iconSvg("phone")}</span><span><b>Call or text</b><a href="#" data-action="call" data-num="${l.phone}">${l.phone}</a></span></li>
+   <li><span class="ic">${iconSvg("mail")}</span><span><b>Email</b>${l.email}</span></li></ul>
+   <table class="hours" aria-label="Front desk hours">${DAYS.map((d,i)=>`<tr class="${i===ti?"is-today":""}"><td>${d}${i===ti?" (today)":""}</td><td>${l.hours[i][0]}–${l.hours[i][1]} pm</td></tr>`).join("")}<tr><td>Saturday–Sunday</td><td>Events only</td></tr></table>
+   <p style="font-size:.875rem;color:var(--ink-3)">Near ${l.schools.join(", ")}.</p>
+  </div>
+  <div class="reveal" style="position:sticky;top:6rem">${trialForm({loc:slug,title:`Try ${l.name} for 2 weeks`,sub:`$20, uniform included. Our ${l.name} front desk will text you to pick a class.`})}</div>
+ </div></section>`;
+};
+
+PAGES.programs=()=>`
+${pageHero({art:scene({id:"hero-programs",seed:50,hue:"brick",figs:[{pose:"stand",tone:0,s:1.3},{pose:"kick",tone:1},{pose:"jump",tone:2},{pose:"punch",tone:3}]}),eyebrow:"Programs",h:"Taekwondo programs for every age",p:"From four-year-olds learning to listen to grown-ups chasing a black belt, every program meets students where they are.",crumbs:`<a href="#/" data-link>Home</a> / Programs`})}
+<section class="section"><div class="u_wrapper">
+ <div class="quiz reveal" data-quiz>
+  <div><span class="u_eyebrow" style="color:var(--brand-volt)">Quick match</span><h2>Who's training?</h2><p style="color:var(--frost-10)">Slide to the student's age and we'll suggest a program and the nearest class times.</p>
+   <label class="sr" for="age">Student age</label><div class="quiz__age"><span id="age-out">8</span><small style="font-size:1rem;color:var(--frost-20);font-weight:600"> years old</small></div><input type="range" id="age" min="4" max="70" value="8"></div>
+  <div class="quiz__result" id="quiz-result"></div>
+ </div>
+</div></section>
+<section class="section bg-frost" style="padding-top:0;background:linear-gradient(var(--bg-primary) 0 3rem,var(--surface-sunken) 3rem)"><div class="u_wrapper"><div class="grid g4">${PROGRAMS.map((p,i)=>programCard(p,i)).join("")}</div></div></section>
+<section class="section"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2rem"><span class="u_eyebrow">At a glance</span><h2>Compare programs</h2></div>
+ <div class="reveal" style="overflow-x:auto"><table class="hours" style="min-width:40rem;font-size:1rem">
+  <tr><td><b>Program</b></td><td style="text-align:left"><b>Ages</b></td><td style="text-align:left"><b>Class length</b></td><td style="text-align:left"><b>Focus</b></td><td><b>Locations</b></td></tr>
+  <tr><td>Little Dragons</td><td style="text-align:left">4–6</td><td style="text-align:left">30 min</td><td style="text-align:left;font-family:var(--font-body)">Listening, coordination, confidence</td><td>All 3</td></tr>
+  <tr><td>Kids</td><td style="text-align:left">7–12</td><td style="text-align:left">45 min</td><td style="text-align:left;font-family:var(--font-body)">Discipline, self-defense, character</td><td>All 3</td></tr>
+  <tr><td>Teens</td><td style="text-align:left">13–17</td><td style="text-align:left">45–60 min</td><td style="text-align:left;font-family:var(--font-body)">Fitness, sparring, leadership</td><td>All 3</td></tr>
+  <tr><td>Adults</td><td style="text-align:left">18+</td><td style="text-align:left">45–60 min</td><td style="text-align:left;font-family:var(--font-body)">Fitness, stress relief, self-defense</td><td>All 3</td></tr>
+ </table></div>
+</div></section>
+${ctaBlock({id:"cta-programs",seed:17,hue:"gold"})}`;
+
+PAGES.program=(slug)=>{
+ const p=progBy(slug);if(!p)return PAGES.notfound();state.plocUser=false;
+ const idx=PROGRAMS.indexOf(p),hue=["gold","indigo","red","onyx"][idx];
+ const tl=TESTIMONIALS.filter(t=>t.prog===slug);
+ return `${pageHero({art:scene({id:`hero-program-${p.slug}`,seed:70+idx,hue,figs:[{pose:p.pose,tone:idx%4,x:.72}],flags:true}),crumbs:`<a href="#/" data-link>Home</a> / <a href="#/programs" data-link>Programs</a> / ${p.name}`,eyebrow:`${p.name} · ${p.age}`,h:p.hero,p:p.heroP,
+  actions:`<a class="btn btn--lg btn--volt" href="#/trial?prog=${p.key}&age=${p.slug==="adults"?"adults":p.key}" data-link>${p.cta}</a><a class="btn btn--ghost-light" href="#avail" data-scroll>Find a class time</a>`})}
+ <section class="section"><div class="u_wrapper split">
+  <div class="reveal"><span class="u_eyebrow">Taekwondo for ${p.name.toLowerCase()} in north Atlanta</span><h2>${p.s1h}</h2><p class="u_dek">${p.s1p}</p></div>
+  <div class="feature-art reveal">${scene({id:`program-${p.slug}-feature`,seed:80+idx,hue:idx%2?"green":"slate",figs:[{pose:"guard",tone:(idx+1)%4},{pose:p.pose,tone:(idx+2)%4}],sun:"#88f2d8"})}</div>
+ </div></section>
+ <section class="section bg-offerings"><div class="u_wrapper">
+  <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">Benefits</span><h2>What ${p.name.toLowerCase()} gain</h2></div>
+  <div class="grid g2">${p.benefits.map(([h,t],i)=>`<div class="benefit offer reveal"><span class="benefit__n">${i+1}</span><div><h3>${h}</h3><p>${t}</p></div></div>`).join("")}</div>
+ </div></section>
+ <section class="section"><div class="u_wrapper">
+  <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">Every class includes</span><h2>How a ${p.key==="ld"?"30":"45"}-minute class flows</h2></div>
+  <div class="journey reveal" style="--bg:var(--bg-primary)">${[["Bow in","0:00","Students line up by rank and bow in. Instructors greet every student by name."],["Warm up","0:05","Games and drills that build balance, flexibility, and listening."],["Technique","0:12","Kicks, blocks, forms, and self-defense, taught in small groups by rank."],["Bow out","0:"+(p.key==="ld"?"25":"40"),"A quick life-skill lesson, high-fives, and a word with parents."]].map(([h,w,t])=>`<div class="jstep"><span class="when">${w}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div>
+ </div></section>
+ ${testimonialSlider(tl.length?tl:TESTIMONIALS.slice(0,3),{head:p.tHead})}
+ <section class="section bg-schedule" id="avail"><div class="u_wrapper split split--wide" style="align-items:start">
+  <div class="reveal"><div data-geo-bar class="geo-on-dark" style="margin-bottom:.75rem"></div><div class="choice-group" style="margin-bottom:1rem" role="radiogroup" aria-label="Choose location">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map((l,i)=>`<label class="choice"><input type="radio" name="ploc" value="${l.slug}" ${i===0?"checked":""} data-ploc><span>${l.name}<small class="dist" data-dist-for="${l.slug}" hidden></small></span></label>`).join("")}</div>
+   <div id="psched">${scheduleWidget(LOCATIONS.find(l=>l.sort===1),{filter:p.key})}</div></div>
+  <div class="reveal"><span class="u_eyebrow">Location schedule</span><h2>Class times for new ${p.name.toLowerCase()}</h2><p class="u_dek">Choose your school to see ${p.name} times this week. Every location offers this program.</p><a class="btn btn--volt" href="#/trial?prog=${p.key}" data-link style="margin-top:1rem">${p.cta}</a></div>
+ </div></section>
+ <section class="section"><div class="u_wrapper"><div class="reveal" style="margin-bottom:1.5rem"><span class="u_eyebrow">Keep exploring</span><h2>Other programs</h2></div><div class="grid g3">${PROGRAMS.filter(x=>x!==p).map(x=>programCard(x,PROGRAMS.indexOf(x))).join("")}</div></div></section>
+ ${ctaBlock({id:`cta-program-${p.slug}`,seed:90+idx,hue,q:`?prog=${p.key}`})}`;
+};
+
+PAGES.about=()=>`
+${pageHero({art:scene({id:"hero-about",seed:100,hue:"onyx",figs:[{pose:"bow",tone:0},{pose:"bow",tone:1},{pose:"bow",tone:2},{pose:"bow",tone:3},{pose:"bow",tone:1}],sun:"#e6ba4b"}),eyebrow:"About us",h:"Traditional taekwondo, taught like family",p:"Inspiration Martial Arts carries forward four decades of teaching in north Atlanta. Our mission is simple: help every student become more confident, more disciplined, and kinder than when they walked in.",crumbs:`<a href="#/" data-link>Home</a> / About`})}
+<section class="section"><div class="u_wrapper"><div class="grid g3">
+ ${[["/about/history","History","From one Kennesaw storefront in 1985 to three schools today.","kick","brick"],["/about/leadership","Leadership","Meet our grand master, owners, and senior instructors.","bow","indigo"],["/about/curriculum","Curriculum","How belts, testing, and tournaments work.","punch","gold"]].map(([h,t,d,pose,hue],i)=>`<a class="pcard reveal" href="#${h}" data-link><div class="pcard__art" style="aspect-ratio:16/9">${scene({id:`about-card-${t.toLowerCase()}`,seed:110+i,hue,figs:[{pose}],w:640,h:360,flags:false})}</div><div class="pcard__body"><h3>${t}</h3><p>${d}</p><span class="link-arrow" style="color:var(--link)">Read more</span></div></a>`).join("")}
+</div></div></section>
+<section class="section bg-onyx"><div class="u_wrapper split">
+ <div class="reveal"><span class="u_eyebrow" style="color:var(--brand-volt)">Our mission</span><h2>Respect. Courage. Perseverance. Integrity. Self-control.</h2><p style="color:var(--frost-10);font-size:1.125rem">These five tenets are posted on every dojang wall and recited at the start of every class. They're how we measure progress, long before anyone earns a black belt.</p></div>
+ <div class="grid g2 reveal">${["Respect","Courage","Perseverance","Integrity"].map((t,i)=>`<div style="border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-m);padding:1.25rem"><b style="font-family:var(--font-head);font-size:2rem;color:var(--brand-volt)">0${i+1}</b><h4 style="margin:.25rem 0 0">${t}</h4></div>`).join("")}</div>
+</div></section>
+${testimonialSlider(TESTIMONIALS.slice(4,8),{head:"Families who found their place"})}
+<section class="section"><div class="u_wrapper split" style="align-items:start">
+ <div class="reveal" style="position:sticky;top:6rem"><span class="u_eyebrow">FAQs</span><h2>Questions parents ask us most</h2><p class="u_dek">Still wondering? Text any location and a real person will answer.</p><a class="btn btn--onyx" href="#/first-class" data-link>Read the first-class guide</a></div>
+ <div class="reveal">${faqList(FAQS)}</div>
+</div></section>
+<section class="section bg-gray"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2rem"><span class="u_eyebrow">Contact</span><h2>Talk to a front desk near you</h2></div>
+ <div class="grid g3">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<div class="offer reveal" style="background:var(--surface)"><h3>${l.name}</h3><ul class="contact-list"><li><span class="ic">${iconSvg("pin")}</span><span>${l.street}<br>${l.city}, GA ${l.zip}</span></li><li><span class="ic">${iconSvg("phone")}</span><span><a href="#" data-action="call" data-num="${l.phone}">${l.phone}</a></span></li><li><span class="ic">${iconSvg("mail")}</span><span style="word-break:break-all">${l.email}</span></li></ul><a class="link-arrow" href="#/locations/${l.slug}" data-link style="margin-top:1rem">Schedule &amp; staff</a></div>`).join("")}</div>
+</div></section>`;
+
+PAGES.history=()=>`
+${pageHero({art:scene({id:"hero-history",seed:120,hue:"gold",figs:[{pose:"stand",tone:2,belt:"#e6ba4b"}],sun:"#fbfcfc",sunOp:.5}),eyebrow:"About · History",h:"Forty years on the mat",p:"Long before there was a website, there was a storefront on Cherokee Street, a grand master, and a handful of families who believed in what he was building.",crumbs:`<a href="#/" data-link>Home</a> / <a href="#/about" data-link>About</a> / History`})}
+<section class="section"><div class="u_wrapper" style="max-width:56rem">
+ ${[["1985","A school opens in Kennesaw","Greg Arcemont, then a young black belt, opens a single-room taekwondo school in Kennesaw. Classes are small, the mats are borrowed, and the waiting list grows by word of mouth."],["1990s","A traditional association","The school affiliates with a national taekwondo association, adopting a structured rank system and sending students to regional and national tournaments."],["2000s","Generations on the mat","Former students begin bringing their own children. Several of today's senior instructors earn their first belts in this era."],["2010s","Integrated Martial Arts","Now a 9th-degree grand master, Arcemont's school becomes known as Integrated Martial Arts, a north Atlanta institution built on longevity and lineage."],["2025","Joining the Inspiration family","Integrated Martial Arts joins Inspiration Martial Arts, led by the Chapovsky family. Kennesaw relocates nearby, Johns Creek joins the brand, and Grand Master Arcemont stays on as Chief of Instruction."],["2025–26","Three schools, one curriculum","Inspiration opens Free Home, unifies the curriculum under the GTMA rank system, and launches a new website and enrollment experience across all three schools."]].map(([y,h,t],i)=>`<div class="reveal" style="display:grid;grid-template-columns:8rem 1fr;gap:2rem;padding-block:1.75rem;border-bottom:1px solid var(--line)"><b style="font-family:var(--font-head);font-weight:900;font-size:2rem;color:${i===5?"var(--brand-red)":"var(--ink)"}">${y}</b><div><h3 style="font-size:1.5rem">${h}</h3><p style="margin:0;color:var(--ink-2)">${t}</p></div></div>`).join("")}
+</div></section>
+${ctaBlock({id:"cta-history",seed:121,hue:"gold",h:"Be part of the next 40 years"})}`;
+
+PAGES.leadership=()=>`
+${pageHero({art:scene({id:"hero-leadership",seed:130,hue:"indigo",figs:[{pose:"stand",tone:2,belt:"#e6ba4b"},{pose:"stand",tone:1},{pose:"stand",tone:0}]}),eyebrow:"About · Leadership",h:"The people behind every class",p:"Our leaders still teach. You'll see them on the mat, at belt tests, and cheering at tournaments.",crumbs:`<a href="#/" data-link>Home</a> / <a href="#/about" data-link>About</a> / Leadership`})}
+<section class="section"><div class="u_wrapper stack">
+ <div class="leader reveal"><div class="person__pic" style="--belt:#e6ba4b">${portrait("greg-arcemont",{bg:"#f8edd2"})}</div><div><span class="role person" style="display:block;text-align:left"><span class="role">Chief of Instruction</span></span><h2 style="font-size:var(--h4)">Grand Master Greg Arcemont</h2><span class="chip" style="background:var(--gold-05);color:var(--gold-70)">9th Degree Black Belt · 40 years teaching</span><p style="margin-top:1rem">${PEOPLE["greg-arcemont"].bio} Families often say the same thing: it's rare to see someone of his rank teaching five-year-olds, and rarer still to see him enjoy it this much.</p></div></div>
+ <div class="leader reveal"><div class="person__pic">${portrait("jonathan-chapovsky")}</div><div><span class="role person" style="display:block;text-align:left"><span class="role">Owner</span></span><h2 style="font-size:var(--h4)">Master Jonathan Chapovsky</h2><span class="chip">6th Degree Black Belt</span><p style="margin-top:1rem">${PEOPLE["jonathan-chapovsky"].bio}</p></div></div>
+</div></section>
+<section class="section bg-gray"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">Regional team</span><h2>Senior staff</h2></div>
+ <div class="grid g3">${personCard("josh-chapovsky")}${personCard("emily-crabtree")}${personCard("chad-hill")}</div>
+</div></section>
+<section class="section"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">On the mat</span><h2>Location instructors</h2></div>
+ <div class="grid g3">${personCard("harper-zinicola","Kennesaw · Chief instructor")}${personCard("magnus-ashley","Johns Creek · Chief instructor")}${personCard("michael-crowe","Kennesaw · Instructor")}</div>
+</div></section>
+${ctaBlock({id:"cta-leadership",seed:131,hue:"indigo",h:"Train with our team"})}`;
+
+PAGES.curriculum=()=>`
+${pageHero({art:scene({id:"hero-curriculum",seed:140,hue:"green",figs:[{pose:"punch",tone:0,belt:"#f08a24"},{pose:"punch",tone:1,belt:"#2e8b57"},{pose:"punch",tone:2,belt:"#2f5fb3"},{pose:"punch",tone:3,belt:"#13182b"}]}),eyebrow:"About · Curriculum",h:"Your path from white belt to black belt",p:"Every location teaches the GTMA curriculum and rank system, so progress is clear, consistent, and earned.",crumbs:`<a href="#/" data-link>Home</a> / <a href="#/about" data-link>About</a> / Curriculum`})}
+<section class="section"><div class="u_wrapper">
+ <div class="reveal" style="margin-bottom:1.5rem"><span class="u_eyebrow">Interactive</span><h2>Explore the belt ranks</h2><p class="u_dek">Tap a belt to see what students learn and roughly how long it takes with two classes a week.</p></div>
+ <div class="belts reveal" role="toolbar" aria-label="Belt ranks">${BELTS.map((b,i)=>`<button class="belt-btn" style="background:${b.c};color:${b.t}" data-belt="${i}" aria-pressed="${i===0}">${b.n}</button>`).join("")}</div>
+ <div id="belt-panel"></div>
+</div></section>
+<section class="section bg-offerings"><div class="u_wrapper"><div class="grid g3">
+ ${[["Testing","Students test for new rank roughly every 8 weeks. Instructors invite students when they're ready, so nobody tests before they can succeed."],["Tournaments","Optional local and regional tournaments let students compete in forms, sparring, and breaking. Our team travels together."],["Leadership","From blue belt on, students can join our leadership program and assist in classes, building confidence by teaching others."]].map(([h,t])=>`<div class="offer reveal"><h3>${h}</h3><p>${t}</p></div>`).join("")}
+</div></div></section>
+${ctaBlock({id:"cta-curriculum",seed:141,hue:"green",h:"Every black belt started with a white belt"})}`;
+
+PAGES.testimonials=()=>`
+${pageHero({art:scene({id:"hero-reviews",seed:150,hue:"slate",figs:[{pose:"bow",tone:1},{pose:"stand",tone:0,s:1.4},{pose:"bow",tone:3}]}),eyebrow:"Reviews",h:"Student & parent reviews",p:"Rated 4.9 by families across Kennesaw, Johns Creek, and Free Home. Filter by school or program to hear from people like you.",crumbs:`<a href="#/" data-link>Home</a> / Reviews`})}
+<section class="section bg-gray"><div class="u_wrapper">
+ <div class="finder reveal" style="justify-content:space-between">
+  <div class="choice-group" data-tfilter="loc"><span class="legend" style="align-self:center;margin-right:.25rem">School:</span>${[["all","All"],...LOCATIONS.map(l=>[l.slug,l.name])].map(([v,l],i)=>`<label class="choice"><input type="radio" name="tloc" value="${v}" ${i?"":"checked"}><span>${l}</span></label>`).join("")}</div>
+  <div class="choice-group" data-tfilter="prog"><span class="legend" style="align-self:center;margin-right:.25rem">Program:</span>${[["all","All"],...PROGRAMS.map(p=>[p.slug,p.name])].map(([v,l],i)=>`<label class="choice"><input type="radio" name="tprog" value="${v}" ${i?"":"checked"}><span>${l}</span></label>`).join("")}</div>
+ </div>
+ <p id="tcount" style="font-size:.9375rem;color:var(--ink-3)"></p>
+ <div class="masonry" id="tgrid"></div>
+</div></section>
+<section class="section"><div class="u_wrapper split">
+ <div class="reveal"><span class="u_eyebrow">Already a member?</span><h2>Share your story</h2><p class="u_dek">Your review helps another nervous parent take the first step. It takes about a minute.</p></div>
+ <form class="form-card reveal" data-form="review" novalidate style="box-shadow:var(--shadow-card)">
+  <div class="field"><span class="legend">Your rating</span><div class="choice-group" id="rate">${[1,2,3,4,5].map(n=>`<label class="choice"><input type="radio" name="rating" value="${n}" ${n===5?"checked":""}><span>${"★".repeat(n)}</span></label>`).join("")}</div></div>
+  <div class="field"><label for="rv">Your review</label><textarea class="text-field" id="rv" rows="4" required></textarea><span class="err">Tell us a little about your experience.</span></div>
+  <div class="form-foot"><span>Reviews may appear on this site.</span><button class="btn" type="submit">Submit review</button></div>
+ </form>
+</div></section>`;
+
+PAGES.firstclass=()=>`
+${pageHero({art:scene({id:"hero-first-class",seed:160,hue:"red",figs:[{pose:"stand",tone:0,s:1.6,belt:"#f5f5f2"},{pose:"bow",tone:2}],sun:"#fbfcfc",sunOp:.6}),eyebrow:"New students",h:"Your first 8 weeks, step by step",p:"Starting something new is a little scary. Here's exactly what happens after you sign up, so you and your child can walk in feeling ready.",crumbs:`<a href="#/" data-link>Home</a> / Your first class`,actions:`<a class="btn btn--lg btn--volt" href="#/trial" data-link>Claim your 2-week trial</a>`})}
+<section class="section"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:3rem"><span class="u_eyebrow">The journey</span><h2>What happens after you sign up</h2></div>
+ <div class="journey reveal" style="--bg:var(--bg-primary)">
+  <div class="jstep"><span class="when">Day 0</span><h3>We text you</h3><p>Within one business day, your location's front desk confirms your first class and sends a 1-minute welcome video.</p></div>
+  <div class="jstep"><span class="when">Day 1</span><h3>First class</h3><p>Arrive 10 minutes early. We'll fit your uniform, show you the viewing area, and introduce your instructor.</p></div>
+  <div class="jstep"><span class="when">Weeks 1–4</span><h3>Build the habit</h3><p>Two classes a week. Short videos and texts help parents know what's being taught and how to cheer at home.</p></div>
+  <div class="jstep"><span class="when">Weeks 5–8</span><h3>It clicks</h3><p>Students start to move and carry themselves differently. Your first stripe and belt test are within reach.</p></div>
+ </div>
+</div></section>
+<section class="section bg-gray"><div class="u_wrapper">
+ <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem"><div><span class="u_eyebrow">Watch</span><h2 style="margin:0">Short videos from our team</h2></div><p style="margin:0;color:var(--ink-3);max-width:26rem">The same videos new families receive by text during their first eight weeks.</p></div>
+ <div class="grid g3">${VIDEOS.map((v,i)=>`<button class="vcard reveal" data-video="${v.id}"><div class="vcard__thumb">${scene({id:`video-${v.id}`,seed:170+i,hue:["brick","indigo","gold","onyx","red","slate"][i],figs:[{pose:v.pose,tone:i%4}],w:640,h:400,flags:false})}<span class="vcard__play"><i>${iconSvg("play")}</i></span><span class="vcard__dur">${v.dur}</span></div><div class="vcard__body"><small>${v.stage}</small><b>${v.title}</b></div></button>`).join("")}</div>
+</div></section>
+<section class="section"><div class="u_wrapper split" style="align-items:start">
+ <div class="reveal"><span class="u_eyebrow">Checklist</span><h2>Before your first class</h2>
+  <ul class="pains__list" style="margin-top:1.5rem"><li><i>✓</i>Wear comfortable athletic clothes</li><li><i>✓</i>Remove jewelry; we train barefoot</li><li><i>✓</i>Bring a water bottle with your name on it</li><li><i>✓</i>Eat a light snack an hour before</li><li><i>✓</i>Arrive 10 minutes early for your uniform fitting</li></ul></div>
+ <div class="reveal">${faqList(FAQS.slice(0,5))}</div>
+</div></section>
+${ctaBlock({id:"cta-first-class",seed:161,hue:"red",h:"Ready when you are"})}`;
+
+PAGES.trial=(q)=>{
+ const t=state.trial;
+ if(q.loc){t.loc=q.loc;t.locByUser=true}if(q.prog)t.prog=q.prog;if(q.age&&!t.ages.includes(q.age))t.ages=[q.age];if(q.prog&&!t.ages.length)t.ages=[q.prog];
+ if(q.day!=null)t.prefDay=+q.day;
+ return `${pageHero({art:scene({id:"hero-trial",seed:180,hue:"brick",figs:[{pose:"bow",tone:1},{pose:"stand",tone:0,s:1.5,belt:"#f5f5f2"}]}),eyebrow:"2-week trial · $20",h:"Start your martial arts journey",p:"Two weeks of classes, a uniform you keep, and zero pressure. Tell us a little about who's training and pick a time that works.",crumbs:`<a href="#/" data-link>Home</a> / Free trial`})}
+ <section class="section bg-gray"><div class="u_wrapper split split--wide" style="align-items:start">
+  <div class="wizard reveal in" id="wizard">
+   <div class="wizard__head">${["Who's training","Location","Pick a class","Your info"].map((s,i)=>`<div class="wstep ${i===0?"on":""}" data-wstep="${i}"><i>${i+1}</i><span>${s}</span></div>`).join("")}</div>
+   <form class="wizard__body" novalidate data-form="wizard">
+    <div class="wpane on" data-pane="0"><h3>Who's training?</h3><p style="color:var(--ink-3)">Choose everyone who'd like to try. Families often train together.</p>
+     <div class="optcards">${[["ld","Little Dragons","Ages 4–6"],["kids","Kids","Ages 7–12"],["teens","Teens","Ages 13–17"],["adults","Adults","Ages 18+"]].map(([v,n,a])=>`<label class="optcard"><input type="checkbox" name="w-ages" value="${v}" ${t.ages.includes(v)?"checked":""}><span><b>${n}</b><small>${a}</small></span></label>`).join("")}</div>
+     <p class="err-msg" style="color:var(--err);font-weight:600;display:none;margin-top:.75rem">Pick at least one program to continue.</p></div>
+    <div class="wpane" data-pane="1"><h3>Which school is closest?</h3><p style="color:var(--ink-3)">You can train at any location, but your trial is booked at one.</p><div data-geo-bar style="margin-bottom:1rem"></div>
+     <div class="optcards">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<label class="optcard"><input type="radio" name="w-loc" value="${l.slug}" ${t.loc===l.slug?"checked":""}><span><b>${l.name}</b><small>${l.street}</small><small>Serving ${l.serves.slice(0,2).join(", ")}</small><small class="dist" data-dist-for="${l.slug}" data-dist-fmt="card" hidden></small></span></label>`).join("")}</div>
+     <p class="err-msg" style="color:var(--err);font-weight:600;display:none;margin-top:.75rem">Choose a location to continue.</p></div>
+    <div class="wpane" data-pane="2"><h3>Pick your first class</h3><p style="color:var(--ink-3)" id="slot-help">These are beginner-friendly classes in the next week.</p><div class="slots" id="slots"></div>
+     <p style="font-size:.875rem;color:var(--ink-3);margin-top:1rem">Not sure? <a href="#" data-action="skip-slot">Skip and we'll help you choose.</a></p></div>
+    <div class="wpane" data-pane="3"><h3>Where should we send your confirmation?</h3>
+     <div class="field"><label for="wn">Parent or student name</label><input class="text-field" id="wn" name="name" required autocomplete="name"><span class="err">Please tell us your name.</span></div>
+     <div class="form-row"><div class="field"><label for="we">Email</label><input class="text-field" id="we" name="email" type="email" required autocomplete="email"><span class="err">Enter a valid email.</span></div>
+     <div class="field"><label for="wp">Mobile phone</label><input class="text-field" id="wp" name="phone" type="tel" required autocomplete="tel" placeholder="(555) 555-5555"><span class="err">Enter a 10-digit phone.</span></div></div>
+     <div class="field"><label for="wnote">Anything we should know? <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label><textarea class="text-field" id="wnote" rows="2" placeholder="e.g. my son is shy, my daughter did karate before"></textarea></div>
+     <label class="choice" style="display:inline-block"><input type="checkbox" checked name="sms"><span>Text me reminders and first-week tips</span></label>
+     <div id="summary" style="margin-top:1rem;padding:1rem;background:var(--surface-sunken);border-radius:var(--radius-m);font-size:.9375rem"></div></div>
+    <div class="wpane" data-pane="4"><div id="wizard-done"></div></div>
+    <div class="wizard__nav"><button type="button" class="btn btn--ghost" data-wnav="-1" style="visibility:hidden">Back</button><button type="button" class="btn" data-wnav="1">Continue</button></div>
+   </form>
+  </div>
+  <aside class="reveal in stack">
+   <div class="offer" style="background:var(--surface)"><span class="price-tag" style="font-size:1.5rem">$20</span><h3 style="margin-top:1rem">What's included</h3><ul class="pains__list" style="font-size:1rem;margin:0"><li><i>✓</i>2 weeks of beginner classes</li><li><i>✓</i>Uniform you keep</li><li><i>✓</i>Welcome videos &amp; first-class guide</li><li><i>✓</i>No contract, no pressure</li></ul></div>
+   ${TESTIMONIALS[6]?`<div class="tcard">${stars()}<p>${TESTIMONIALS[6].q}</p><div class="meta"><b>${TESTIMONIALS[6].n}</b><small style="color:var(--ink-3)">· ${locBy(TESTIMONIALS[6].loc).name}</small></div></div>`:""}
+   <div class="trust"><span>${iconSvg("check")}No commitment</span><span>${iconSvg("check")}Safe &amp; fun</span><span>${iconSvg("check")}Private &amp; secure</span></div>
+  </aside>
+ </div></section>`;
+};
+
+PAGES.notfound=()=>`<section class="section"><div class="u_wrapper u_center"><span class="u_eyebrow">404</span><h1>This page took a day off</h1><p class="u_dek">Let's get you back on the mat.</p><a class="btn" href="#/" data-link>Go home</a></div></section>`;
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+const TITLES={home:"Inspiration Martial Arts | North Atlanta martial arts for all ages"};
+function parse(){
+ const h=location.hash.replace(/^#\/?/,"");const [path,qs]=h.split("?");const q={};(qs||"").split("&").filter(Boolean).forEach(p=>{const [k,v]=p.split("=");q[k]=decodeURIComponent(v||"")});
+ return {parts:(path||"").split("/").filter(Boolean),q};
+}
+function resolve(){
+ const {parts,q}=parse();const [a,b]=parts;
+ if(!a)return {html:PAGES.home(),group:"",title:TITLES.home};
+ if(a==="locations")return b?{html:PAGES.location(b),group:"locations",title:`Taekwondo in ${locBy(b)?.name||""}, GA | Inspiration Martial Arts`}:{html:PAGES.locations(),group:"locations",title:"Locations | Inspiration Martial Arts"};
+ if(a==="programs")return b?{html:PAGES.program(b),group:"programs",title:`${progBy(b)?.name||""} Taekwondo | Inspiration Martial Arts`}:{html:PAGES.programs(),group:"programs",title:"Programs | Inspiration Martial Arts"};
+ if(a==="about"){const m={history:PAGES.history,leadership:PAGES.leadership,curriculum:PAGES.curriculum};return {html:(b&&m[b]?m[b]:PAGES.about)(),group:"about",title:`${b?b[0].toUpperCase()+b.slice(1):"About"} | Inspiration Martial Arts`}}
+ if(a==="testimonials")return {html:PAGES.testimonials(),group:"testimonials",title:"Reviews | Inspiration Martial Arts"};
+ if(a==="first-class")return {html:PAGES.firstclass(),group:"about",title:"Your first class | Inspiration Martial Arts"};
+ if(a==="trial")return {html:PAGES.trial(q),group:"",title:"2-week trial | Inspiration Martial Arts"};
+ return {html:PAGES.notfound(),group:"",title:"Not found"};
+}
+let first=true;
+function render(){
+ const app=$("#app"),r=resolve();
+ const go=()=>{
+  app.innerHTML=r.html;document.title=r.title;
+  $$(".nav__link").forEach(n=>n.classList.toggle("is-active",!!r.group&&n.dataset.routeGroup===r.group));
+  closeMenus();setMenu(false);
+  window.scrollTo({top:0,behavior:first?"auto":"instant"});
+  app.classList.remove("leaving");app.classList.add("entering");setTimeout(()=>app.classList.remove("entering"),400);
+  hydrate(app);first=false;
+ };
+ if(first)go();else{app.classList.add("leaving");setTimeout(go,120)}
+}
+window.addEventListener("hashchange",render);
+
+/* =====================================================================
+   HYDRATION — per-page interactivity
+   ===================================================================== */
+let io;
+function hydrate(root){
+ // reveal on scroll
+ io&&io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ $$(".reveal:not(.in)",root).forEach(el=>io.observe(el));
+ // count-up
+ $$("[data-count]",root).forEach(el=>{const n=+el.dataset.count;let i=0;const step=()=>{i+=Math.ceil(n/30);el.textContent=Math.min(i,n);if(i<n)requestAnimationFrame(step)};el.textContent=0;setTimeout(step,400)});
+ // schedules
+ $$("[data-sched]",root).forEach(renderSched);
+ // sliders
+ $$("[data-slider]",root).forEach(initSlider);
+ // quiz
+ const age=$("#age",root);if(age){const upd=()=>quiz(+age.value);age.addEventListener("input",upd);upd()}
+ // belts
+ if($("#belt-panel",root))showBelt(0);
+ // testimonials page
+ if($("#tgrid",root)){filterTestimonials();$$("[data-tfilter] input",root).forEach(i=>i.addEventListener("change",filterTestimonials))}
+ // wizard
+ if($("#wizard",root))initWizard();
+ // geolocation-aware bits + asset ID labels
+ applyGeo();tagAssets();
+}
+function initSlider(el){
+ const slides=$$(".slide",el),dots=$$(".dot",el);let i=0,timer;
+ const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle("on",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i))};
+ const auto=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.body.contains(el))return clearInterval(timer);show(i+1)},6500)};
+ el.addEventListener("click",e=>{const a=e.target.closest("[data-slide]"),d=e.target.closest("[data-dot]");if(a){show(i+ +a.dataset.slide);auto()}if(d){show(+d.dataset.dot);auto()}});
+ el.addEventListener("mouseenter",()=>clearInterval(timer));el.addEventListener("mouseleave",auto);auto();
+}
+function quiz(a){
+ $("#age-out").textContent=a>=70?"70+":a;
+ const p=a<=6?PROGRAMS[0]:a<=12?PROGRAMS[1]:a<=17?PROGRAMS[2]:PROGRAMS[3];
+ const extra=a>=40?"It's never too late. Many of our adult students started in their 40s, 50s, and beyond.":a<=6?"Classes are 30 minutes, perfect for little attention spans.":a<=12?"The sweet spot for building discipline that carries into school.":a<=17?"Teens train in our Teens & Adults classes with peers and role models.":"Train at your own pace, alongside beginners and black belts.";
+ $("#quiz-result").innerHTML=`<span class="chip chip--volt">${p.age}</span><b style="margin-top:.5rem">${p.name}</b><p>${p.summary} ${extra}</p><div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn--volt btn--sm" href="#/trial?prog=${p.key}&age=${p.slug==="adults"?"adults":p.key}" data-link>Try ${p.name} for $20</a><a class="btn btn--ghost-light btn--sm" href="#/programs/${p.slug}" data-link>Learn more</a></div>`;
+}
+function showBelt(i){
+ const b=BELTS[i];
+ $$("[data-belt]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.belt===i));
+ $("#belt-panel").innerHTML=`<div class="belt-panel"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M10 50 Q100 30 190 50 L190 74 Q100 54 10 74Z" fill="${b.c}" stroke="#13182b" stroke-width="3"/><rect x="82" y="36" width="36" height="44" rx="6" fill="${b.c}" stroke="#13182b" stroke-width="3"/><path d="M90 78 L72 116 L92 114 L102 80Z M110 78 L130 116 L110 114 L98 80Z" fill="${b.c}" stroke="#13182b" stroke-width="3"/>${i===9?'<path d="M120 60 h40" stroke="#e6ba4b" stroke-width="5"/>':""}</svg>
+ <div><span class="u_eyebrow">Rank ${i+1} of ${BELTS.length} · ${b.wk}</span><h3>${b.n} belt</h3><p style="color:var(--ink-3);margin:0">What students work on:</p><ul>${b.learn.map(x=>`<li>${x}</li>`).join("")}</ul><div class="progress" aria-hidden="true"><i style="width:${(i+1)/BELTS.length*100}%"></i></div></div></div>`;
+}
+function filterTestimonials(){
+ const loc=$('[name=tloc]:checked').value,prog=$('[name=tprog]:checked').value;
+ const list=TESTIMONIALS.filter(t=>(loc==="all"||t.loc===loc)&&(prog==="all"||t.prog===prog));
+ $("#tcount").textContent=`Showing ${list.length} of ${TESTIMONIALS.length} reviews`;
+ $("#tgrid").innerHTML=list.length?list.map((t,i)=>{const key=["chad-hill","emily-crabtree","magnus-ashley","harper-zinicola","josh-chapovsky"][i%5];return `<article class="tcard" style="animation:fadeUp .35s ${i*40}ms both">${stars()}<p>${esc(t.q)}</p><div class="meta"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="${["#e6ba4b","#3b4cc0","#d32f2f","#289884"][i%4]}"/><text x="21" y="27" text-anchor="middle" font-family="Red Hat Display" font-weight="800" font-size="16" fill="#fff">${t.n.split(" ").map(w=>w[0]).join("").slice(0,2)}</text></svg><div><b>${esc(t.n)}</b><br><small style="color:var(--ink-3)">${t.role} · ${locBy(t.loc).name} · ${progBy(t.prog).name}</small></div></div></article>`}).join(""):`<div class="sched__empty">No reviews match yet. Try another combination.</div>`;
+}
+
+/* ----- Trial wizard ----- */
+function slotsFor(locSlug,ages){
+ const loc=locBy(locSlug);if(!loc)return [];
+ const keys=new Set(ages.map(a=>a==="adults"?"teens":a));const out=[];const now=new Date();
+ for(let d=1;d<=8&&out.length<9;d++){const dt=new Date(now);dt.setDate(now.getDate()+d);const wd=dt.getDay();if(wd<1||wd>5)continue;const day=DAYS[wd-1];
+  Object.entries(loc.sched[day]||{}).forEach(([k,[a,b]])=>{if(keys.has(k))out.push({k,day,date:dt,a,b,wd:wd-1})});}
+ return out;
+}
+function initWizard(){
+ const w=$("#wizard"),form=$("form",w);let step=0;const t=state.trial;
+ const panes=$$(".wpane",w),steps=$$(".wstep",w),back=$('[data-wnav="-1"]',w),next=$('[data-wnav="1"]',w);
+ const show=n=>{step=n;panes.forEach((p,i)=>p.classList.toggle("on",i===n));steps.forEach((s,i)=>{s.classList.toggle("on",i===n);s.classList.toggle("done",i<n)});back.style.visibility=n>0&&n<4?"visible":"hidden";next.style.display=n>=4?"none":"";next.textContent=n===3?"Book my trial":"Continue";
+  if(n===2)buildSlots();if(n===3)buildSummary();const top=w.getBoundingClientRect().top+scrollY-90;if(scrollY>top)scrollTo({top,behavior:"smooth"})};
+ const buildSlots=()=>{const s=slotsFor(t.loc,t.ages);const el=$("#slots");
+  if(!s.length){el.innerHTML=`<p>No matching classes this week. We'll help you choose.</p>`;return}
+  const pref=t.prefDay;let preIdx=t.slot?s.findIndex(x=>x.day===t.slot.day&&x.a===t.slot.a&&x.k===t.slot.k):pref!=null?s.findIndex(x=>x.wd===pref&&(!t.prog||x.k===t.prog)):-1;
+  el.innerHTML=s.map((x,i)=>`<button type="button" class="slot" data-slot="${i}" aria-pressed="${i===preIdx}"><b>${x.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</b>${x.a}–${x.b} pm<br><span style="display:inline-flex;gap:.3rem;align-items:center"><i class="swatch" style="background:${PROG[x.k].color}"></i>${PROG[x.k].name}</span></button>`).join("");
+  if(preIdx>=0)t.slot=s[preIdx];
+  el.onclick=e=>{const b=e.target.closest("[data-slot]");if(!b)return;$$(".slot",el).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");t.slot=s[+b.dataset.slot]};
+  $("#slot-help").textContent=`Beginner-friendly ${[...new Set(s.map(x=>PROG[x.k].name))].join(" & ")} classes at ${locBy(t.loc).name} in the next week.`;
+ };
+ const buildSummary=()=>{const l=locBy(t.loc);$("#summary").innerHTML=`<b>Your trial:</b> ${t.ages.map(a=>({ld:"Little Dragons",kids:"Kids",teens:"Teens",adults:"Adults"}[a])).join(", ")} at <b>${l.name}</b>${t.slot?`, first class <b>${t.slot.date.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})} at ${t.slot.a} pm</b>`:", class time to be scheduled"}. <a href="#" data-action="wiz-edit">Edit</a>`};
+ const validate=()=>{
+  if(step===0){t.ages=$$('[name=w-ages]:checked',form).map(i=>i.value);const ok=t.ages.length>0;$(".err-msg",panes[0]).style.display=ok?"none":"block";return ok}
+  if(step===1){const c=$('[name=w-loc]:checked',form);t.loc=c?c.value:"";$(".err-msg",panes[1]).style.display=c?"none":"block";return !!c}
+  if(step===3)return validateFields(panes[3]);
+  return true;
+ };
+ next.addEventListener("click",()=>{if(!validate())return;if(step===3){submitWizard();return}show(step+1)});
+ back.addEventListener("click",()=>show(Math.max(0,step-1)));
+ w.addEventListener("click",e=>{if(e.target.closest('[data-action="skip-slot"]')){e.preventDefault();t.slot=null;show(3)}if(e.target.closest('[data-action="wiz-edit"]')){e.preventDefault();show(0)}});
+ steps.forEach((s,i)=>s.addEventListener("click",()=>{if(i<step)show(i)}));
+ const submitWizard=()=>{
+  next.disabled=true;next.textContent="Booking…";
+  setTimeout(()=>{next.disabled=false;const l=locBy(t.loc),name=$("#wn").value.trim();
+   $("#wizard-done").innerHTML=`<div class="success"><div class="success__icon">${iconSvg("check")}</div><h3>You're booked, ${esc(name.split(" ")[0])}!</h3>
+   <p>${t.slot?`See you <b>${t.slot.date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})} at ${t.slot.a} pm</b> at ${l.name}.`:`The ${l.name} front desk will text you to choose a class time.`} We just sent a confirmation to <b>${esc($("#we").value)}</b>.</p>
+   <div class="grid g3" style="text-align:left;margin:1.5rem 0">${[["Today","Watch “What to expect at your first class”"],["Day before","We text a reminder with parking tips"],["Class day","Arrive 10 min early for your uniform"]].map(([a,b])=>`<div class="offer" style="padding:1rem"><small class="u_eyebrow" style="margin:0">${a}</small><p style="margin:.25rem 0 0;font-size:.9375rem">${b}</p></div>`).join("")}</div>
+   <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" data-video="expect">▶ Watch the welcome video</button><button class="btn btn--ghost" type="button" data-action="ics">Add to calendar</button></div></div>`;
+   show(4);toast("Trial booked! Confirmation sent.");
+  },900);
+ };
+ // prefill + jump
+ if(t.ages.length&&t.loc&&t.locByUser)show(2);else if(t.ages.length)show(1);
+}
+
+/* ----- Form validation (quick forms + wizard) ----- */
+function validateFields(scope){
+ let ok=true;
+ $$("input.text-field[required],textarea.text-field[required]",scope).forEach(inp=>{
+  const f=inp.closest(".field");let v=inp.value.trim(),good=!!v;
+  if(inp.type==="email")good=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  if(inp.type==="tel")good=v.replace(/\D/g,"").length>=10;
+  f.classList.toggle("invalid",!good);if(!good&&ok){inp.focus();ok=false}
+ });
+ return ok;
+}
+document.addEventListener("submit",e=>{
+ const f=e.target;if(!f.dataset.form)return;e.preventDefault();
+ if(f.dataset.form==="quick"){
+  let ok=validateFields(f);
+  const ages=$$('[name=ages]:checked',f),loc=$('[name=loc]:checked',f);
+  $('[data-group=ages]',f).classList.toggle("invalid",!ages.length);$('[data-group=loc]',f).classList.toggle("invalid",!loc);
+  if(!ok||!ages.length||!loc)return;
+  const btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent="Sending…";
+  state.trial.ages=ages.map(a=>a.value);state.trial.loc=loc.value;state.trial.locByUser=true;
+  const nm=$('[name=name]',f).value.trim(),lv=loc.value;
+  setTimeout(()=>{f.innerHTML=successHTML(nm,lv);toast("Request received. Check your phone!")},700);
+ }
+ if(f.dataset.form==="review"){if(!validateFields(f))return;f.innerHTML=`<div class="success"><div class="success__icon">${iconSvg("check")}</div><h3>Thank you!</h3><p>Your review was submitted for approval.</p></div>`;toast("Review submitted")}
+ if(f.dataset.form==="news"){const i=$("input",f);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value)){i.focus();i.style.borderColor="#ff7261";return}i.value="";toast("You're on the list!")}
+});
+document.addEventListener("input",e=>{const f=e.target.closest(".field.invalid");if(f)f.classList.remove("invalid");if(e.target.type==="tel"){const d=e.target.value.replace(/\D/g,"").slice(0,10);e.target.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d}});
+document.addEventListener("change",e=>{const g=e.target.closest("[data-group]");if(g)g.classList.remove("invalid")});
+
+/* =====================================================================
+   GLOBAL EVENTS — nav, dropdowns, modals, schedule, finder, FAQ, etc.
+   ===================================================================== */
+function closeMenus(except){$$("[data-dd]").forEach(d=>{if(d!==except){d.classList.remove("open");$(".nav__link",d).setAttribute("aria-expanded","false")}})}
+document.addEventListener("click",e=>{
+ const t=e.target;
+ // dropdown toggles
+ const dd=t.closest("[data-dd] > .nav__link");
+ if(dd){const w=dd.parentElement,o=!w.classList.contains("open");closeMenus(w);w.classList.toggle("open",o);dd.setAttribute("aria-expanded",o);return}
+ if(!t.closest("[data-dd]"))closeMenus();
+ // in-page scroll links
+ const sc=t.closest("[data-scroll]");if(sc){e.preventDefault();const el=document.getElementById(sc.getAttribute("href").slice(1));el&&el.scrollIntoView({behavior:"smooth",block:"start"});return}
+ // faq
+ const fq=t.closest(".faq__q");if(fq){fq.setAttribute("aria-expanded",fq.getAttribute("aria-expanded")!=="true");return}
+ // schedule
+ const db=t.closest("[data-day-btn]");if(db){const s=db.closest("[data-sched]");s.dataset.day=db.dataset.dayBtn;renderSched(s);return}
+ // belts
+ const bb=t.closest("[data-belt]");if(bb){showBelt(+bb.dataset.belt);return}
+ // video
+ const vb=t.closest("[data-video]");if(vb){openVideo(vb.dataset.video);return}
+ // lightbox
+ const lb=t.closest("[data-lightbox]");if(lb){openModal(`<button class="modal__close" data-action="close" aria-label="Close">×</button>${scene({id:lb.dataset.assetId,seed:+lb.dataset.seed,hue:lb.dataset.hue,figs:[{pose:lb.dataset.pose}],w:1200,h:800})}<p style="color:#fff;text-align:center;margin-top:.75rem">${$("figcaption",lb).textContent} · Illustrated placeholder for location photography</p>`,"lightbox");return}
+ const act=t.closest("[data-action]");
+ if(act){const a=act.dataset.action;
+  if(a==="close"){closeModal();return}
+  if(a==="hide-proto"){$("#proto").remove();return}
+  if(a==="proto-tools"){toggleTools();return}
+  if(a==="locate"){e.preventDefault();locate();return}
+  if(a==="geo-demo"){e.preventDefault();geo.sim="acworth";$("#geo-sim").value="acworth";locate();return}
+  if(a==="geo-clear"){e.preventDefault();setGeo(null,"idle");toast("Location cleared");return}
+  if(a==="call"){e.preventDefault();toast(`Prototype: would call ${act.dataset.num}`);return}
+  if(a==="directions"){e.preventDefault();toast("Prototype: would open Google Maps directions");return}
+  if(a==="ics"){toast("Prototype: calendar invite downloaded");return}
+  if(a==="social"){e.preventDefault();toast("Prototype: would open social profile");return}
+ }
+ if(t===$("#modal"))closeModal();
+});
+document.addEventListener("change",e=>{
+ const fb=e.target.closest("[data-filter-btn]");if(fb){const s=fb.closest("[data-sched]");s.dataset.filter=fb.value;renderSched(s)}
+ if(e.target.matches("[data-ploc]")){state.plocUser=true;setPloc(e.target.value)}
+ if(e.target.name==="w-loc"){state.trial.locByUser=true}
+ if(e.target.name==="loc"){const f=e.target.closest('form[data-form="quick"]');if(f)f.dataset.userLoc="1"}
+ if(e.target.matches("[data-finder]")){const v=e.target.value,txt=e.target.selectedOptions[0].text;$$("[data-loc-card]").forEach(c=>c.classList.toggle("highlight",c.dataset.locCard===v));const l=locBy(v);$("#finder-result").innerHTML=l?`From <b>${txt}</b>, your closest school is <b>${l.name}</b>. <a href="#/locations/${l.slug}" data-link>See schedule →</a>`:"We'll point you to the closest school.";const card=$(`[data-loc-card="${v}"]`);card&&card.scrollIntoView({behavior:"smooth",block:"nearest"})}
+});
+// keyboard
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMenus();setMenu(false);const pp=$("#proto-panel");if(pp&&!pp.hidden)toggleTools(false)}});
+// mobile menu
+function setMenu(o){document.body.classList.toggle("menu-open",o);const b=$("#navtoggle");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");$("#burger").setAttribute("d",o?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16")}
+$("#navtoggle").addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
+document.addEventListener("click",e=>{if(document.body.classList.contains("menu-open")&&!e.target.closest("#navmenu")&&!e.target.closest("#navtoggle"))setMenu(false)});
+// back to top
+const tt=$("#totop"),nb=$("#navbar"),np=$("#navprog");let scrollRaf=0;
+const onScroll=()=>{scrollRaf=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;tt.classList.toggle("on",y>800);nb.classList.toggle("scrolled",y>40);np.style.setProperty("--p",max>0?Math.min(1,y/max):0)};
+addEventListener("scroll",()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(onScroll)},{passive:true});tt.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+/* ----- Modal + video player ----- */
+let lastFocus;
+function openModal(html,cls=""){const m=$("#modal"),p=$("#modal-panel");lastFocus=document.activeElement;m.className="modal "+cls;p.className="modal__panel"+(cls==="video-modal"?" modal__panel--wide":"");p.style.position="relative";p.innerHTML=html;m.setAttribute("aria-hidden","false");requestAnimationFrame(()=>m.classList.add("open"));setTimeout(()=>{const f=$("button,a,input",p);f&&f.focus()},50);document.body.style.overflow="hidden"}
+function closeModal(){const m=$("#modal");if(!m.classList.contains("open"))return;m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";clearInterval(openVideo._t);setTimeout(()=>$("#modal-panel").innerHTML="",200);lastFocus&&lastFocus.focus()}
+function openVideo(id){
+ const v=VIDEOS.find(x=>x.id===id)||VIDEOS[0],i=VIDEOS.indexOf(v);
+ openModal(`<button class="modal__close" data-action="close" aria-label="Close video">×</button><div class="video"><div class="video__stage">${scene({id:`video-${v.id}`,seed:170+i,hue:["brick","indigo","gold","onyx","red","slate"][i],figs:[{pose:v.pose,tone:i%4}],w:1280,h:720})}<div class="video__caption" id="vcap"></div></div>
+ <div class="video__bar"><button id="vplay" aria-label="Pause">${iconSvg("pause")}</button><span id="vtime">0:00</span><div class="video__track"><i id="vprog"></i></div><span>${v.dur}</span></div>
+ <div class="video__meta"><small class="u_eyebrow" style="margin:0">${v.stage} · Lead nurture video</small><h3>${v.title}</h3><p style="margin:0;color:var(--ink-3);font-size:.9375rem">Prototype player: captions play back the on-screen talent script. Final cut is a vertical video sent by text and email.</p></div></div>`,"video-modal");
+ let k=0,playing=true,elapsed=0;const total=v.lines.length*3200;
+ const cap=$("#vcap"),prog=$("#vprog"),time=$("#vtime"),btn=$("#vplay");
+ const setLine=()=>{cap.style.opacity=0;setTimeout(()=>{cap.textContent=v.lines[k];cap.style.opacity=1},200)};setLine();
+ clearInterval(openVideo._t);
+ openVideo._t=setInterval(()=>{if(!playing)return;elapsed+=100;const nk=Math.min(v.lines.length-1,Math.floor(elapsed/3200));if(nk!==k){k=nk;setLine()}prog.style.width=Math.min(100,elapsed/total*100)+"%";const s=Math.floor(elapsed/1000);time.textContent=`0:${String(s).padStart(2,"0")}`;if(elapsed>=total){playing=false;btn.innerHTML=iconSvg("play");btn.setAttribute("aria-label","Replay")}},100);
+ btn.addEventListener("click",()=>{if(elapsed>=total){elapsed=0;k=0;setLine()}playing=!playing;btn.innerHTML=iconSvg(playing?"pause":"play");btn.setAttribute("aria-label",playing?"Pause":"Play")});
+}
+
+/* =====================================================================
+   GLOBAL CHROME — logo, nav dropdowns, footer
+   ===================================================================== */
+$("#logo-mark").innerHTML=LOGO;
+$("#dd-locations").innerHTML=LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<a href="#/locations/${l.slug}" data-link>${l.name}${l.isNew?' <span class="chip chip--volt" style="font-size:.625rem;padding:.05rem .4rem;margin-left:.25rem">NEW</span>':""}<small>${l.street} <span class="dist" data-dist-for="${l.slug}" hidden></span></small></a>`).join("")+`<hr><a href="#/locations" data-link>All locations<small>Find your nearest school</small></a>`;
+$("#dd-programs").innerHTML=PROGRAMS.map(p=>`<a href="#/programs/${p.slug}" data-link>${p.name}<small>${p.age}</small></a>`).join("")+`<hr><a href="#/programs" data-link>All programs<small>Compare &amp; find your fit</small></a>`;
+$("#footer-grid").innerHTML=`<div><a href="#/" class="nav__brand" data-link style="margin-bottom:1rem">${LOGO.replace('viewBox','width="46" height="46" viewBox')}<span class="wordmark"><b>INSPIRATION</b><span>MARTIAL ARTS</span></span></a><p style="color:var(--gray-30);max-width:22rem">Traditional taekwondo for kids, teens, and adults across north metro Atlanta since 1985.</p>
+ <form data-form="news" novalidate><label for="nl" style="font-weight:700;color:#fff;font-size:.875rem">Events &amp; tournament news</label><div class="news"><input id="nl" type="email" placeholder="Email address" autocomplete="email"><button class="btn btn--sm" type="submit">Join</button></div></form>
+ <div class="social"><a href="#" data-action="social" aria-label="Facebook">${iconSvg("fb")}</a><a href="#" data-action="social" aria-label="Instagram">${iconSvg("ig")}</a><a href="#" data-action="social" aria-label="YouTube">${iconSvg("yt")}</a></div></div>
+ <div><h4>Locations</h4>${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<div class="footer__loc"><a href="#/locations/${l.slug}" data-link><b>${l.name}</b></a><span>${l.street}</span><span>${l.city}, GA ${l.zip}</span><a href="#" data-action="call" data-num="${l.phone}">${l.phone}</a></div>`).join("")}</div>
+ <div><h4>Programs</h4><ul>${PROGRAMS.map(p=>`<li><a href="#/programs/${p.slug}" data-link>${p.name} <span style="color:var(--gray-50)">${p.age}</span></a></li>`).join("")}</ul><h4 style="margin-top:1.5rem">New students</h4><ul><li><a href="#/trial" data-link>2-week trial</a></li><li><a href="#/first-class" data-link>Your first class</a></li><li><a href="#/testimonials" data-link>Reviews</a></li></ul></div>
+ <div><h4>About</h4><ul><li><a href="#/about" data-link>Our school</a></li><li><a href="#/about/history" data-link>History</a></li><li><a href="#/about/leadership" data-link>Leadership</a></li><li><a href="#/about/curriculum" data-link>Curriculum</a></li></ul><h4 style="margin-top:1.5rem">Front desk hours</h4><p style="color:var(--gray-30);margin:0">Mon–Fri, afternoons &amp; evenings.<br>Hours vary by location.</p></div>`;
+$("#year").textContent=new Date().getFullYear();
+
+/* =====================================================================
+   NEAREST LOCATION — uses the Geolocation API when the device allows it.
+   Never prompts on page load: it runs silently only if permission was
+   already granted, otherwise from a "Use my location" tap. The prototype
+   tools panel can simulate a position for demos.
+   ===================================================================== */
+const GEO_DEMO={acworth:{label:"Acworth, GA",lat:34.0662,lng:-84.6769},alpharetta:{label:"Alpharetta, GA",lat:34.0754,lng:-84.2941},cumming:{label:"Cumming, GA",lat:34.2073,lng:-84.1402}};
+const geo={pos:null,status:"idle",sim:"device"};
+function miles(a,b){const R=3958.8,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng),h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function nearest(){return geo.pos?LOCATIONS.map(l=>({l,d:miles(geo.pos,l)})).sort((a,b)=>a.d-b.d):null}
+const fmtMi=d=>d<1?"under 1 mi":d<10?d.toFixed(1)+" mi":Math.round(d)+" mi";
+function saveGeo(){try{sessionStorage.setItem("ima-geo",JSON.stringify({pos:geo.pos,sim:geo.sim}))}catch(e){}}
+function setGeo(pos,status){geo.pos=pos;geo.status=status;saveGeo();applyGeo()}
+function locate(){
+ if(geo.status==="locating")return;
+ geo.status="locating";applyGeo();
+ const done=(pos,msg)=>{setGeo(pos,pos?"ok":"denied");if(msg)toast(msg);else if(pos){const n=nearest()[0];toast(`Your nearest school is ${n.l.name}, ${fmtMi(n.d)} away`)}};
+ if(geo.sim==="off")return setTimeout(()=>done(null,"Location services are off. Choose a school instead."),650);
+ if(geo.sim!=="device")return setTimeout(()=>done({...GEO_DEMO[geo.sim],sim:true}),750);
+ if(!navigator.geolocation)return done({...GEO_DEMO.acworth,sim:true},"This browser can't share location, so here's a demo from Acworth, GA");
+ navigator.geolocation.getCurrentPosition(p=>{
+  const pos={lat:p.coords.latitude,lng:p.coords.longitude,label:"your location"};
+  if(LOCATIONS.every(l=>miles(pos,l)>60))done({...GEO_DEMO.acworth,sim:true},"You're outside north metro Atlanta, so here's a demo from Acworth, GA");else done(pos);
+ },err=>{if(err.code===1)done(null,"Location is off or blocked. Choose a school instead.");else done({...GEO_DEMO.acworth,sim:true},"We couldn't get a location fix, so here's a demo from Acworth, GA")},{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
+}
+function geoBarHTML(){
+ const n=nearest();
+ if(geo.status==="locating")return `<span class="geo geo--busy" role="status"><i class="geo__spin"></i>Finding your nearest school…</span>`;
+ if(n&&geo.status==="ok"){const top=n[0];return `<span class="geo geo--ok" role="status">${iconSvg("pin")}<span>Nearest to you: <b>${top.l.name}</b>, ${fmtMi(top.d)}${geo.pos.sim?` <small class="geo__sim">· simulated from ${geo.pos.label}</small>`:""}</span><button type="button" class="geo__x" data-action="geo-clear" aria-label="Clear my location">×</button></span>`}
+ if(geo.status==="denied")return `<span class="geo geo--off" role="status">${iconSvg("pin")}<span>Location is off. Pick a school, or <button type="button" class="linkish" data-action="geo-demo">try a demo location</button>.</span></span>`;
+ return `<button type="button" class="geo-btn" data-action="locate">${iconSvg("pin")}<span>Use my location</span></button>`;
+}
+function setPloc(slug){const p=progBy(parse().parts[1]);if(!p||!$("#psched"))return;$("#psched").innerHTML=scheduleWidget(locBy(slug),{filter:p.key});renderSched($("#psched [data-sched]"))}
+function applyGeo(){
+ const n=nearest(),near=n&&n[0];
+ $$("[data-geo-bar]").forEach(el=>el.innerHTML=geoBarHTML());
+ $$("[data-dist-wrap]").forEach(w=>w.hidden=!near);
+ $$("[data-dist-for]").forEach(el=>{const r=n&&n.find(x=>x.l.slug===el.dataset.distFor);if(!r){el.hidden=true;el.classList.remove("is-nearest");return}
+  const isN=r===near,f=el.dataset.distFmt||"pill";el.hidden=false;el.classList.toggle("is-nearest",isN);
+  el.textContent=f==="card"?(isN?`Nearest to you · ${fmtMi(r.d)}`:`${fmtMi(r.d)} away`):f==="long"?`About ${fmtMi(r.d)} from you${isN?", your nearest school":""}`:fmtMi(r.d)});
+ $$("[data-loc-card]").forEach(c=>{const i=n?n.findIndex(x=>x.l.slug===c.dataset.locCard):-1;c.classList.toggle("is-nearest",i===0);c.style.order=n?i:""});
+ const fr=$("#finder-result");if(fr&&!$("#town").value)fr.innerHTML="";
+ if(!near)return;
+ // pre-select the nearest school wherever the visitor hasn't chosen one yet
+ $$('form[data-form="quick"]').forEach(f=>{if(f.dataset.userLoc)return;const r=$(`[name=loc][value="${near.l.slug}"]`,f);if(r&&!r.checked){r.checked=true;const c=r.closest(".choice");c.classList.remove("geo-pop");void c.offsetWidth;c.classList.add("geo-pop");$('[data-group=loc]',f).classList.remove("invalid")}});
+ const t=state.trial;if(!t.locByUser){t.loc=near.l.slug;const r=$(`[name=w-loc][value="${near.l.slug}"]`);if(r)r.checked=true}
+ if(!state.plocUser){const r=$(`[data-ploc][value="${near.l.slug}"]`);if(r&&!r.checked){r.checked=true;setPloc(near.l.slug)}}
+}
+try{const g=JSON.parse(sessionStorage.getItem("ima-geo")||"null");if(g){geo.sim=g.sim||"device";if(g.pos){geo.pos=g.pos;geo.status="ok"}}}catch(e){}
+$("#geo-sim").value=geo.sim;
+$("#geo-sim").addEventListener("change",e=>{geo.sim=e.target.value;saveGeo();if(geo.sim==="device"){setGeo(null,"idle");toast("Using this device's location")}else locate()});
+if(!geo.pos&&geo.sim==="device"&&navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(st=>{if(st.state==="granted")locate()}).catch(()=>{})}
+
+/* =====================================================================
+   THEME — follows the system setting by default; the menu toggle cycles
+   System → Light → Dark and remembers the choice on this device.
+   ===================================================================== */
+const THEME_IC={
+ auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg>',
+ light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+ dark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/></svg>'};
+const THEME_NAME={auto:"Match system",light:"Light",dark:"Dark"};
+const darkMQ=matchMedia("(prefers-color-scheme: dark)");
+function themePref(){try{return localStorage.getItem("ima-theme")||"auto"}catch(e){return "auto"}}
+function applyTheme(pref){
+ const dark=pref==="dark"||(pref==="auto"&&darkMQ.matches),root=document.documentElement;
+ root.setAttribute("data-theme",dark?"dark":"light");root.setAttribute("data-theme-pref",pref);
+ const b=$("#theme-toggle");b.setAttribute("aria-label",`Color theme: ${THEME_NAME[pref]}. Activate to change.`);b.title=`Theme: ${THEME_NAME[pref]}`;
+ $(".theme-label",b).textContent=`Theme: ${THEME_NAME[pref]}`;$(".theme-ic",b).innerHTML=THEME_IC[pref];
+}
+(darkMQ.addEventListener?darkMQ.addEventListener.bind(darkMQ,"change"):darkMQ.addListener.bind(darkMQ))(()=>{if(themePref()==="auto")applyTheme("auto")});
+$("#theme-toggle").addEventListener("click",e=>{
+ const order=["auto","light","dark"],next=order[(order.indexOf(themePref())+1)%3];
+ try{localStorage.setItem("ima-theme",next)}catch(err){}
+ const r=e.currentTarget.getBoundingClientRect(),root=document.documentElement;
+ root.style.setProperty("--vt-x",r.left+r.width/2+"px");root.style.setProperty("--vt-y",r.top+r.height/2+"px");
+ if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(()=>applyTheme(next));
+ else{root.classList.add("theme-anim");applyTheme(next);setTimeout(()=>root.classList.remove("theme-anim"),450)}
+ toast(`Theme: ${THEME_NAME[next]}`);
+});
+applyTheme(themePref());
+
+/* ----- Pointer spotlight on cards (micro-interaction) ----- */
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest&&e.target.closest(".offer,.pcard,.lcard,.vcard,.tcard");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
+
+/* ----- Prototype tools: asset ID labels ----- */
+function toggleTools(force){const b=$('[data-action="proto-tools"]'),pnl=$("#proto-panel");if(!pnl)return;const o=force!=null?force:pnl.hidden;pnl.hidden=!o;b.setAttribute("aria-expanded",o)}
+function tagAssets(){
+ $$(".asset-tag").forEach(x=>x.remove());
+ if(!document.body.classList.contains("show-assets"))return;
+ $$("#app [data-asset]").forEach(el=>{const p=el.parentElement;if(getComputedStyle(p).position==="static")p.style.position="relative";const t=document.createElement("span");t.className="asset-tag";t.textContent=el.dataset.asset;p.appendChild(t)});
+}
+$("#asset-ids").addEventListener("change",e=>{document.body.classList.toggle("show-assets",e.target.checked);tagAssets();toast(e.target.checked?"Showing image asset IDs":"Asset IDs hidden")});
+document.addEventListener("click",e=>{const pnl=$("#proto-panel");if(pnl&&!pnl.hidden&&!e.target.closest("#proto"))toggleTools(false)});
+
+render();
+})();
+</script>
+</body>
+</html>
