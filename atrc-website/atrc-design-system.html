@@ -182,7 +182,7 @@
 
 :root{--font:var(--font-sans);--display:var(--font-serif)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;font:400 16px/1.55 var(--font);color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s var(--ease),color .4s var(--ease)}
 img{max-width:100%;display:block}
 a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -227,9 +227,35 @@ h3{font:650 18px/1.3 var(--font)}
 .pad{padding:20px}
 
 /* ---------- header ---------- */
-.hdr{position:sticky;top:0;z-index:50;padding:12px 0;transition:padding .3s var(--ease)}
-.hdr .bar{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:999px}
-.hdr.scrolled{padding:6px 0}
+/* full-width masthead, stuck to the top edge; children respond to the header's own width */
+.hdr{position:sticky;top:0;z-index:50;container:hdr/inline-size;background:var(--surface);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease),background .3s}
+.hdr .bar{display:flex;align-items:center;gap:10px;height:64px}
+.hdr.scrolled{box-shadow:var(--sh-2)}
+.hdr .menu-btn{display:none}
+.menu-btn .bars{position:relative;width:18px;height:14px;display:block}
+.menu-btn .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--spring),opacity .2s,top .35s var(--spring)}
+.menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:6px}.menu-btn .bars i:nth-child(3){top:12px}
+.hdr.menu-open .menu-btn .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+.hdr.menu-open .menu-btn .bars i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.hdr.menu-open .menu-btn .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.menu-panel{display:none}
+@container hdr (max-width:900px){.hdr .logo-mark{display:none}}
+@container hdr (max-width:760px){
+  .hdr .logo-mark{display:block}
+  .hdr .nav,.hdr .desk,.hdr .bar>.theme-toggle{display:none}
+  .hdr .menu-btn{display:inline-grid}
+  .menu-panel{display:grid;position:absolute;left:0;right:0;top:100%;gap:2px;padding:10px 16px 18px;background:var(--surface-solid);border-bottom:1px solid var(--line);box-shadow:var(--sh-3);border-radius:0 0 24px 24px;
+    opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s var(--ease),transform .35s var(--spring),visibility 0s linear .35s}
+  .hdr.menu-open .menu-panel{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--spring),visibility 0s}
+  .menu-panel nav{display:grid;gap:2px}
+  .menu-panel nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font:600 18px/1.2 var(--font-sans);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .4s var(--spring),background .2s}
+  .menu-panel nav a span{color:var(--mute);font-size:22px}
+  .hdr.menu-open .menu-panel nav a{opacity:1;transform:none}
+  .hdr.menu-open .menu-panel nav a:nth-child(2){transition-delay:.04s}.hdr.menu-open .menu-panel nav a:nth-child(3){transition-delay:.08s}
+  .menu-panel nav a:hover{background:var(--brand-soft)}
+  .menu-panel nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
+  .menu-panel .mrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 12px 4px;border-top:1px solid var(--line);font-weight:600}
+}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .logo-mark{display:block;height:36px;aspect-ratio:4/1;overflow:hidden;flex:0 0 auto;transition:transform .5s var(--spring)}
 .logo-mark img{width:100%;height:auto;max-width:none}
@@ -313,16 +339,17 @@ h3{font:650 18px/1.3 var(--font)}
 .stepper output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* ---------- hero ---------- */
-.hero{position:relative;margin-top:8px;border-radius:var(--r-xl);overflow:hidden;min-height:560px;display:grid;align-items:end;box-shadow:var(--sh-3);isolation:isolate}
+/* full-bleed hero, flush under the masthead (no gap, no rounded corners) */
+.hero{position:relative;margin:0;overflow:hidden;min-height:clamp(560px,calc(86vh - 64px),780px);display:grid;align-items:end;isolation:isolate;border-bottom:1px solid var(--line)}
 .hero .slides{position:absolute;inset:0;z-index:-2}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s var(--ease),transform 9s linear}
 .hero .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,78,.05) 20%,rgba(11,11,78,.35) 55%,rgba(11,11,78,.78) 100%)}
-.hero .inner{padding:clamp(20px,4vw,48px);color:#fff}
-.hero h1{max-width:13ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .inner{width:min(1200px,100% - 32px);margin-inline:auto;padding:clamp(36px,6vw,72px) 0 clamp(24px,4vw,48px);color:#fff}
+.hero h1{max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero .lead{color:rgba(255,255,255,.88)}
 .hero .eyebrow{display:inline-block;line-height:1.5;padding:6px 12px;border-radius:999px;background:rgba(11,11,78,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--sun-20)}
-.search{margin-top:24px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:6px;padding:6px;border-radius:24px;color:var(--ink)}
+.search{margin-top:24px;max-width:980px;display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:6px;padding:6px;border-radius:24px;color:var(--ink)}
 .search .seg{display:grid;text-align:left;gap:2px;padding:10px 16px;border-radius:18px;border:0;background:transparent;min-height:58px;transition:background .2s}
 .search .seg:hover{background:var(--brand-soft)}
 .search .seg small{font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -568,17 +595,16 @@ footer a:hover{color:var(--brand)}
   .detail aside.book{display:none}
   .sticky-book{display:flex;position:fixed;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 76px);z-index:54;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:22px}
   .sticky-book b{font-size:18px}
-  .perks{grid-template-columns:repeat(2,1fr)}
   .areas,.seasons{grid-template-columns:repeat(2,1fr)}
   footer .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
-  .nav,.hdr .desk{display:none}
   .tabbar{display:flex}
   .tray{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);max-width:calc(100% - 24px)}
   main{padding-bottom:150px}
-  .hero{min-height:620px;border-radius:26px}
+  .hero{min-height:calc(100svh - 64px - 40px)}
   .search{grid-template-columns:1fr 1fr}
+  .search .seg:first-child{grid-column:1/-1}
   .search .btn{grid-column:1/-1}
   .gal{grid-template-columns:1fr;grid-template-rows:1fr;height:auto;aspect-ratio:4/3;border-radius:22px}
   .gal button:not(:first-child){display:none}
@@ -588,7 +614,6 @@ footer a:hover{color:var(--brand)}
   .sheet .grab{display:block;width:44px;height:5px;border-radius:3px;background:var(--line-2);margin:0 auto 12px}
   .trip-hero{grid-template-columns:1fr}
   .triage,.formgrid{grid-template-columns:1fr}
-  .perks{grid-template-columns:1fr 1fr}
   .areas,.seasons{grid-template-columns:1fr}
   .extra{grid-template-columns:84px 1fr}
   .extra img{width:84px}
@@ -611,7 +636,7 @@ footer a:hover{color:var(--brand)}
 .tray .thumbs{flex:0 0 auto}.tray .thumbs img{flex:0 0 auto}
 #trayTxt{white-space:nowrap;font-weight:600;font-size:14px}
 @media (max-width:760px){body.tray-on main{padding-bottom:84px}}
-.toasts{top:86px}
+.toasts{top:80px}
 .cal .d.s:hover:not(:disabled),.cal .d.e:hover:not(:disabled){background:var(--brand)}
 
 @media (max-width:760px){.logo{gap:9px}.logo-mark{height:26px}.logo-word b{font-size:16px}.logo-word small{font-size:9px;letter-spacing:.14em}}
@@ -652,9 +677,14 @@ footer a:hover{color:var(--brand)}
 @media (max-width:760px){.about-hero,.story,.where{grid-template-columns:minmax(0,1fr)}.values{grid-template-columns:minmax(0,1fr)}.story .ph-frame{order:-1}}
 .sheet .sh-f{flex-wrap:wrap}.sheet .sh-f .btn{flex:1 1 auto}
 
+/* perks: 5 → 3 → 2 columns */
+@media (max-width:1100px){.perks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.menu-row-chips{display:flex;flex-wrap:wrap;gap:8px}
+
 /* ---------- design-system page layout (not part of the product UI) ---------- */
-.ds-top{position:sticky;top:0;z-index:60;padding:10px 0}
-.ds-top .bar{display:flex;align-items:center;gap:14px;padding:8px 12px 8px 16px;border-radius:999px}
+.ds-top{position:sticky;top:0;z-index:60;padding:0;background:var(--surface);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.ds-top .bar{display:flex;align-items:center;gap:14px;height:64px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .ds-top .ver{margin-left:auto;font:500 var(--step--2)/1 var(--font-mono);color:var(--mute);padding:6px 10px;border-radius:999px;background:var(--brand-soft)}
 .ds{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;align-items:start;margin-top:18px}
 .ds section{margin:0}
@@ -739,7 +769,11 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
 .mini-aurora .grain{position:absolute}
 .mini-aurora p{position:absolute;left:20px;bottom:16px;margin:0;font:600 var(--step-3)/1 var(--font-serif)}
 /* contained versions of fixed product UI */
-.spec .hdr{position:relative;padding:0;top:auto}
+.spec .hdr{position:relative;padding:0;top:auto;width:100%;z-index:1}
+.specimen>.stage.spec.bleed{padding:0}
+.spec .hdr.menu-open .menu-panel{position:static;box-shadow:none}
+.tpl .bx.bleed{margin-inline:-14px;border-radius:0;border-inline:0}
+.tpl .bx.flush{margin-top:-8px;border-top:0}
 .spec .tabbar{position:relative;display:flex;left:auto;right:auto;bottom:auto;width:min(390px,100%)}
 .spec .tray{position:relative;left:auto;bottom:auto;transform:none;visibility:visible;display:inline-flex;max-width:100%}
 .spec .sheet{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;opacity:1;pointer-events:auto;visibility:visible;width:100%;max-height:560px;display:block;border-radius:28px}
@@ -750,7 +784,6 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
 .spec footer{margin:0;padding:24px 0 8px;border-top:0}
 .spec footer .wrap{width:100%}
 .spec .cc{width:min(340px,100%)}
-@media (min-width:1021px){.spec .nav{display:flex}}
 .phone{width:min(330px,100%)}
 /* templates */
 .tpl{display:grid;gap:8px;padding:14px;border-radius:var(--r-m);background:var(--surface-2);border:1px solid var(--line);font:500 11px/1.2 var(--font-mono);color:var(--mute)}
@@ -1008,7 +1041,7 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
    <h3>Search &amp; pickers</h3>
    <p>Every way to change dates or guests opens the same sheet, so guests learn it once.</p>
    <div class="grid-auto" style="--min:320px">
-    <div class="specimen" style="grid-column:1/-1"><div class="meta">Search bar<code>.search.glass</code></div><div class="stage col spec" style="background:linear-gradient(135deg,var(--sky-60),var(--dusk-60))"><div class="search glass" role="search"><button class="seg" data-act="dates"><small>When</small><span>Add dates</span></button><button class="seg" data-act="guests"><small>Who</small><span>2 guests</span></button><a class="btn gold" href="#/stays"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg> Find a cabin</a></div><div class="chips" style="margin-top:14px"><button class="chip" data-act="quick" data-q="dogs">🐾 Bringing the dog</button><button class="chip" data-act="quick" data-q="Sunset view">🌅 Sunset views</button><button class="chip" data-act="quick" data-q="Game room">🎱 Game rooms</button><button class="chip" data-act="quick" data-q="big">👨‍👩‍👧‍👦 Groups of 10+</button><button class="chip" data-act="quick" data-q="two">💞 Just the two of us</button></div></div></div>
+    <div class="specimen" style="grid-column:1/-1"><div class="meta">Search bar<code>.search.glass</code></div><div class="stage col spec" style="background:linear-gradient(135deg,var(--sky-60),var(--dusk-60))"><div class="search glass" role="search"><button class="seg" data-act="dates"><small>When</small><span>Add dates</span></button><button class="seg" data-act="guests"><small>Who</small><span>2 guests</span></button><button class="seg" data-act="bedsSheet"><small>Bedrooms</small><span>Any</span></button><a class="btn gold" href="#/stays"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg> Find a cabin</a></div><div class="chips" style="margin-top:14px"><button class="chip" data-act="quick" data-q="dogs">🐾 Bringing the dog</button><button class="chip" data-act="quick" data-q="Sunset view">🌅 Sunset views</button><button class="chip" data-act="quick" data-q="Game room">🎱 Game rooms</button><button class="chip" data-act="quick" data-q="big">👨‍👩‍👧‍👦 Groups of 10+</button><button class="chip" data-act="quick" data-q="two">💞 Just the two of us</button></div></div><div class="note">When · Who · Bedrooms, then the call to action. On phones When takes a full row, Who and Bedrooms share the next, and the button spans the bottom.</div></div>
     <div class="specimen"><div class="meta">Date &amp; guest picker<code>.pick</code></div><div class="stage col"><div class="pick"><button><small>Check in</small><span>Sat, Dec 5</span></button><button><small>Check out</small><span>Wed, Dec 9</span></button><button class="full"><small>Guests</small><span>2 guests</span></button></div></div></div>
     <div class="specimen"><div class="meta">Facts<code>.facts-row</code></div><div class="stage col"><div class="facts-row"><div class="fact"><span>👥</span>Sleeps 4</div><div class="fact"><span>🛏️</span>2 bedrooms · 1 king, 1 queen</div><div class="fact"><span>🐾</span>Pets welcome</div><div class="fact"><span>♨️</span>Private hot tub</div></div></div></div>
     <div class="specimen"><div class="meta">Question<code>details.qa</code></div><div class="stage col"><details class="qa" data-q="booking how much is due when i book? a 35% deposit of the rent. the balance is due when you arrive. if you book within 14 days of arrival, the full amount is due at booking."><summary>How much is due when I book?</summary><p>A 35% deposit of the rent. The balance is due when you arrive. If you book within 14 days of arrival, the full amount is due at booking.</p></details></div></div>
@@ -1037,7 +1070,7 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
  <a class="btn small" href="#/compare" aria-disabled="false" tabindex="0">Compare</a>
  <button class="icon-btn" data-act="trayClear" aria-label="Clear compare list" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
 </div></div></div>
-    <div class="specimen"><div class="meta">Perk<code>.perk</code></div><div class="stage col"><div class="perk glass"><span class="em" aria-hidden="true">🧖</span><b>Luxury spa robes</b><span class="muted" style="font-size:14px">In every home, to snuggle up in.</span></div></div></div>
+    <div class="specimen"><div class="meta">Perk<code>.perk</code></div><div class="stage col"><div class="perk glass"><span class="em" aria-hidden="true">🧖</span><b>Luxury spa robes</b><span class="muted" style="font-size:14px">In every home, to snuggle up in.</span></div></div><div class="note">On Home, perks run 5 across, 3 at 1100px and below, 2 at 600px and below.</div></div>
    </div>
   </div>
  </section>
@@ -1052,21 +1085,80 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
 
   <div class="sub" id="o-nav">
    <h3>Navigation</h3>
-   <p>A glass header on desktop and a bottom tab bar on phones. Saved and Trip carry counts so guests can find their way back.</p>
+   <p>A full-width glass header fixed to the top of the viewport, plus a bottom tab bar on phones. The header is a size container, so it responds to its own width rather than the screen: at 900px and below the logo mark drops and the wordmark stays; at 760px and below the mark returns and Cabins, Extras, Attractions and the theme switch fold into a hamburger menu. Help and About live in the footer, and Help also sits in the phone tab bar.</p>
    <div class="grid-auto" style="--min:320px">
-    <div class="specimen" style="grid-column:1/-1"><div class="meta">Header<code>header.hdr</code></div><div class="stage col spec"><div class="hdr"><div class="bar glass">
+    <div class="specimen" style="grid-column:1/-1"><div class="meta">Header · wide<code>header.hdr</code></div><div class="stage col spec bleed"><div class="hdr">
+ <div class="wrap">
+  <div class="bar">
    <a class="logo" href="#/" aria-label="Above The Rest Cabins, home"><span class="logo-mark" aria-hidden="true"><img src="images/new/logo.png" alt="" class="ld"></span><span class="logo-word" aria-hidden="true"><b>Above The Rest</b><small>Luxury Cabins</small></span></a>
    <nav class="nav" aria-label="Main">
     <a href="#/stays" data-nav="stays">Cabins</a>
     <a href="#/extras" data-nav="extras">Extras</a>
-    <a href="#/area" data-nav="area">Things to do</a>
-    <a href="#/about" data-nav="about">About</a>
-    <a href="#/help" data-nav="help">Help</a>
+    <a href="#/area" data-nav="area">Attractions</a>
    </nav>
    <a class="icon-btn desk" href="#/saved" data-nav="saved" aria-label="Saved cabins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="count" data-count="saved">0</span></a>
    <a class="icon-btn desk" href="#/trip" data-nav="trip" aria-label="My trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span class="count" data-count="trip">1</span></a>
    <button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button>
-  </div></div></div></div>
+   <button class="icon-btn menu-btn" data-act="menu" aria-expanded="false" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+ </div>
+ <div class="menu-panel" aria-label="Menu">
+  <nav aria-label="Main menu">
+   <a href="#/stays" data-nav="stays">Cabins<span aria-hidden="true">›</span></a>
+   <a href="#/extras" data-nav="extras">Extras<span aria-hidden="true">›</span></a>
+   <a href="#/area" data-nav="area">Attractions<span aria-hidden="true">›</span></a>
+  </nav>
+  <div class="mrow"><span>Dark mode</span><button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button></div>
+ </div>
+</div></div><div class="note">Flush to the top, left and right edges. A shadow appears once the page scrolls (<code>.hdr.scrolled</code>).</div></div>
+    <div class="specimen" style="grid-column:1/-1"><div class="meta">Header · 900px and below<code>@container hdr</code></div><div class="stage col spec bleed"><div class="hdr" style="max-width:860px">
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="#/" aria-label="Above The Rest Cabins, home"><span class="logo-mark" aria-hidden="true"><img src="images/new/logo.png" alt="" class="ld"></span><span class="logo-word" aria-hidden="true"><b>Above The Rest</b><small>Luxury Cabins</small></span></a>
+   <nav class="nav" aria-label="Main">
+    <a href="#/stays" data-nav="stays">Cabins</a>
+    <a href="#/extras" data-nav="extras">Extras</a>
+    <a href="#/area" data-nav="area">Attractions</a>
+   </nav>
+   <a class="icon-btn desk" href="#/saved" data-nav="saved" aria-label="Saved cabins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="count" data-count="saved">0</span></a>
+   <a class="icon-btn desk" href="#/trip" data-nav="trip" aria-label="My trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span class="count" data-count="trip">1</span></a>
+   <button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button>
+   <button class="icon-btn menu-btn" data-act="menu" aria-expanded="false" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+ </div>
+ <div class="menu-panel" aria-label="Menu">
+  <nav aria-label="Main menu">
+   <a href="#/stays" data-nav="stays">Cabins<span aria-hidden="true">›</span></a>
+   <a href="#/extras" data-nav="extras">Extras<span aria-hidden="true">›</span></a>
+   <a href="#/area" data-nav="area">Attractions<span aria-hidden="true">›</span></a>
+  </nav>
+  <div class="mrow"><span>Dark mode</span><button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button></div>
+ </div>
+</div></div><div class="note">First step when space runs out: the logo graphic hides, the wordmark stays.</div></div>
+    <div class="specimen"><div class="meta">Header · phone, menu open<code>.hdr.menu-open</code></div><div class="stage spec bleed" style="justify-content:center"><div class="hdr menu-open" style="width:min(390px,100%)">
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="#/" aria-label="Above The Rest Cabins, home"><span class="logo-mark" aria-hidden="true"><img src="images/new/logo.png" alt="" class="ld"></span><span class="logo-word" aria-hidden="true"><b>Above The Rest</b><small>Luxury Cabins</small></span></a>
+   <nav class="nav" aria-label="Main">
+    <a href="#/stays" data-nav="stays">Cabins</a>
+    <a href="#/extras" data-nav="extras">Extras</a>
+    <a href="#/area" data-nav="area">Attractions</a>
+   </nav>
+   <a class="icon-btn desk" href="#/saved" data-nav="saved" aria-label="Saved cabins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="count" data-count="saved">0</span></a>
+   <a class="icon-btn desk" href="#/trip" data-nav="trip" aria-label="My trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span class="count" data-count="trip">1</span></a>
+   <button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button>
+   <button class="icon-btn menu-btn" data-act="menu" aria-expanded="false" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+ </div>
+ <div class="menu-panel" aria-label="Menu">
+  <nav aria-label="Main menu">
+   <a href="#/stays" data-nav="stays">Cabins<span aria-hidden="true">›</span></a>
+   <a href="#/extras" data-nav="extras">Extras<span aria-hidden="true">›</span></a>
+   <a href="#/area" data-nav="area">Attractions<span aria-hidden="true">›</span></a>
+  </nav>
+  <div class="mrow"><span>Dark mode</span><button class="theme-toggle" role="switch" aria-checked="false" data-act="theme" aria-label="Dark mode" title="Switch to dark mode"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></span></button></div>
+ </div>
+</div></div><div class="note">Tap the menu button to try it. Escape, a link, or a tap outside closes it.</div></div>
     <div class="specimen"><div class="meta">Tab bar · phones<code>nav.tabbar</code></div><div class="stage spec" style="justify-content:center"><nav class="tabbar glass" aria-label="Main">
  <a href="#/" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
  <a href="#/stays" data-nav="stays"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Cabins</a>
@@ -1082,7 +1174,7 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
     <p class="muted" style="margin:0">Morganton, Georgia 30560 · <a href="tel:18773742057" style="display:inline">1-877-374-2057</a></p>
    </div>
    <div><strong>Stay</strong><a href="#/stays">All cabins</a><a href="#/compare">Compare</a><a href="#/saved">Saved</a><a href="#/trip">My trip</a></div>
-   <div><strong>Plan</strong><a href="#/extras">Extras &amp; packages</a><a href="#/area">Things to do</a><a href="#/help">Policies &amp; FAQ</a></div>
+   <div><strong>Plan</strong><a href="#/extras">Extras &amp; packages</a><a href="#/area">Attractions</a><a href="#/help">Policies &amp; FAQ</a></div>
    <div><strong>Company</strong><a href="#/about">About us</a><a href="tel:18773742057">Call 1-877-374-2057</a><a href="#/help">Send a message</a><a href="atrc-design-system.html">Design system ↗</a></div>
   </div>
   <div class="seals"><img src="images/new/seal-tripadvisor.png" alt="TripAdvisor"><img src="images/new/seal-bbb.jpg" alt="Better Business Bureau"><img src="images/new/seal-logcabinhub.png" alt="Log Cabin Hub"></div>
@@ -1116,6 +1208,7 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
    <div class="grid-auto" style="--min:340px">
     <div class="specimen"><div class="meta">Dates sheet<code>#sheet + .cal</code></div><div class="stage col spec"><div class="sheet"><div class="grab" aria-hidden="true"></div><div class="sh-h"><h2>When are you going?</h2><button class="icon-btn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="sh-b"><div class="row between" style="margin-bottom:10px"><p class="muted" style="margin:0">4 nights · Dec 5 – Dec 9 ✓</p><div class="calnav"><button class="icon-btn" data-act="calnav" data-d="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button><button class="icon-btn" data-act="calnav" data-d="1" aria-label="Next month"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button></div></div><div><div class="cal"><div><div class="mh">November 2026</div><table><thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody><tr><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-01" disabled="" aria-label="Sunday, November 1, Peak season">1</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-02" disabled="" aria-label="Monday, November 2, Peak season">2</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-03" disabled="" aria-label="Tuesday, November 3, Peak season">3</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-04" disabled="" aria-label="Wednesday, November 4, Peak season">4</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-05" disabled="" aria-label="Thursday, November 5, Peak season">5</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-06" disabled="" aria-label="Friday, November 6, Peak season">6</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-07" disabled="" aria-label="Saturday, November 7, Peak season">7</button></td></tr><tr><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-08" disabled="" aria-label="Sunday, November 8, Peak season">8</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-09" disabled="" aria-label="Monday, November 9, Peak season">9</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-10" disabled="" aria-label="Tuesday, November 10, Peak season">10</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-11" disabled="" aria-label="Wednesday, November 11, Peak season">11</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-12" disabled="" aria-label="Thursday, November 12, Peak season">12</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-13" disabled="" aria-label="Friday, November 13, Peak season">13</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-14" disabled="" aria-label="Saturday, November 14, Peak season">14</button></td></tr><tr><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-15" disabled="" aria-label="Sunday, November 15, Peak season">15</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-16" disabled="" aria-label="Monday, November 16, Peak season">16</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-17" disabled="" aria-label="Tuesday, November 17, Peak season">17</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-18" disabled="" aria-label="Wednesday, November 18, Peak season">18</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-19" disabled="" aria-label="Thursday, November 19, Peak season">19</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-20" disabled="" aria-label="Friday, November 20, Peak season">20</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-21" disabled="" aria-label="Saturday, November 21, Peak season">21</button></td></tr><tr><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-22" disabled="" aria-label="Sunday, November 22, Peak season">22</button></td><td><button class="d" style="--sc:var(--peak)" data-act="day" data-s="2026-11-23" disabled="" aria-label="Monday, November 23, Peak season">23</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-24" disabled="" aria-label="Tuesday, November 24, Prime season">24</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-25" disabled="" aria-label="Wednesday, November 25, Prime season">25</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-26" disabled="" aria-label="Thursday, November 26, Prime season">26</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-27" disabled="" aria-label="Friday, November 27, Prime season">27</button></td><td><button class="d today" style="--sc:var(--prime)" data-act="day" data-s="2026-11-28" disabled="" aria-label="Saturday, November 28, Prime season">28</button></td></tr><tr><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-29" aria-label="Sunday, November 29, Prime season">29</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-11-30" aria-label="Monday, November 30, Prime season">30</button></td></tr></tbody></table></div><div><div class="mh">December 2026</div><table><thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody><tr><td></td><td></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-01" aria-label="Tuesday, December 1, Off season">1</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-02" aria-label="Wednesday, December 2, Off season">2</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-03" aria-label="Thursday, December 3, Off season">3</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-04" aria-label="Friday, December 4, Off season">4</button></td><td><button class="d s" style="--sc:var(--off)" data-act="day" data-s="2026-12-05" aria-label="Saturday, December 5, Off season">5</button></td></tr><tr><td><button class="d in" style="--sc:var(--off)" data-act="day" data-s="2026-12-06" aria-label="Sunday, December 6, Off season">6</button></td><td><button class="d in" style="--sc:var(--off)" data-act="day" data-s="2026-12-07" aria-label="Monday, December 7, Off season">7</button></td><td><button class="d in" style="--sc:var(--off)" data-act="day" data-s="2026-12-08" aria-label="Tuesday, December 8, Off season">8</button></td><td><button class="d e" style="--sc:var(--off)" data-act="day" data-s="2026-12-09" aria-label="Wednesday, December 9, Off season">9</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-10" aria-label="Thursday, December 10, Off season">10</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-11" aria-label="Friday, December 11, Off season">11</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-12" aria-label="Saturday, December 12, Off season">12</button></td></tr><tr><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-13" aria-label="Sunday, December 13, Off season">13</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-14" aria-label="Monday, December 14, Off season">14</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-15" aria-label="Tuesday, December 15, Off season">15</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-16" aria-label="Wednesday, December 16, Off season">16</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-17" aria-label="Thursday, December 17, Off season">17</button></td><td><button class="d" style="--sc:var(--off)" data-act="day" data-s="2026-12-18" aria-label="Friday, December 18, Off season">18</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-19" aria-label="Saturday, December 19, Prime season">19</button></td></tr><tr><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-20" aria-label="Sunday, December 20, Prime season">20</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-21" aria-label="Monday, December 21, Prime season">21</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-22" aria-label="Tuesday, December 22, Prime season">22</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-23" aria-label="Wednesday, December 23, Prime season">23</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-24" aria-label="Thursday, December 24, Prime season">24</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-25" aria-label="Friday, December 25, Prime season">25</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-26" aria-label="Saturday, December 26, Prime season">26</button></td></tr><tr><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-27" aria-label="Sunday, December 27, Prime season">27</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-28" aria-label="Monday, December 28, Prime season">28</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-29" aria-label="Tuesday, December 29, Prime season">29</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-30" aria-label="Wednesday, December 30, Prime season">30</button></td><td><button class="d" style="--sc:var(--prime)" data-act="day" data-s="2026-12-31" aria-label="Thursday, December 31, Prime season">31</button></td></tr></tbody></table></div></div><div class="cal-foot"><div class="legend"><span><i class="dot off"></i>Off</span><span><i class="dot peak"></i>Peak</span><span><i class="dot prime"></i>Prime</span></div><span>Season dots show rates and minimum stays</span></div></div></div><div class="sh-f"><button class="btn ghost small" data-act="calClear">Clear</button><button class="btn" data-act="calDone">Done</button></div></div></div></div>
     <div class="specimen"><div class="meta">Guests sheet<code>#sheet + .stepper</code></div><div class="stage col spec"><div class="sheet"><div class="grab" aria-hidden="true"></div><div class="sh-h"><h2>Who’s coming?</h2><button class="icon-btn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="sh-b"><div class="stepper"><div><b>Adults</b><div class="hint">Age 18+</div></div><div class="ctl"><button data-act="step" data-k="adults" data-d="-1" aria-label="Fewer Adults">−</button><output class="num">2</output><button data-act="step" data-k="adults" data-d="1" aria-label="More Adults">+</button></div></div><div class="stepper"><div><b>Children</b><div class="hint">Under 18 stay free</div></div><div class="ctl"><button data-act="step" data-k="children" data-d="-1" aria-label="Fewer Children" disabled="">−</button><output class="num">0</output><button data-act="step" data-k="children" data-d="1" aria-label="More Children">+</button></div></div><div class="stepper"><div><b>Dogs</b><div class="hint">Most cabins welcome dogs</div></div><div class="ctl"><button data-act="step" data-k="dogs" data-d="-1" aria-label="Fewer Dogs" disabled="">−</button><output class="num">0</output><button data-act="step" data-k="dogs" data-d="1" aria-label="More Dogs">+</button></div></div><p class="hint">We’ll only show cabins that fit your group.</p></div><div class="sh-f"><span class="muted">2 guests</span><button class="btn" data-act="close">Done</button></div></div></div></div>
+    <div class="specimen"><div class="meta">Bedrooms sheet<code>#sheet + .chip</code></div><div class="stage col spec"><div class="sheet"><div class="grab" aria-hidden="true"></div><div class="sh-h"><h2>How many bedrooms?</h2><button class="icon-btn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="sh-b"><div class="menu-row-chips" role="group" aria-label="Bedrooms"><button class="chip" data-act="beds" data-b="0" aria-pressed="true">Any</button><button class="chip" data-act="beds" data-b="2" aria-pressed="false">2+</button><button class="chip" data-act="beds" data-b="3" aria-pressed="false">3+</button><button class="chip" data-act="beds" data-b="4" aria-pressed="false">4+</button><button class="chip" data-act="beds" data-b="5" aria-pressed="false">5+</button></div><p class="hint" style="margin-top:14px">We’ll only show cabins with at least this many bedrooms.</p></div><div class="sh-f"><span class="muted">Any</span><button class="btn" data-act="close">Done</button></div></div></div></div>
    </div>
   </div>
 
@@ -1123,7 +1216,7 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
    <h3>Trip</h3>
    <p>After booking, everything for the stay lives in one place.</p>
    <div class="grid-auto" style="--min:320px">
-    <div class="specimen" style="grid-column:1/-1"><div class="meta">Trip hero<code>.trip-hero</code></div><div class="stage col spec"><div class="trip-hero glass"><img src="images/v1/1_BigBear_exterior_spring-18919-888-500-100.jpg" alt="Big Bear" class="ld"><div class="tx"><div><h2>Big Bear</h2><p class="muted" style="margin:6px 0 0">Thu, January 7 → Sun, January 10 · 3 nights</p></div><div class="countdown" aria-live="off"><div><b>40</b><small>days</small></div><div><b>7</b><small>hours</small></div><div><b>48</b><small>min</small></div></div><div class="row"><button class="btn small" data-act="ics">Add to calendar</button><button class="btn ghost small" data-act="shareTrip">Share with your group</button></div></div></div></div></div>
+    <div class="specimen" style="grid-column:1/-1"><div class="meta">Trip hero<code>.trip-hero</code></div><div class="stage col spec"><div class="trip-hero glass"><img src="images/v1/1_BigBear_exterior_spring-18919-888-500-100.jpg" alt="Big Bear" class="ld"><div class="tx"><div><h2>Big Bear</h2><p class="muted" style="margin:6px 0 0">Thu, January 7 → Sun, January 10 · 3 nights</p></div><div class="countdown" aria-live="off"><div><b>39</b><small>days</small></div><div><b>20</b><small>hours</small></div><div><b>9</b><small>min</small></div></div><div class="row"><button class="btn small" data-act="ics">Add to calendar</button><button class="btn ghost small" data-act="shareTrip">Share with your group</button></div></div></div></div></div>
     <div class="specimen" style="grid-column:1/-1"><div class="meta">Trip tiles<code>.tiles</code></div><div class="stage col spec"><div class="tiles" style="margin-top:22px"><div class="card pad"><h3>💳 Payments</h3><div class="meter" style="margin:14px 0 8px"><i style="width:23%"></i></div><div class="lines"><div><span>Paid</span><span class="num">$233</span></div><div><span>Due on arrival</span><span class="num">$794</span></div><div class="sub"><span>Security deposit hold at check-in</span><span>$350</span></div></div></div><div class="card pad"><h3>🔑 Arrival</h3><p class="muted" style="margin:6px 0 12px">Check-in from 3 pm. Drive straight to the cabin, not the office.</p><div class="lockbox">🗺️ <span>Directions to Big Bear unlock 38 days from now.</span></div><div class="lockbox" style="margin-top:8px">📶 <span>Door code and Wi-Fi arrive on check-in day.</span></div></div><div class="card pad"><h3>✨ Extras</h3><div class="lines" style="margin-top:10px"><div><span>Lovers’ Retreat</span><span class="tag ok">Scheduled</span></div></div><a class="btn ghost small" href="#/extras" style="margin-top:12px">Browse extras</a></div><div class="card pad"><div class="row between"><h3>✅ Before you go</h3><span class="tag">1/5</span></div><label class="check"><input type="checkbox" data-act="tcheck" data-k="groc"><span>Plan groceries (or add Grocery Essentials)</span></label><label class="check"><input type="checkbox" data-act="tcheck" data-k="dl" checked=""><span>Download offline maps: GPS can be unreliable in the mountains</span></label><label class="check"><input type="checkbox" data-act="tcheck" data-k="dark"><span>Plan to arrive before dark</span></label><label class="check"><input type="checkbox" data-act="tcheck" data-k="suit"><span>Pack swimsuits for the hot tub</span></label><label class="check"><input type="checkbox" data-act="tcheck" data-k="ins"><span>Look at trip insurance</span></label></div><div class="card pad"><h3>🆘 Something wrong during your stay?</h3><p class="muted" style="margin:6px 0 12px">Call the 24/7 hotline in your arrival email for heat, power, water, lockouts or the hot tub. For anything life-threatening, call 911 first.</p><a class="btn ghost small" href="#/help">What to call about</a></div><div class="card pad"><h3>↩️ Change or cancel</h3><p class="muted" style="margin:6px 0 12px">Your $233 deposit is non-refundable. The rest is refundable until December 24.</p><button class="btn danger outline small" data-act="cancelTrip">Request a cancellation</button></div></div></div></div>
     <div class="specimen" style="grid-column:1/-1"><div class="meta">Help triage<code>.triage</code></div><div class="stage col spec"><div class="triage"><div class="alert alert-error"><h3>🚨 Call the 24/7 hotline now</h3><p>No heat or A/C, water or power out, locked out, door keypad not working, hot tub failure, anything unsafe. The number is in your arrival email. Life-threatening? Call 911 first.</p></div><div class="alert alert-primary"><h3>🌙 Can wait until morning</h3><p>Wi-Fi or TV questions, extra supplies, small repairs. Send a message below and we’ll reply in office hours.</p></div></div></div></div>
    </div>
@@ -1139,13 +1232,13 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
   </header>
   <p class="legend-tpl"><span><i style="background:var(--gold-soft)"></i>Organism</span><span><i style="background:var(--info-soft)"></i>Molecule</span><span><i style="background:var(--brand-soft)"></i>Content</span></p>
   <div class="grid-auto" style="--min:300px">
-   <div class="tpl"><b>Home</b><div class="bx org">Header</div><div class="bx org" style="min-height:110px">Hero · slides + search bar + quick chips</div><div class="bx mol">Perks ×5</div><div class="r" style="grid-template-columns:1fr 1fr 1fr"><div class="bx org">Cabin card</div><div class="bx org">Cabin card</div><div class="bx org">Cabin card</div></div><div class="bx mol">Seasons ×4</div><div class="bx org">Footer + seals</div></div>
-   <div class="tpl"><b>Find a cabin</b><div class="bx org">Header</div><div class="bx mol">Title + search summary</div><div class="r" style="grid-template-columns:1fr 2.2fr"><div class="bx org" style="min-height:170px">Filters</div><div class="r"><div class="bx mol">Toolbar · count + sort</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx org">Card</div><div class="bx org">Card</div><div class="bx org">Card</div><div class="bx org">Card</div></div></div></div><div class="bx mol">Compare tray (floating)</div></div>
-   <div class="tpl"><b>Cabin</b><div class="bx org">Header</div><div class="bx mol">Back · title · share · save</div><div class="bx org" style="min-height:90px">Gallery</div><div class="r" style="grid-template-columns:1.8fr 1fr"><div class="r"><div class="bx mol">Facts</div><div class="bx mol">Section tabs</div><div class="bx" style="min-height:40px">Overview</div><div class="bx org">Calendar</div><div class="bx mol">Rates + policies</div></div><div class="bx org" style="min-height:150px">Booking panel (sticky)</div></div></div>
-   <div class="tpl"><b>Checkout</b><div class="bx org">Header</div><div class="bx mol">Back + 3 steps</div><div class="r" style="grid-template-columns:1.8fr 1fr"><div class="r"><div class="bx">Step 1 · stay + discounts</div><div class="bx mol">Cancellation timeline</div><div class="bx">Step 2 · extras</div><div class="bx">Step 3 · details + pay</div></div><div class="bx org" style="min-height:120px">Order summary</div></div></div>
-   <div class="tpl"><b>Trip</b><div class="bx org">Header</div><div class="bx org" style="min-height:80px">Trip hero · photo + countdown + actions</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol">Payments</div><div class="bx mol">Arrival</div><div class="bx mol">Extras</div><div class="bx mol">Checklist</div></div><div class="bx mol">Help + cancel</div></div>
-   <div class="tpl"><b>About</b><div class="bx org">Header</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx">Eyebrow + H1 + lead + CTAs</div><div class="bx" style="min-height:60px">Photo</div></div><div class="bx mol" style="min-height:50px">Mission quote</div><div class="r" style="grid-template-columns:1fr 1fr 1fr 1fr"><div class="bx mol">Value</div><div class="bx mol">Value</div><div class="bx mol">Value</div><div class="bx mol">Value</div></div><div class="r" style="grid-template-columns:1fr 1.2fr"><div class="bx">Photo</div><div class="bx">Story</div></div><div class="bx mol">Where we are ×3</div><div class="bx mol">Property management</div><div class="bx org">Footer + seals</div></div>
-   <div class="tpl"><b>Help</b><div class="bx org">Header</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol" style="background:var(--peach-20);color:var(--peach-90)">Alert · error</div><div class="bx mol" style="background:var(--sky-20);color:var(--sky-90)">Alert · primary</div></div><div class="bx mol">FAQ search</div><div class="bx">Questions</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol">Call</div><div class="bx mol">Message form</div></div></div>
+   <div class="tpl"><b>Home</b><div class="bx org bleed">Header · full width, fixed</div><div class="bx org bleed flush" style="min-height:110px">Hero · full-bleed, flush under header · headline + subhead + search (when, who, bedrooms) + quick chips</div><div class="bx mol">Perks · 5 / 3 / 2 columns</div><div class="r" style="grid-template-columns:1fr 1fr 1fr"><div class="bx org">Cabin card</div><div class="bx org">Cabin card</div><div class="bx org">Cabin card</div></div><div class="bx mol">Seasons ×4</div><div class="bx org">Footer + seals</div></div>
+   <div class="tpl"><b>Find a cabin</b><div class="bx org bleed">Header · full width, fixed</div><div class="bx mol">Title + search summary</div><div class="r" style="grid-template-columns:1fr 2.2fr"><div class="bx org" style="min-height:170px">Filters</div><div class="r"><div class="bx mol">Toolbar · count + sort</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx org">Card</div><div class="bx org">Card</div><div class="bx org">Card</div><div class="bx org">Card</div></div></div></div><div class="bx mol">Compare tray (floating)</div></div>
+   <div class="tpl"><b>Cabin</b><div class="bx org bleed">Header · full width, fixed</div><div class="bx mol">Back · title · share · save</div><div class="bx org" style="min-height:90px">Gallery</div><div class="r" style="grid-template-columns:1.8fr 1fr"><div class="r"><div class="bx mol">Facts</div><div class="bx mol">Section tabs</div><div class="bx" style="min-height:40px">Overview</div><div class="bx org">Calendar</div><div class="bx mol">Rates + policies</div></div><div class="bx org" style="min-height:150px">Booking panel (sticky)</div></div></div>
+   <div class="tpl"><b>Checkout</b><div class="bx org bleed">Header · full width, fixed</div><div class="bx mol">Back + 3 steps</div><div class="r" style="grid-template-columns:1.8fr 1fr"><div class="r"><div class="bx">Step 1 · stay + discounts</div><div class="bx mol">Cancellation timeline</div><div class="bx">Step 2 · extras</div><div class="bx">Step 3 · details + pay</div></div><div class="bx org" style="min-height:120px">Order summary</div></div></div>
+   <div class="tpl"><b>Trip</b><div class="bx org bleed">Header · full width, fixed</div><div class="bx org" style="min-height:80px">Trip hero · photo + countdown + actions</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol">Payments</div><div class="bx mol">Arrival</div><div class="bx mol">Extras</div><div class="bx mol">Checklist</div></div><div class="bx mol">Help + cancel</div></div>
+   <div class="tpl"><b>About</b><div class="bx org bleed">Header · full width, fixed</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx">Eyebrow + H1 + lead + CTAs</div><div class="bx" style="min-height:60px">Photo</div></div><div class="bx mol" style="min-height:50px">Mission quote</div><div class="r" style="grid-template-columns:1fr 1fr 1fr 1fr"><div class="bx mol">Value</div><div class="bx mol">Value</div><div class="bx mol">Value</div><div class="bx mol">Value</div></div><div class="r" style="grid-template-columns:1fr 1.2fr"><div class="bx">Photo</div><div class="bx">Story</div></div><div class="bx mol">Where we are ×3</div><div class="bx mol">Property management</div><div class="bx org">Footer + seals</div></div>
+   <div class="tpl"><b>Help</b><div class="bx org bleed">Header · full width, fixed</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol" style="background:var(--peach-20);color:var(--peach-90)">Alert · error</div><div class="bx mol" style="background:var(--sky-20);color:var(--sky-90)">Alert · primary</div></div><div class="bx mol">FAQ search</div><div class="bx">Questions</div><div class="r" style="grid-template-columns:1fr 1fr"><div class="bx mol">Call</div><div class="bx mol">Message form</div></div></div>
   </div>
  </section>
 
@@ -1259,7 +1352,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-ds],[data-
  const inSpec=e.target.closest('.specimen');
  if(inSpec){const a=e.target.closest('a[href^="#/"]');if(a){e.preventDefault();window.open('atrc-v4-site.html'+a.getAttribute('href'),'_self');return}}
  if(!t)return;const k=t.dataset.ds||t.dataset.act;
- if(k==='heart'){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));if(on)toast('Saved','❤️')}
+ if(k==='menu'){const h=t.closest('.hdr');const o=h.classList.toggle('menu-open');t.setAttribute('aria-expanded',String(o))}
+ else if(k==='beds'){$$('[data-act="beds"]',t.parentNode).forEach(b=>b.setAttribute('aria-pressed',String(b===t)))}
+ else if(k==='heart'){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));if(on)toast('Saved','❤️')}
  else if(k==='press'||(k==='filter')||(k==='quick')||t.classList.contains('chip')){if(t.hasAttribute('aria-pressed'))t.setAttribute('aria-pressed',String(t.getAttribute('aria-pressed')!=='true'))}
  else if(k==='cmp'){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));const bx=$('.bx',t);if(bx)bx.textContent=on?'✓':''}
  else if(k==='step'){const o=$('output',t.parentNode);const n=Math.max(1,Math.min(16,(+o.textContent)+(+t.dataset.d)));o.textContent=n}
