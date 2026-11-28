@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above The Rest Cabins (2021 redesign, prototype)</title>
+<link rel="icon" href="images/new/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<!--
+  Prototype: the 2021 redesign. Structure and look follow the Webflow IA prototype
+  ("ATRCabins-IA Home.v3", published Apr 14 2021) and the LiveRez production CSS tokens
+  (atrc_global.css). IA follows atrc_sitemap.txt. Copy comes from the New Look v04 and
+  Concierge v03 snippets. The production font, brandon-grotesque (Typekit), is replaced by Nunito,
+  which the Webflow build also loaded.
+  Cabin bedroom/guest/amenity values are SAMPLE DATA for the search interaction only.
+-->
+<style>
+  :root{
+    /* LiveRez production tokens (atrc_global.css) */
+    --brand-blue-dark:#345da9; --brand-blue-medium:#5b91c9; --brand-blue-light:#86b9de; --brand-gold:#f9af3b;
+    --hero-sheen: rgb(22 54 70 / 45%);
+    /* Webflow prototype values */
+    --nav-link:#3d5d99; --cta:#d18b17; --cta-hover:#ffbd59; --alert:#365caa; --notice:#fa512c;
+    --ink:#333; --ink-2:#444; --mute:#777; --bg:#fcfcfc; --footer:#e5e5e5; --line:#ddd;
+    --radius:10px; --card-radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.4 brandon-grotesque,Nunito,system-ui,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--brand-blue-dark)}
+  h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+  .container{max-width:1140px;margin:0 auto;padding:0 16px}
+  .btn{display:inline-block;padding:.5em 1em;border-radius:var(--radius);background:var(--cta);color:#f0f0f0;font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1.2;text-decoration:none;border:1px solid var(--cta);box-shadow:1px 1px 2px rgba(0,0,0,.15),inset 1px 1px 2px rgba(255,255,255,.15);cursor:pointer}
+  .btn:hover{background:var(--cta-hover);border-color:var(--cta-hover);color:#000}
+  .btn.blue{background:var(--brand-blue-dark);border-color:var(--brand-blue-dark)}
+  .btn.blue:hover{background:var(--brand-blue-medium);border-color:var(--brand-blue-medium);color:#fff}
+  .btn.ghost{background:transparent;color:var(--brand-blue-dark);border-color:var(--brand-blue-dark);box-shadow:none}
+  .proto{background:#111;color:#bbb;font:12px/1.4 system-ui,sans-serif;padding:6px 16px;text-align:center}
+  .proto b{color:#fff}
+
+  /* ===== Header (sticky) ===== */
+  .s_header{position:sticky;top:0;z-index:500}
+  .nav{background:#fcfcfc;padding:.75em 0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .nav .container{display:flex;align-items:center;gap:18px}
+  .nav-logo img{width:300px;height:auto}
+  .phone{margin-left:auto;font-weight:600;font-size:1.3rem;color:#333;white-space:nowrap;text-decoration:none}
+  .menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+  .menu > li{position:relative}
+  .menu .top{display:block;background:none;border:0;font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1;color:var(--nav-link);text-transform:uppercase;letter-spacing:-.01em;padding:.6em .6em;cursor:pointer}
+  .menu .top::after{content:"▾";font-size:.7em;margin-left:.3em;opacity:.7}
+  .dropdown{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;box-shadow:1px 1px 2px rgba(0,0,0,.35);padding:.6em 0;max-height:70vh;overflow:auto;z-index:600}
+  .menu > li.open .dropdown{display:block}
+  @media (hover:hover) and (min-width:992px){ .menu > li:hover .dropdown{display:block} }
+  .dropdown a{display:block;padding:.3em 1.25em .3em 1em;color:#333;text-decoration:none;font-size:1rem}
+  .dropdown a:hover{background:#f1f5fb;color:var(--brand-blue-dark)}
+  .dropdown hr{border:0;border-top:1px solid var(--line);margin:.4em 1em}
+  .dropdown .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.4em 1em 0}
+  .nav-cta{border-left:1px solid var(--line);padding-left:14px;margin-left:6px}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+  .burger i{display:block;width:22px;height:2px;background:var(--brand-blue-dark);box-shadow:0 7px 0 var(--brand-blue-dark),0 -7px 0 var(--brand-blue-dark);margin:7px 0}
+
+  /* Alert bar */
+  .s_alert{background:var(--alert);color:#fff}
+  .s_alert .container{display:flex;align-items:center;gap:12px;padding-top:.45em;padding-bottom:.45em;font-size:1rem}
+  .s_alert img{width:28px;height:28px;border-radius:4px;background:#fff;padding:2px}
+  .s_alert a{color:#fff;font-weight:700}
+  .s_alert button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer}
+
+  /* ===== Hero ===== */
+  .s_hero{position:relative;overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
+  .slides{position:absolute;inset:0;filter:saturate(108%) contrast(118%) brightness(93%)}
+  .slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease-in-out}
+  .slides div.on{opacity:1}
+  .hero-sheen{position:absolute;inset:0;background-image:linear-gradient(90deg,var(--hero-sheen) 17%,rgb(77 110 128 / 9%) 83%,rgb(22 54 70 / 13%) 100%)}
+  .hero-text{position:relative;padding:4em 0 2em;color:#f5f5f5;max-width:640px}
+  .hero-text h1{font-size:2.6rem;font-weight:800;color:#f0f0f0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .hero-text h1 sup{font-size:.4em;vertical-align:super;font-weight:400}
+  .hero-text p{font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .booking{position:relative;background:rgba(255,255,255,.9);padding:16px 0}
+  .booking form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .booking input,.booking select{font:inherit;font-size:1rem;padding:.5em .7em;border:1px solid #ccc;border-radius:4px;background:#fdfdfd;min-width:150px}
+  .booking .btn{background:#f39c12;border-color:#f39c12}
+
+  /* ===== Sections ===== */
+  .section{padding:3em 0}
+  .hook{text-align:center;max-width:820px;margin:0 auto}
+  .hook h2{font-size:2rem;font-weight:800}
+  .hook p{font-size:1.3rem;margin:0 0 1.2em}
+  .index-features-section{background:var(--brand-blue-light);padding:3em 0}
+  .index-features-section h2{text-align:center;color:#fff;font-size:1.9rem;font-weight:800;margin-bottom:1em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{position:relative;border-radius:var(--card-radius);overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none;color:inherit;display:flex;flex-direction:column}
+  .card .ph{position:relative;aspect-ratio:16/10;background:#cfd9e6 center/cover}
+  .card .label{position:absolute;left:0;bottom:0;background:#00000096;color:#fff;padding:.35em .8em;border-top-right-radius:var(--card-radius);font-weight:700}
+  .card .body{padding:.8em 1em 1em;font-size:1rem;display:flex;flex-direction:column;gap:.4em;flex:1}
+  .card .meta{color:var(--mute)}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.8rem;background:#eef3fa;color:var(--brand-blue-dark);border-radius:20px;padding:.15em .6em}
+  .card .row{display:flex;gap:8px;align-items:center;margin-top:auto}
+  .proof{display:flex;gap:40px;justify-content:center;align-items:center;flex-wrap:wrap;padding:2em 0}
+  .proof img{height:110px;width:auto}
+
+  /* Interior pages */
+  .page{display:none}
+  .page.on{display:block}
+  .interior-header{position:relative;height:200px;background:url(images/new/interior-header.jpg) center/cover;display:flex;align-items:flex-end}
+  .interior-header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,var(--hero-sheen) 17%,rgb(77 110 128 / 9%) 83%)}
+  .interior-header h1{position:relative;color:#fff;font-size:2.2rem;font-weight:800;padding-bottom:.6em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .crumb{font-size:.95rem;color:var(--mute);padding:1em 0 0}
+  .crumb a{color:var(--mute)}
+  .prose{max-width:820px}
+  .prose p,.prose li{font-size:1.15rem}
+  .prose h2{font-size:1.5rem;font-weight:800;margin-top:1.2em}
+
+  /* New look */
+  .new-look{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+  .new-look__heading{text-align:center}
+  .new-look__heading h2{color:#1a1a1a;font-size:2rem;margin-bottom:4px}
+  .new-look__heading p{font-weight:700;font-style:italic;color:#888;margin:0}
+  .logos{display:flex;flex-direction:column;gap:16px;align-items:center}
+  .logos img{max-width:260px}
+  .new-look__blockquote{font-size:1.375em;color:var(--brand-blue-dark);line-height:1.15;margin:8px 0}
+  .new-look__blockquote p{font-weight:700;font-style:italic;margin:0 0 4px}
+  .new-look h3{font-size:1.6rem;color:#1a1a1a;font-weight:800;margin-top:.6em}
+  .new-look li,.new-look p{font-size:1.2rem}
+
+  /* Search */
+  .search-layout{display:grid;grid-template-columns:270px 1fr;gap:28px;padding:1.5em 0 3em}
+  .filters{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:1em;align-self:start;position:sticky;top:120px}
+  .filters h3{font-size:1.1rem;font-weight:800;margin:.8em 0 .4em}
+  .filters h3:first-child{margin-top:0}
+  .filters label{display:flex;gap:8px;align-items:center;font-size:1rem;margin:.25em 0}
+  .filters select,.filters input[type=date]{width:100%;font:inherit;font-size:1rem;padding:.4em;border:1px solid #ccc;border-radius:4px}
+  .results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .results-bar select{font:inherit;font-size:1rem;padding:.3em}
+  .compare-tray{position:fixed;left:0;right:0;bottom:0;background:var(--brand-blue-dark);color:#fff;padding:10px 16px;display:none;z-index:400}
+  .compare-tray.on{display:block}
+  .compare-tray .container{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .compare-tray .btn{background:var(--brand-gold);border-color:var(--brand-gold);color:#000}
+  table.compare{width:100%;border-collapse:collapse;font-size:1rem;background:#fff}
+  table.compare th,table.compare td{border:1px solid var(--line);padding:.6em;text-align:left;vertical-align:top}
+  table.compare th{background:#f1f5fb;width:160px}
+  .empty{padding:2em;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--card-radius)}
+
+  /* Cabin detail */
+  .detail{display:grid;grid-template-columns:1fr 340px;gap:28px;padding:1.5em 0 3em}
+  .gallery-main{border-radius:var(--card-radius);overflow:hidden;aspect-ratio:16/9;background:#cfd9e6 center/cover}
+  .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+  .thumbs button{aspect-ratio:4/3;border:0;border-radius:6px;background:#cfd9e6 center/cover;cursor:pointer;padding:0}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:1.2em;align-self:start;position:sticky;top:120px}
+  .quote h3{font-weight:800}
+  .quote label{display:block;font-size:.9rem;color:var(--mute);margin:.6em 0 .2em}
+  .quote input,.quote select{width:100%;font:inherit;font-size:1rem;padding:.45em;border:1px solid #ccc;border-radius:4px}
+  .quote .total{border-top:1px solid var(--line);margin-top:1em;padding-top:.8em;font-size:1rem}
+  .quote .total div{display:flex;justify-content:space-between}
+  .quote .total b{font-size:1.2rem}
+  .amen{columns:2;padding-left:1.2em}
+  .similar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+  /* Options (concierge) */
+  .opt{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:1.2em 0;border-bottom:1px solid var(--line)}
+  .opt img{width:100%;border-radius:var(--card-radius);aspect-ratio:3/2;object-fit:cover}
+  .opt h2{font-size:1.5rem;font-weight:800;margin:0}
+  .opt .sub{color:var(--mute);font-size:1.25rem;line-height:1.2;margin:.2em 0 .5em}
+  .opt ul{margin:.5em 0 1em;padding-left:1.5em}
+  .opt li{line-height:1.25;margin:.4em 0;font-size:1.1rem}
+  .star{color:var(--notice)}
+
+  /* Attractions */
+  .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .guide a{display:block;border-radius:var(--card-radius);overflow:hidden;position:relative;aspect-ratio:4/3;background:#cfd9e6 center/cover;text-decoration:none}
+  .guide span{position:absolute;left:0;bottom:0;background:#00000096;color:#fff;padding:.4em .9em;border-top-right-radius:var(--card-radius);font-weight:700}
+
+  /* Forms */
+  form.lean{display:grid;gap:10px;max-width:520px}
+  form.lean input,form.lean textarea,form.lean select{font:inherit;font-size:1rem;padding:.55em;border:1px solid #ccc;border-radius:4px}
+  .notice{background:#fff7e8;border-left:4px solid var(--brand-gold);padding:.8em 1em;border-radius:4px;font-size:1rem}
+  .hotline{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .hotline div{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:1em}
+  .hotline h3{font-weight:800;font-size:1.15rem}
+
+  /* ===== Footer ===== */
+  footer{background:var(--footer);padding:3.25em 0 2.25em;text-align:center;font-size:1.05rem}
+  .footer-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:24px;align-items:start}
+  .footer-logo img{max-width:220px;margin:0 auto}
+  .since{width:80%;margin:.4em auto 0;padding-top:.2em;border-top:1px solid #bbb;color:#444;font-style:italic;font-weight:300;letter-spacing:.035em}
+  footer h2{font-size:1.15rem;margin:0 0 1em}
+  .footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .footer-cols a{display:block;margin-bottom:10px;color:#444;text-decoration:none}
+  .footer-cols a:hover{color:var(--brand-blue-dark)}
+  .fine{margin-top:2em;font-size:.9rem;color:#555}
+  .fine a{color:#555}
+
+  /* ===== Responsive ===== */
+  @media (max-width:991px){
+    .nav-logo img{width:220px}
+    .burger{display:block}
+    .phone{margin-left:auto;font-size:1.05rem}
+    .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 0;box-shadow:0 8px 16px rgba(0,0,0,.15);max-height:75vh;overflow:auto}
+    .menu.open{display:flex}
+    .menu .top{width:100%;text-align:left;padding:.8em 16px}
+    .dropdown{position:static;box-shadow:none;background:#f7f9fc;max-height:none}
+    .nav-cta{border:0;padding:8px 16px;margin:0}
+    .cards,.similar,.guide{grid-template-columns:1fr 1fr}
+    .search-layout,.detail,.new-look{grid-template-columns:1fr}
+    .filters,.quote{position:static}
+    .footer-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .phone{display:none}
+    .s_hero{min-height:520px}
+    .hero-text h1{font-size:2rem}
+    .hero-text p{font-size:1.1rem}
+    .booking input,.booking select{min-width:0;flex:1 1 45%}
+    .booking .btn{flex:1 1 100%}
+    .cards,.similar,.guide,.hotline{grid-template-columns:1fr}
+    .opt{grid-template-columns:1fr}
+    .amen{columns:1}
+    .footer-cols{grid-template-columns:1fr}
+    .thumbs{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto"><b>Prototype</b> · 2021 redesign of the ATRC site, rebuilt from the Webflow IA prototype and LiveRez production CSS. Cabin specs are sample data.</div>
+
+<div class="s_header">
+  <header class="nav">
+    <div class="container" style="position:relative">
+      <a class="nav-logo" href="#home"><img src="images/new/logo-horizontal.png" alt="Above The Rest Cabins, Experience Mountain Luxury, Since 1996"></a>
+      <a class="phone" href="tel:8773742057">877.374.2057</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+      <ul class="menu" id="menu">
+        <li><button class="top" aria-expanded="false">Cabins</button>
+          <div class="dropdown">
+            <a href="#search">Look &amp; Book</a>
+            <a href="#search">All Cabin Rentals</a>
+            <a href="#options">Concierge Options</a>
+            <a href="#discounts">Honored Discounts</a>
+            <a href="#terms">Rental Terms</a>
+            <a href="#directions">Driving Directions</a>
+            <a href="#hotline">24/7 Emergency Hotline</a>
+            <hr><div class="lbl">Our cabins</div>
+            <div id="navCabins"></div>
+          </div></li>
+        <li><button class="top" aria-expanded="false">Attractions</button>
+          <div class="dropdown">
+            <a href="#attractions">Local Area Guide</a><hr>
+            <div id="navAttr"></div>
+          </div></li>
+        <li><button class="top" aria-expanded="false">Stewards</button>
+          <div class="dropdown">
+            <a href="#about">About Us</a>
+            <a href="#property-management">Property Management</a>
+            <a href="#contact">Contact</a>
+            <a href="#owner-login">Owner Login</a>
+          </div></li>
+        <li class="nav-cta"><a class="btn" href="#search">Look and book!</a></li>
+      </ul>
+    </div>
+  </header>
+  <div class="s_alert" id="alert">
+    <div class="container">
+      <img src="images/new/favicon.png" alt="">
+      <div><strong>NEW LOOK!</strong> Same Trusted Brand. Still #1 on TripAdvisor among Blue Ridge specialty cabin rentals. <a href="#new-look">Learn more</a>.</div>
+      <button aria-label="Dismiss" id="alertX">✕</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" data-page="home">
+  <div class="s_hero">
+    <div class="slides" id="slides">
+      <div class="on" style="background-image:url(images/new/slide4.jpg)"></div>
+      <div style="background-image:url(images/new/slide2.jpg)"></div>
+      <div style="background-image:url(images/new/slide3.jpg)"></div>
+      <div style="background-image:url(images/new/slide5.jpg)"></div>
+    </div>
+    <div class="hero-sheen"></div>
+    <div class="container"><div class="hero-text">
+      <h1>Enjoy a better kind of cabin fever<sup>™</sup></h1>
+      <p>Get away for family reunions, group retreats, honeymoons, or just a quiet escape. We make your drive to the mountains worth every majestic moment.</p>
+    </div></div>
+    <div class="booking"><div class="container">
+      <form id="heroSearch">
+        <input type="date" aria-label="Arrival" id="hArr">
+        <input type="date" aria-label="Departure" id="hDep">
+        <select aria-label="Bedrooms" id="hBed"><option value="0">All Bedrooms</option><option value="1">1 Bedroom</option><option value="2">2 Bedrooms</option><option value="3">3 Bedrooms</option><option value="4">4+ Bedrooms</option></select>
+        <select aria-label="Guests" id="hGuests"><option value="0">All Guests</option><option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option><option value="5">5 Guests</option><option value="6">6+ Guests</option></select>
+        <button class="btn" type="submit">Check Availability</button>
+      </form>
+    </div></div>
+  </div>
+
+  <div class="section"><div class="container hook">
+    <h2>In the Blue Ridge Mountains of north Georgia</h2>
+    <p>It is our mission to provide outstanding vacation experiences in clean, comfortable cabins offering luxury details and unmatched customer care. Our guests know the difference between a "bargain" and real value. At <strong>Above The Rest</strong>, our value is in quality and personal attention, regardless of cabin size or length of stay.</p>
+    <a class="btn" href="#search">Book now</a>
+  </div></div>
+
+  <div class="index-features-section"><div class="container">
+    <h2>Featured cabins</h2>
+    <div class="cards" id="featured"></div>
+  </div></div>
+
+  <div class="container proof">
+    <a href="#about"><img src="images/new/seal-logcabinhub.png" alt="Log Cabin Hub: The Best Log Cabin Retreat Awards"></a>
+    <a href="#about"><img src="images/new/seal-tripadvisor.png" alt="TripAdvisor Certificate of Excellence"></a>
+    <a href="#about"><img src="images/new/seal-bbb.jpg" alt="BBB Accredited Business"></a>
+  </div>
+</section>
+
+<!-- ============ NEW LOOK ============ -->
+<section class="page" data-page="new-look">
+  <div class="container" style="padding:2.5em 16px 3em">
+    <div class="new-look">
+      <div>
+        <header class="new-look__heading"><h2><strong>NEW LOOK.</strong> Same Trusted Brand.</h2><p>Your favorite mountain hub just got better.</p></header>
+        <div class="logos" style="margin-top:1.2em">
+          <img src="images/old/logo.jpg" alt="Previous logo" style="padding:0 30px">
+          <blockquote class="new-look__blockquote"><p>"Progress is impossible without change."</p><footer>George Bernard Shaw</footer></blockquote>
+          <img src="images/new/logo.png" alt="New logo">
+        </div>
+      </div>
+      <div>
+        <h3>Modern Meets Rustic</h3>
+        <p>This more simplified website is just the frosting to our modern makeover. Most importantly, our new and smarter backend booking system now gives guests a faster way to get quotes and confirmations. Our bolder new logo is the crown symbolizing a fresh modern style hosting the same rustic cabin luxury experience.</p>
+        <h3>Easily Look &amp; Book</h3>
+        <ul>
+          <li>Find cabins by bedroom, guest size, and more.</li>
+          <li>Quickly check availability by dates,</li>
+          <li>Compare cabin picks side-by-side,</li>
+          <li>Narrow your search by amenities,</li>
+          <li>See similar cabins if yours is unavailable,</li>
+          <li>Get instant quotes and booking confirmations, and</li>
+          <li>No annoying and distracting pop-up windows</li>
+        </ul>
+        <h3>Grace Under Fire</h3>
+        <p>Mark Twain said: <q>I'm in favor of progress; it's change I don't like.</q> We know change can be unsettling. We humbly ask that you extend us some grace as we smooth out the bumps that often come from launching something new.</p>
+        <p><a class="btn" href="#search">Try Look &amp; Book</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEARCH (Look & Book) ============ -->
+<section class="page" data-page="search">
+  <div class="interior-header"><div class="container"><h1>Look &amp; Book</h1></div></div>
+  <div class="container">
+    <div class="crumb"><a href="#home">Home</a> / Cabins / Look &amp; Book</div>
+    <div class="search-layout">
+      <aside class="filters" aria-label="Filters">
+        <h3>Dates</h3>
+        <input type="date" id="fArr" aria-label="Arrival"><div style="height:6px"></div><input type="date" id="fDep" aria-label="Departure">
+        <h3>Bedrooms</h3>
+        <select id="fBed"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+        <h3>Guests</h3>
+        <select id="fGuests"><option value="0">Any</option><option value="2">2+</option><option value="4">4+</option><option value="6">6+</option><option value="8">8+</option><option value="10">10+</option></select>
+        <h3>Amenities</h3>
+        <div id="fAmen"></div>
+        <p style="margin-top:1em"><button class="btn ghost" id="fReset" type="button">Clear filters</button></p>
+      </aside>
+      <div>
+        <div class="results-bar"><div id="count" aria-live="polite"></div>
+          <label>Sort <select id="sort"><option value="name">Name</option><option value="rate">Nightly rate</option><option value="beds">Bedrooms</option><option value="sleeps">Sleeps</option></select></label></div>
+        <div class="cards" id="results"></div>
+      </div>
+    </div>
+  </div>
+  <div class="compare-tray" id="tray"><div class="container"><span id="trayText"></span><a class="btn" href="#compare">Compare side-by-side</a><button class="btn ghost" style="color:#fff;border-color:#fff" id="trayClear" type="button">Clear</button></div></div>
+</section>
+
+<section class="page" data-page="compare">
+  <div class="interior-header"><div class="container"><h1>Compare cabins</h1></div></div>
+  <div class="container" style="padding-bottom:3em">
+    <div class="crumb"><a href="#home">Home</a> / <a href="#search">Look &amp; Book</a> / Compare</div>
+    <div style="overflow-x:auto;margin-top:1em"><table class="compare" id="compareTable"></table></div>
+  </div>
+</section>
+
+<!-- ============ CABIN DETAIL ============ -->
+<section class="page" data-page="cabin">
+  <div class="container">
+    <div class="crumb"><a href="#home">Home</a> / <a href="#search">Cabins</a> / <span class="cName"></span></div>
+    <div class="detail">
+      <div>
+        <h1 class="cName" style="font-size:2.2rem;font-weight:800;margin-top:.3em"></h1>
+        <p class="cMeta" style="color:var(--mute);margin-top:-.3em"></p>
+        <div class="gallery-main" id="gMain"></div>
+        <div class="thumbs" id="gThumbs"></div>
+        <h2 style="font-size:1.4rem;font-weight:800;margin-top:1.2em">About this cabin</h2>
+        <p class="cDesc"></p>
+        <h2 style="font-size:1.4rem;font-weight:800">Amenities</h2>
+        <ul class="amen cAmen"></ul>
+        <h2 style="font-size:1.4rem;font-weight:800;margin-top:1em">Similar cabins</h2>
+        <div class="similar" id="similar"></div>
+      </div>
+      <aside class="quote" aria-label="Instant quote">
+        <h3>Instant quote</h3>
+        <label for="qArr">Arrival</label><input type="date" id="qArr">
+        <label for="qDep">Departure</label><input type="date" id="qDep">
+        <label for="qGuests">Guests</label><select id="qGuests"></select>
+        <div class="total" id="qTotal"><div><span>Select dates for a quote</span></div></div>
+        <p style="margin:1em 0 .4em"><button class="btn" style="width:100%" id="qBook" type="button">Book now</button></p>
+        <p style="font-size:.9rem;color:var(--mute);margin:0">Add <a href="#options">concierge options</a> when you book. See <a href="#terms">rental terms</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPTIONS (Concierge) ============ -->
+<section class="page" data-page="options">
+  <div class="interior-header"><div class="container"><h1>Options</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em">
+    <div class="crumb"><a href="#home">Home</a> / Options</div>
+    <p>All services are subject to availability and should be added when booking your stay or far enough in advance to ensure service delivery (see <strong>Advance Notice</strong> guidelines reflects business days).</p>
+    <div id="optList"></div>
+  </div>
+</section>
+
+<!-- ============ STATIC / SUPPORT PAGES ============ -->
+<section class="page" data-page="discounts">
+  <div class="interior-header"><div class="container"><h1>Honored Discounts</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Cabins / Honored Discounts</div>
+    <p>We thank those who keep coming back and those who serve.</p>
+    <ul><li><b>Returning guests:</b> 5% off your stay.</li><li><b>Military:</b> 5% off your stay.</li><li><b>Weekly stays:</b> rent six nights, get the seventh free.</li></ul>
+    <p class="notice">Discounts carried over from the previous site’s Reservations page and given their own page in the new IA.</p>
+  </div>
+</section>
+
+<section class="page" data-page="terms">
+  <div class="interior-header"><div class="container"><h1>Rental Terms</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Cabins / Rental Terms</div>
+    <p>The rental agreement was restructured from all-caps blocks into short sections with sentence-case headings so guests can scan it.</p>
+    <h2>Deposits and payment</h2><p>A deposit holds your reservation. Reservations made within 14 days of arrival are paid in full.</p>
+    <h2>Cancellations</h2><p>Cancellations within 14 days of arrival are non-refundable.</p>
+    <h2>Minimum stays</h2><p>Two nights most of the year; longer over holidays and peak seasons.</p>
+    <h2>Pets</h2><p>Most cabins welcome dogs with advance notice and a pet fee.</p>
+    <h2>Smoking</h2><p>All cabins are non-smoking. Smoking is permitted on decks only.</p>
+  </div>
+</section>
+
+<section class="page" data-page="directions">
+  <div class="interior-header"><div class="container"><h1>Driving Directions</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Cabins / Driving Directions</div>
+    <p>Each cabin has its own directions, which are sent in your arrival email. Please drive to your cabin, not to our office.</p>
+    <div class="notice">GPS can be unreliable in the mountains. Arrive before dark if you can, and keep your arrival email handy.</div>
+    <h2>General area</h2><p>Our cabins are in and around the My Mountain community in Morganton, Georgia, about 15 minutes from downtown Blue Ridge and about 1½ hours north of Atlanta.</p>
+  </div>
+</section>
+
+<section class="page" data-page="hotline">
+  <div class="interior-header"><div class="container"><h1>24/7 Emergency Hotline</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Cabins / 24/7 Emergency Hotline</div>
+    <p>For urgent issues during your stay, use the emergency hotline in your arrival email. For anything life-threatening, call 911 first.</p>
+    <div class="hotline">
+      <div><h3>Call the hotline for</h3><p>No heat or A/C, water or power outages, locked out, door keypad not working, hot tub failure, safety hazards.</p></div>
+      <div><h3>Can wait until morning</h3><p>Wi-Fi or TV questions, extra supplies, minor maintenance. Use the <a href="#contact">contact form</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-page="attractions">
+  <div class="interior-header"><div class="container"><h1>Local Area Guide</h1></div></div>
+  <div class="container" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Attractions / Local Area Guide</div>
+    <p class="prose">Our favorite things to do around Blue Ridge and Morganton, Georgia.</p>
+    <div class="guide" id="guide"></div>
+  </div>
+</section>
+
+<section class="page" data-page="attraction">
+  <div class="interior-header"><div class="container"><h1 class="aName"></h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / <a href="#attractions">Local Area Guide</a> / <span class="aName"></span></div>
+    <p>Curated listings for this category, built as a LiveRez local area guide page.</p>
+  </div>
+</section>
+
+<section class="page" data-page="about">
+  <div class="interior-header"><div class="container"><h1>About Us</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Stewards / About Us</div>
+    <p>Above The Rest has served Blue Ridge and Fannin County since 1996. Today’s owners are its stewards: they live on the mountain, prepare cabins for arrivals themselves, and answer the phone.</p>
+    <p>Not the biggest, just the best. Experience the difference and enjoy a better kind of cabin fever™.</p>
+  </div>
+</section>
+
+<section class="page" data-page="property-management">
+  <div class="interior-header"><div class="container"><h1>Property Management</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Stewards / Property Management</div>
+    <p>Own a cabin near Blue Ridge? Let our stewards care for it like their own: housekeeping, maintenance, guest care, and marketing.</p>
+    <p><a class="btn blue" href="#contact">Talk to us</a></p>
+  </div>
+</section>
+
+<section class="page" data-page="contact">
+  <div class="interior-header"><div class="container"><h1>Contact</h1></div></div>
+  <div class="container" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Stewards / Contact</div>
+    <h2 style="font-weight:800;margin-top:1em">Send a message</h2>
+    <p>Drop a line and see what we're all about.</p>
+    <form class="lean" onsubmit="this.innerHTML='<p class=notice>Thank you! Your submission has been received!</p>';return false">
+      <input placeholder="Name" required><input type="email" placeholder="Email" required><textarea rows="4" placeholder="Message"></textarea>
+      <button class="btn blue" type="submit">Submit</button>
+    </form>
+  </div>
+</section>
+
+<section class="page" data-page="owner-login">
+  <div class="interior-header"><div class="container"><h1>Owner Login</h1></div></div>
+  <div class="container" style="padding-bottom:3em"><div class="crumb"><a href="#home">Home</a> / Stewards / Owner Login</div>
+    <p>Owners sign in through the LiveRez owner portal.</p>
+    <form class="lean" onsubmit="return false"><input placeholder="Username"><input type="password" placeholder="Password"><button class="btn blue">Log in</button></form>
+  </div>
+</section>
+
+<section class="page" data-page="privacy">
+  <div class="interior-header"><div class="container"><h1>Privacy Policy</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em"><p>Standard privacy policy.</p></div>
+</section>
+
+<section class="page" data-page="sitemap">
+  <div class="interior-header"><div class="container"><h1>Sitemap</h1></div></div>
+  <div class="container prose" style="padding-bottom:3em" id="sitemap"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="footer-logo" href="#home"><img src="images/new/logo.png" alt="Above The Rest Cabins"></a><div class="since">since 1996</div></div>
+      <div><h2>Come see for yourself!</h2><div>1662 My Mountain Road<br>Morganton, Georgia 30560</div><div style="margin-top:.5em;font-weight:700">877.374.2057</div></div>
+      <div class="footer-cols">
+        <div><h2>Guests</h2><a href="#options">Special Offers</a><a href="#terms">Rental Terms</a><a href="#hotline">Maintenance</a></div>
+        <div><h2>Stewards</h2><a href="#about">About Us</a><a href="#property-management">Property Mgmt</a><a href="#owner-login">Owner Login</a></div>
+        <div><h2>Neighbors</h2><a href="#directions">Directions</a><a href="#contact">Contact</a><a href="#attractions">Area Guide</a></div>
+      </div>
+    </div>
+    <div class="fine">© 2021 | Above The Rest Luxury Cabins. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#sitemap">Sitemap</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Data (names from the Webflow nav; specs are SAMPLE DATA) ----
+  var P = 'images/old/', N = 'images/new/';
+  var CABINS = [
+    ['American Idyll',1,2,149,['Hot tub','Fireplace','Pet friendly'],P+'american-idyll.jpg'],
+    ['Among the Pines',4,10,349,['Hot tub','Game room','Mountain view','Fire pit'],P+'among-the-pines.jpg'],
+    ['Antler Lodge',3,8,279,['Hot tub','Game room','Wooded'],P+'antler-lodge.jpg'],
+    ['Big Bear',4,12,389,['Hot tub','Game room','Mountain view','Pet friendly'],P+'big-bear.jpg'],
+    ['Blessings',5,14,449,['Hot tub','Mountain view','Fireplace','Game room'],P+'blessings.jpg'],
+    ['Blue Ridge Bliss',3,8,289,['Hot tub','Mountain view','Pet friendly'],P+'blue-ridge-bliss.jpg'],
+    ['Coppertop Ridge',3,6,259,['Hot tub','Mountain view','Fire pit'],P+'coppertop-ridge.jpg'],
+    ['Deer Crossing',2,4,189,['Hot tub','Fireplace','Wooded'],P+'deer-crossing.jpg'],
+    ['Dream Catcher',1,2,159,['Hot tub','Fireplace','Pet friendly'],P+'dream-catcher.jpg'],
+    ['Happy Trails',4,10,329,['Hot tub','Game room','Pet friendly'],P+'happy-trails.jpg'],
+    ['Misty Pines',2,6,219,['Hot tub','Mountain view','Fire pit'],P+'misty-pines.jpg'],
+    ['Plane View',2,4,209,['Hot tub','Mountain view'],N+'slide3.jpg'],
+    ["S'More Sunsets",3,8,299,['Hot tub','Fire pit','Mountain view'],P+'crazy-horse.jpg'],
+    ['Sunshine in the Pines',2,6,199,['Hot tub','Wooded','Pet friendly'],null],
+    ['Tranquility',3,6,269,['Hot tub','Fireplace','Mountain view'],N+'slide4.jpg'],
+    ['Waterside Retreat',2,6,239,['Hot tub','Creekside','Fire pit'],N+'slide5.jpg'],
+    ['Whispering Winds',1,2,159,['Hot tub','Fireplace'],null],
+    ['Wilderness Lodge',4,10,339,['Hot tub','Game room','Wooded'],N+'slide2.jpg'],
+    ['Wooden Indian',3,8,279,['Hot tub','Game room','Pet friendly'],null]
+  ].map(function(r){return {name:r[0],beds:r[1],sleeps:r[2],rate:r[3],amen:r[4],img:r[5]||N+'interior-header.jpg',slug:r[0].toLowerCase().replace(/[^a-z0-9]+/g,'-')};});
+  var AMEN = ['Hot tub','Mountain view','Game room','Fireplace','Fire pit','Pet friendly','Creekside','Wooded'];
+  var ATTR = [['Dining',N+'slide2.jpg'],['Hiking',N+'slide3.jpg'],['Family Fun',P+'happy-trails.jpg'],['Lakes',N+'interior-header.jpg'],['Outdoors',P+'coppertop-ridge.jpg'],['Shopping',P+'american-idyll.jpg'],['Spas',N+'opt-spa.jpg'],['Waterfalls',N+'slide5.jpg'],['Whitewater',N+'slide5.jpg']];
+  var OPTIONS = [
+    ['Deep COVID Cleaning','Apply a special hospital-grade, comprehensive, biocide treatment to your cabin',['Covers entire cabin interior—all floors, linens, textiles, throw pillows, cushions, curtains, sofas, walls, carpets, and more.','Biocide evaporates (zero residue) long before you arrive.','100% safe for you, kids, and pets.','Official front door seal applied. Breaking seal assures first entry post-treatment.','Citrus or linen scent available.'],5,'opt-covid.png'],
+    ['Grocery Essentials','Long drives and late arrivals may leave no time for a grocery run',['Pre-stocked fridge with grocery essentials you choose','15-item grocery limit',"Alcohol purchases available with submitted driver's license"],5,'opt-grocery.png'],
+    ["Lovers' Retreat",'Reconnect with your sweetheart in a romantic mountain cabin',['One pound of locally-crafted gourmet chocolates','Complimentary bottle of wine or champagne'],4,'opt-lovers.jpg'],
+    ['Spa Rejuvenation','Rejuvenate yourself with soul-soothing serenity',['$40 gift card to Serenity Garden Café in Blue Ridge','Couples massage at Serenity In The Mountains','One pound of locally-crafted gourmet chocolates','Complimentary bottle of wine or champagne'],21,'opt-spa.jpg'],
+    ['In-Cabin Spa Rejuvenation','All the soul-soothing serenity plus in-cabin couples massage',['In-cabin couples massage','One pound of locally-crafted gourmet chocolates','Complimentary bottle of wine or champagne','Two luxury spa bath robes to take home the memories'],7,'opt-couples-massage.jpg'],
+    ['Snuggled In Opulence','Enjoy a muscle-melting massage and gourmet meal from your private chef without leaving your cozy cabin',['In-cabin couples massage','Dinner in cabin by private chef','Complimentary bottle of wine or champagne','One pound of locally-crafted gourmet chocolates'],21,'opt-chef.jpg']
+  ];
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+  function bySlug(s){return CABINS.filter(function(c){return c.slug===s;})[0];}
+  var compare = [];
+
+  function card(c, opts){
+    opts = opts||{};
+    var chk = opts.compare ? '<label style="font-size:.9rem;display:flex;gap:6px;align-items:center"><input type="checkbox" data-cmp="'+c.slug+'" '+(compare.indexOf(c.slug)>-1?'checked':'')+'> Compare</label>' : '';
+    return '<div class="card"><a href="#cabin/'+c.slug+'" style="text-decoration:none;color:inherit"><div class="ph" style="background-image:url('+c.img+')"><span class="label">'+c.name+'</span></div></a>'+
+      '<div class="body"><div class="meta">'+c.beds+' BR · Sleeps '+c.sleeps+' · from $'+c.rate+'/night</div>'+
+      '<div class="tags">'+c.amen.map(function(a){return '<span class="tag">'+a+'</span>';}).join('')+'</div>'+
+      '<div class="row"><a class="btn blue" style="font-size:.95rem" href="#cabin/'+c.slug+'">View &amp; quote</a>'+chk+'</div></div></div>';
+  }
+
+  // ---- Nav content ----
+  $('#navCabins').innerHTML = CABINS.map(function(c){return '<a href="#cabin/'+c.slug+'">'+c.name+'</a>';}).join('');
+  $('#navAttr').innerHTML = ATTR.map(function(a){return '<a href="#attraction/'+a[0]+'">'+a[0]+'</a>';}).join('');
+
+  // Top-level items only open sub-menus (Webflow changelog: lets mobile users reach them)
+  $$('.menu .top').forEach(function(b){
+    b.addEventListener('click', function(e){
+      var li = b.parentNode, was = li.classList.contains('open');
+      $$('.menu > li').forEach(function(x){x.classList.remove('open'); var t=$('.top',x); if(t) t.setAttribute('aria-expanded','false');});
+      if(!was){ li.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+      e.stopPropagation();
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.menu')) $$('.menu > li').forEach(function(x){x.classList.remove('open');}); });
+  $('#burger').addEventListener('click', function(){ var o = $('#menu').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  $('#alertX').addEventListener('click', function(){ $('#alert').style.display='none'; });
+
+  // ---- Hero slider (7s, as in Webflow) ----
+  var sl = $$('#slides div'), si = 0;
+  setInterval(function(){ sl[si].classList.remove('on'); si=(si+1)%sl.length; sl[si].classList.add('on'); }, 7000);
+
+  // ---- Home ----
+  $('#featured').innerHTML = ['blessings','big-bear','coppertop-ridge'].map(function(s){return card(bySlug(s));}).join('');
+  $('#heroSearch').addEventListener('submit', function(e){
+    e.preventDefault();
+    $('#fBed').value = $('#hBed').value; var g = +$('#hGuests').value; $('#fGuests').value = g>=6?'6':(g>=4?'4':(g>=2?'2':'0'));
+    $('#fArr').value = $('#hArr').value; $('#fDep').value = $('#hDep').value;
+    location.hash = 'search';
+  });
+
+  // ---- Search ----
+  $('#fAmen').innerHTML = AMEN.map(function(a){return '<label><input type="checkbox" value="'+a+'"> '+a+'</label>';}).join('');
+  function runSearch(){
+    var bed=+$('#fBed').value, g=+$('#fGuests').value, am=$$('#fAmen input:checked').map(function(i){return i.value;}), s=$('#sort').value;
+    var r = CABINS.filter(function(c){ return c.beds>=bed && c.sleeps>=g && am.every(function(a){return c.amen.indexOf(a)>-1;}); });
+    r.sort(function(a,b){ return s==='name'? a.name.localeCompare(b.name) : (s==='rate'? a.rate-b.rate : (s==='beds'? b.beds-a.beds : b.sleeps-a.sleeps)); });
+    $('#count').textContent = r.length+' of '+CABINS.length+' cabins';
+    $('#results').innerHTML = r.length ? r.map(function(c){return card(c,{compare:true});}).join('') : '<div class="empty" style="grid-column:1/-1">No cabins match. Try removing an amenity or lowering the guest count.</div>';
+  }
+  ['#fBed','#fGuests','#sort','#fArr','#fDep'].forEach(function(s){ $(s).addEventListener('change', runSearch); });
+  $('#fAmen').addEventListener('change', runSearch);
+  $('#fReset').addEventListener('click', function(){ $('#fBed').value='0'; $('#fGuests').value='0'; $$('#fAmen input').forEach(function(i){i.checked=false;}); runSearch(); });
+  $('#results').addEventListener('change', function(e){
+    var s = e.target.getAttribute('data-cmp'); if(!s) return;
+    if(e.target.checked){ if(compare.length>=3){ e.target.checked=false; return; } compare.push(s); } else compare = compare.filter(function(x){return x!==s;});
+    tray();
+  });
+  function tray(){ $('#tray').classList.toggle('on', compare.length>0 && location.hash.indexOf('#search')===0); $('#trayText').textContent = compare.length+' of 3 selected'; }
+  $('#trayClear').addEventListener('click', function(){ compare=[]; runSearch(); tray(); });
+
+  function renderCompare(){
+    var cs = compare.map(bySlug); if(!cs.length){ $('#compareTable').innerHTML='<tr><td>Select up to 3 cabins in <a href="#search">Look &amp; Book</a>.</td></tr>'; return; }
+    function row(label, f){ return '<tr><th>'+label+'</th>'+cs.map(function(c){return '<td>'+f(c)+'</td>';}).join('')+'</tr>'; }
+    $('#compareTable').innerHTML = row('', function(c){return '<img src="'+c.img+'" alt="" style="border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%"><b>'+c.name+'</b>';}) +
+      row('Bedrooms', function(c){return c.beds;}) + row('Sleeps', function(c){return c.sleeps;}) + row('From', function(c){return '$'+c.rate+'/night';}) +
+      AMEN.map(function(a){ return row(a, function(c){return c.amen.indexOf(a)>-1?'✓':'—';}); }).join('') +
+      row('', function(c){return '<a class="btn" href="#cabin/'+c.slug+'">Quote</a>';});
+  }
+
+  // ---- Cabin detail ----
+  var pool = CABINS.map(function(c){return c.img;}).filter(function(v,i,a){return a.indexOf(v)===i;});
+  function renderCabin(slug){
+    var c = bySlug(slug) || CABINS[3];
+    $$('.cName').forEach(function(e){e.textContent=c.name;});
+    $('.cMeta').textContent = c.beds+' bedrooms · Sleeps '+c.sleeps+' · from $'+c.rate+'/night';
+    $('#gMain').style.backgroundImage = 'url('+c.img+')';
+    var imgs = [c.img].concat(pool.filter(function(p){return p!==c.img;}).slice(0,5));
+    $('#gThumbs').innerHTML = imgs.map(function(i){return '<button style="background-image:url('+i+')" data-i="'+i+'" aria-label="Show photo"></button>';}).join('');
+    $('#gThumbs').onclick = function(e){ var i=e.target.getAttribute('data-i'); if(i) $('#gMain').style.backgroundImage='url('+i+')'; };
+    $('.cDesc').textContent = c.name+' is a '+c.beds+'-bedroom mountain cabin near Blue Ridge, Georgia. (Placeholder description; each LiveRez property page used the shared pattern-library sections.)';
+    $('.cAmen').innerHTML = c.amen.concat(['Fully equipped kitchen','Linens and towels','Washer & dryer','Wi-Fi','Central heat & air']).map(function(a){return '<li>'+a+'</li>';}).join('');
+    var g=''; for(var i=1;i<=c.sleeps;i++) g+='<option>'+i+'</option>'; $('#qGuests').innerHTML=g;
+    var sim = CABINS.filter(function(x){return x!==c && Math.abs(x.beds-c.beds)<=1;}).slice(0,3);
+    $('#similar').innerHTML = sim.map(function(x){return card(x);}).join('');
+    function quote(){
+      var a=new Date($('#qArr').value), d=new Date($('#qDep').value), n=Math.round((d-a)/864e5);
+      if(!(n>0)){ $('#qTotal').innerHTML='<div><span>Select dates for a quote</span></div>'; return; }
+      if(n<2){ $('#qTotal').innerHTML='<div><span>2-night minimum stay</span></div>'; return; }
+      var free = Math.floor(n/7), sub=(n-free)*c.rate, clean=c.beds*40+60, svc=30, tax=Math.round((sub+clean)*0.12);
+      $('#qTotal').innerHTML = '<div><span>'+n+' nights × $'+c.rate+(free?' ('+free+' free)':'')+'</span><span>$'+sub+'</span></div><div><span>Cleaning</span><span>$'+clean+'</span></div><div><span>Guest services</span><span>$'+svc+'</span></div><div><span>Tax (12%)</span><span>$'+tax+'</span></div><div style="margin-top:.4em"><b>Total</b><b>$'+(sub+clean+svc+tax)+'</b></div>';
+    }
+    $('#qArr').onchange = quote; $('#qDep').onchange = quote;
+    $('#qArr').value = $('#fArr').value || ''; $('#qDep').value = $('#fDep').value || ''; quote();
+    $('#qBook').onclick = function(){ this.textContent = 'Booking confirmed (prototype)'; };
+  }
+
+  // ---- Options ----
+  $('#optList').innerHTML = OPTIONS.map(function(o){
+    return '<section class="opt"><figure style="margin:0"><img src="'+N+o[4]+'" alt="Concierge option: '+o[0]+'"></figure><div><header><h2>'+o[0]+'</h2><p class="sub">'+o[1]+'</p></header><ul>'+o[2].map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul><p><span class="star">★</span><strong>Advance Notice:</strong> At least <strong>'+o[3]+' business days</strong></p></div></section>';
+  }).join('');
+
+  // ---- Attractions ----
+  $('#guide').innerHTML = ATTR.map(function(a){return '<a href="#attraction/'+a[0]+'" style="background-image:url('+a[1]+')"><span>'+a[0]+'</span></a>';}).join('');
+
+  // ---- Sitemap (atrc_sitemap.txt) ----
+  $('#sitemap').innerHTML = '<ul><li><a href="#home">Home</a><ul><li><a href="#new-look">New Website Announcement</a></li><li><a href="#privacy">Privacy Policy</a></li></ul></li>'+
+    '<li>Cabins<ul><li><a href="#search">Look &amp; Book</a></li><li><a href="#options">Concierge Options</a></li><li><a href="#discounts">Honored Discounts</a></li><li><a href="#terms">Rental Terms</a></li><li><a href="#directions">Driving Directions</a></li><li><a href="#hotline">24/7 Emergency Hotline</a></li><li><a href="#search">All Cabin Rentals</a><ul>'+CABINS.map(function(c){return '<li><a href="#cabin/'+c.slug+'">'+c.name+'</a></li>';}).join('')+'</ul></li></ul></li>'+
+    '<li>Attractions<ul><li><a href="#attractions">Local Area Guide</a><ul>'+ATTR.map(function(a){return '<li><a href="#attraction/'+a[0]+'">'+a[0]+'</a></li>';}).join('')+'</ul></li></ul></li>'+
+    '<li>Stewards<ul><li><a href="#about">About Us</a></li><li><a href="#property-management">Property Management</a></li><li><a href="#contact">Contact</a></li><li><a href="#owner-login">Owner Login</a></li></ul></li></ul>';
+
+  // ---- Router ----
+  function route(){
+    var h = decodeURIComponent(location.hash.slice(1)) || 'home', parts = h.split('/'), key = parts[0];
+    if(key==='cabin') renderCabin(parts[1]);
+    if(key==='attraction') $$('.aName').forEach(function(e){e.textContent=parts[1]||'';});
+    if(key==='search') runSearch();
+    if(key==='compare') renderCompare();
+    var found=false;
+    $$('.page').forEach(function(p){ var on=p.getAttribute('data-page')===key; p.classList.toggle('on',on); if(on) found=true; });
+    if(!found) $('[data-page=home]').classList.add('on');
+    $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false');
+    $$('.menu > li').forEach(function(x){x.classList.remove('open');});
+    tray(); window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>

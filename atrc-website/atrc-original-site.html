@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above The Rest Luxury Cabins (2018 site, reconstruction)</title>
+<!--
+  Prototype: reconstruction of the pre-2021 Joomla/Themler site (Kim Harding Design, (c) 2018).
+  Source: saved pages + osmap sitemap in Drive > Website > Old site. Images: images/old/.
+  Colors and type are approximated from the saved markup (white-on-dark text, #993300 rust, #ededed).
+  The original stylesheet was inside a backup zip too large to retrieve, so layout is a close approximation.
+-->
+<style>
+  :root{
+    --rust:#993300; --rust-dark:#6e2400; --bark:#2b2118; --bark-2:#3b2e22; --forest:#22301f;
+    --paper:#f4efe6; --ink:#2a2a2a; --mute:#ededed; --link:#993300;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bark);line-height:1.55}
+  a{color:var(--link)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1170px;margin:0 auto;padding:0 16px}
+
+  /* proto banner */
+  .proto{background:#111;color:#bbb;font:12px/1.4 system-ui,sans-serif;padding:6px 16px;text-align:center}
+  .proto b{color:#fff}
+
+  /* top strip */
+  .topstrip{background:var(--rust);text-align:center;padding:6px 0}
+  .topstrip a{color:#fff;font:bold 13px/1 Arial,sans-serif;letter-spacing:.08em;text-decoration:none}
+
+  /* header */
+  header.site{background:#fff;border-bottom:4px solid var(--rust)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+  .logo img{height:120px;width:auto}
+  .social{display:flex;gap:8px}
+  .social span{width:30px;height:30px;border-radius:4px;background:var(--bark-2);color:#fff;display:grid;place-items:center;font:bold 13px Arial,sans-serif}
+  .menu-btn{display:flex;align-items:center;gap:8px;background:var(--bark);color:#fff;border:0;padding:10px 16px;font:bold 14px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+  .menu-btn i{display:block;width:20px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+
+  /* nav (hamburger reveals full menu, as on original) */
+  nav.main{background:var(--bark-2);display:none}
+  nav.main.open{display:block}
+  nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+  nav.main > .wrap > ul > li{position:relative}
+  nav.main a{display:block;color:#fff;text-decoration:none;font:bold 14px/1 Arial,sans-serif;letter-spacing:.06em;padding:16px 14px}
+  nav.main a:hover,nav.main a.active{background:var(--rust)}
+  nav.main li ul{display:none;position:absolute;left:0;top:100%;min-width:220px;background:var(--bark);z-index:20;flex-direction:column}
+  nav.main li:hover > ul,nav.main li:focus-within > ul{display:flex}
+  nav.main li ul a{font-weight:normal;padding:10px 14px;border-top:1px solid #4a3b2c}
+
+  /* slider */
+  .slider{position:relative;height:440px;overflow:hidden;background:#000}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}
+  .slide.on{opacity:1}
+  .slide span{position:absolute;left:0;right:0;bottom:40px;text-align:center;color:#fff;font:italic 34px/1.2 Georgia,serif;letter-spacing:.06em;text-shadow:0 2px 8px #000}
+  .slider button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:#fff;border:0;font-size:28px;width:44px;height:60px;cursor:pointer;z-index:2}
+  .slider .prev{left:0}.slider .next{right:0}
+
+  /* page body */
+  main{background:var(--paper)}
+  .page{display:none;padding:36px 0 48px}
+  .page.on{display:block}
+  h1{font:normal 30px/1.25 Georgia,serif;color:var(--rust);margin:0 0 18px}
+  h2{font:bold 18px/1.3 Arial,sans-serif;color:var(--rust);letter-spacing:.04em;margin:26px 0 8px}
+  .crumb{font:13px Arial,sans-serif;color:#776;margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 280px;gap:32px}
+  aside.side{background:var(--bark-2);color:#fff;padding:18px;align-self:start}
+  aside.side h3{font:bold 15px Arial,sans-serif;letter-spacing:.06em;color:#fff;border-bottom:2px solid var(--rust);padding-bottom:8px;margin:0 0 10px}
+  aside.side a{color:var(--mute);display:block;padding:6px 0;text-decoration:none;font:14px Arial,sans-serif;border-bottom:1px dotted #5a4a3a}
+  aside.side a:hover{color:#fff}
+  aside.side .grp{font:bold 13px Arial,sans-serif;color:#f0c9a0;margin:12px 0 2px;letter-spacing:.04em}
+  aside.side p{font:13px/1.5 Arial,sans-serif;margin:6px 0}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .tile{background:var(--bark);color:#fff;text-decoration:none;display:block}
+  .tile img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .tile span{display:block;padding:12px;font:bold 14px Arial,sans-serif;letter-spacing:.06em;text-align:center}
+  .tile:hover span{background:var(--rust)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  .grid a{display:block;position:relative;background:#ccc}
+  .grid img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .grid .ph{aspect-ratio:16/9;display:grid;place-items:center;background:#b9ab98;color:#fff;font:12px Arial,sans-serif;text-align:center;padding:6px}
+  .grid a b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font:12px Arial,sans-serif;padding:4px 6px}
+  ul.bul{padding-left:20px}
+  .booknow{display:inline-block;margin:10px 0}
+  .quote-btn{display:inline-block;background:#3d6b2a;color:#fff;font:bold 15px Arial,sans-serif;padding:9px 16px;border-radius:5px;text-decoration:none;margin-left:8px}
+  .dense p{margin:0 0 10px}
+  .avail{width:100%;border-collapse:collapse;font:12px Arial,sans-serif;background:#fff}
+  .avail th,.avail td{border:1px solid #cbbfae;padding:4px;text-align:center}
+  .avail th{background:var(--bark-2);color:#fff}
+  .avail td.b{background:#c0392b;color:#fff}
+  .avail td.n{text-align:left;white-space:nowrap}
+  .scroll{overflow-x:auto}
+  form.old label{display:block;font:13px Arial,sans-serif;margin:10px 0 4px}
+  form.old input,form.old select,form.old textarea{width:100%;max-width:420px;padding:6px;border:1px solid #aaa;font:14px Arial,sans-serif}
+  form.old button{margin-top:12px;background:var(--rust);color:#fff;border:0;padding:8px 18px;font:bold 14px Arial,sans-serif}
+  .gallery-main img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+  .thumbs div{aspect-ratio:4/3;background:#cdbfa9;background-size:cover;background-position:center;cursor:pointer}
+  .sitemap ul{font:14px Arial,sans-serif}
+  .note{background:#fff8e6;border-left:4px solid #e0a43a;padding:10px 14px;font:13px/1.5 Arial,sans-serif;margin:16px 0}
+
+  /* follow + seals */
+  .follow{background:var(--forest);color:#fff;text-align:center;padding:26px 16px}
+  .follow h4{margin:0 0 6px;font:italic 22px Georgia,serif}
+  .follow p{margin:0 0 14px;font:14px Arial,sans-serif;color:var(--mute)}
+  .seals{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .seal{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;text-align:center;font:bold 11px/1.2 Arial,sans-serif;padding:8px;border:3px solid #c9a24a}
+
+  footer.site{background:var(--bark);color:var(--mute);padding:26px 0;font:13px Arial,sans-serif}
+  footer.site .links{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 18px;margin-bottom:18px}
+  footer.site a{color:#fff;text-decoration:none;letter-spacing:.05em}
+  footer.site a:hover{color:#f0c9a0}
+  footer.site .fine{border-top:1px solid #4a3b2c;padding-top:14px;text-align:center;color:#aaa}
+  footer.site .fine a{color:#ddd}
+
+  @media (max-width:820px){
+    .cols{grid-template-columns:1fr}
+    .tiles{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .thumbs{grid-template-columns:repeat(4,1fr)}
+    .logo img{height:80px}
+    .social{display:none}
+    .slider{height:260px}
+    .slide span{font-size:22px}
+    footer.site .links{grid-template-columns:repeat(2,1fr)}
+    nav.main ul{flex-direction:column}
+    nav.main li ul{position:static;display:flex;background:#2a2017}
+    nav.main li ul a{padding-left:28px}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto"><b>Prototype</b> · Reconstruction of the original Joomla site (c. 2018–2020) for the ATRC case study. Navigation works; forms and booking are inert.</div>
+
+<div class="topstrip"><a href="#covid-19">OUR POLICY ON COVID-19</a></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="images/old/logo.jpg" alt="Above The Rest Luxury Cabins"></a>
+    <div class="social" aria-label="Social links"><span>f</span><span>P</span><span>IG</span></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><i></i> MENU</button>
+  </div>
+</header>
+
+<nav class="main" id="mainNav" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about-us">ABOUT US</a>
+        <ul><li><a href="#directions">Directions</a></li><li><a href="#experience-the-difference">Experience the Difference</a></li></ul></li>
+      <li><a href="#area-attractions">ATTRACTIONS</a>
+        <ul>
+          <li><a href="#attr-Antiques">Antiques</a></li><li><a href="#attr-Boating & Fishing">Boating &amp; Fishing</a></li>
+          <li><a href="#attr-Dining & Nightlife">Dining &amp; Nightlife</a></li><li><a href="#attr-Events & Festivals">Events &amp; Festivals</a></li>
+          <li><a href="#attr-Family Fun">Family Fun</a></li><li><a href="#attr-Outdoor Life">Outdoor Life</a></li>
+          <li><a href="#attr-Shopping">Shopping</a></li><li><a href="#attr-Spas & Salons">Spas &amp; Salons</a></li>
+          <li><a href="#attr-Visitor Information">Visitor Information</a></li><li><a href="#attr-Waterfalls">Waterfalls</a></li>
+          <li><a href="#attr-Water Sports & Whitewater">Water Sports &amp; Whitewater</a></li><li><a href="#attr-When to Visit">When to Visit</a></li>
+        </ul></li>
+      <li><a href="#cabins">CABINS</a>
+        <ul><li><a href="#cabin-availability">Cabin Availability</a></li><li><a href="#search-cabins">Search Cabins</a></li></ul></li>
+      <li><a href="#reservations">RESERVATIONS</a>
+        <ul><li><a href="#book-online">Book Online</a></li><li><a href="#request-a-quote">Request a Quote</a></li><li><a href="#rental-agreement">Rental Agreement</a></li><li><a href="#cancellation">Cancellation Request</a></li></ul></li>
+      <li><a href="#packages">PACKAGES</a></li>
+      <li><a href="#blog">BLOG</a></li>
+      <li><a href="#contact">CONTACT</a>
+        <ul><li><a href="#owners">Owners Login</a></li><li><a href="#covid-19">COVID-19</a></li></ul></li>
+      <li><a href="#directions">DIRECTIONS</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="slider" id="slider">
+  <div class="slide on" style="background-image:url(images/old/coppertop-ridge.jpg)"><span>EXPERIENCE THE MOUNTAINS®</span></div>
+  <div class="slide" style="background-image:url(images/old/among-the-pines.jpg)"><span>EXPERIENCE THE MOUNTAINS®</span></div>
+  <div class="slide" style="background-image:url(images/old/blessings.jpg)"><span>EXPERIENCE THE MOUNTAINS®</span></div>
+  <div class="slide" style="background-image:url(images/old/deer-crossing.jpg)"><span>EXPERIENCE THE MOUNTAINS®</span></div>
+  <div class="slide" style="background-image:url(images/old/big-bear.jpg)"><span>EXPERIENCE THE MOUNTAINS®</span></div>
+  <button class="prev" aria-label="Previous slide">‹</button><button class="next" aria-label="Next slide">›</button>
+</div>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="page" data-page="home"><div class="wrap">
+  <h1>Above The Rest Luxury Cabin Rentals in the Blue Ridge Mountains of North Georgia</h1>
+  <p>We offer 24 <a href="#cabins">luxury mountain home vacation rentals</a> with breath-taking views in the unparalleled <a href="#area-attractions">Blue Ridge Mountains of Georgia</a>.</p>
+  <p>Come to the <a href="#area-attractions">Blue Ridge Mountains</a> to rest, relax and get away from it all in complete privacy or enjoy nearby swimming, horseback riding, antique stores and more!</p>
+  <p>We have the perfect <a href="#cabins">North Georgia cabin rental</a> waiting for you!</p>
+  <div class="tiles">
+    <a class="tile" href="#packages"><img src="images/old/blessings.jpg" alt=""><span>PACKAGES &amp; SPECIALS</span></a>
+    <a class="tile" href="#cabins"><img src="images/old/happy-trails.jpg" alt=""><span>VISIT OUR NORTH GEORGIA CABINS</span></a>
+    <a class="tile" href="#area-attractions"><img src="images/new/slide5.jpg" alt=""><span>BLUE RIDGE AREA ATTRACTIONS</span></a>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about-us"><div class="wrap cols">
+  <div>
+    <div class="crumb">Home / About Us</div>
+    <h1>Above the Rest Luxury Cabins in the Blue Ridge Mountains of North Georgia</h1>
+    <h2>Mission Statement</h2>
+    <p>Our mission is to provide outstanding Blue Ridge, GA vacation experiences in clean, comfortable cabins with an emphasis on luxury details and unparalleled customer service. Our clients understand the difference between ‘cheap’ and value, and prefer the latter. At Above the Rest, the value is in the quality and care, regardless of the size of the home rented or the length of the stay.</p>
+    <p>Above the Rest Cabins is family-owned. It has served Blue Ridge/Fannin County since 1996, making it one of the oldest, most well-established, time-honored companies in the industry.</p>
+    <p>[Owner biographies: “a whole lot of city smarts… former Atlanta Hawks Fastbreak Cheerleader… Six Sigma process solver…” They both left storied corporate careers to live and work in the beautiful Blue Ridge Mountains.]</p>
+    <p>Providing the cleanest homes with the best customer care has been, and will ever be, the company focus. Whether renting a cozy cottage for two or a 4,600 square foot home for a family reunion, the commitment to luxury touches and pampering details never change.</p>
+    <p>Many of their homes are in the My Mountain community in Morganton, Georgia (just 15 minutes from Blue Ridge). Most cabins are within easy access to one another which can uniquely accommodate weddings, reunions, and church retreats.</p>
+    <p>Above the Rest Cabins: not the biggest, just the best. Experience the difference and enjoy a better kind of cabin fever.</p>
+  </div>
+  <aside class="side"><h3>ABOUT US</h3><a href="#directions">Directions</a><a href="#experience-the-difference">Experience the Difference</a><a href="#contact">Contact</a></aside>
+</div></section>
+
+<section class="page" data-page="experience-the-difference"><div class="wrap">
+  <div class="crumb">Home / About Us / Experience the Difference</div>
+  <h1>Experience the Difference</h1>
+  <p>It’s difficult to attend to guests’ needs from a remote location. That’s why living on-site full-time, and being personally involved in the cabin preparation for arrivals ensures a level of committed care not found anywhere else.</p>
+</div></section>
+
+<!-- ATTRACTIONS -->
+<section class="page" data-page="area-attractions"><div class="wrap cols">
+  <div>
+    <div class="crumb">Home / Attractions</div>
+    <h1>Blue Ridge Area Attractions</h1>
+    <p>From antiques to whitewater, the Blue Ridge Mountains of North Georgia offer something for everyone. Choose a category to learn more.</p>
+    <ul class="bul" id="attrList"></ul>
+  </div>
+  <aside class="side" id="attrSide"><h3>ATTRACTIONS</h3></aside>
+</div></section>
+<section class="page" data-page="attr"><div class="wrap cols">
+  <div><div class="crumb">Home / Attractions / <span class="attrName"></span></div><h1 class="attrName"></h1>
+  <p>Long-form directory listing of local businesses for this category (names, phone numbers, websites), maintained by hand in Joomla articles.</p>
+  <div class="note">On the old site, each attraction category was a long text article. In the 2021 rebuild these were consolidated into a Local Area Guide with nine categories.</div></div>
+  <aside class="side attrSide2"><h3>ATTRACTIONS</h3></aside>
+</div></section>
+
+<!-- CABINS -->
+<section class="page" data-page="cabins"><div class="wrap cols">
+  <div>
+    <div class="crumb">Home / Cabins</div>
+    <h1>Our North Georgia Cabins</h1>
+    <div class="grid" id="cabinGrid"></div>
+    <a class="booknow" href="#book-online"><img src="images/old/book_now.png" alt="Book Now!"></a>
+    <div class="dense">
+    <p>Whether you are dreaming of a romantic retreat, thinking of retiring and wondering what it would be like to live in the mountains in a log home, or just want a lazy, peaceful vacation away from the noise and congestion of the city, our luxury cabins will make your log cabin vacation dream come true!</p>
+    <p>Most of our cabins are located on a 1500 acre private mountain, where we also live and work from. They are spacious, completely furnished, full-size log homes with one to five bedrooms. Amenities include hot tubs, fireplaces/wood stoves, satellite TV/DVD, land line telephones for local/emergency calls, fully-equipped kitchens with full-sized appliances…</p>
+    <p>Everything is provided for your vacation enjoyment AND we pamper you with all the little extras. We provide all linens, pillows, blankets and towels…</p>
+    <h2>FEATURES &amp; AMENITIES</h2>
+    <ul class="bul"><li>Completely furnished</li><li>All cabins have hot tubs. Some also have inside jacuzzi-jetted garden tubs</li><li>Fireplaces (gas or woodburning)/woodstoves (free firewood in season)</li><li>Fully equipped kitchens with full-size appliances including microwaves…</li><li>Satellite color TV/DVD</li><li>Some cabins include Game Rooms with pool tables, Foosball, ping pong, dart boards, etc.</li><li>Washers &amp; dryers</li><li>Central Heat/Air</li><li>Gas or Charcoal grill</li><li>1 1/2 Hours North of Atlanta, Georgia</li><li>Panoramic views or wooded lots are available</li><li>All are Non-Smoking Cabins</li><li>Most cabins accept dogs. Inquire about cats; most homes do not accept cats.</li><li>Paved road access or gravel road; ask if you have a preference</li></ul>
+    <h2>CABIN RATES</h2>
+    <p>Cabin rates are based on 4 person occupancy. Additional person charges apply for extra guests. All rates are subject to 12% tax and a one-time cleaning fee of $65-$300 depending on home size and occupancy.</p>
+    <p><b>Prime Season:</b> Thanksgiving and Christmas Weeks, and New Year’s. <b>Peak Season:</b> Holiday weekends, March 5th through April 15th, June 15th through August 10th, October 5th to Thanksgiving Week. <b>Off Season:</b> Everything Else (2 night minimum)</p>
+    <h2>MINIMUM STAYS</h2>
+    <ul class="bul"><li>5 nights over Thanksgiving &amp; Christmas/New Year</li><li>4 nights during peak leaf &amp; summer vacation seasons, including 4th of July</li><li>3 nights over all other Holiday weekends</li><li>2 nights for Spring Break peak season and all other dates.</li></ul>
+    <p>Please note that we are not licensed as a hotel and therefore cannot do 1 night stays, ever.</p>
+    <p><b>*** All homes – Rent 6, Get 7th Night Free!!! ***</b></p>
+    <p>All rentals require a $350 refundable security deposit. No exceptions.</p>
+    </div>
+  </div>
+  <aside class="side" id="cabinSide"><h3>OUR CABINS</h3></aside>
+</div></section>
+
+<section class="page" data-page="cabin"><div class="wrap cols">
+  <div>
+    <div class="crumb">Home / Cabins / <span class="cabinName"></span></div>
+    <h1 class="cabinName"></h1>
+    <div class="gallery-main"><img id="cabinHero" src="" alt=""></div>
+    <div class="thumbs" id="thumbs"></div>
+    <a class="booknow" href="#book-online"><img src="images/old/book_now.png" alt="Book Now!"></a><a class="quote-btn" href="#request-a-quote">Request a Quote</a>
+    <p>Cabin description, bedroom/bath layout, amenities list and rates table in one long article. Photo gallery of about 28 thumbnails.</p>
+  </div>
+  <aside class="side cabinSide2"><h3>OUR CABINS</h3></aside>
+</div></section>
+
+<section class="page" data-page="cabin-availability"><div class="wrap">
+  <div class="crumb">Home / Cabins / Cabin Availability</div>
+  <h1>Cabin Availability</h1>
+  <p>Red squares are booked. (On the live site this was an embedded iframe table, <code>availtable.html</code>.)</p>
+  <div class="scroll"><table class="avail" id="availTable"></table></div>
+  <a class="booknow" href="#book-online"><img src="images/old/book_now.png" alt="Book Now!"></a>
+</div></section>
+
+<section class="page" data-page="search-cabins"><div class="wrap">
+  <div class="crumb">Home / Cabins / Search Cabins</div>
+  <h1>Search Cabins</h1>
+  <form class="old" onsubmit="return false"><label>Arrival</label><input type="date"><label>Departure</label><input type="date"><label>Bedrooms</label><select><option>Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><button>Search</button></form>
+</div></section>
+
+<!-- RESERVATIONS -->
+<section class="page" data-page="reservations"><div class="wrap cols">
+  <div class="dense">
+    <div class="crumb">Home / Reservations</div>
+    <h1>Reservations</h1>
+    <p>All cancellations must be made using the "<a href="#cancellation">cancel online</a>" secure server on our website. Email cancellation is not acceptable.</p>
+    <p>Cancellation – Reservations made within 14 days of the date of arrival must be paid in full and are non-refundable. cancellation of an existing reservation within 14 days of the date of arrival is non-refundable.</p>
+    <p>Reservations made within 14 days of arrival require full prepayment. A deposit is required to hold accommodations. Deposits are non refundable.</p>
+    <p>Availability may be checked here: <a href="#cabin-availability">abovetherestcabins.com/cabin-availability</a></p>
+    <p>We are happy to listen to your needs/wishes and make recommendations. Please call!. If it is after hours and/or you know which cabin you wish to reserve, click here for <a href="#book-online">on-line booking</a>.</p>
+    <p><a href="#rental-agreement">Please see our policies</a> regarding minimum rental age, etc. Intentional misrepresentation/deception will result in refusal during check in, and the deposit will be forfeited.</p>
+    <p>Cabin Rates: Cabin rates start at: $125/night off-season. Weekly rates start at $750.00. $10-25 per night each additional home occupant.</p>
+    <p>Pet fees cover additional housekeeping, wear and tear on the home, and enzymatic ‘accident’ cleaner… starts at $5/night.</p>
+    <p>All rates are subject to 12% tax, a cleaning fee ranging from $75-$300 depending on occupancy and size of the cabin and a one-time/week Guest Services fee of $30.</p>
+    <p>5% discount for repeat guests &amp; military. All weekly bookings are rent six, get the seventh night free.</p>
+    <h2>Children, Pets, Smoking &amp; Special Accommodations:</h2>
+    <p>Most cabins will take a pet with advance notice and with additional pet fee. Please ask. All cabins are non-smoking.</p>
+    <a class="booknow" href="#book-online"><img src="images/old/book_now.png" alt="Book Now!"></a><a class="quote-btn" href="#request-a-quote">Request a Quote</a>
+  </div>
+  <aside class="side">
+    <h3>RENTAL SEASONS</h3>
+    <p><b>PRIME SEASON:</b><br>Thanksgiving: Nov. 24th - Nov. 30th<br>Christmas/New Years: Dec.19th - Jan 3rd<br>5 Night Minimum Stay</p>
+    <p><b>PEAK SEASON:</b><br>Holiday weekends: MLK, Jr., Valentine’s Day/Presidents’ Day, Memorial Day, Easter, Labor Day<br>3 Night Minimum Stay</p>
+    <p>Mar 5th through Apr 15th:<br>3 Night Minimum Stay</p>
+    <p>Jun 15th through Aug 10th, Oct 6th to Nov 23rd:<br>4 Night Minimum Stay</p>
+    <p><b>OFF SEASON:</b><br>Everything Else<br>2 Night Minimum Stay</p>
+  </aside>
+</div></section>
+
+<section class="page" data-page="book-online"><div class="wrap">
+  <div class="crumb">Home / Reservations / Book Online</div><h1>Book Online</h1>
+  <form class="old" onsubmit="return false">
+    <label>Cabin</label><select id="bookCabin"></select>
+    <label>Arrival date</label><input type="date"><label>Departure date</label><input type="date">
+    <label>Number of adults</label><input type="number" min="1" value="2"><label>Number of children</label><input type="number" min="0" value="0">
+    <label>Pets?</label><select><option>No</option><option>Yes</option></select>
+    <label>Full name</label><input><label>Address</label><input><label>City / State / Zip</label><input><label>Phone</label><input><label>Email</label><input>
+    <label>Comments</label><textarea rows="4"></textarea>
+    <label><input type="checkbox" style="width:auto"> I have read and agree to the Rental Agreement</label>
+    <button>Submit Reservation Request</button>
+  </form>
+  <div class="note">A long manual request form. Staff confirmed by phone or email; there was no live availability or instant quote.</div>
+</div></section>
+
+<section class="page" data-page="request-a-quote"><div class="wrap">
+  <div class="crumb">Home / Reservations / Request a Quote</div><h1>Request a Quote</h1>
+  <form class="old" onsubmit="return false"><label>Cabin</label><select class="cabinSelect"></select><label>Arrival</label><input type="date"><label>Departure</label><input type="date"><label>Guests</label><input type="number" value="2"><label>Name</label><input><label>Email</label><input><button>Request Quote</button></form>
+</div></section>
+
+<section class="page" data-page="rental-agreement"><div class="wrap dense">
+  <div class="crumb">Home / Reservations / Rental Agreement</div><h1>Rental Agreement</h1>
+  <p>ALL-CAPS policy headings followed by long paragraphs: minimum rental age, deposits, cancellations, guest services fee, pets, smoking, occupancy, check-in/check-out, hot tub rules, damages…</p>
+</div></section>
+
+<section class="page" data-page="cancellation"><div class="wrap">
+  <div class="crumb">Home / Reservations / Cancellation Request</div><h1>Cancellation Request</h1>
+  <form class="old" onsubmit="return false"><label>Reservation #</label><input><label>Name</label><input><label>Cabin</label><select class="cabinSelect"></select><label>Reason</label><textarea rows="3"></textarea><button>Submit Cancellation</button></form>
+</div></section>
+
+<!-- PACKAGES -->
+<section class="page" data-page="packages"><div class="wrap cols">
+  <div>
+    <div class="crumb">Home / Packages</div><h1>Packages &amp; Specials</h1>
+    <h2>Lovers’ Retreat</h2><p>$75.00<br>Reconnect with your sweetheart in a romantic mountain cabin! Our Lovers’ Retreat Package includes:</p>
+    <ul class="bul"><li>One Pound of Locally Crafted Gourmet Chocolates</li><li>Complimentary Bottle of Wine or Champagne</li></ul>
+    <p><i>Requires 3 day advance booking.</i></p>
+    <h2>Spa Package</h2><p>Massage in Cabin: $600 (per two persons)<br>Massage at Spa: $475 (per two persons)</p>
+    <p><b>Relax &amp; Indulge.</b> Our Spa Package includes:</p>
+    <ul class="bul"><li>$40 Gift Certificate at Serenity Garden Café, downtown Blue Ridge.</li><li>1 Pound of Gourmet Chocolates, Locally Crafted</li><li>Complimentary Wine or Champagne</li><li>Couples Massage Serenity in the Mountains or Teatree Spa</li><li>Two luxury spa bath robes to take home.</li></ul>
+    <p><i>*This package is subject to availability and must be scheduled 1 week (minimum) in advance*</i></p>
+    <h2>Snuggle In Honeymoon Package</h2><p>$725 (per two persons)</p>
+    <ul class="bul"><li>Dinner in Cabin by Chef</li><li>In Cabin Massage</li><li>1 pound of Locally Crafted Gourmet Chocolates</li><li>Complimentary Wine or Champagne</li></ul>
+    <p><i>*This package is subject to Chef Availability and MUST be scheduled 2 weeks (minimum) in advance*</i></p>
+  </div>
+  <aside class="side"><h3>RESERVATIONS</h3><a href="#book-online">Book Online</a><a href="#request-a-quote">Request a Quote</a><a href="#cabin-availability">Cabin Availability</a></aside>
+</div></section>
+
+<section class="page" data-page="blog"><div class="wrap">
+  <div class="crumb">Home / Blog</div><h1>Blog</h1>
+  <p>Joomla blog of seasonal articles and local news, used mainly for SEO. It was not carried over in the 2021 LiveRez migration.</p>
+</div></section>
+
+<section class="page" data-page="contact"><div class="wrap cols">
+  <div><div class="crumb">Home / Contact</div><h1>Contact Us</h1>
+  <form class="old" onsubmit="return false"><label>Name</label><input><label>Email</label><input><label>Phone</label><input><label>Message</label><textarea rows="5"></textarea><button>Send</button></form></div>
+  <aside class="side"><h3>CONTACT</h3><a href="#owners">Owners Login</a><a href="#covid-19">COVID-19</a><a href="#directions">Directions</a></aside>
+</div></section>
+
+<section class="page" data-page="owners"><div class="wrap"><div class="crumb">Home / Contact / Owners Login</div><h1>Owners’ Login</h1>
+  <form class="old" onsubmit="return false"><label>Username</label><input><label>Password</label><input type="password"><button>Log in</button></form></div></section>
+
+<section class="page" data-page="covid-19"><div class="wrap"><div class="crumb">Home / Contact / COVID-19</div><h1>Our Policy on COVID-19</h1>
+  <p>Cleaning and cancellation policy statement added in 2020.</p></div></section>
+
+<section class="page" data-page="directions"><div class="wrap cols">
+  <div class="dense">
+    <div class="crumb">Home / About Us / Directions</div><h1>Directions</h1>
+    <h2>FROM BLAIRSVILLE, GA:</h2>
+    <p>From Blairsville (traffic light at #129 and #76) take Highway 76 west and proceed 15 ½ miles to Loving Road. Turn right onto Loving Road and go exactly two miles to Old Loving Road. Turn left onto Old Loving Road and travel for 1.1 miles… Stay on Lowery Road to My Mountain Road, the Main Entrance Gate (3 stone pillars w/green gates).</p>
+    <p>Turn left through the main gate marked My Mountain Road and continue about 1.6 miles until the paved road ends. Look for 1662 My Mountain Road – the last driveway on the right when the paved road ends. We work from our own cabin on the mountain…</p>
+    <h2>FROM CLAYTON, GA</h2><p>Take Highway #76 west into Blairsville, Georgia… [same final steps to 1662 My Mountain Road]</p>
+    <h2>FROM CLEVELAND, TN:</h2><p>Take Highway #64 East along the Ocoee River to Highway #68 South… [same final steps]</p>
+    <h2>FROM DAHLONEGA:</h2><p>Take GA 400 North to the exit marked Dahlonega, Highway 60… [same final steps]</p>
+    <h2>FROM MURPHY, NC:</h2><p>Take #129 into Blairsville, Ga… [same final steps]</p>
+    <h2>FROM NASHVILLE/CHATTANOOGA, TN:</h2><p>Take I-24 into Chattanooga, then I-75 north to Cleveland… [same final steps]</p>
+    <div class="note">Every route ends at the office, not at the guest’s cabin. The 2021 CRM email rewrite removed the office address from cabin directions for this reason.</div>
+  </div>
+  <aside class="side"><h3>ABOUT US</h3><a href="#about-us">About Us</a><a href="#experience-the-difference">Experience the Difference</a></aside>
+</div></section>
+
+<section class="page" data-page="sitemap"><div class="wrap sitemap">
+  <div class="crumb">Home / Sitemap</div><h1>Sitemap</h1><div id="sitemapTree"></div>
+</div></section>
+
+<section class="page" data-page="privacy-policy"><div class="wrap"><h1>Privacy Policy</h1><p>Standard privacy policy text.</p></div></section>
+
+</main>
+
+<div class="follow">
+  <h4>Luxury Cabin Rentals in the Blue Ridge Mountains of North Georgia</h4>
+  <p>Follow us</p>
+  <div class="social" style="display:flex;justify-content:center"><span>f</span><span>IG</span><span>P</span><span>▶</span></div>
+  <div class="seals"><div class="seal">LOG CABIN HUB<br>THE BEST</div><div class="seal">Trip<br>Advisor</div><div class="seal">BBB<br>Accredited</div></div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="#about-us">ABOUT US</a><a href="#area-attractions">AREA ATTRACTIONS</a><a href="#blog">BLOG</a><a href="#book-online">BOOK ONLINE</a>
+      <a href="#cabin-availability">CABIN AVAILABILITY</a><a href="#cabins">CABINS</a><a href="#cancellation">CANCELLATIONS</a><a href="#contact">CONTACT US</a>
+      <a href="#directions">DIRECTIONS</a><a href="#owners">OWNERS' LOGIN</a><a href="#packages">PACKAGES</a><a href="#rental-agreement">RENTAL AGREEMENT</a>
+      <a href="#reservations">RESERVATIONS</a>
+    </div>
+    <div class="fine">Joomla Template created with Themler. © 2018 Above The Rest Luxury Cabins. All Rights Reserved. | <a href="#sitemap">Sitemap</a> | <a href="#privacy-policy">Privacy Policy</a> | Website produced by Kim Harding Design</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var IMG = {
+    'American Idyll':'american-idyll','Deer Crossing':'deer-crossing','Dream Catcher':'dream-catcher',
+    'Misty Pines':'misty-pines','Big Bear':'big-bear','Blue Ridge Bliss':'blue-ridge-bliss',
+    'Coppertop Ridge':'coppertop-ridge','Crazy Horse':'crazy-horse','Among the Pines':'among-the-pines',
+    'Antler Lodge':'antler-lodge','Blessings':'blessings','Happy Trails':'happy-trails'
+  };
+  var GROUPS = [
+    ['COZY MOUNTAIN COTTAGES',['American Idyll','Deer Crossing','Dream Catcher','Whispering Winds']],
+    ['SERENE MOUNTAIN RETREATS',['Misty Pines','Plane View','Sunshine in the Pines','Waterside Retreat']],
+    ['ELEGANT MOUNTAIN LODGES',['Big Bear','Blue Ridge Bliss','Coppertop Ridge','Crazy Horse','Tranquility','Wilderness Lodge','Wooden Indian']],
+    ['ULTIMATE MOUNTAIN GETAWAYS',['Among the Pines','Antler Lodge','Blessings','Happy Trails']]
+  ];
+  var ATTR = ['Antiques','Boating & Fishing','Dining & Nightlife','Events & Festivals','Family Fun','Outdoor Life','Shopping','Spas & Salons','Visitor Information','Waterfalls','Water Sports & Whitewater','When to Visit'];
+  var ALL = []; GROUPS.forEach(function(g){ALL = ALL.concat(g[1]);});
+  function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+  function img(n){return IMG[n] ? 'images/old/'+IMG[n]+'.jpg' : null;}
+  function esc(s){return s.replace(/&/g,'&amp;');}
+
+  // cabin sidebars (old site grouped cabins into 4 price/size tiers)
+  var side = '';
+  GROUPS.forEach(function(g){ side += '<div class="grp">'+g[0]+'</div>'; g[1].forEach(function(c){ side += '<a href="#cabin-'+slug(c)+'">'+c+'</a>'; }); });
+  document.getElementById('cabinSide').insertAdjacentHTML('beforeend', side);
+  document.querySelector('.cabinSide2').insertAdjacentHTML('beforeend', side);
+
+  // cabin photo grid
+  var grid = '';
+  ALL.forEach(function(c){ var s = img(c);
+    grid += '<a href="#cabin-'+slug(c)+'">'+(s?'<img src="'+s+'" alt="'+c+'" loading="lazy">':'<div class="ph">photo not in Drive export</div>')+'<b>'+c+'</b></a>'; });
+  document.getElementById('cabinGrid').innerHTML = grid;
+
+  // selects
+  var opts = ALL.map(function(c){return '<option>'+c+'</option>';}).join('');
+  document.getElementById('bookCabin').innerHTML = opts;
+  document.querySelectorAll('.cabinSelect').forEach(function(s){s.innerHTML = opts;});
+
+  // attractions
+  var al = '', as = '';
+  ATTR.forEach(function(a){ al += '<li><a href="#attr-'+esc(a)+'">'+esc(a)+'</a></li>'; as += '<a href="#attr-'+esc(a)+'">'+esc(a)+'</a>'; });
+  document.getElementById('attrList').innerHTML = al;
+  document.getElementById('attrSide').insertAdjacentHTML('beforeend', as);
+  document.querySelector('.attrSide2').insertAdjacentHTML('beforeend', as);
+
+  // availability table (illustrative pattern)
+  var t = '<tr><th>Cabin</th>'; for (var d=1; d<=31; d++) t += '<th>'+d+'</th>'; t += '</tr>';
+  ALL.forEach(function(c,i){ t += '<tr><td class="n">'+c+'</td>'; for (var d=1; d<=31; d++){ var b = ((d*7 + i*5) % 11) < 4; t += '<td class="'+(b?'b':'')+'"></td>'; } t += '</tr>'; });
+  document.getElementById('availTable').innerHTML = t;
+
+  // sitemap
+  var sm = '<ul><li><a href="#home">Home</a></li><li><a href="#about-us">About Us</a><ul><li><a href="#directions">Directions</a></li><li><a href="#experience-the-difference">Experience the Difference</a></li></ul></li>';
+  sm += '<li><a href="#area-attractions">Attractions</a><ul>'+ATTR.map(function(a){return '<li><a href="#attr-'+esc(a)+'">'+esc(a)+'</a></li>';}).join('')+'</ul></li>';
+  sm += '<li><a href="#cabins">Cabins</a><ul>'+GROUPS.map(function(g){return '<li>'+g[0]+'<ul>'+g[1].map(function(c){return '<li><a href="#cabin-'+slug(c)+'">'+c+'</a></li>';}).join('')+'</ul></li>';}).join('')+'<li><a href="#cabin-availability">Cabin Availability</a></li><li><a href="#search-cabins">Search Cabins</a></li></ul></li>';
+  sm += '<li><a href="#reservations">Reservations</a><ul><li><a href="#book-online">Book Online</a></li><li><a href="#request-a-quote">Request a Quote</a></li><li><a href="#rental-agreement">Rental Agreement</a></li><li><a href="#cancellation">Cancellation Request</a></li></ul></li>';
+  sm += '<li><a href="#packages">Packages</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a><ul><li><a href="#owners">Owners Login</a></li><li><a href="#covid-19">COVID-19</a></li></ul></li></ul>';
+  document.getElementById('sitemapTree').innerHTML = sm;
+
+  // menu toggle
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
+  btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+
+  // slider
+  var slides = document.querySelectorAll('.slide'), cur = 0, timer;
+  function show(n){ slides[cur].classList.remove('on'); cur = (n + slides.length) % slides.length; slides[cur].classList.add('on'); }
+  function auto(){ clearInterval(timer); timer = setInterval(function(){show(cur+1);}, 5000); }
+  document.querySelector('.slider .prev').onclick = function(){show(cur-1); auto();};
+  document.querySelector('.slider .next').onclick = function(){show(cur+1); auto();};
+  auto();
+
+  // router
+  function route(){
+    var h = decodeURIComponent(location.hash.slice(1)) || 'home', key = h;
+    if (h.indexOf('attr-') === 0){ key = 'attr'; document.querySelectorAll('.attrName').forEach(function(e){e.textContent = h.slice(5);}); }
+    if (h.indexOf('cabin-') === 0 && h !== 'cabin-availability'){
+      key = 'cabin';
+      var name = ALL.filter(function(c){return 'cabin-'+slug(c) === h;})[0] || 'Big Bear';
+      document.querySelectorAll('.cabinName').forEach(function(e){e.textContent = name.toUpperCase();});
+      var s = img(name) || 'images/old/big-bear.jpg', hero = document.getElementById('cabinHero');
+      hero.src = s; hero.alt = name;
+      var pool = Object.keys(IMG).map(function(k){return 'images/old/'+IMG[k]+'.jpg';}), th = '';
+      for (var i=0;i<28;i++){ th += '<div data-src="'+pool[i%pool.length]+'" style="background-image:url('+pool[i%pool.length]+')"></div>'; }
+      var tEl = document.getElementById('thumbs'); tEl.innerHTML = th;
+      tEl.onclick = function(e){ if (e.target.dataset.src) hero.src = e.target.dataset.src; };
+    }
+    var found = false;
+    document.querySelectorAll('.page').forEach(function(p){ var on = p.dataset.page === key; p.classList.toggle('on', on); if (on) found = true; });
+    if (!found) document.querySelector('[data-page=home]').classList.add('on');
+    document.getElementById('slider').style.display = (key === 'home') ? '' : 'none';
+    document.querySelectorAll('nav.main a').forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+h); });
+    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false);
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>
