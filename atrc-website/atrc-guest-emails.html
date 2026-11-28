@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATRC Guest Emails</title>
+<meta name="description" content="Above The Rest Cabins: branded guest email system, rewritten from the 2021 reservation templates. Prototype with email switcher and desktop/mobile preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400..800;1,400..600&family=Rubik:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- ATRC tokens (subset of v4-src/tokens.css) ---------- */
+:root{
+  --sky-10:#E8FBFF;--sky-20:#CCEFF6;--sky-30:#A7D8EC;--sky-40:#86B9DE;--sky-50:#5B91C9;--sky-60:#345DA9;--sky-70:#223B91;--sky-80:#131E70;--sky-90:#0B0B4E;
+  --rose-20:#F8C3F9;--rose-70:#77226C;
+  --peach-10:#FEC1B7;--peach-20:#FFA99C;--peach-30:#FA8D8A;--peach-60:#A53351;--peach-70:#8C1C40;--peach-90:#49011F;
+  --sun-10:#FEC87F;--sun-20:#F9AF3B;--sun-30:#EC9132;--sun-60:#A93717;--sun-70:#912411;--sun-80:#70130B;--sun-90:#4E0707;
+  --earth-10:#E6DBB0;--earth-30:#BDA668;--earth-60:#895908;--earth-70:#794700;--earth-90:#452000;
+  --pine-20:#D7F7C8;--pine-30:#BCD7B2;--pine-40:#99B98E;--pine-50:#658D5B;--pine-60:#3B6536;--pine-70:#2B4E2B;--pine-90:#132414;
+  --lake-20:#C7F8EF;--lake-30:#96DEDA;--lake-60:#006B85;--lake-70:#00506E;--lake-90:#002137;
+  --n-0:#FFFFFF;--n-50:#F6F7FA;--n-100:#ECEEF3;--n-200:#D8DBE4;--n-400:#8E92A2;--n-600:#555A6B;--n-700:#3A3D48;--n-800:#2C2C2C;--n-850:#232325;--n-900:#1B1B1D;--n-950:#121214;
+  --font-serif:'Aleo',Georgia,'Times New Roman',serif;
+  --font-sans:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+/* shell theme (follows system) */
+:root{--bg:var(--n-100);--panel:var(--n-0);--ink:var(--sky-90);--ink-2:#33375A;--mute:#5C6178;--line:rgba(11,11,78,.1);--line-2:rgba(11,11,78,.18);--brand:var(--sky-60);--brand-soft:rgba(52,93,169,.1);--sel:var(--sky-60);--sel-ink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--n-950);--panel:var(--n-850);--ink:#F3F4F8;--ink-2:#CDD0DA;--mute:#9B9FAE;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--brand:var(--sky-40);--brand-soft:rgba(134,185,222,.15);--sel:var(--sky-40);--sel-ink:var(--sky-90);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--n-950);--panel:var(--n-850);--ink:#F3F4F8;--ink-2:#CDD0DA;--mute:#9B9FAE;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--brand:var(--sky-40);--brand-soft:rgba(134,185,222,.15);--sel:var(--sky-40);--sel-ink:var(--sky-90);color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky-50);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;min-height:61px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar-title{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.bar-title .mk{height:26px}
+.bar-title b{font:600 17px/1.1 var(--font-serif);white-space:nowrap}
+.bar-title small{display:block;font:500 12px/1.2 var(--font-sans);color:var(--mute);white-space:nowrap}
+.ctrls{display:flex;gap:10px;flex-wrap:nowrap;align-items:center;flex:0 0 auto}
+.bar-title>div{min-width:0}
+.bar-title b,.bar-title small{overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-weight:550;font-size:13px;cursor:pointer;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);box-shadow:0 2px 6px -2px rgba(11,11,78,.35)}
+.seg svg{width:15px;height:15px}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:0;align-items:start;min-height:calc(100vh - 60px)}
+.app.no-notes{grid-template-columns:270px minmax(0,1fr)}
+.app.no-notes .notes{display:none}
+.rail{position:sticky;top:61px;max-height:calc(100vh - 61px);overflow:auto;padding:18px 12px 30px;border-right:1px solid var(--line);background:var(--panel)}
+.rail h2{font:600 11px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:18px 10px 8px}
+.rail h2:first-child{margin-top:4px}
+.rail button{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
+.rail button:hover{background:var(--brand-soft)}
+.rail button[aria-current="true"]{background:var(--sel);color:var(--sel-ink)}
+.rail button[aria-current="true"] .rt{color:inherit;opacity:.85}
+.rail .rn{font-weight:550;font-size:14px;line-height:1.3}
+.rail .rt{grid-column:1/-1;font-size:12px;color:var(--mute);line-height:1.3}
+.new{align-self:start;font:600 10px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:var(--sun-20);color:var(--sun-90)}
+.stage{padding:22px 24px 60px;min-width:0}
+.picker{display:none;gap:8px;align-items:center;margin:0 auto 16px;max-width:640px}
+.picker select{flex:1;min-width:0;font:500 15px/1.2 var(--font-sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink)}
+.picker button{border:1px solid var(--line-2);background:var(--panel);border-radius:12px;width:42px;height:42px;cursor:pointer;font-size:18px}
+.notes{position:sticky;top:61px;max-height:calc(100vh - 61px);overflow:auto;padding:22px 20px 40px;border-left:1px solid var(--line);background:var(--panel)}
+.notes h3{font:600 11px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}
+.notes h3:first-child{margin-top:0}
+.notes .nname{font:600 20px/1.2 var(--font-serif);margin:0 0 4px}
+.notes .when{font-size:13px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.subj{font-size:13.5px;line-height:1.4;padding:10px 12px;border-radius:10px;margin:0 0 6px}
+.subj span{display:block;font:600 10px/1 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.subj.before{background:var(--bg);color:var(--mute)}
+.subj.before q{text-decoration:line-through;text-decoration-color:var(--peach-30)}
+.subj.after{background:var(--brand-soft);color:var(--ink)}
+.subj.none{background:var(--bg);color:var(--mute);font-style:italic}
+.notes ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.notes li{margin:0 0 8px}
+.fine{font-size:12px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- inbox preview + device frames ---------- */
+.frame{margin:0 auto;transition:max-width .35s var(--ease)}
+.frame.desktop{max-width:760px}
+.frame.mobile{max-width:390px}
+.lbl{font:600 11px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px 4px}
+.inbox{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:20px;box-shadow:0 1px 2px rgba(11,11,78,.05)}
+.inbox img{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:4px;border:1px solid var(--line)}
+.inbox .from{font-weight:650;font-size:14px}
+.inbox .time{font-size:12px;color:var(--mute);white-space:nowrap}
+.inbox .s{grid-column:2/-1;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox .p{grid-column:2/-1;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame.mobile .inbox .s{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.frame.mobile .inbox .p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.device{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 4px -1px rgba(34,59,145,.06),0 18px 40px -16px rgba(34,59,145,.25)}
+.frame.mobile .device{border:10px solid #16161a;border-radius:46px;box-shadow:0 0 0 1px #3a3a40,0 30px 60px -20px rgba(11,11,78,.45)}
+.status{display:none;justify-content:space-between;align-items:center;padding:10px 26px 6px;font:600 13px/1 var(--font-sans);color:var(--ink)}
+.frame.mobile .status{display:flex}
+.status i{width:96px;height:24px;border-radius:20px;background:#16161a;display:block}
+.ohead{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.ohead h1{margin:0 0 10px;font:600 19px/1.3 var(--font-sans);color:var(--ink)}
+.ohead .who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.ohead .who img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:1px solid var(--line)}
+.ohead .who b{color:var(--ink);font-weight:600}
+.frame.mobile .ohead{padding:12px 16px}
+.frame.mobile .ohead h1{font-size:17px}
+
+/* =====================================================================
+   EMAIL  (scoped to .em; responsive by container width, like a 600px email)
+   ===================================================================== */
+.em{container:em/inline-size;
+  --e-canvas:var(--n-100);--e-card:#fff;--e-ink:var(--sky-90);--e-ink2:#33375A;--e-mute:#5C6178;--e-line:rgba(11,11,78,.1);
+  --e-brand:var(--sky-60);--e-brand-ink:#fff;--e-soft:var(--n-50);--e-foot:var(--sky-90);--e-foot-ink:var(--sky-20);--e-link:var(--sky-60);
+  background:var(--e-canvas);padding:28px 20px 34px;color:var(--e-ink2);font:400 16px/1.6 var(--font-sans)}
+.em[data-theme="dark"]{--e-canvas:var(--n-950);--e-card:var(--n-800);--e-ink:#F3F4F8;--e-ink2:#CDD0DA;--e-mute:#9B9FAE;--e-line:rgba(255,255,255,.1);
+  --e-brand:var(--sky-40);--e-brand-ink:var(--sky-90);--e-soft:var(--n-850);--e-foot:var(--n-900);--e-foot-ink:#B9BDCB;--e-link:var(--sky-40)}
+.em a{color:var(--e-link);font-weight:550}
+.e-card{max-width:600px;margin:0 auto;background:var(--e-card);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(11,11,78,.06),0 12px 32px -18px rgba(11,11,78,.35)}
+.e-head{display:flex;align-items:center;gap:12px;padding:20px 40px;border-bottom:1px solid var(--e-line)}
+.e-logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none!important}
+.mk{display:block;height:30px;aspect-ratio:4/1;overflow:hidden;flex:0 0 auto}
+.mk img{display:block;width:100%;height:auto;max-width:none}
+.e-logo span{display:grid;gap:4px;line-height:1}
+.e-logo b{font:600 18px/1 var(--font-serif);color:var(--e-ink);white-space:nowrap}
+.e-logo small{font:600 9.5px/1 var(--font-sans);letter-spacing:.17em;text-transform:uppercase;color:var(--e-brand);white-space:nowrap}
+.e-ref{font:500 12px/1.3 var(--font-sans);color:var(--e-mute);text-align:right}
+.e-ref b{display:block;font:600 13px/1.3 var(--font-mono);color:var(--e-ink)}
+.e-hero{display:block;width:100%;aspect-ratio:600/250;object-fit:cover}
+.e-body{padding:36px 40px 8px}
+.e-body>*{margin:0 0 20px}
+.e-eyebrow{font:600 12px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--e-brand);margin-bottom:12px!important}
+.e-h1{font:600 32px/1.15 var(--font-serif);letter-spacing:-.015em;color:var(--e-ink);margin-bottom:16px!important}
+.e-h3{font:600 21px/1.25 var(--font-serif);color:var(--e-ink);margin:32px 0 14px!important}
+.e-p{color:var(--e-ink2)}
+.e-p b{color:var(--e-ink)}
+.e-small{font-size:14px;color:var(--e-mute)}
+.e-hr{border:0;border-top:1px solid var(--e-line);margin:28px 0!important}
+.mono{font-family:var(--font-mono);font-weight:600;letter-spacing:.02em}
+.e-quote{border-left:4px solid var(--sky-30);background:var(--e-soft);padding:14px 18px;border-radius:0 12px 12px 0;font-style:italic;color:var(--e-ink)}
+
+/* buttons */
+.e-btns{display:flex;gap:12px;flex-wrap:wrap}
+.e-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--font-sans);text-decoration:none!important;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s}
+.e-btn.primary{background:var(--e-brand);color:var(--e-brand-ink)!important;box-shadow:0 8px 18px -10px var(--sky-60)}
+.e-btn.ghost{background:transparent;color:var(--e-ink)!important;border-color:var(--e-line);box-shadow:inset 0 0 0 1px var(--e-line)}
+.e-btn:hover{transform:translateY(-1px)}
+.e-btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+
+/* facts */
+.e-facts{border-radius:14px;padding:6px 20px;display:grid}
+.e-facts>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--e-line)}
+.e-facts>div:last-child{border-bottom:0}
+.e-facts dt{font:600 12px/1.4 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--e-mute);padding-top:2px}
+.e-facts dd{margin:0;text-align:right;color:var(--e-ink);font-weight:500}
+.e-facts.sky{background:var(--e-soft);border:1px solid var(--e-line)}
+.e-facts.gold{background:linear-gradient(180deg,#FEE6BF,var(--sun-10));border:0;--e-line:rgba(112,19,11,.14)}
+.e-facts.gold dt{color:var(--sun-80)}
+.e-facts.gold dd{color:var(--sun-90)}
+
+/* arrival key card (homage to the 2021 orange countdown box) */
+.e-key{border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#FEE6BF,var(--sun-10));color:var(--sun-90)}
+.e-key .rows{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.e-key .rows div{padding:16px 20px}
+.e-key .rows div+div{border-left:1px solid rgba(112,19,11,.14)}
+.e-key dt{font:600 11.5px/1.3 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-80)}
+.e-key dd{margin:4px 0 0;font-weight:600;font-size:16px}
+.e-key .code{background:var(--sun-20);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.e-key .code dt{color:var(--sun-90)}
+.e-key .code dd{margin:0;font:600 34px/1 var(--font-mono);letter-spacing:.14em;color:var(--sun-90);background:#fff8ec;padding:10px 16px;border-radius:12px}
+.e-key .wifi{padding:12px 20px;font-size:14px;font-weight:500}
+
+/* alerts (tokens.css spec) */
+.alert{--a20:var(--sky-20);--a30:var(--sky-30);--a60:var(--sky-60);--a70:var(--sky-70);--a90:var(--sky-90);position:relative;display:grid;gap:4px;padding:16px 18px 16px 30px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--a20) 0%,color-mix(in srgb,var(--a20) 45%,var(--a30)) 100%);color:var(--a90);font:500 15px/1.5 var(--font-sans);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 2px 4px -2px rgba(0,0,0,.14),0 12px 24px -16px rgba(0,0,0,.4)}
+.alert::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:linear-gradient(180deg,var(--a60),var(--a30))}
+.alert b.t{font:600 17px/1.25 var(--font-sans);color:var(--a70)}
+.alert a{color:var(--a70)!important;font-weight:650}
+.alert-info{--a20:var(--lake-20);--a30:var(--lake-30);--a60:var(--lake-60);--a70:var(--lake-70);--a90:var(--lake-90)}
+.alert-success{--a20:var(--pine-20);--a30:var(--pine-30);--a60:var(--pine-60);--a70:var(--pine-70);--a90:var(--pine-90)}
+.alert-warning{--a20:var(--earth-10);--a30:var(--earth-30);--a60:var(--earth-60);--a70:var(--earth-70);--a90:var(--earth-90)}
+.alert-error{--a20:var(--peach-20);--a30:var(--peach-30);--a60:var(--peach-60);--a70:var(--peach-70);--a90:var(--peach-90)}
+.alert-primary{--a20:var(--sky-20);--a30:var(--sky-30);--a60:var(--sky-60);--a70:var(--sky-70);--a90:var(--sky-90)}
+.alert-accent{--a20:var(--sun-20);--a30:var(--sun-30);--a60:var(--sun-60);--a70:var(--sun-80);--a90:var(--sun-90)}
+
+/* invoice */
+.e-inv{width:100%;border-collapse:collapse;font-size:15px}
+.e-inv td{padding:9px 0;border-bottom:1px solid var(--e-line);color:var(--e-ink2)}
+.e-inv td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--e-ink)}
+.e-inv tr.sub td{color:var(--e-mute)}
+.e-inv tr.total td{font-weight:650;color:var(--e-ink);border-bottom:2px solid var(--e-ink)}
+.e-inv tr.paid td{color:var(--pine-60)}
+.em[data-theme="dark"] .e-inv tr.paid td{color:var(--pine-40)}
+.e-inv tr.due td{font-weight:650;color:var(--e-ink);border-bottom:0;padding-top:12px}
+
+/* timeline */
+.e-tl{list-style:none;padding:0;margin:0 0 20px;position:relative}
+.e-tl li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;padding:0 0 18px 30px}
+.e-tl li::before{content:"";position:absolute;left:7px;top:20px;bottom:-2px;width:2px;background:var(--e-line)}
+.e-tl li:last-child::before{display:none}
+.e-tl li::after{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--sky-50);background:var(--e-card)}
+.e-tl li.done::after{background:var(--pine-50);border-color:var(--pine-50)}
+.e-tl time{font:600 13px/1.5 var(--font-sans);color:var(--e-brand);white-space:nowrap}
+.e-tl li.done time{color:var(--pine-60)}
+.em[data-theme="dark"] .e-tl li.done time{color:var(--pine-40)}
+.e-tl span{font-size:15px;line-height:1.5;color:var(--e-ink2)}
+
+/* rules / checklists */
+.e-rules{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.e-rules li{display:flex;gap:12px;align-items:flex-start;background:var(--e-soft);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--e-ink2)}
+.e-rules .ic{font-size:18px;line-height:1.2;flex:0 0 auto}
+.e-check{list-style:none;padding:0;display:grid;gap:8px}
+.e-check li{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--e-line);border-radius:12px;cursor:pointer;color:var(--e-ink2);user-select:none}
+.e-check .bx{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid var(--sky-40);display:grid;place-items:center;color:#fff;font-size:14px;transition:background .2s}
+.e-check li.on .bx{background:var(--pine-50);border-color:var(--pine-50)}
+.e-check li.on .tx{text-decoration:line-through;text-decoration-color:var(--e-mute);color:var(--e-mute)}
+
+/* steps */
+.e-steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:0}
+.e-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:14px;padding:10px 0;border-bottom:1px dashed var(--e-line);font-size:15px;line-height:1.5;color:var(--e-ink2)}
+.e-steps li:last-child{border-bottom:0}
+.e-steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--sky-20);color:var(--sky-80);font:600 13px/28px var(--font-sans);text-align:center}
+.e-steps b{color:var(--e-ink)}
+
+/* quote card, cabin cards, extras */
+.e-qc{display:grid;grid-template-columns:44% 1fr;border:1px solid var(--e-line);border-radius:14px;overflow:hidden}
+.e-qc img{width:100%;height:100%;object-fit:cover;min-height:170px;display:block}
+.e-qc>div{padding:16px 18px;display:grid;gap:6px;align-content:center}
+.e-qc b{font:600 21px/1.2 var(--font-serif);color:var(--e-ink)}
+.chip{justify-self:start;font:600 10.5px/1 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.chip.serene{background:var(--rose-20);color:var(--rose-70)}
+.e-qc .m{font-size:14px;color:var(--e-mute)}
+.e-qc .d{font-size:14.5px;font-weight:550;color:var(--e-ink)}
+.e-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.e-cards a.c{display:grid;text-decoration:none!important;border:1px solid var(--e-line);border-radius:14px;overflow:hidden;color:var(--e-ink2)}
+.e-cards img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.e-cards .cb{padding:12px 14px;display:grid;gap:2px}
+.e-cards .cb b{font:600 17px/1.25 var(--font-serif);color:var(--e-ink)}
+.e-cards .cb span{font-size:13.5px;color:var(--e-mute);font-weight:400}
+.e-cards .cb em{font-style:normal;font-size:14px;font-weight:600;color:var(--e-ink);margin-top:4px}
+.e-x{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.e-x .c{border:1px solid var(--e-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.e-x img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.e-x .cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.e-x .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.e-x b{font:600 17px/1.25 var(--font-serif);color:var(--e-ink)}
+.e-x .pr{font-weight:650;color:var(--e-ink);white-space:nowrap}
+.e-x .by{align-self:flex-start;font:600 11px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--earth-10);color:var(--earth-90)}
+.e-x p{margin:0;font-size:14px;line-height:1.45;color:var(--e-ink2);flex:1}
+.e-x .e-btn{align-self:flex-start;margin-top:6px}
+
+/* survey stars, one-tap choice */
+.e-stars{text-align:center;background:var(--e-soft);border-radius:16px;padding:20px 12px}
+.e-stars .row{display:flex;justify-content:center;gap:6px}
+.e-stars button{border:0;background:none;cursor:pointer;padding:4px;width:52px;height:52px;color:var(--n-200);transition:transform .2s var(--spring),color .15s}
+.em[data-theme="dark"] .e-stars button{color:var(--n-600)}
+.e-stars button.on{color:var(--sun-20)}
+.e-stars button:hover{transform:scale(1.12)}
+.e-stars svg{width:100%;height:100%}
+.e-stars p{margin:8px 0 0;font-size:14px;color:var(--e-mute)}
+.e-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.e-choice .e-btn{width:100%}
+
+/* signature + footer */
+.e-sign{margin-top:28px!important;padding-top:20px;border-top:1px solid var(--e-line);color:var(--e-ink2)}
+.e-sign b{display:block;font:600 18px/1.3 var(--font-serif);color:var(--e-ink)}
+.e-sign small{display:block;font-size:13px;color:var(--e-mute)}
+.e-foot{background:var(--e-foot);color:var(--e-foot-ink);padding:28px 40px;font-size:14px;line-height:1.6}
+.e-foot a{color:#fff!important}
+.e-foot .help{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:18px;margin-bottom:16px;border-bottom:1px solid rgba(204,239,246,.18)}
+.e-foot .help dt{font:600 11px/1.3 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.e-foot .help dd{margin:2px 0 0;font:600 17px/1.3 var(--font-sans);color:#fff}
+.e-foot .help dd small{display:block;font:400 12.5px/1.4 var(--font-sans);color:var(--e-foot-ink)}
+.e-foot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+.e-foot nav a{font-weight:500}
+.e-foot p{margin:0;font-size:12.5px;opacity:.8}
+.e-legal{max-width:600px;margin:14px auto 0;text-align:center;font-size:12px;color:var(--e-mute)}
+.e-legal a{color:var(--e-mute)}
+
+/* email at phone width (container query, same as a @media query in a sent email) */
+@container em (max-width:520px){
+  .e-head{padding:16px 20px}
+  .e-logo .mk{height:24px}
+  .e-logo b{font-size:16px}
+  .e-ref{font-size:11px}
+  .e-hero{aspect-ratio:16/10}
+  .e-body{padding:26px 20px 4px}
+  .e-h1{font-size:27px}
+  .e-h3{font-size:19px}
+  .e-btns{flex-direction:column}
+  .e-btns .e-btn{width:100%}
+  .e-rules,.e-cards,.e-x,.e-qc{grid-template-columns:1fr}
+  .e-qc img{min-height:0;aspect-ratio:16/9}
+  .e-key .code dd{font-size:28px}
+  .e-tl li{grid-template-columns:1fr;gap:0}
+  .e-foot{padding:24px 20px}
+  .e-foot .help{grid-template-columns:1fr}
+  .e-stars button{width:46px;height:46px}
+}
+@container em (max-width:340px){.e-choice{grid-template-columns:1fr}.e-key .rows{grid-template-columns:1fr}.e-key .rows div+div{border-left:0;border-top:1px solid rgba(112,19,11,.14)}}
+.frame.mobile .em{padding:0 0 20px}
+.frame.mobile .e-card{border-radius:0;box-shadow:none}
+.frame.mobile .e-legal{padding:0 20px}
+@container em (max-width:380px){.e-choice{grid-template-columns:1fr}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--sky-90);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:all .3s var(--ease);pointer-events:none;z-index:50;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* header: one line at every width. Shed pieces in order: subtitle, button labels, logo mark */
+@media (max-width:1060px){.bar-title small{display:none}}
+@media (max-width:760px){.seg .tx{display:none}.seg button{padding:6px 10px}.bar{gap:10px;padding:10px 16px}.ctrls{gap:6px}}
+.bar-title .ts{display:none}
+@media (max-width:360px){.bar-title .tl{display:none}.bar-title .ts{display:inline}}
+@media (max-width:480px){.bar-title .mk{display:none}.seg button{padding:6px 8px}.bar{padding:10px 12px}}
+/* responsive shell */
+@media (max-width:1180px){
+  .app,.app.no-notes{grid-template-columns:250px minmax(0,1fr)}
+  .notes{grid-column:2;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);margin:0 24px 40px;border-radius:16px;border:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .app,.app.no-notes{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .picker{display:flex}
+  .notes{grid-column:1;margin:0 16px 32px}
+  .stage{padding:16px 16px 40px}
+}
+@media (max-width:520px){
+  .frame.mobile .device{border-width:6px;border-radius:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-title"><span class="mk" id="barMk"><img id="barMark" alt=""></span><div><b><span class="tl">Guest emails</span><span class="ts">Emails</span></b><small>Above The Rest Cabins · email system</small></div></div>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Preview width">
+      <button data-w="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tx">Desktop</span></button>
+      <button data-w="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span class="tx">Mobile</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Email color theme">
+      <button data-t="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tx">Light</span></button>
+      <button data-t="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tx">Dark</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Design notes">
+      <button data-n="1" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H8l-4 4z"/></svg><span class="tx">Notes</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="app" id="app">
+  <nav class="rail" id="rail" aria-label="Emails"></nav>
+  <main class="stage">
+    <div class="picker"><button id="prev" aria-label="Previous email">‹</button><select id="sel" aria-label="Choose an email"></select><button id="next" aria-label="Next email">›</button></div>
+    <div class="frame desktop" id="frame">
+      <p class="lbl">In the inbox</p>
+      <div class="inbox" id="inbox"></div>
+      <p class="lbl">Opened</p>
+      <div class="device">
+        <div class="status"><span>9:41</span><i></i><span>5G ▮▮▮</span></div>
+        <div class="ohead" id="ohead"></div>
+        <div class="em" id="em"></div>
+      </div>
+    </div>
+  </main>
+  <aside class="notes" id="notes" aria-label="Design notes"></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const IMG={"mark": "images/new/logo.png", "fav": "images/new/favicon.png", "view1": "images/v1/Sunshine1-1308-888-500-100.jpg", "view2": "images/v1/Sunshine2-1309-888-500-100.jpg", "sunset": "images/new/interior-header.jpg", "deck": "images/new/slide3.jpg", "tub": "images/new/slide4.jpg", "river": "images/new/slide5.jpg", "rockers": "images/v1/3_dreamcatcher_view-41-888-500-100.jpg", "firepit": "images/v1/2_whispering_winds_fire_pit-315-888-500-100.jpg", "dc": "images/v1/1_dreamcatcher_exterior-39-888-500-100.jpg", "dx": "images/v1/Deer_Crossing_Snow-18896-888-500-100.jpg", "lovers": "images/new/opt-lovers.jpg", "spa": "images/new/opt-spa.jpg", "chef": "images/new/opt-chef.jpg", "grocery": "images/new/opt-grocery.png"};
+/* =====================================================================
+   ATRC guest emails · content
+   Rewritten from the 2021 LiveRez templates in "Archived Evernote/My Notes.html".
+   Sample guest, dates, door code and reservation numbers are fictional.
+   ===================================================================== */
+const S={
+  guest:'Jordan', cabin:'Sunshine in the Pines', tier:['serene','Serene Mountain Retreat'],
+  res:'#7514208', dates:'Fri, Apr 9 – Mon, Apr 12, 2027', nights:3,
+  inDate:'Fri, Apr 9', outDate:'Mon, Apr 12', party:'2 adults, 1 dog',
+  phone:'877.374.2057', hotline:'706.555.0142'
+};
+const INVOICE={rows:[['3 nights × $234','$702.00'],['Cleaning','$150.00'],['Guest services','$30.00']],
+  sub:['Subtotal','$882.00'],tax:['Sales tax','$114.66'],total:['Total','$996.66'],
+  paid:[['Deposit paid Feb 26','−$249.17']],due:['Balance due Mar 26','$747.49']};
+
+const GROUPS=[['inquire','Inquire'],['hold','Hold'],['book','Book'],['prepare','Before the trip'],['stay','During the stay'],['after','After'],['owners','Owners']];
+
+const EMAILS=[
+/* ---------------- INQUIRE ---------------- */
+{id:'inquiry',group:'inquire',name:'We got your message',trigger:'Instantly, after the contact form',time:'Feb 22, 9:14 AM',
+ subject:'We got your message, Jordan',pre:'A real person will reply within one business day. Here’s what you asked.',
+ before:'Thank you for contacting Above The Rest Luxury Cabins',
+ changes:['Echoes the guest’s question back so they know it arrived intact.','Sets a clear reply window instead of “over the next business day”.','Ends with things to do now (browse, price dates, call) rather than a dead end.'],
+ hero:'sunset',blocks:[
+  ['eyebrow','Message received'],
+  ['h1','Thanks for reaching out'],
+  ['p','Hi Jordan, a member of our small team will read your note and reply within one business day, and usually much sooner. Here’s what you sent us:'],
+  ['quote','“Do you have a two-bedroom that takes a dog the weekend of April 9? We’d love a view and a hot tub.”'],
+  ['p','While you wait, every cabin page shows live prices and open dates, so you can compare a few favorites.'],
+  ['btn',[['Browse cabins','primary'],['Check dates and prices','ghost']]],
+  ['alert','info','Need an answer today?',`Call us at <a href="#">${S.phone}</a>. You’ll talk to someone who knows every cabin personally.`],
+  ['sign']]},
+
+{id:'quote',group:'inquire',name:'Your instant quote',trigger:'Instantly, after a quote request',time:'Feb 22, 9:20 AM',
+ subject:'Your quote: Sunshine in the Pines, Apr 9–12',pre:'$996.66 for 3 nights, with taxes and fees. Prices are live until you book.',
+ before:'Your Instant Quote from Above The Rest Cabins',
+ changes:['Puts the cabin, dates and all-in total in the subject and preview, so the email answers itself in the inbox.','Shows the full price breakdown up front, with no surprise fees at checkout.','Offers a free hold as a softer next step than booking.','Suggests two similar cabins in case the first choice sells out.'],
+ hero:null,blocks:[
+  ['eyebrow','Your quote'],
+  ['h1','Here’s your quote, Jordan'],
+  ['p','Prices and availability below are live, so they can change until you book.'],
+  ['quotecard',{img:'view1',name:S.cabin,tier:S.tier,meta:'2 bedrooms · 2 baths · Sleeps 5 · Dogs welcome',dates:S.dates}],
+  ['invoice',{compact:true}],
+  ['btn',[['Book this cabin','primary'],['Hold it free for 48 hours','ghost']]],
+  ['hr'],
+  ['h3','Also open for your dates'],
+  ['cards',[{img:'dc',name:'Dream Catcher',meta:'2 bedrooms · Sleeps 4',price:'$846.37 total'},{img:'dx',name:'Deer Crossing',meta:'2 bedrooms · Sleeps 4',price:'$846.37 total'}]],
+  ['sign']]},
+
+/* ---------------- HOLD ---------------- */
+{id:'hold',group:'hold',name:'Your hold is in place',trigger:'Instantly, when a guest places a hold',time:'Feb 24, 2:05 PM',
+ subject:'Sunshine in the Pines is held for you until Friday',pre:'Book by 5:00 PM ET on Fri, Feb 26 to keep Apr 9–12. No payment needed yet.',
+ before:'Above The Rest Luxury Cabins - AMERICAN IDYLL - Property Reservation Hold',
+ changes:['Leads with the deadline, the one fact a held guest has to act on.','Explains what a hold is: free, and the dates reopen to others when it ends.','Adds a way to release the hold, so unused holds stop blocking the calendar.'],
+ hero:'deck',blocks:[
+  ['eyebrow','Hold confirmed'],
+  ['h1','We’re holding your cabin'],
+  ['p','Hi Jordan, Sunshine in the Pines is set aside for you. Holding is free, and nobody else can book these dates until your hold ends.'],
+  ['facts','sky',[['Cabin',S.cabin],['Dates',S.dates],['Hold ends','<b>Fri, Feb 26 at 5:00 PM ET</b>']]],
+  ['btn',[['Book my stay','primary']]],
+  ['p','If you don’t book by then, the dates go back on the calendar for other guests.'],
+  ['small','Changed your plans? <a href="#">Release this hold</a> so another family can book these dates.'],
+  ['sign']]},
+
+{id:'hold-reminder',group:'hold',name:'Hold ends soon',isNew:true,trigger:'24 hours before a hold ends',time:'Feb 25, 5:00 PM',
+ subject:'Your hold on Sunshine in the Pines ends tomorrow',pre:'Book by 5:00 PM ET Friday or Apr 9–12 goes back on the calendar.',
+ before:null,
+ changes:['New email. In 2021 the first message after a hold was the one saying it had already expired.','A one-day warning gives guests a chance to act before they lose the dates.'],
+ hero:null,blocks:[
+  ['eyebrow','Reminder'],
+  ['h1','Your hold ends tomorrow'],
+  ['alert','accent','24 hours left','Your hold on Sunshine in the Pines ends <b>Fri, Feb 26 at 5:00 PM ET</b>.'],
+  ['p','Book now to keep these dates. It takes about two minutes, and only the deposit is due today.'],
+  ['facts','sky',[['Dates',S.dates],['Total','$996.66'],['Due today','$249.17 deposit']]],
+  ['btn',[['Book my stay','primary'],['Release my hold','ghost']]],
+  ['sign']]},
+
+{id:'hold-expired',group:'hold',name:'Hold has ended',trigger:'When a hold runs out',time:'Feb 26, 5:00 PM',
+ subject:'Your hold on Sunshine in the Pines has ended',pre:'If Apr 9–12 is still open, you can still book it in a couple of minutes.',
+ before:'Above The Rest Luxury Cabins - AMERICAN IDYLL - Property Reservation Hold EXPIRED',
+ changes:['Gives a one-tap way to check if the dates are still free, instead of asking guests to phone in.','Keeps the phone number as a backup, not the only path.'],
+ hero:null,blocks:[
+  ['eyebrow','Hold ended'],
+  ['h1','Your hold has ended'],
+  ['alert','warning','The dates are back on the calendar','Your hold on Sunshine in the Pines for '+S.dates+' ended Fri, Feb 26 at 5:00 PM ET.'],
+  ['p','If the cabin is still open for those dates, you can book it right now. If someone else got there first, we’ll show you similar cabins.'],
+  ['btn',[['Check if it’s still open','primary']]],
+  ['small',`Prefer to talk it through? Call us at <a href="#">${S.phone}</a>.`],
+  ['sign']]},
+
+{id:'hold-released',group:'hold',name:'Hold released',trigger:'When a guest releases a hold',time:'Feb 25, 11:32 AM',
+ subject:'You released your hold on Sunshine in the Pines',pre:'No charge, nothing else to do. Here’s how to pick up where you left off.',
+ before:'Above The Rest Luxury Cabins - AMERICAN IDYLL - Property Reservation Hold REMOVED',
+ changes:['Confirms the guest’s own action in plain words, with no charge and nothing owed.','Swaps “call our staff” for ways to keep planning on the site.'],
+ hero:null,blocks:[
+  ['eyebrow','Hold released'],
+  ['h1','Your hold is released'],
+  ['alert','success','Done. There’s no charge.','Sunshine in the Pines is open to other guests again for '+S.dates+'.'],
+  ['p','Thanks for letting us know. When you’re ready to plan again, your saved cabins and dates are waiting.'],
+  ['btn',[['Find other dates','primary'],['See all cabins','ghost']]],
+  ['sign']]},
+
+/* ---------------- BOOK ---------------- */
+{id:'confirmation',group:'book',name:'Booking confirmed',trigger:'Instantly, when a booking is approved',time:'Feb 26, 10:48 AM',ref:true,
+ subject:'You’re booked: Sunshine in the Pines, Apr 9–12',pre:'Confirmation #7514208. Deposit paid. Here’s what happens between now and check-in.',
+ before:'Above The Rest Luxury Cabins - BIG BEAR - APPROVED | #7503948',
+ changes:['Swaps system status words (“APPROVED”) for a human headline and subject.','Adds a timeline of every date that matters: extras deadline, balance charge, arrival guide, check-in.','Rewrites about 40 clauses of fine print into seven house rules in plain words, linking to the full rental agreement.','States the cancellation outcome in dollars, not just policy language.','Drops the guest’s home address, phone and email from the invoice; they already know them.'],
+ hero:'view1',blocks:[
+  ['eyebrow','Reservation confirmed'],
+  ['h1','You’re booked, Jordan'],
+  ['p','Thank you for choosing to be Above The Rest. Sunshine in the Pines is yours for three nights of mountain views, a hot tub and a very comfortable couch.'],
+  ['facts','gold',[['Check in',S.inDate+', from 3:00 PM'],['Check out',S.outDate+', by 10:00 AM'],['Guests',S.party],['Confirmation','<span class="mono">7514208</span>']]],
+  ['btn',[['Add to my calendar','primary'],['Manage reservation','ghost']]],
+  ['h3','What happens next'],
+  ['timeline',[['Today','Deposit of $249.17 paid','done'],['Mar 26','Last day to add a private chef. Other extras can be added later.',''],['Mar 26','We charge the $747.49 balance to your card ending 4242',''],['Apr 6','Arrival guide with your door code and directions',''],['Apr 9','Check in from 3:00 PM','']]],
+  ['h3','Your receipt'],
+  ['invoice',{}],
+  ['alert','info','If your plans change','Cancel online before Mar 26 and we refund any balance you’ve paid. The $249.17 deposit isn’t refundable. From Mar 26 on, the stay can’t be refunded.'],
+  ['h3','House rules at a glance'],
+  ['rules',[['🕒','Check in from 3:00 PM, check out by 10:00 AM. Ask us about early or late times.'],['👥','Everyone staying, including day guests, must be on the reservation. Day guests leave by 6:00 PM.'],['🪪','The person booking must be 25 or older.'],['🐾','Your one dog is welcome. Please keep pets off beds and out of the hot tub.'],['🔥','Burn only firewood, only in the wood-burning fireplace, and never during a burn ban.'],['🛁','Keep the hot tub lid on when it’s not in use. No glass, soap or bubble bath.'],['🚭','No smoking indoors, no fireworks, no glitter or confetti.']]],
+  ['small','These are highlights. By booking, you agreed to the full <a href="#">rental agreement</a>.'],
+  ['sign']]},
+
+/* ---------------- PREPARE ---------------- */
+{id:'extras',group:'prepare',name:'Add extras to your stay',isNew:true,trigger:'4 weeks before arrival',time:'Mar 12, 10:00 AM',ref:true,
+ subject:'Make your stay at Sunshine in the Pines even better',pre:'Chocolates and wine, a couples massage, a private chef or a stocked fridge, ready when you arrive.',
+ before:null,
+ changes:['New email. In 2021, extras were only on the website, and guests often asked too late for the spa or chef to be booked.','Each extra shows an “order by” date worked out from its notice period and the guest’s arrival.','Sent early enough that the extra needing the most notice, a private chef at 14 days, is still possible.'],
+ hero:'tub',blocks:[
+  ['eyebrow','4 weeks to go'],
+  ['h1','Make it a little more special'],
+  ['p','Hi Jordan, celebrating something, or just want to arrive and do nothing at all? We can have any of these ready before you get there.'],
+  ['extras',[{img:'lovers',name:'Lovers’ Retreat',price:'$75',by:'Order by Apr 6',blurb:'Locally made chocolates with wine or champagne, waiting on arrival.'},{img:'spa',name:'Spa Package',price:'$475',by:'Order by Apr 2',blurb:'A couples massage, café gift card, chocolates, wine and two robes to keep.'},{img:'chef',name:'Snuggle In Honeymoon',price:'$725',by:'Order by Mar 26',blurb:'A private chef cooks dinner in your cabin, plus an in-cabin massage.'},{img:'grocery',name:'Grocery Essentials',price:'At cost',by:'Order by Apr 4',blurb:'Up to 15 items you choose, stocked in the fridge before you arrive.'}]],
+  ['small','Extras are charged when we confirm them. Spa and chef bookings depend on local availability.'],
+  ['sign']],marketing:true},
+
+{id:'balance',group:'prepare',name:'Balance due tomorrow',trigger:'15 days before arrival',time:'Mar 25, 9:00 AM',ref:true,
+ subject:'We’ll charge your $747.49 balance tomorrow',pre:'For Sunshine in the Pines, Apr 9–12. Nothing to do if your card ending 4242 is still good.',
+ before:'FINAL BALANCE DUE for your upcoming stay with Above The Rest Luxury Cabins',
+ changes:['Drops the all-caps “FINAL BALANCE DUE” for a calm subject that says the amount and the date.','Says plainly that nothing is needed if the card still works.','Points out that the charge date is also the last day to cancel for a refund, which was buried in the fine print before.'],
+ hero:null,blocks:[
+  ['eyebrow','Payment reminder'],
+  ['h1','Your balance is due tomorrow'],
+  ['p','Hi Jordan, your stay at Sunshine in the Pines is just over two weeks away. Tomorrow we’ll charge the rest of your balance automatically.'],
+  ['facts','sky',[['Amount','<b>$747.49</b>'],['Card','Visa ending 4242'],['Charge date','Fri, Mar 26']]],
+  ['p','If that card still works, there’s nothing for you to do.'],
+  ['btn',[['Update my card','ghost']]],
+  ['alert','warning','Tomorrow is also the last day to cancel','Cancel before the charge goes through and you won’t pay the balance. After that, the stay can’t be refunded.'],
+  ['h3','Your receipt'],
+  ['invoice',{}],
+  ['sign']]},
+
+{id:'arrival',group:'prepare',name:'Arrival guide and door code',trigger:'3 days before arrival',time:'Apr 6, 9:00 AM',ref:true,
+ subject:'Your arrival guide and door code for Sunshine in the Pines',pre:'Your door code, turn-by-turn directions and three things to know before you drive up.',
+ before:'SUNSHINE IN THE PINES - Remote Check In | Reservation #7521399 **IMPORTANT**',
+ changes:['Puts the door code in one large card instead of repeating it three times in red and blue caps.','Removes the office address. Guests had been driving there by mistake instead of to their cabin.','Turns paragraphs of warnings into three short alerts: GPS, arriving after dark, and the 24/7 hotline.','Rewrites the all-caps directions in sentence case, one turn per step, with landmarks in bold.','Moves the signature’s duplicate phone numbers into the footer.'],
+ hero:'view2',blocks:[
+  ['eyebrow','3 days to go'],
+  ['h1','See you Friday, Jordan'],
+  ['p','Here’s everything you need to get from your driveway to the hot tub. Cell service fades on the mountain, so take a screenshot of this email before you leave.'],
+  ['keycard',{rows:[['Check in',S.inDate+', 3:00 PM'],['Check out',S.outDate+', 10:00 AM']],code:'2 5 8 0',wifi:'The Wi-Fi password is on the fridge.'}],
+  ['h3','Three things before you drive'],
+  ['alert','warning','Don’t trust GPS on the mountain','We don’t share a street address because GPS sends guests down the wrong roads. Follow our directions below, and ignore any turn that doesn’t match. <b>Stay off Katydid Road.</b>'],
+  ['alert','info','Try to arrive before dark','There are no streetlights on these narrow, winding roads. Keep it under 20 mph and take your time.'],
+  ['alert','primary','Lost or locked out? Call us any time',`Our 24/7 line, <a href="#">${S.hotline}</a>, is answered by the owners themselves.`],
+  ['h3','Directions from Atlanta'],
+  ['steps',['Take I-575 north. It becomes Hwy 515, a four-lane highway.','After about two hours you’ll reach Blue Ridge. Note the <b>McDonald’s</b> on your left at Hwy 5.','Stay on Hwy 515 north for <b>6.2 miles</b>, past Ingles and up the hill past the Ford dealer.','Go through the light with <b>Valero</b> on the left and <b>Exxon</b> on the right. Continue 0.5 miles.','Turn left onto <b>Forge Mill Rd</b>, then make an immediate left onto <b>Hidden Valley</b>.','Go 1.1 miles to <b>Old Loving Rd</b> and turn left. It’s gravel.','After 0.4 miles, turn right onto <b>Eld Ridge Rd</b>. After 0.2 miles, turn left onto <b>Crestview Dr</b>.','Go 0.3 miles to the top of the ridge. Go straight through the intersection and downhill. The road becomes <b>Walkabout Creek Rd</b>.','After 0.5 miles, look for the <b>Sunshine in the Pines</b> sign and make a sharp left up the steep shared driveway.','Ours is the <b>first cabin on the right</b>. Mind the stone wall on your left; the slope can hide it behind your hood.','The front door is at the top of the stairs.']],
+  ['h3','Opening the door'],
+  ['p','Place your palm over the keypad to wake it, enter your code and tap the ✓ key. Inside, the knob above the handle locks the door when it’s horizontal. When you head out, cover the keypad with your palm and listen for the lock.'],
+  ['sign']]},
+
+/* ---------------- STAY ---------------- */
+{id:'welcome',group:'stay',name:'Settling in check',isNew:true,trigger:'Morning after check-in',time:'Apr 10, 9:30 AM',ref:true,
+ subject:'Settling in okay at Sunshine in the Pines?',pre:'If anything isn’t right, tell us today so we can fix it while you’re still here.',
+ before:null,
+ changes:['New email. In 2021 the first time guests heard from us after arrival was the survey, when it was too late to fix anything.','One tap answers it. A problem goes straight to the team on call.','Collects the cabin know-how guests most often call about (hot tub, firewood, gas logs).'],
+ hero:'firepit',blocks:[
+  ['eyebrow','Day 2'],
+  ['h1','How’s the cabin, Jordan?'],
+  ['p','We hope you slept well. If anything isn’t right, from a cold shower to a remote that won’t pair, tell us now and we’ll fix it while you’re here.'],
+  ['choice',['All good, thanks','Something needs attention']],
+  ['h3','Good to know'],
+  ['rules',[['🛁','Add one scoop of shock to the hot tub each night you use it, and keep the lid on.'],['🪵','The firewood rack is stocked. Eight to twelve pieces a day is usually plenty.'],['🔥','Gas logs: never turn the knob to “Off”, which puts out the pilot light.'],['🗑️','Bag trash and take it to the bins outside. Bears love grocery bags.']]],
+  ['btn',[['Things to do nearby','ghost']]],
+  ['sign']]},
+
+{id:'checkout',group:'stay',name:'Checkout tomorrow',isNew:true,trigger:'Evening before departure',time:'Apr 11, 6:00 PM',ref:true,
+ subject:'Checkout tomorrow by 10:00 AM',pre:'Five quick things before you leave Sunshine in the Pines, plus how to ask for a late checkout.',
+ before:null,
+ changes:['New email. Checkout rules were buried in the rental agreement as fees and penalties.','The same rules, turned into a short checklist that helps guests avoid charges.','Offers late checkout as a request, not only as a $100 fee for running late.'],
+ hero:'rockers',blocks:[
+  ['eyebrow','Last night'],
+  ['h1','Before you head home'],
+  ['p','We hope the mountains treated you well. Checkout is <b>tomorrow by 10:00 AM</b>. A few quick things help us get the cabin ready for the next guests:'],
+  ['check',['Bag all trash and put it in the outdoor bins','Put the lid back on the hot tub','Turn off the gas logs (leave the pilot on) and let any wood fire burn out','Leave the cleaning supplies in the cabin','Lock up: cover the keypad with your palm and listen for the lock']],
+  ['alert','accent','Want to stay until noon?','If no one checks in tomorrow, a noon checkout may be free. Reply to this email or call us tonight and we’ll let you know.'],
+  ['sign']]},
+
+{id:'burnban',group:'stay',name:'Burn ban alert',isNew:true,trigger:'When the county issues a burn ban',time:'Apr 10, 1:15 PM',ref:true,
+ subject:'Burn ban in effect: no wood fires for now',pre:'Fannin County has banned wood fires because of dry weather. The gas fireplace is still fine.',
+ before:null,
+ changes:['New email. Burn bans were in the rental agreement with a penalty of eviction, but guests had no way of knowing when one started.','Tells guests what is still allowed, not only what isn’t.'],
+ hero:null,blocks:[
+  ['eyebrow','Safety notice'],
+  ['h1','Please hold off on wood fires'],
+  ['alert','error','County burn ban in effect','Fannin County has banned wood fires because of dry weather. That includes the wood-burning fireplace and any fire outdoors.'],
+  ['p','Hi Jordan, we know a crackling fire is one of the best parts of a cabin night, so we’re sorry about this one. The ban protects the forest around you and your neighbors.'],
+  ['h3','Still fine to use'],
+  ['rules',[['✅','The gas log fireplace in the living room'],['✅','The hot tub on the screened porch'],['✅','The west-facing deck for sunset']]],
+  ['small','We’ll email you as soon as the ban lifts.'],
+  ['sign']]},
+
+/* ---------------- AFTER ---------------- */
+{id:'survey',group:'after',name:'How was your stay?',trigger:'Day after checkout',time:'Apr 13, 10:00 AM',
+ subject:'How was Sunshine in the Pines? (1 minute)',pre:'Tap a star to rate your stay. We read every response.',
+ before:'Was your stay Above The Rest? Rate us now! (7503948)',
+ changes:['Swaps the pushy “Rate us now!” for a subject that sets the time cost.','The rating starts in the email: one tap on a star opens the survey with it filled in.','Shorter body copy that explains why feedback matters to a small business.'],
+ hero:'river',blocks:[
+  ['eyebrow','Thanks for staying'],
+  ['h1','How was your stay, Jordan?'],
+  ['p','We hope you’re home safe and still a little relaxed. We’re a small, family-run company, and what you tell us decides what we fix next.'],
+  ['stars','Tap a star to start the 1-minute survey'],
+  ['p','Guests have ranked us #1 on TripAdvisor among 14 specialty cabin companies around Blue Ridge. Keeping that spot means earning the word <i>Above</i> in our name, one stay at a time.'],
+  ['btn',[['Plan your next stay','ghost']]],
+  ['p','We hope to host your mountain memories again.'],
+  ['sign']],marketing:true},
+
+{id:'cancellation',group:'after',name:'Reservation canceled',trigger:'Instantly, when a booking is canceled',time:'Mar 3, 4:22 PM',ref:true,
+ subject:'Your reservation #7514208 is canceled',pre:'Sunshine in the Pines, Apr 9–12. Here’s exactly what we refunded.',
+ before:'Above The Rest Cabins - BIG BEAR - CANCELLED | #7503948',
+ changes:['Explains the refund in dollars and days, instead of attaching the original invoice.','Keeps the original “didn’t cancel this?” safety net, but makes it a clear alert.','Leaves the door open to rebook.'],
+ hero:null,blocks:[
+  ['eyebrow','Cancellation confirmed'],
+  ['h1','Your reservation is canceled'],
+  ['p','Hi Jordan, we’ve canceled your stay at Sunshine in the Pines for '+S.dates+'. We’re sorry you can’t make it.'],
+  ['facts','sky',[['Canceled','Wed, Mar 3'],['Balance','Not charged'],['Deposit','$249.17, not refundable'],['Refund','$0.00']]],
+  ['alert','error','Didn’t cancel this?',`Call us right away at <a href="#">${S.phone}</a> and we’ll do our best to restore it.`],
+  ['p','Plans change. When you’re ready to try again, we’d love to have you.'],
+  ['btn',[['Find new dates','primary']]],
+  ['sign']]},
+
+/* ---------------- OWNERS ---------------- */
+{id:'owner',group:'owners',name:'Owner stay confirmed',trigger:'When an owner books their own cabin',time:'Feb 2, 3:40 PM',owner:true,
+ subject:'Your owner stay at Sunshine in the Pines is confirmed',pre:'May 14–17. Tell us if you’d like anything ready before you arrive.',
+ before:'OWNER RESERVATION - BIG BEAR - APPROVED | (#7503948)',
+ changes:['Speaks to owners as partners rather than “Dear Owner”.','Removes the guest invoice, which made no sense for an owner’s own stay.','Notes how the stay affects the rental calendar.'],
+ hero:null,blocks:[
+  ['eyebrow','Owner stay'],
+  ['h1','Your cabin is ready for you'],
+  ['p','Hello, your stay at Sunshine in the Pines is on the calendar, and those nights are closed to guests.'],
+  ['facts','sky',[['Arrive','Fri, May 14'],['Depart','Mon, May 17'],['Confirmation','<span class="mono">7514311</span>']]],
+  ['p','We’ll clean before you arrive and again after you leave. Need firewood, groceries or a repair looked at while you’re there? Just reply to this email.'],
+  ['btn',[['View my owner calendar','ghost']]],
+  ['sign']]}
+];
+
+
+/* ---------------- render helpers ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const btn=(l,k,sm)=>`<a href="#" class="e-btn ${k}${sm?' sm':''}" data-act="${esc(l)}">${l}</a>`;
+function invoice(o){
+  const r=INVOICE;let h='<table class="e-inv"><tbody>';
+  r.rows.forEach(x=>h+=`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`);
+  h+=`<tr class="sub"><td>${r.sub[0]}</td><td>${r.sub[1]}</td></tr><tr class="sub"><td>${r.tax[0]}</td><td>${r.tax[1]}</td></tr><tr class="total"><td>${r.total[0]}</td><td>${r.total[1]}</td></tr>`;
+  if(!o.compact){r.paid.forEach(x=>h+=`<tr class="paid"><td>${x[0]}</td><td>${x[1]}</td></tr>`);h+=`<tr class="due"><td>${r.due[0]}</td><td>${r.due[1]}</td></tr>`}
+  return h+'</tbody></table>';
+}
+function block(b){
+  const [t,a,c,d]=b;
+  switch(t){
+    case 'eyebrow':return `<p class="e-eyebrow">${a}</p>`;
+    case 'h1':return `<h2 class="e-h1">${a}</h2>`;
+    case 'h3':return `<h3 class="e-h3">${a}</h3>`;
+    case 'p':return `<p class="e-p">${a}</p>`;
+    case 'small':return `<p class="e-small">${a}</p>`;
+    case 'hr':return '<hr class="e-hr">';
+    case 'quote':return `<blockquote class="e-quote">${a}</blockquote>`;
+    case 'btn':return `<div class="e-btns">${a.map(x=>btn(x[0],x[1])).join('')}</div>`;
+    case 'alert':return `<div class="alert alert-${a}" role="note"><b class="t">${c}</b><span>${d}</span></div>`;
+    case 'facts':return `<dl class="e-facts ${a}">${c.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`;
+    case 'keycard':return `<div class="e-key"><dl class="rows">${a.rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><dl class="code"><dt>Your door code</dt><dd>${a.code}</dd></dl><div class="wifi">📶 ${a.wifi}</div></div>`;
+    case 'invoice':return invoice(a);
+    case 'timeline':return `<ol class="e-tl">${a.map(r=>`<li class="${r[2]}"><time>${r[0]}</time><span>${r[1]}</span></li>`).join('')}</ol>`;
+    case 'rules':return `<ul class="e-rules">${a.map(r=>`<li><span class="ic" aria-hidden="true">${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul>`;
+    case 'check':return `<ul class="e-check">${a.map(r=>`<li role="checkbox" aria-checked="false" tabindex="0"><span class="bx" aria-hidden="true">✓</span><span class="tx">${r}</span></li>`).join('')}</ul>`;
+    case 'steps':return `<ol class="e-steps">${a.map(r=>`<li><span>${r}</span></li>`).join('')}</ol>`;
+    case 'quotecard':return `<div class="e-qc"><img src="${IMG[a.img]}" alt="View from ${esc(a.name)}"><div><span class="chip ${a.tier[0]}">${a.tier[1]}</span><b>${a.name}</b><span class="m">${a.meta}</span><span class="d">${a.dates}</span></div></div>`;
+    case 'cards':return `<div class="e-cards">${a.map(x=>`<a href="#" class="c" data-act="View ${esc(x.name)}"><img src="${IMG[x.img]}" alt=""><span class="cb"><b>${x.name}</b><span>${x.meta}</span><em>${x.price}</em></span></a>`).join('')}</div>`;
+    case 'extras':return `<div class="e-x">${a.map(x=>`<div class="c"><img src="${IMG[x.img]}" alt=""><div class="cb"><div class="top"><b>${x.name}</b><span class="pr">${x.price}</span></div><span class="by">${x.by}</span><p>${x.blurb}</p>${btn('Add to my stay','ghost',1).replace('data-act="Add to my stay"',`data-act="Add ${esc(x.name)}"`)}</div></div>`).join('')}</div>`;
+    case 'stars':return `<div class="e-stars"><div class="row">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} star${n>1?'s':''}">${STAR}</button>`).join('')}</div><p>${a}</p></div>`;
+    case 'choice':return `<div class="e-choice">${btn(a[0],'primary')}${btn(a[1],'ghost')}</div>`;
+    case 'sign':return `<div class="e-sign">Warmly,<b>The Above The Rest team</b><small>Making mountain memories in Blue Ridge, Georgia since 1996</small></div>`;
+  }
+  return '';
+}
+function renderEmail(e){
+  const ref=e.ref?`<div class="e-ref">Reservation<b>${S.res}</b></div>`:'';
+  const hero=e.hero?`<img class="e-hero" src="${IMG[e.hero]}" alt="">`:'';
+  const guestHelp=e.owner?`<div><dt>Owner line</dt><dd><a href="#" data-act="Call ${S.phone}">${S.phone}</a><small>Reply to this email any time</small></dd></div>`:`<div><dt>24/7 on the mountain</dt><dd><a href="#" data-act="Call the hotline">${S.hotline}</a><small>Lost, locked out or an emergency</small></dd></div>`;
+  const nav=e.owner?['Owner portal','Rental calendar','Contact us']:['Manage reservation','Rental agreement','Things to do','Help'];
+  const legal=e.marketing?'You’re getting this because you have a stay with us. <a href="#" data-act="Email preferences">Email preferences</a>':'This is a service email about your reservation, so it can’t be turned off.';
+  return `<div class="e-card">
+    <div class="e-head"><a href="#" class="e-logo" data-act="Open the website"><span class="mk"><img src="${IMG.mark}" alt=""></span><span><b>Above The Rest</b><small>Luxury Cabins</small></span></a>${ref}</div>
+    ${hero}
+    <div class="e-body">${e.blocks.map(block).join('')}</div>
+    <footer class="e-foot">
+      <dl class="help"><div><dt>Questions</dt><dd><a href="#" data-act="Call ${S.phone}">${S.phone}</a><small>Or just reply to this email</small></dd></div>${guestHelp}</dl>
+      <nav>${nav.map(n=>`<a href="#" data-act="${n}">${n}</a>`).join('')}</nav>
+      <p>Above The Rest Luxury Cabins · Morganton, Georgia<br>#1 of 14 specialty cabin rental companies around Blue Ridge on TripAdvisor</p>
+    </footer>
+  </div><p class="e-legal">${legal}</p>`;
+}
+
+/* ---------------- shell state ---------------- */
+const st={e:EMAILS[0].id,w:'desktop',t:'light',n:1};
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));
+  if(p.get('e')&&EMAILS.some(x=>x.id===p.get('e')))st.e=p.get('e');
+  if(['desktop','mobile'].includes(p.get('w')))st.w=p.get('w');
+  if(['light','dark'].includes(p.get('t')))st.t=p.get('t');
+  if(p.has('n'))st.n=p.get('n')==='0'?0:1;}
+function writeHash(){history.replaceState(null,'','#'+new URLSearchParams({e:st.e,w:st.w,t:st.t,n:st.n}).toString())}
+
+function buildNav(){
+  let r='',s='';
+  GROUPS.forEach(([g,label])=>{
+    const list=EMAILS.filter(x=>x.group===g);if(!list.length)return;
+    r+=`<h2>${label}</h2>`;s+=`<optgroup label="${label}">`;
+    list.forEach(x=>{r+=`<button data-e="${x.id}"><span class="rn">${x.name}</span>${x.isNew?'<span class="new">New</span>':'<span></span>'}<span class="rt">${x.trigger}</span></button>`;s+=`<option value="${x.id}">${x.name}${x.isNew?' (new)':''}</option>`});
+    s+='</optgroup>';
+  });
+  $('#rail').innerHTML=r;$('#sel').innerHTML=s;
+}
+function render(){
+  const e=EMAILS.find(x=>x.id===st.e);
+  document.querySelectorAll('#rail button').forEach(b=>b.setAttribute('aria-current',b.dataset.e===st.e));
+  $('#sel').value=st.e;
+  $('#frame').className='frame '+st.w;
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.w));
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
+  document.querySelector('[data-n]').setAttribute('aria-pressed',!!st.n);
+  $('#app').classList.toggle('no-notes',!st.n);
+  $('#inbox').innerHTML=`<img src="${IMG.fav}" alt=""><span class="from">Above The Rest Cabins</span><span class="time">${e.time}</span><span class="s">${e.subject}</span><span class="p">${e.pre}</span>`;
+  $('#ohead').innerHTML=`<h1>${e.subject}</h1><div class="who"><img src="${IMG.fav}" alt=""><span><b>Above The Rest Cabins</b><br>to ${e.owner?'owner':'Jordan'} · ${e.time}</span></div>`;
+  const em=$('#em');em.dataset.theme=st.t;em.innerHTML=renderEmail(e);
+  $('#notes').innerHTML=`<h3>${GROUPS.find(g=>g[0]===e.group)[1]}${e.isNew?' · <span class="new">New</span>':''}</h3><p class="nname">${e.name}</p><p class="when">⏱ ${e.trigger}</p>
+    <h3>Subject line</h3>${e.before?`<div class="subj before"><span>Previous</span><q>${esc(e.before)}</q></div>`:'<div class="subj none"><span>Previous</span>No email existed for this moment.</div>'}<div class="subj after"><span>Now</span>${e.subject}</div>
+    <h3>What changed</h3><ul>${e.changes.map(c=>`<li>${c}</li>`).join('')}</ul>
+    <p class="fine">Sample guest, dates, door code, prices and phone numbers are illustrative. Rates, fees and policies follow the 2021 rental agreement.</p>`;
+  writeHash();
+}
+function go(d){const i=EMAILS.findIndex(x=>x.id===st.e);st.e=EMAILS[(i+d+EMAILS.length)%EMAILS.length].id;render();scrollTo({top:0,behavior:'smooth'})}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+$('#barMark').src=IMG.mark;
+readHash();buildNav();render();
+$('#rail').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b){st.e=b.dataset.e;render();scrollTo({top:0,behavior:'smooth'})}});
+$('#sel').addEventListener('change',ev=>{st.e=ev.target.value;render()});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{st.w=b.dataset.w;render()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;render()});
+document.querySelector('[data-n]').onclick=()=>{st.n=st.n?0:1;render()};
+document.addEventListener('keydown',ev=>{if(ev.target.closest('select,input,textarea'))return;
+  if(ev.key==='ArrowDown'||ev.key==='j'){ev.preventDefault();go(1)}if(ev.key==='ArrowUp'||ev.key==='k'){ev.preventDefault();go(-1)}});
+$('#em').addEventListener('click',ev=>{
+  const s=ev.target.closest('[data-star]');
+  if(s){const n=+s.dataset.star;s.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.star<=n));toast(`Prototype: would open the survey with ${n} star${n>1?'s':''} filled in`);return}
+  const c=ev.target.closest('.e-check li');
+  if(c){c.classList.toggle('on');c.setAttribute('aria-checked',c.classList.contains('on'));return}
+  const a=ev.target.closest('a');
+  if(a){ev.preventDefault();toast(`Prototype: would open “${a.dataset.act||a.textContent.trim()}”`)}
+});
+$('#em').addEventListener('keydown',ev=>{const c=ev.target.closest('.e-check li');if(c&&(ev.key===' '||ev.key==='Enter')){ev.preventDefault();c.click()}});
+window.addEventListener('hashchange',()=>{readHash();render()});
+</script>
+</body>
+</html>
