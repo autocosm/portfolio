@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Asset Management | Prototype v4</title>
+<meta name="description" content="Clickable prototype of the planned v4 Medical Asset Management website: software, services, Academy, newsroom, and store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Tokens — carried over from medicalassetmanagement.com /css/style.css
+   ========================================================================== */
+:root{
+  --brand-onyx:#323844; --brand-onyx-alt:#262a33; --brand-onyx-deep:#1d2028;
+  --brand-blue:#3d7ca4; --brand-blue-alt:#4385a8; --brand-blue-deep:#2c5976;
+  --brand-gold:#ecc63f; --brand-gold-alt:#f6c204;
+  --piims-blue:#488dcb; --piims-mist:#90b7c1;
+  --warm-05:#fbf8ef; --gold-10:#fbf4db; --gray-05:#f3f4f6; --gray-10:#e5e8ed; --gray-30:#a4a6a9; --gray-60:#5d6270;
+  --ink:#1f232b; --ink-soft:#454b57; --paper:#ffffff; --line:#dfe3ea;
+  --ok:#2f7d4f; --warn:#b5541f;
+  --font-sans:'Montserrat',-apple-system,BlinkMacSystemFont,'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --font-serif:'Newsreader',Constantia,'Lucida Bright',Georgia,serif;
+  --font-mono:'IBM Plex Mono',Menlo,Consolas,monospace;
+  --text-tracking:-0.015em; --heading-tracking:-0.03em;
+  --space-xxs:.25rem; --space-xs:.5rem; --space-s:.75rem; --space-m:1rem; --space-l:1.5rem; --space-xl:2.5rem; --space-xxl:4rem; --space-xxxl:6rem;
+  --radius:6px; --radius-l:12px;
+  --shadow-card:0 2px 6px 0 rgb(0 41 77 / 7%),0 -1px 0 0 rgb(0 0 0 / 9%),-1px 0 0 0 rgb(0 0 0 / 7%),1px 0 0 0 rgb(0 0 0 / 7%),0 1px 0 0 rgb(0 0 0 / 7%);
+  --shadow-modal:0 2px 20px 0 rgb(0 0 0 / 20%);
+  --shadow-hover:0 4px 16px 0 rgb(0 18 32 / 14%);
+  --container:72rem;
+  --header-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-weight:500;font-size:1rem;line-height:1.55;letter-spacing:var(--text-tracking)}
+img{max-width:100%;display:block}
+a{color:var(--brand-blue)}
+a:hover{color:var(--brand-blue-deep)}
+:focus-visible{outline:3px solid var(--brand-gold);outline-offset:2px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:var(--heading-tracking);line-height:1.15;margin:0 0 var(--space-m)}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3vw,2.25rem)}
+h3{font-size:1.3rem}
+h4{font-size:1.05rem}
+p{margin:0 0 var(--space-m)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand-gold);color:var(--ink);padding:.5rem 1rem;z-index:200}
+.skip:focus{left:1rem}
+.container{max-width:var(--container);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.container.narrow{max-width:46rem}
+.eyebrow{display:block;margin-bottom:var(--space-xs);color:var(--brand-blue);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.lede{font-size:1.2rem;color:var(--ink-soft)}
+.mono{font-family:var(--font-mono);font-size:.92em}
+.muted{color:var(--gray-60)}
+.small{font-size:.875rem}
+.section{padding:var(--space-xxxl) 0}
+.section.tight{padding:var(--space-xxl) 0}
+.section.warm{background:var(--warm-05)}
+.section.gray{background:var(--gray-05)}
+.section.dark{background:var(--brand-onyx);color:#fff}
+.section.dark .eyebrow{color:var(--brand-gold)}
+.grid{display:grid;gap:var(--space-l)}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xxl);align-items:center}
+.row.reverse > :first-child{order:2}
+@media (max-width:820px){.row{grid-template-columns:1fr;gap:var(--space-l)}.row.reverse > :first-child{order:0}}
+
+/* Buttons */
+.button{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:var(--radius);font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s;line-height:1.2}
+.button.primary{background:var(--brand-gold);color:var(--brand-onyx-deep)}
+.button.primary:hover{background:var(--brand-gold-alt);color:var(--brand-onyx-deep);box-shadow:var(--shadow-hover)}
+.button.secondary{background:var(--brand-blue);color:#fff}
+.button.secondary:hover{background:var(--brand-blue-deep);color:#fff}
+.button.tertiary{background:transparent;color:var(--brand-blue);border-color:currentColor}
+.button.tertiary:hover{background:var(--gray-05)}
+.button.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255 / 60%)}
+.button.ghost:hover{background:rgb(255 255 255 / 10%);color:#fff}
+.button[disabled]{opacity:.5;cursor:not-allowed}
+.button-group{display:flex;flex-wrap:wrap;gap:var(--space-s);align-items:center}
+.textlink{font-weight:600;text-decoration:none;border-bottom:2px solid var(--brand-gold)}
+.textlink:hover{border-color:var(--brand-blue)}
+
+/* Header */
+.site__header{position:sticky;top:0;z-index:100;background:var(--brand-onyx-alt);color:#fff;box-shadow:0 1px 0 rgb(255 255 255 / 6%)}
+.header__bar{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:var(--space-m)}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;flex-shrink:0}
+.brand img{width:38px;height:38px}
+.brand span{font-weight:600;font-size:.72rem;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
+.header__menu{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.header__menu > li{position:relative}
+.header__link{display:flex;align-items:center;gap:.3rem;padding:.55rem .8rem;color:var(--brand-gold);font-weight:600;text-decoration:none;background:none;border:0;font:inherit;font-weight:600;cursor:pointer;border-radius:var(--radius)}
+.header__link:hover,.header__link[aria-expanded="true"],.header__link.is-current{background:rgb(255 255 255 / 8%);color:var(--brand-gold-alt)}
+.header__link svg{width:12px;height:12px}
+.header__dropdown{position:absolute;top:calc(100% + 6px);left:0;min-width:15rem;background:#fff;color:var(--ink);border-radius:var(--radius-l);box-shadow:var(--shadow-modal);padding:.5rem;display:none}
+.header__dropdown.open{display:block}
+.header__dropdown a{display:block;padding:.6rem .75rem;border-radius:var(--radius);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+.header__dropdown a small{display:block;font-weight:500;color:var(--gray-60);font-size:.78rem;margin-top:2px}
+.header__dropdown a:hover{background:var(--gray-05)}
+.header__tools{display:flex;align-items:center;gap:.25rem}
+.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:var(--radius);background:none;border:0;color:var(--brand-gold);cursor:pointer;text-decoration:none}
+.icon-btn:hover{background:rgb(255 255 255 / 8%)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--brand-gold);color:var(--brand-onyx-deep);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.menu-toggle{display:none}
+@media (max-width:900px){
+  .menu-toggle{display:inline-flex}
+  .header__nav{position:fixed;inset:var(--header-h) 0 0 0;background:var(--brand-onyx-alt);overflow:auto;padding:var(--space-m);display:none}
+  .header__nav.open{display:block}
+  .header__menu{flex-direction:column;align-items:stretch}
+  .header__link{width:100%;justify-content:space-between;padding:.9rem .75rem;font-size:1.05rem}
+  .header__dropdown{position:static;box-shadow:none;background:rgb(255 255 255 / 5%);margin:.25rem 0 .5rem}
+  .header__dropdown a{color:#fff}
+  .header__dropdown a small{color:var(--gray-30)}
+  .header__dropdown a:hover{background:rgb(255 255 255 / 8%)}
+}
+
+/* Breadcrumb + page header */
+.page__header{background:linear-gradient(100deg,rgb(29 32 40 / 94%),rgb(44 89 118 / 82%)),url(images/bg-molecules.jpg) center/cover;color:#fff;padding:var(--space-xxl) 0 var(--space-xl)}
+.page__header .eyebrow{color:var(--brand-gold)}
+.page__header p{max-width:42rem;font-size:1.15rem;color:rgb(255 255 255 / 88%)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.82rem;margin-bottom:var(--space-m);color:rgb(255 255 255 / 70%)}
+.crumbs a{color:rgb(255 255 255 / 85%);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.page__header.product-ircoder{background:linear-gradient(100deg,rgb(29 32 40 / 95%),rgb(61 124 164 / 85%)),url(images/bg-molecules.jpg) center/cover}
+.page__header.product-piims{background:linear-gradient(100deg,rgb(29 32 40 / 92%),rgb(72 141 203 / 80%)),url(images/bg-molecules.jpg) center/cover}
+.page__header.academy{background:linear-gradient(100deg,rgb(38 42 51 / 96%),rgb(38 42 51 / 70%)),url(images/bg-molecules.jpg) center/cover}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(90deg,rgb(29 32 40 / 92%) 0%,rgb(29 32 40 / 70%) 45%,rgb(44 89 118 / 30%) 100%),url(images/bg-molecules.jpg) center/cover;color:#fff;min-height:min(78vh,40rem);display:flex;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);max-width:12ch}
+.hero p{font-size:clamp(1.1rem,2vw,1.4rem);max-width:30rem;color:rgb(255 255 255 / 90%)}
+.hero__panel{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-xl);align-items:center;padding-block:var(--space-xxl);width:100%}
+.hero__card{background:rgb(255 255 255 / 96%);color:var(--ink);border-radius:var(--radius-l);padding:var(--space-l);box-shadow:var(--shadow-modal)}
+.hero__card h3{font-size:1rem;margin-bottom:var(--space-s)}
+.hero__card ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.hero__card a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;padding:.65rem .75rem;border-radius:var(--radius);background:var(--gray-05)}
+.hero__card a:hover{background:var(--gold-10)}
+.hero__card a span{font-size:.78rem;font-weight:500;color:var(--gray-60)}
+@media (max-width:820px){.hero__panel{grid-template-columns:1fr}}
+
+.pitch{background:var(--brand-blue-deep);color:#fff;padding:var(--space-xl) 0;font-size:1.15rem;text-align:center}
+.pitch p{max-width:52rem;margin:0 auto}
+
+/* Clients */
+.clients__logo-group{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-s) var(--space-xl);align-items:center}
+.clients__logo{font-family:var(--font-serif);font-size:1.15rem;color:var(--gray-60);white-space:nowrap}
+
+/* Cards */
+.card{background:#fff;border-radius:var(--radius-l);box-shadow:var(--shadow-card);padding:var(--space-l);display:flex;flex-direction:column;gap:var(--space-s)}
+.card h3{margin:0}
+.card p{margin:0}
+.card .card__foot{margin-top:auto;padding-top:var(--space-s)}
+a.card{text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+a.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.card__media{margin:calc(var(--space-l) * -1) calc(var(--space-l) * -1) 0;border-radius:var(--radius-l) var(--radius-l) 0 0;overflow:hidden;aspect-ratio:16/9;background:var(--gray-10)}
+.card__media img{width:100%;height:100%;object-fit:cover}
+.card__media.square{aspect-ratio:1}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:4px;background:var(--gray-05);color:var(--gray-60)}
+.tag.gold{background:var(--gold-10);color:#7a5c00}
+.tag.blue{background:#e4eff6;color:var(--brand-blue-deep)}
+.tag.green{background:#e3f1e8;color:var(--ok)}
+
+/* Feature list */
+.feature{display:flex;gap:var(--space-m);align-items:flex-start}
+.feature__icon{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:var(--gold-10);color:var(--brand-onyx);display:flex;align-items:center;justify-content:center}
+.feature__icon svg{width:22px;height:22px}
+.checklist{list-style:none;padding:0;margin:0 0 var(--space-m);display:grid;gap:.6rem}
+.checklist li{position:relative;padding-left:1.8rem}
+.checklist li::before{content:"";position:absolute;left:0;top:.35rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--brand-gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262a33' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/70% no-repeat}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--space-l)}
+.stats__item{border-top:3px solid var(--brand-gold);padding-top:var(--space-m)}
+.stats__number{display:block;font-size:clamp(2.4rem,5vw,3.4rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--brand-blue)}
+.section.dark .stats__number{color:var(--brand-gold)}
+.stats__text{display:block;margin-top:.35rem;color:var(--ink-soft)}
+.section.dark .stats__text{color:rgb(255 255 255 / 80%)}
+
+/* Testimonial carousel */
+.testimonial{background:var(--warm-05)}
+.testimonial__track{position:relative;min-height:13rem}
+.testimonial__slide{display:none;text-align:center;max-width:46rem;margin:0 auto}
+.testimonial__slide.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.testimonial__quote{font-family:var(--font-serif);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;font-weight:400;letter-spacing:0;margin:0 0 var(--space-m)}
+.testimonial__quote::before{content:"\201C";color:var(--brand-gold);font-size:1.4em;line-height:0;vertical-align:-.3em;margin-right:.1em}
+.testimonial__source{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-60)}
+.dots{display:flex;justify-content:center;gap:.5rem;margin-top:var(--space-l)}
+.dots button{width:11px;height:11px;border-radius:50%;border:2px solid var(--brand-onyx);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:var(--brand-onyx)}
+
+/* Media blocks */
+.media__graphic{border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-card);background:var(--gray-05)}
+.video-mock{position:relative;aspect-ratio:16/9;border-radius:var(--radius-l);overflow:hidden;background:linear-gradient(135deg,var(--brand-onyx),var(--brand-blue-deep));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-card)}
+.video-mock::after{content:"";position:absolute;inset:0;background:url(images/bg-molecules.jpg) center/cover;opacity:.18;mix-blend-mode:screen}
+.video-mock button{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;border:0;background:var(--brand-gold);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.video-mock button svg{width:28px;height:28px;margin-left:4px}
+.video-mock .caption{position:absolute;left:1rem;bottom:.8rem;z-index:1;font-size:.82rem;font-weight:600;opacity:.9}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border-radius:var(--radius-l);box-shadow:var(--shadow-card)}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--gray-05);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+
+/* Forms */
+.form{display:grid;gap:var(--space-m)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-m)}
+@media (max-width:560px){.form .two{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.3rem}
+input,select,textarea{width:100%;font:inherit;font-weight:500;padding:.7rem .8rem;border:1px solid #c7ccd5;border-radius:var(--radius);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-blue);outline-offset:0;border-color:var(--brand-blue)}
+textarea{min-height:8rem;resize:vertical}
+.hint{font-size:.8rem;color:var(--gray-60);margin-top:.25rem}
+.notice{padding:var(--space-m);border-radius:var(--radius);background:var(--gold-10);border-left:4px solid var(--brand-gold);font-size:.92rem}
+.notice.blue{background:#e8f1f7;border-color:var(--brand-blue)}
+.notice.green{background:#e3f1e8;border-color:var(--ok)}
+
+/* Product */
+.product{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xxl)}
+@media (max-width:820px){.product{grid-template-columns:1fr}}
+.product__gallery img{border-radius:var(--radius-l);box-shadow:var(--shadow-card)}
+.price{font-size:1.6rem;font-weight:700}
+.variant-list{display:grid;gap:.5rem}
+.variant{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;font-weight:600}
+.variant img{width:44px;height:44px;border-radius:4px}
+.variant input{width:auto}
+.variant:has(input:checked){border-color:var(--brand-blue);background:#f0f6fa}
+.qty{display:inline-flex;align-items:center;border:1px solid #c7ccd5;border-radius:var(--radius);overflow:hidden}
+.qty button{width:38px;height:40px;border:0;background:var(--gray-05);font:inherit;font-weight:700;cursor:pointer}
+.qty span{min-width:40px;text-align:center;font-weight:600}
+
+/* Cart */
+.cart-line{display:grid;grid-template-columns:72px 1fr auto;gap:var(--space-m);align-items:center;padding:var(--space-m) 0;border-bottom:1px solid var(--line)}
+.cart-line img{width:72px;height:72px;border-radius:var(--radius);object-fit:cover;background:var(--gray-05)}
+.summary{background:var(--gray-05);border-radius:var(--radius-l);padding:var(--space-l);position:sticky;top:calc(var(--header-h) + 1rem)}
+.summary dl{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin:0 0 var(--space-m)}
+.summary dd{margin:0;text-align:right;font-weight:600}
+.summary .total{font-size:1.2rem;font-weight:700;border-top:1px solid var(--line);padding-top:.5rem}
+.layout-aside{display:grid;grid-template-columns:1fr 22rem;gap:var(--space-xl);align-items:start}
+@media (max-width:900px){.layout-aside{grid-template-columns:1fr}.summary{position:static}}
+.steps{display:flex;gap:.5rem;list-style:none;padding:0;margin:0 0 var(--space-l);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.steps li{padding:.35rem .7rem;border-radius:99px;background:var(--gray-05);color:var(--gray-60)}
+.steps li.on{background:var(--brand-onyx);color:var(--brand-gold)}
+.steps li.done{background:#e3f1e8;color:var(--ok)}
+
+/* Academy */
+.course-card .progress{height:6px;background:var(--gray-10);border-radius:3px;overflow:hidden}
+.course-card .progress span{display:block;height:100%;background:var(--ok)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--space-l)}
+.chip{padding:.45rem .9rem;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brand-onyx);border-color:var(--brand-onyx);color:var(--brand-gold)}
+.player{display:grid;grid-template-columns:22rem 1fr;gap:0;border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-card);background:#fff;min-height:32rem}
+@media (max-width:900px){.player{grid-template-columns:1fr}}
+.playlist{background:var(--brand-onyx);color:#fff;max-height:44rem;overflow:auto}
+.playlist__head{padding:var(--space-l);border-bottom:1px solid rgb(255 255 255 / 10%)}
+.playlist__head .progress{height:6px;background:rgb(255 255 255 / 15%);border-radius:3px;overflow:hidden;margin-top:.5rem}
+.playlist__head .progress span{display:block;height:100%;background:var(--brand-gold)}
+.playlist ol{list-style:none;margin:0;padding:.5rem}
+.playlist .group{padding:.75rem .75rem .35rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-gold);font-weight:700}
+.playlist button{width:100%;display:grid;grid-template-columns:1.6rem 1fr auto;gap:.5rem;align-items:start;text-align:left;padding:.6rem .75rem;border:0;background:none;color:rgb(255 255 255 / 88%);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer;border-radius:var(--radius)}
+.playlist button:hover{background:rgb(255 255 255 / 6%)}
+.playlist button[aria-current="true"]{background:rgb(236 198 63 / 16%);color:#fff;font-weight:600}
+.playlist .tick{width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid rgb(255 255 255 / 35%);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+.playlist .tick.done{background:var(--brand-gold);border-color:var(--brand-gold);color:var(--brand-onyx-deep)}
+.playlist .dur{font-size:.75rem;color:rgb(255 255 255 / 55%)}
+.lesson{padding:var(--space-xl)}
+.lesson__meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--space-m)}
+.lesson__body h3{margin-top:var(--space-l)}
+.lesson__nav{display:flex;justify-content:space-between;gap:var(--space-m);margin-top:var(--space-xl);padding-top:var(--space-l);border-top:1px solid var(--line);flex-wrap:wrap}
+.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--space-xxl);gap:var(--space-m)}
+.locked svg{width:48px;height:48px;color:var(--gray-30)}
+.quiz ol{padding-left:1.25rem;display:grid;gap:var(--space-l)}
+.quiz fieldset{border:0;padding:0;margin:0}
+.quiz legend{font-weight:600;margin-bottom:.5rem;padding:0}
+.quiz label{display:flex;gap:.6rem;align-items:center;font-weight:500;padding:.5rem .7rem;border:1px solid var(--line);border-radius:var(--radius);margin:.35rem 0;cursor:pointer}
+.quiz label:has(input:checked){border-color:var(--brand-blue);background:#f0f6fa}
+.quiz input{width:auto}
+.quiz .right{border-color:var(--ok)!important;background:#e3f1e8!important}
+.quiz .wrong{border-color:var(--warn)!important;background:#fbeee6!important}
+.certificate{border:10px solid var(--brand-onyx);outline:2px solid var(--brand-gold);outline-offset:-18px;padding:var(--space-xxl) var(--space-xl);text-align:center;background:#fff url(images/bg-molecules.jpg) center/cover;background-blend-mode:luminosity;position:relative}
+.certificate::before{content:"";position:absolute;inset:0;background:rgb(255 255 255 / 90%)}
+.certificate > *{position:relative}
+.certificate img{width:64px;margin:0 auto var(--space-m)}
+.certificate .name{font-family:var(--font-serif);font-size:2.2rem;margin:var(--space-m) 0;border-bottom:1px solid var(--gray-30);display:inline-block;padding:0 var(--space-l)}
+
+/* News */
+.article{font-size:1.06rem}
+.article p{margin-bottom:1.15rem}
+.article .dateline{font-weight:700}
+.article blockquote{margin:var(--space-l) 0;padding:var(--space-m) var(--space-l);border-left:4px solid var(--brand-gold);background:var(--warm-05);font-family:var(--font-serif);font-size:1.2rem}
+
+/* Leadership */
+.headshot{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--brand-blue),var(--brand-onyx));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;flex-shrink:0}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--brand-gold);display:grid;gap:var(--space-l)}
+.timeline li{padding-left:var(--space-l);position:relative}
+.timeline li::before{content:"";position:absolute;left:-9px;top:.3rem;width:15px;height:15px;border-radius:50%;background:var(--brand-onyx);border:3px solid var(--brand-gold)}
+.timeline strong{display:block;color:var(--brand-blue);font-size:1.1rem}
+
+/* Footer */
+.site__footer{background:var(--brand-onyx-alt);color:rgb(255 255 255 / 80%);padding:var(--space-xxl) 0 var(--space-l);font-size:.9rem}
+.footer__grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:var(--space-xl)}
+@media (max-width:900px){.footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer__grid>:first-child{grid-column:1/-1}}
+.footer__column h4{color:var(--brand-gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--space-s)}
+.footer__column ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site__footer a{color:#fff;text-decoration:none}
+.site__footer a:hover{color:var(--brand-gold)}
+.footer__address{font-style:normal;line-height:1.6}
+.footer__fineprint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-m);margin-top:var(--space-xl);padding-top:var(--space-l);border-top:1px solid rgb(255 255 255 / 10%);font-size:.8rem;color:rgb(255 255 255 / 60%)}
+.terms__menu{display:flex;flex-wrap:wrap;gap:var(--space-m);list-style:none;margin:0;padding:0}
+
+/* Search + sitemap overlays */
+.overlay{position:fixed;inset:0;z-index:300;background:rgb(20 22 28 / 60%);display:none;align-items:flex-start;justify-content:center;padding:6vh 1rem;overflow:auto}
+.overlay.open{display:flex}
+.overlay__panel{background:#fff;border-radius:var(--radius-l);box-shadow:var(--shadow-modal);width:min(44rem,100%);padding:var(--space-l)}
+.overlay__panel.wide{width:min(64rem,100%)}
+.overlay__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-m)}
+.close{background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;padding:.25rem .5rem;border-radius:var(--radius)}
+.close:hover{background:var(--gray-05)}
+.results{list-style:none;padding:0;margin:var(--space-m) 0 0;display:grid;gap:.35rem}
+.results a{display:block;padding:.65rem .75rem;border-radius:var(--radius);text-decoration:none;color:var(--ink);font-weight:600}
+.results a small{display:block;font-weight:500;color:var(--gray-60)}
+.results a:hover{background:var(--gray-05)}
+.ia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--space-m)}
+.ia__col h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;padding:.4rem .6rem;border-radius:var(--radius);background:#dbe8ff;color:#24427a}
+.ia__col.green h4{background:#dcf3e2;color:#215c36}
+.ia__col.purple h4{background:#efe3fb;color:#5b2d86}
+.ia__col.orange h4{background:#fde6d6;color:#8a3d0f}
+.ia__col ul{list-style:none;padding:0;margin:0;display:grid;gap:.25rem}
+.ia__col a{display:block;padding:.35rem .6rem;border-radius:var(--radius);text-decoration:none;font-size:.88rem;font-weight:600;color:var(--ink)}
+.ia__col a:hover{background:var(--gray-05)}
+.ia__col a.here{background:var(--brand-gold)}
+.proto-fab{position:fixed;right:1rem;bottom:1rem;z-index:250;display:flex;gap:.5rem}
+.proto-fab button{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-radius:99px;border:0;background:var(--brand-onyx-deep);color:var(--brand-gold);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow-modal)}
+.proto-fab svg{width:16px;height:16px}
+.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%) translateY(calc(100% + 2rem));background:var(--brand-onyx-deep);color:#fff;padding:.75rem 1.1rem;border-radius:var(--radius);box-shadow:var(--shadow-modal);z-index:400;font-size:.9rem;font-weight:600;transition:transform .25s;max-width:calc(100vw - 2rem)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast a{color:var(--brand-gold);margin-left:.5rem}
+
+/* Login template */
+.login{min-height:70vh;display:grid;grid-template-columns:1fr 1fr}
+.login__brand{background:linear-gradient(135deg,var(--brand-onyx-deep),var(--brand-blue-deep));color:#fff;padding:var(--space-xxl) var(--space-xl);display:flex;flex-direction:column;justify-content:center}
+.login__brand.piims{background:linear-gradient(135deg,var(--brand-onyx-deep),var(--piims-blue))}
+.login__form{padding:var(--space-xxl) var(--space-xl);display:flex;align-items:center}
+.login__form > div{width:100%;max-width:24rem}
+@media (max-width:820px){.login{grid-template-columns:1fr}}
+.wordmark{font-weight:700;font-size:2.2rem;letter-spacing:-.03em}
+.wordmark em{font-style:normal;color:var(--brand-gold)}
+.wordmark.piims em{color:var(--piims-mist)}
+
+@media print{.site__header,.site__footer,.proto-fab,.no-print{display:none!important}.certificate{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#page__content">Skip to content</a>
+
+<header class="site__header">
+  <div class="container header__bar">
+    <a class="brand" href="#/" aria-label="Medical Asset Management home">
+      <img src="images/logo-monogram-white.png" alt="">
+      <span>Medical<br>Asset<br>Management</span>
+    </a>
+    <nav class="header__nav" id="nav" aria-label="Main">
+      <ul class="header__menu">
+        <li>
+          <button class="header__link" aria-expanded="false" data-menu="software">Software <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="header__dropdown" id="menu-software">
+            <a href="#/software/ircoder">iRCODER<small>Point-of-procedure charge capture</small></a>
+            <a href="#/software/piims">PIIMS<small>Procedure-integrated inventory</small></a>
+            <a href="#/software/ircoder/login">Customer sign-in<small>iRCODER and PIIMS</small></a>
+          </div>
+        </li>
+        <li>
+          <button class="header__link" aria-expanded="false" data-menu="services">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="header__dropdown" id="menu-services">
+            <a href="#/services/audits">Audits and training<small>Compliance and reimbursement reviews</small></a>
+            <a href="#/services/coding">Contract coding<small>CIRCC-certified coders</small></a>
+            <a href="#/services/illustrations">Color-Coded Illustrations<small>Laminated vascular-order references</small></a>
+          </div>
+        </li>
+        <li>
+          <button class="header__link" aria-expanded="false" data-menu="about">About <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="header__dropdown" id="menu-about">
+            <a href="#/about">History and leadership<small>Since 1993</small></a>
+            <a href="#/news">Newsroom<small>Press releases and updates</small></a>
+            <a href="#/about/careers">Careers<small>Open positions</small></a>
+            <a href="#/about/contact">Contact<small>Request a consultation</small></a>
+          </div>
+        </li>
+        <li><a class="header__link" href="#/academy" data-top="academy">Academy</a></li>
+      </ul>
+    </nav>
+    <div class="header__tools">
+      <button class="icon-btn" id="open-search" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button>
+      <a class="icon-btn" href="#/cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l-.4-2H1v2h2.3l3.4 7.6-1.3 2.3A2 2 0 0 0 7.2 17H19v-2H7.6l1.1-2h7.4a2 2 0 0 0 1.8-1l3.5-6.4A1 1 0 0 0 20.5 4H5.2z"/></svg><span class="badge" id="cart-count" hidden>0</span></a>
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="page__content" tabindex="-1"></main>
+
+<footer class="site__footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__column">
+        <a class="brand" href="#/" style="margin-bottom:1rem"><img src="images/logo-monogram-white.png" alt=""><span>Medical<br>Asset<br>Management</span></a>
+        <address class="footer__address">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326<br><a href="tel:4043461900">404-346-1900</a><br><a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></address>
+      </div>
+      <div class="footer__column"><h4>Software</h4><ul><li><a href="#/software/ircoder">iRCODER</a></li><li><a href="#/software/piims">PIIMS</a></li><li><a href="#/software/ircoder/login">Customer sign-in</a></li><li><a href="#/help">Help center</a></li></ul></div>
+      <div class="footer__column"><h4>Services</h4><ul><li><a href="#/services/audits">Audits and training</a></li><li><a href="#/services/coding">Contract coding</a></li><li><a href="#/services/illustrations">Illustrations</a></li><li><a href="#/shop">Store</a></li></ul></div>
+      <div class="footer__column"><h4>Education</h4><ul><li><a href="#/academy">Academy</a></li><li><a href="#/academy/course/circc">CIRCC prep course</a></li><li><a href="#/academy/newsletter">Newsletter CEUs</a></li><li><a href="#/orders">Your orders</a></li></ul></div>
+      <div class="footer__column"><h4>Company</h4><ul><li><a href="#/about">History</a></li><li><a href="#/news">Newsroom</a></li><li><a href="#/about/careers">Careers</a></li><li><a href="#/about/contact">Contact us</a></li></ul></div>
+    </div>
+    <div class="footer__fineprint">
+      <span>&copy; 2023 Medical Asset Management, Inc. iRCODER&reg; and PIIMS&reg; are registered trademarks.</span>
+      <ul class="terms__menu"><li><a href="#/legal/terms">Terms</a></li><li><a href="#/legal/privacy">Privacy</a></li><li><a href="#/legal/hipaa">HIPAA</a></li><li><a href="#/legal/accessibility">Accessibility</a></li><li><a href="#/sitemap">Sitemap</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<div class="proto-fab no-print">
+  <button id="open-ia" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg>Site map</button>
+</div>
+
+<div class="overlay" id="search" role="dialog" aria-modal="true" aria-labelledby="search-title">
+  <div class="overlay__panel">
+    <div class="overlay__head"><h2 id="search-title" style="font-size:1.2rem;margin:0">Search</h2><button class="close" data-close aria-label="Close search">&times;</button></div>
+    <input id="search-input" type="search" placeholder="Try &ldquo;CEU&rdquo;, &ldquo;inventory&rdquo;, or &ldquo;venous&rdquo;" aria-label="Search terms">
+    <ul class="results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="overlay" id="ia" role="dialog" aria-modal="true" aria-labelledby="ia-title">
+  <div class="overlay__panel wide">
+    <div class="overlay__head"><div><span class="eyebrow">Prototype navigator</span><h2 id="ia-title" style="font-size:1.3rem;margin:0">Planned information architecture</h2></div><button class="close" data-close aria-label="Close site map">&times;</button></div>
+    <p class="small muted">Software, Services, and About are groupings in the menu. Each item beneath them is its own page, which builds a category-based directory for search. The Academy and Cart are top-level destinations. Your current page is highlighted.</p>
+    <div class="ia" id="ia-tree"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------------
+   State (per-viewer conveniences only; safe if storage is blocked)
+------------------------------------------------------------------ */
+const KEY='mami-v4-proto';
+const S={cart:[],enrolled:{ircoder:true,skills:true},progress:{},orders:[],quiz:{},filter:'all'};
+try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3600);}
+
+/* ------------------------------------------------------------------
+   Content, drawn from MAMI marketing, training, and press sources
+------------------------------------------------------------------ */
+const ICON={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 9v6M10 9v6M13 9v6M17 9v6"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="#262a33"><path d="M6 4l14 8-14 8z"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+
+const TESTIMONIALS={
+  mami:[
+    {q:'Medical Asset Management is the definitive company for learning interventional radiology. Belinda and Gary are constantly checking new guidelines to make sure their seminars are completely up to date.',s:'M.B., CPC, CIC — Seattle, WA'},
+    {q:'I would never have passed the CIRCC exam if I hadn’t attended your class! Thanks so much for your wonderful instruction and materials.',s:'N.H. — 2010 AAPC National Coder of the Year'},
+    {q:'The previous coder had purchased your Color-Coded Illustrations, but I did not know the rules for proper coding. With this seminar, it has finally come together to make sense.',s:'A.S. — Paducah, KY'}
+  ],
+  ircoder:[
+    {q:'This invaluable tool has assisted us in capturing codes that our facility would have otherwise not known were billable.',s:'R.W., radiology systems analyst — Goldsboro, NC'},
+    {q:'Knowing that iRCODER will be updated routinely with coding changes takes the burden and responsibility off the departments.',s:'C.G., budgets and coverage manager — Cincinnati, OH'},
+    {q:'iRCODER takes the guesswork out of coding peripheral, cardiac, and electrophysiology cases. You can start coding from the moment you start the case.',s:'J.C., cardiovascular services director — Cincinnati, OH'},
+    {q:'Personally, this has been the fastest ADT interface I have ever implemented.',s:'K.J., integration project manager — Little Rock, AR'},
+    {q:'The step-by-step instructions and easy-to-understand explanations are very helpful in coding new procedures. iRCODER is a must-have in any interventional lab.',s:'H.R., staff technologist — Goldsboro, NC'}
+  ],
+  piims:[
+    {q:'PIIMS can and will save your hospital money just by keeping a good eye on your inventory. With the Expired Item report, it’s easy to plan several months away.',s:'L.R., inventory control specialist — Little Rock, AR'},
+    {q:'By allowing us to see what is on consignment, we can better manage it. PIIMS is very user-friendly and a vital part of running our interventional lab.',s:'M.B., interventional radiology technologist — Chula Vista, CA'}
+  ]
+};
+
+const PRODUCTS={
+  'ill-originals':{name:'Interventional Color-Coded Illustrations by Vascular Order, 3rd Edition',short:'The Originals, 3rd Edition',img:'images/ill-originals.png',price:95,kind:'Illustration',ship:true},
+  'ill-venous':{name:'Illustrations by Vascular Order: Venous',short:'Venous',img:'images/ill-venous.png',price:65,kind:'Illustration',ship:true},
+  'ill-bypass':{name:'Illustrations by Vascular Order: Bypass Grafts',short:'Bypass Grafts',img:'images/ill-bypass-grafts.png',price:65,kind:'Illustration',ship:true},
+  'ill-angio':{name:'Interventional Illustrations for Angiography',short:'Angiography',img:'images/ill-angiography.png',price:65,kind:'Illustration',ship:true},
+  'ill-cardio':{name:'Interventional Illustrations for Cardiology',short:'Cardiology',img:'images/ill-cardiology.png',price:65,kind:'Illustration',ship:true},
+  'ill-pick3':{name:'Pick 3 Illustrations Bundle',short:'Pick 3 Bundle',img:'images/ill-pick3-bundle.png',price:165,kind:'Bundle',ship:true},
+  'circc-manual':{name:'Certification Prep Guide for the CIRCC Examination',short:'CIRCC Prep Guide',img:null,price:125,kind:'Publication',ship:true},
+  'circc-course':{name:'CIRCC Certification Prep — Self-guided Academy course',short:'CIRCC online course',img:null,price:595,kind:'Course',course:'circc'},
+  'ceu-case':{name:'Case Scenario — 1 CEU',short:'Case scenario (1 CEU)',img:null,price:35,kind:'CEU',max:20}
+};
+
+const NEWS=[
+  {id:'peterson',date:'2018-09-27',place:'KERRVILLE, TEXAS',title:'Medical Asset Management installs iRCODER at Peterson Regional Medical Center',img:'images/news-peterson.jpg',tag:'Client news',
+   body:['Medical Asset Management, Inc., the parent company of iRCODER.com, has reached an agreement to install its web-based software application in the hybrid cardiac catheterization lab at Peterson Regional Medical Center. iRCODER® uses proprietary intelligence, color-coded illustrations, and CMS clinical guidelines for timely and accurate charging of complex hospital specialties, including interventional radiology, cardiac catheterization, electrophysiology, vascular, and non-vascular procedures.',
+   'Q:To remain a viable player in the healthcare arena requires hospitals to be forward thinking and no longer operating in the old-school processes of yesterday. We’re pleased that iRCODER meets Peterson’s requirements for a compliant, time-saving solution. — Gary Burns, principal',
+   'Peterson Regional, a 124-bed hospital in the hill country of Texas outside San Antonio, chose iRCODER for procedure charge capture due to the difficulty of finding skilled medical coders for cardiac catheterization. Since iRCODER builds current coding rules into the application in real time, PRMC will be ready with the latest clinical intelligence on January 1, when updated CPT procedure codes take effect.',
+   '“Our products are key in helping clients achieve timely reimbursements,” says Belinda Stanley-Majors, principal of Medical Asset Management. “We have clients that have reported a baseline error rate of 84% before iRCODER and 5% after three months of use.”']},
+  {id:'providence',date:'2018-09-10',place:'HOUSTON, TEXAS',title:'Medical Asset Management installs iRCODER and PIIMS at Providence Hospital of North Houston',img:'images/news-providence.jpg',tag:'Client news',
+   body:['Medical Asset Management, Inc., has installed two web-based software applications in the cardiac catheterization labs and interventional radiology department at Providence Hospital of North Houston.',
+   'iRCODER® uses proprietary intelligence, color-coded illustrations, and CMS clinical guidelines for timely, accurate charging of complex hospital specialties. PIIMS® (Procedure-Integrated Inventory Management System) tracks product usage and monitors for expirations and recalls in real time, giving hospital staff immediate access to the value of on-hand amounts.',
+   'Q:When these products are used together, it results in phenomenal improvement in process flow, accurate charge capture, and inventory management. — Belinda Stanley-Majors, principal',
+   'The synchronicity between both systems recognizes when a device used in a procedure was not charged, and vice versa. Hospitals using conventional systems have not been successful assuring inventory is always properly charged when used.']},
+  {id:'samc',date:'2018-08-15',place:'DOTHAN, ALABAMA',title:'Medical Asset Management installs PIIMS at Southeast Alabama Medical Center',img:'images/news-samc.jpg',tag:'Client news',
+   body:['Medical Asset Management, Inc., has installed PIIMS® (Procedure-Integrated Inventory Management System), a web-based software application, in the cardiac catheterization labs at Southeast Alabama Medical Center.',
+   'Q:PIIMS allows a hospital to avoid issues with expired inventory, such as inefficient purchasing, waste, and financial loss. — Gary Burns, principal',
+   'SAMC has used the charge capture application iRCODER® since 2009. Together, the two systems recognize when a device was used in a procedure but not charged, and vice versa.']},
+  {id:'stanford',date:'2018-07-12',place:'PALO ALTO, CALIFORNIA',title:'Prominent California hospital expands its adoption of iRCODER',img:null,tag:'Client news',
+   body:['Medical Asset Management celebrated the opening of a northern California client’s new facility, where adoption of iRCODER has expanded to the recently formed hybrid cath lab.',
+   'Q:Nothing pleases us more than to see our clients thrive. Congratulations on your new state-of-the-art facility. — Gary Burns, principal',
+   'While the hospital’s interventional radiology lab has used iRCODER since 2017, the hybrid lab recently chose it for charging cardiac and neurovascular services as well. Physicians can rest easy knowing they are compensated accurately, since iRCODER also produces professional component code output.']},
+  {id:'silvercross',date:'2017-12-04',place:'NEW LENOX, ILLINOIS',title:'Medical Asset Management installs iRCODER and PIIMS at Silver Cross Hospital',img:'images/news-silvercross.jpg',tag:'Client news',
+   body:['Medical Asset Management, Inc., has installed two web-based software applications in the hybrid cardiac catheterization labs at Silver Cross Hospital.',
+   'Q:We’re excited to have iRCODER and PIIMS installed at Silver Cross. When used together, hospitals see dramatic improvements in process flow, accurate charge capture, and inventory management. — Belinda Stanley-Majors, principal',
+   'Gary Burns, principal, explains further cost savings: “PIIMS lets hospitals avoid issues with expired inventory, such as inefficient purchasing, waste, and financial loss.”']},
+  {id:'newsletter-2023',date:'2023-01-20',place:'ATLANTA, GEORGIA',title:'January 2023 newsletter: code updates for pulmonary stenting, AV grafts, and more',img:null,tag:'Newsletter',
+   body:['The January issue of our quarterly newsletter covers 2023 CPT changes affecting interventional departments: pulmonary stenting and angiography, AV graft code updates, nephrolithotomy, nerve injections, ablation, the coronary sinus reduction device, nerve field stimulators, and diagnostic radiology.',
+   'Newsletter quizzes now live in the Academy. Pass with 70% or better to download a CEU certificate worth 0.5 units, no more mailing in answer sheets.']}
+];
+
+/* Academy: courses built from existing in-person curricula */
+const ACADEMY=[
+  {id:'circc',title:'CIRCC Certification Prep',cat:'certification',tag:'24 CEUs · AAPC approved',paid:'circc-course',
+   desc:'The one-week intensive interventional coding course, rebuilt as a self-guided playlist. Work through each body system with case studies, then take a timed practice exam modeled on the CIRCC format.',
+   groups:[
+    ['Day 1 · Foundations',[['Interventional coding rules and guidelines',120],['Interventional anatomy with skill challenge',60],['Head and neck vascular system workshop',120],['Head and neck case studies',60]]],
+    ['Day 2 · Vascular systems',[['Abdominal vascular system workshop',60],['Upper extremity system workshop',30],['Lower extremity vascular system workshop',60],['Pulmonary and venous system workshop',60]]],
+    ['Day 3 · Devices and therapies',[['Central venous catheters and devices',60],['Angioplasty, stents, and atherectomy',60],['Embolization and temporary balloon occlusion',60],['Infusion therapy and thrombectomy',60],['AV dialysis graft and fistula declot',120]]],
+    ['Day 4 · Non-vascular and cardiac',[['AAA and TAA endovascular repair',60],['Biliary procedures with case studies',60],['Nephrostomy procedures with case studies',30],['Gastrostomy, gastrojejunostomy, and jejunostomy tubes',30],['Abscess drainage, biopsy, and aspiration',60],['Cardiac catheterization procedures',120]]],
+    ['Day 5 · Exam readiness',[['Practice exam (5 hours 40 minutes, timed)',340]]]
+   ]},
+  {id:'ircoder',title:'iRCODER User Training',cat:'software',tag:'Customer access',
+   desc:'Self-paced onboarding for technologists, nurses, and physicians. Replaces the classroom day before go-live, so on-site time can focus on live cases.',
+   groups:[
+    ['Getting started',[['Signing in and your user profile',8],['The Latest Updates page',4],['Starting a new case',6]]],
+    ['Case header and demographics',[['Audit and Train practice mode',6],['Unfinished cases',4],['Patient picklist for interface clients',8],['Demographics and Medicare status',8]]],
+    ['Coding by module',[['Choosing a module',10],['Vascular and coronary modules',14],['Biopsy, drainage, and ablation',10],['Urinary, biliary, and enteral',10],['Navigation, editing, and finishing a case',10]]],
+    ['After the case',[['View, modify, and case history',10],['Credits, charges, and resends (HL7 clients)',8],['PIIMS inventory on a case',8],['Reports',8]]]
+   ]},
+  {id:'skills',title:'Skill Challenges 2020',cat:'software',tag:'Customer access',
+   desc:'The workbook cases trainers use on site, now with instant feedback. Code each case in iRCODER’s practice mode, then compare your output with the answer key.',
+   groups:[
+    ['Peripheral vascular',[['SC-1 Peripheral vascular cases',45]]],
+    ['Cardiac',[['Module 1.1 Diagnostic cardiac catheterization',30],['Module 1.2a Therapeutic coronary',30],['Module 1.2b Other coronary',25],['Module 1.3 Implantables',25],['SC-2 Cardiac catheterization cases',45]]],
+    ['Other interventional radiology',[['SC-3 Other IR cases',45]]]
+   ]},
+  {id:'news',title:'Quarterly Newsletter CEUs',cat:'ceu',tag:'0.5 CEU per issue',route:'#/academy/newsletter',
+   desc:'Read each quarterly issue online, take the 10-question quiz, and download your CEU certificate the moment you pass.'}
+];
+
+const ISSUES=[
+  {id:'2023-01',title:'January 2023',topics:['Pulmonary stenting','Pulmonary angiography','AV graft code updates','Nephrolithotomy','Nerve injections','Ablation','Coronary sinus reduction device','Nerve field stimulator','Diagnostic radiology'],quiz:true},
+  {id:'2022-01',title:'January 2022',topics:['2022 CPT code changes','Annual charge master review'],quiz:false},
+  {id:'2019-3',title:'December 2019',topics:['2020 CPT preview'],quiz:false},
+  {id:'2018-4',title:'December 2018',topics:['2019 CPT preview'],quiz:false},
+  {id:'2018-1',title:'March 2018',topics:['First-quarter coding updates'],quiz:false}
+];
+
+/* January 2023 quiz. Answer key is a placeholder for the prototype and needs SME review. */
+const QUIZ=[
+  {q:'Which of the following statements is not true about pulmonary artery stenting?',a:['Code selection is based on whether the patient has a normal or abnormal connection','Code selection is based on laterality','Code selection is based on how many lesions are treated','Code selection is based on the specialty of the physician performing the procedure'],k:3},
+  {q:'Patient has a normal connection. A lesion in the right pulmonary artery is angioplastied, and a stent is placed in a second lesion in the same artery. What is reported?',a:['33900','33900, 37246','33900, 92997-XS','33900, 92998-XS'],k:0},
+  {q:'All pulmonary angiography performed with a cardiac catheterization is reported with 93568 unless the patient has abnormal anatomy.',a:['True','False'],k:1},
+  {q:'If the patient has major aortopulmonary collateral arteries (MAPCAs) and they are imaged from the aorta, which code is reported?',a:['93568','93569','93575','75600'],k:2},
+  {q:'When an arteriovenous fistula is created using the WavelinQ device, which procedure is reported in 2023?',a:['G2170','G2171','36836','36837'],k:3},
+  {q:'Codes 50080 and 50081 were updated for 2023 for what reason?',a:['The terminology attached to the codes is outdated','To correct a misspelling in the description','The technique for performing the procedure is outdated','A and C'],k:3},
+  {q:'What category III code reports laser ablation of prostatic hyperplasia?',a:['0582T','0421T','0714T','0655T'],k:2},
+  {q:'For patients in the clinical trial for a device to treat refractory angina, which codes are reported?',a:['0695T and C9783','0695T','C9873','37799'],k:0},
+  {q:'A complete evaluation of an extremity nerve is performed with a limited evaluation of joint structures in the same extremity. What is reported?',a:['76882','76883','76883, 76882-XS','76882, 76882-XS'],k:2},
+  {q:'During a nephrolithotomy or pyelolithotomy, which procedures in the same collecting system are not separately reported?',a:['Antegrade nephrostogram','Placement of a nephroureteral catheter','Exchange of a nephrostomy catheter','All of the above'],k:3}
+];
+
+const GUIDE=[
+  ['About this user guide','How the guide is organized and who it is for',3],
+  ['User and iRCODER information','Profiles, access levels, and alternate email',4],
+  ['Case header','Practice mode, unfinished cases, and the patient picklist',7],
+  ['Case creation, modification, and completion','From demographics through Finish Case',9],
+  ['Biliary and enteral','Module walkthrough',21],
+  ['Biopsy, aspiration, drainage, ablation','Module walkthrough',24],
+  ['Urinary','Module walkthrough',31],
+  ['Coronary, diagnostic imaging, injections, CVAD, vascular','Module walkthroughs',37],
+  ['Reports','Productivity, case output, and PIIMS reports',38]
+];
+
+/* ------------------------------------------------------------------
+   Shared fragments
+------------------------------------------------------------------ */
+function pageHeader(o){
+  const crumbs=(o.crumbs||[]).map(c=>c[1]?`<a href="${c[1]}">${esc(c[0])}</a> <span aria-hidden="true">/</span>`:`<span aria-current="page">${esc(c[0])}</span>`).join(' ');
+  return `<section class="page__header ${o.cls||''}"><div class="container">${crumbs?`<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>`:''}${o.eyebrow?`<span class="eyebrow">${o.eyebrow}</span>`:''}<h1>${o.title}</h1>${o.lede?`<p>${o.lede}</p>`:''}${o.actions?`<div class="button-group" style="margin-top:1.5rem">${o.actions}</div>`:''}</div></section>`;
+}
+function carousel(list,id){
+  return `<section class="section testimonial tight" aria-roledescription="carousel" aria-label="Customer testimonials"><div class="container"><div class="testimonial__track" id="${id}">${list.map((t,i)=>`<figure class="testimonial__slide${i?'':' active'}" aria-roledescription="slide" aria-label="${i+1} of ${list.length}"><blockquote class="testimonial__quote">${esc(t.q)}</blockquote><figcaption class="testimonial__source">${esc(t.s)}</figcaption></figure>`).join('')}</div><div class="dots" data-for="${id}">${list.map((t,i)=>`<button aria-label="Show testimonial ${i+1}" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div></section>`;
+}
+function ctaBand(title,text,btn,href){
+  return `<section class="section dark tight"><div class="container row"><div><h2 style="margin-bottom:.5rem">${title}</h2><p style="margin:0;color:rgb(255 255 255 / 82%)">${text}</p></div><div class="button-group" style="justify-content:flex-end"><a class="button primary" href="${href}">${btn} ${ICON.arrow}</a><a class="button ghost" href="tel:4043461900">404-346-1900</a></div></div></section>`;
+}
+function bookPlaceholder(title,sub){
+  return `<div style="aspect-ratio:1;border-radius:var(--radius-l);background:linear-gradient(90deg,var(--brand-onyx) 0 30%,#f4f6f9 30%);display:flex;align-items:flex-end;padding:8%;box-shadow:var(--shadow-card);position:relative;overflow:hidden"><img src="images/logo-monogram-white.png" alt="" style="position:absolute;left:7%;top:7%;width:17%"><div style="margin-left:34%;color:var(--ink)"><div style="font-weight:700;font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.1">${title}</div><div style="margin-top:.5rem;color:var(--gray-60)">${sub}</div></div></div>`;
+}
+function productThumb(id){const p=PRODUCTS[id];return p.img?`<img src="${p.img}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--brand-onyx),var(--brand-blue));display:flex;align-items:center;justify-content:center"><img src="images/logo-monogram-white.png" alt="" style="width:40%"></div>`;}
+function addToCart(id,qty){
+  qty=qty||1;const p=PRODUCTS[id];const line=S.cart.find(l=>l.id===id);
+  if(line){line.qty=Math.min(p.max||10,line.qty+qty);}else S.cart.push({id,qty});
+  save();updateCount();toast(`Added ${esc(p.short)} to your cart <a href="#/cart">View cart</a>`);
+}
+function cartTotals(){const sub=S.cart.reduce((n,l)=>n+PRODUCTS[l.id].price*l.qty,0);const ship=S.cart.some(l=>PRODUCTS[l.id].ship)?12:0;return{sub,ship,total:sub+ship};}
+function updateCount(){const n=S.cart.reduce((a,l)=>a+l.qty,0);const b=$('#cart-count');b.textContent=n;b.hidden=!n;}
+function courseProgress(c){const all=lessons(c);if(!all.length)return 0;const done=all.filter(l=>S.progress[c.id+':'+l.i]).length;return Math.round(done/all.length*100);}
+function lessons(c){let i=0;const out=[];(c.groups||[]).forEach(g=>g[1].forEach(l=>out.push({i:i++,group:g[0],title:l[0],min:l[1]})));return out;}
+function fmtMin(m){return m>=60?(Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':'')):m+' min';}
+function fmtDate(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+
+/* ------------------------------------------------------------------
+   Pages
+------------------------------------------------------------------ */
+const P={};
+
+P.home=()=>`
+<section class="hero"><div class="container hero__panel">
+  <div>
+    <h1>Get paid right. The first time.</h1>
+    <p>We help interventional and cardiology providers see fast, accurate, and complete reimbursements.</p>
+    <div class="button-group" style="margin-top:1.75rem"><a class="button primary" href="#/about/contact">Request a consultation</a><a class="button ghost" href="#/about">See who we are</a></div>
+  </div>
+  <aside class="hero__card" aria-label="Find what you need">
+    <h3>I&rsquo;m looking for&hellip;</h3>
+    <ul>
+      <li><a href="#/software/ircoder">Charge capture software <span>iRCODER</span></a></li>
+      <li><a href="#/software/piims">Supply and device tracking <span>PIIMS</span></a></li>
+      <li><a href="#/services/audits">An audit or on-site training <span>Services</span></a></li>
+      <li><a href="#/academy">Courses and CEUs <span>Academy</span></a></li>
+      <li><a href="#/services/illustrations">Color-Coded Illustrations <span>Store</span></a></li>
+    </ul>
+  </aside>
+</div></section>
+<div class="pitch"><div class="container"><p>For 30 years, Medical Asset Management has offered charge capture software, certification training, coding services, and inventory management to interventional radiology, cardiology, and EP departments, so clinicians can get back to taking care of patients.</p></div></div>
+<section class="section tight"><div class="container"><p class="eyebrow" style="text-align:center">Trusted by interventional departments at</p><div class="clients__logo-group"><span class="clients__logo">Silver Cross Hospital</span><span class="clients__logo">Heritage Valley Health</span><span class="clients__logo">Mercy Health</span><span class="clients__logo">Manatee Memorial</span><span class="clients__logo">Arkansas Heart Hospital</span><span class="clients__logo">Sharp Chula Vista</span></div></div></section>
+<section class="section gray"><div class="container">
+  <div class="row">
+    <div><span class="eyebrow">Software</span><h2>We give you the tools</h2><h3>Capture charges at the point of procedure</h3><p>iRCODER, our web-based charge capture software, is user-friendly and Medicare-compliant. It shortens your revenue cycle by reducing the number of touches needed to generate a clean claim, applying up-to-date coding rules by procedure and date of service.</p><h3>Never forget to charge for supplies</h3><p>PIIMS is more than barcode scanning. Combined with iRCODER, it guarantees devices used during a procedure are subtracted from inventory and billed correctly.</p><div class="button-group"><a class="button secondary" href="#/software/ircoder">Explore iRCODER</a><a class="textlink" href="#/software/piims">Explore PIIMS</a></div></div>
+    <div class="video-mock"><button aria-label="Play iRCODER overview video (1:48)">${ICON.play}</button><span class="caption">iRCODER in two minutes · 1:48</span></div>
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="row reverse">
+    <div><span class="eyebrow">Services</span><h2>We give you our expertise</h2><h3>Validate your billing with a focused audit or specialized training</h3><p>We offer prospective, retrospective, and privileged-and-confidential audits of CPT, HCPCS, modifiers, and ICD-10 codes to the standards set by the AMA and CMS, tailored to your schedule.</p><h3>Shorten your AR cycle by outsourcing your coding</h3><p>Our Certified Interventional Radiology Cardiovascular Coders (CIRCC) handle your interventional, cardiac catheterization, and EP procedures.</p><div class="button-group"><a class="button secondary" href="#/services/audits">Audits and training</a><a class="textlink" href="#/services/coding">Contract coding</a></div></div>
+    <div class="media__graphic"><img src="images/tornado-effect.jpg" alt="The Tornado Effect: a flowchart of a claim cycling through departments for weeks of rework before release to the payer."></div>
+  </div>
+</div></section>
+<section class="section dark"><div class="container"><span class="eyebrow">Why it matters</span><h2 style="max-width:30rem">Errors at the point of procedure cost the whole hospital</h2><div class="stats" style="margin-top:2rem">
+  <div class="stats__item"><span class="stats__number">35%</span><span class="stats__text">of reimbursement is affected by charge errors, on average</span></div>
+  <div class="stats__item"><span class="stats__number">$3.4M</span><span class="stats__text">reimbursement impact per 100 patients a month at a 50% error rate</span></div>
+  <div class="stats__item"><span class="stats__number">86%</span><span class="stats__text">of claims audited nationally contain a charge output error</span></div>
+</div></div></section>
+<section class="section warm"><div class="container">
+  <div class="row">
+    <div><span class="eyebrow">Education</span><h2>We give you the knowledge</h2><p>Thousands of coders have taken our interventional coding course. Now the Academy brings it online: self-guided courses, quarterly newsletter quizzes, and CEU certificates you can download the moment you pass.</p><ul class="checklist"><li>Interventional coding rules for each body system, with vascular anatomy</li><li>Color-coded illustrations to trace catheter movement</li><li>Real interventional reports for practical application</li></ul><p class="small muted">Classes have prior approval by the AAPC and the American Society of Radiologic Technologists (ASRT).</p><div class="button-group"><a class="button secondary" href="#/academy">Visit the Academy</a><a class="textlink" href="#/services/illustrations">Shop illustrations</a></div></div>
+    <div class="grid two"><img src="images/ill-originals.png" alt="Interventional Color-Coded Illustrations by Vascular Order, 3rd Edition cover" style="border-radius:var(--radius-l);box-shadow:var(--shadow-card)"><img src="images/ill-venous.png" alt="Illustrations by Vascular Order: Venous cover" style="border-radius:var(--radius-l);box-shadow:var(--shadow-card);margin-top:2rem"></div>
+  </div>
+</div></section>
+${carousel(TESTIMONIALS.mami.concat(TESTIMONIALS.ircoder.slice(0,2)),'t-home')}
+<section class="section"><div class="container"><div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem"><div><span class="eyebrow">Newsroom</span><h2 style="margin:0">Latest news</h2></div><a class="textlink" href="#/news">All news</a></div><div class="grid three">${NEWS.slice(0,3).map(newsCard).join('')}</div></div></section>
+${ctaBand('Let’s talk about your lab','Tell us about your department, and we’ll set up a demo or an audit consultation.','Request a consultation','#/about/contact')}`;
+
+function newsCard(n){return `<a class="card" href="#/news/${n.id}"><div class="card__media">${n.img?`<img src="${n.img}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--brand-onyx),var(--brand-blue-deep));display:flex;align-items:center;justify-content:center"><img src="images/logo-monogram-white.png" alt="" style="width:22%"></div>`}</div><span class="tag ${n.tag==='Newsletter'?'gold':'blue'}">${n.tag}</span><h3 style="font-size:1.08rem">${esc(n.title)}</h3><p class="small muted">${fmtDate(n.date)}</p></a>`;}
+
+P.ircoder=()=>`
+${pageHeader({cls:'product-ircoder',crumbs:[['Home','#/'],['Software'],['iRCODER']],eyebrow:'Software · iRCODER',title:'Accurate charges at the point of procedure',lede:'iRCODER is a web-based charge capture application for interventional cardiology, interventional radiology, and endovascular procedures. Techs answer a short series of clinical questions, and iRCODER applies the coding rules.',actions:`<a class="button primary" href="#/about/contact?topic=demo">Start your free demo</a><a class="button ghost" href="#/software/ircoder/login">Customer sign-in</a>`})}
+<section class="section"><div class="container row">
+  <div class="video-mock"><button aria-label="Play iRCODER overview video">${ICON.play}</button><span class="caption">See a case coded in under 2 minutes</span></div>
+  <div><h2>Stop the Tornado Effect</h2><p>When coding happens miles and days away from the procedure, claims spin through billing, HIM, and the lab for corrections. Each reworked case costs about $1,000 on average to repair.</p><p>iRCODER moves capture to the people who saw the procedure. Coders shift from filling in blanks to validating results.</p></div>
+</div></section>
+<section class="section gray"><div class="container"><h2>Built for the interventional workflow</h2><div class="grid four" style="margin-top:1.5rem">
+  <div class="card"><div class="feature__icon">${ICON.clock}</div><h3 style="font-size:1.05rem">2 to 3 minutes per case</h3><p class="small">Intelligent procedure maps in clinical language, run by the hemodynamic recorder from the control room.</p></div>
+  <div class="card"><div class="feature__icon">${ICON.shield}</div><h3 style="font-size:1.05rem">Always-current rules</h3><p class="small">Code updates are ready every January 1. A Medicare rule change reaches you within 24 hours.</p></div>
+  <div class="card"><div class="feature__icon">${ICON.link}</div><h3 style="font-size:1.05rem">Interfaces both ways</h3><p class="small">HL7 ADT demographics in and DFT charges out, including Epic. No extra hardware or on-site hosting.</p></div>
+  <div class="card"><div class="feature__icon">${ICON.users}</div><h3 style="font-size:1.05rem">Hospital and physician match</h3><p class="small">One set of selections produces both the technical and professional component, so claims agree.</p></div>
+</div></div></section>
+<section class="section"><div class="container"><span class="eyebrow">Client results</span><h2>What changes after go-live</h2><div class="grid two" style="margin-top:1.5rem">
+  <div class="card"><span class="tag blue">Case study · South Florida</span><h3>319-bed acute care hospital, hybrid cardiovascular lab</h3><p>Needed a permanent answer to internal corporate audits and annual CMS changes. Since implementation, the department has processed 8,760 patients at a <strong>93% charge capture accuracy rate</strong>, making a newly purchased claims-editing tool redundant for the department.</p></div>
+  <div class="card"><span class="tag blue">Case study · Arkansas</span><h3>112-bed heart and vascular hospital</h3><p>Staff training programs weren&rsquo;t sticking under high-volume throughput. Since implementation, 147,361 patients have been processed with <strong>95% accuracy on the first attempt</strong>, at less than 2 minutes per case.</p></div>
+</div><div class="stats" style="margin-top:2.5rem"><div class="stats__item"><span class="stats__number">110+</span><span class="stats__text">hospital departments nationwide</span></div><div class="stats__item"><span class="stats__number">5.7M</span><span class="stats__text">procedures processed</span></div><div class="stats__item"><span class="stats__number">0</span><span class="stats__text">RAC paybacks in labs using iRCODER</span></div></div></div></section>
+<section class="section warm"><div class="container"><h2>Implementation in about two weeks</h2><div class="table-wrap" style="margin-top:1.5rem"><table><thead><tr><th>Phase</th><th>What happens</th></tr></thead><tbody>
+<tr><td><strong>Preparation</strong><br><span class="small muted">Weekly calls, 4 to 6 weeks</span></td><td>Charge master analysis and upload. A parallel IT track builds the VPN tunnel, ADT interface in, and DFT interface out.</td></tr>
+<tr><td><strong>Training</strong><br><span class="small muted">1 week on site</span></td><td>Self-paced lessons in the <a href="#/academy/course/ircoder">Academy</a>, then live-case coaching in the control room.</td></tr>
+<tr><td><strong>Go-live</strong><br><span class="small muted">Monday to Wednesday</span></td><td>Our team watches live cases and audits charges flowing to the UB-04 before leaving.</td></tr>
+<tr><td><strong>Follow-up audits</strong><br><span class="small muted">30, 60, 90 days and annually</span></td><td>Focused audits of users, then physician documentation, each with an executive summary. Included at no extra charge, with 24/7 support.</td></tr>
+</tbody></table></div></div></section>
+${carousel(TESTIMONIALS.ircoder,'t-irc')}
+${ctaBand('See iRCODER on your own cases','We’ll demo iRCODER for your revenue cycle team.','Start your free demo','#/about/contact?topic=demo')}`;
+
+P.piims=()=>`
+${pageHeader({cls:'product-piims',crumbs:[['Home','#/'],['Software'],['PIIMS']],eyebrow:'Software · PIIMS',title:'Never lose a charge for a device you used',lede:'PIIMS (Procedure-Integrated Inventory Management System) is a scan-based inventory system that follows supplies from intake to billing to reorder, and connects every device to the procedure it was used in.',actions:`<a class="button primary" href="#/about/contact?topic=demo">Start your free demo</a><a class="button ghost" href="#/software/piims/login">Customer sign-in</a>`})}
+<section class="section"><div class="container row">
+  <div><h2>Procedure-to-device edits, at the point of procedure</h2><p>If a balloon angioplasty is selected in iRCODER and no balloon is scanned, PIIMS holds the final charges until it is. If a device is scanned with no matching procedure, it flags that too. We&rsquo;re the only system that connects the two this way.</p><p>PIIMS also runs on its own, and it&rsquo;s priced at a 50% discount when paired with iRCODER.</p></div>
+  <div class="video-mock" style="background:linear-gradient(135deg,var(--brand-onyx),var(--piims-blue))"><button aria-label="Play PIIMS overview video">${ICON.play}</button><span class="caption">PIIMS scan-to-bill walkthrough</span></div>
+</div></section>
+<section class="section gray"><div class="container"><h2>Everything on the shelf, accounted for</h2><div class="grid four" style="margin-top:1.5rem">
+  ${[['scan','Scan in, scan out','Add, transfer, and remove inventory by barcode, with a reason recorded for every removal.'],['clock','Expiration and recall alerts','Track model and lot numbers, and see expired or expiring items months ahead.'],['chart','Par levels and ordering','Set minimum, alert, and maximum quantities, then print an order form for what’s low.'],['shield','Consignment and cost','See the dollar value on hand and what’s on consignment, in real time.']].map(f=>`<div class="card" style="border-top:4px solid var(--piims-blue)"><div class="feature__icon" style="background:#e3eef8">${ICON[f[0]]}</div><h3 style="font-size:1.05rem">${f[1]}</h3><p class="small">${f[2]}</p></div>`).join('')}
+</div></div></section>
+${carousel(TESTIMONIALS.piims,'t-piims')}
+${ctaBand('Pair PIIMS with iRCODER','Save 50% on PIIMS when you run both, and close the gap between supply and charge.','Start your free demo','#/about/contact?topic=demo')}`;
+
+P.login=(prod)=>{const piims=prod==='piims';return `
+<section class="login">
+  <div class="login__brand ${piims?'piims':''}"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> / <a href="#/software/${prod}">${piims?'PIIMS':'iRCODER'}</a> / <span>Sign in</span></nav><div class="wordmark ${piims?'piims':''}">${piims?'PII<em>MS</em>':'iR<em>CODER</em>'}</div><p style="font-size:1.15rem;max-width:26rem;color:rgb(255 255 255 / 85%);margin-top:1rem">${piims?'Procedure-integrated inventory management.':'Point-of-procedure charge capture.'} Same header and footer as the rest of the site, so customers are never stranded in a separate product site.</p><p class="small" style="color:rgb(255 255 255 / 65%)">Template note: the developer team renders the application workspace in this body region.</p></div>
+  <div class="login__form"><div><h1 style="font-size:1.8rem">Sign in</h1><form class="form" onsubmit="event.preventDefault();window.MAMI.toast('Prototype only: sign-in hands off to the application.')"><div><label for="li-user">Operator ID</label><input id="li-user" autocomplete="username" placeholder="LastnameF"></div><div><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password"></div><button class="button secondary" type="submit">Sign in</button><p class="small muted">Need help? Call 24/7 support at <a href="tel:4043461900">404-346-1900</a>, or browse the <a href="#/help">help center</a>.</p><p class="small">Switch to <a href="#/software/${piims?'ircoder':'piims'}/login">${piims?'iRCODER':'PIIMS'} sign-in</a></p></form></div></div>
+</section>`;};
+
+P.audits=()=>`
+${pageHeader({crumbs:[['Home','#/'],['Services'],['Audits and training']],eyebrow:'Services',title:'Audits and on-site training',lede:'Hospitals and physician offices need annual, periodic, or focused compliance and reimbursement reviews. We tailor every evaluation to your schedule and needs.',actions:'<a class="button primary" href="#/about/contact?topic=audit">Request a consultation</a>'})}
+<section class="section"><div class="container grid two">
+  <div class="card"><h3>Hospital services</h3><ul class="checklist"><li>Prospective, retrospective, and privileged-and-confidential audits</li><li>Review of CPT, HCPCS, modifiers, and ICD-10 against AMA and CMS standards</li><li>Outpatient charge description master audits</li><li>On-site cardiology, peripheral vascular, and IR training</li><li>DRG validation</li></ul></div>
+  <div class="card"><h3>Physician services</h3><ul class="checklist"><li>Practice analysis for all specialties</li><li>Compliance program implementation and review</li><li>On-site billing and coding training</li><li>Explanation of benefits training for billing staff</li><li>Interventional coding and documentation for residents and fellows</li></ul></div>
+</div></section>
+<section class="section gray"><div class="container row"><div><h2>Stay current with annual code changes</h2><p>Every year, CPT updates bundle and unbundle interventional procedures, and not always the same way across service lines. We help your team digest the changes before January 1, not six months after.</p><a class="textlink" href="#/academy/newsletter">Read the latest code-change newsletter</a></div><div class="stats"><div class="stats__item"><span class="stats__number">250+</span><span class="stats__text">coding and reimbursement assessments led by our principals</span></div><div class="stats__item"><span class="stats__number">1993</span><span class="stats__text">year we began auditing and training coders</span></div></div></div></section>
+${ctaBand('Schedule an audit','Annual, semi-annual, or episodic, for interventional, cardiology, or EP cases.','Request a consultation','#/about/contact?topic=audit')}`;
+
+P.coding=()=>`
+${pageHeader({crumbs:[['Home','#/'],['Services'],['Contract coding']],eyebrow:'Services',title:'Contract coding by CIRCC-certified experts',lede:'Outsource your interventional, cardiac catheterization, or electrophysiology coding, and shorten your accounts receivable cycle.',actions:'<a class="button primary" href="#/about/contact?topic=coding">Talk to our coding team</a>'})}
+<section class="section"><div class="container row"><div><h2>Specialties we code</h2><ul class="checklist"><li>Interventional radiology</li><li>Interventional cardiology and peripheral vascular</li><li>Electrophysiology</li><li>Cardiac catheterization</li><li>Diagnostic radiology</li><li>Vascular surgery</li><li>Evaluation and management</li></ul></div><div class="card"><h3>Why specialists matter</h3><p>Coding for these labs is often sent to generalists who handle every service line in the hospital. They may not have the bandwidth or the expertise for interventional procedures, and every correction costs far more than getting it right the first time.</p><p class="small muted">Our coders hold the Certified Interventional Radiology Cardiovascular Coder (CIRCC) credential.</p></div></div></section>
+${ctaBand('Clear your coding backlog','We’ll scope a contract around your volume and turnaround needs.','Talk to our coding team','#/about/contact?topic=coding')}`;
+
+P.illustrations=()=>{const ids=['ill-originals','ill-venous','ill-bypass','ill-angio','ill-cardio'];return `
+${pageHeader({crumbs:[['Home','#/'],['Services'],['Color-Coded Illustrations']],eyebrow:'Publications',title:'Color-Coded Illustrations by Vascular Order®',lede:'Our principals added color to the industry-standard illustrations, changing the color each time the vascular order changes. Coders can see branching patterns and assign the right procedure code. Laminated and durable since 1998.'})}
+<section class="section"><div class="container product">
+  <div class="product__gallery"><img id="ill-main" src="${PRODUCTS[ids[0]].img}" alt="Selected illustration cover"></div>
+  <div>
+    <span class="tag gold">Ships in 3 to 5 business days</span>
+    <h2 style="margin-top:.75rem" id="ill-name">${PRODUCTS[ids[0]].name}</h2>
+    <p class="price" id="ill-price">${money(PRODUCTS[ids[0]].price)}</p>
+    <fieldset style="border:0;padding:0;margin:0 0 1.25rem"><legend style="font-weight:700;margin-bottom:.5rem">Choose a version</legend><div class="variant-list">
+      ${ids.map((id,i)=>`<label class="variant"><input type="radio" name="ill" value="${id}" ${i?'':'checked'}><img src="${PRODUCTS[id].img}" alt="">${PRODUCTS[id].short}<span class="muted small" style="margin-left:auto">${money(PRODUCTS[id].price)}</span></label>`).join('')}
+    </div></fieldset>
+    <div class="button-group"><div class="qty" aria-label="Quantity"><button type="button" data-q="-1" aria-label="Decrease">&minus;</button><span id="ill-qty">1</span><button type="button" data-q="1" aria-label="Increase">+</button></div><button class="button primary" id="ill-add">Add to cart</button></div>
+    <p class="small muted" style="margin-top:1rem">Volume discounts are honored. These products are copyrighted; photocopying is prohibited.</p>
+    <div class="notice" style="margin-top:1.5rem"><strong>Need three?</strong> The Pick 3 bundle saves on any three titles. <a href="#/shop/ill-pick3">See the bundle</a></div>
+  </div>
+</div></section>
+${carousel([{q:'I don’t code without these graphics, ever.',s:'Customer comment'},{q:'I am so glad you thought of coloring these graphics by vascular order. Coding the procedures now makes sense.',s:'Customer comment'}],'t-ill')}
+<section class="section"><div class="container"><h2>More from the store</h2><div class="grid three" style="margin-top:1.5rem">${['ill-pick3','circc-manual','ceu-case'].map(storeCard).join('')}</div></div></section>`;};
+
+function storeCard(id){const p=PRODUCTS[id];return `<a class="card" href="#/shop/${id}"><div class="card__media square">${productThumb(id)}</div><span class="tag">${p.kind}</span><h3 style="font-size:1.05rem">${esc(p.name)}</h3><p class="card__foot" style="font-weight:700">${money(p.price)}</p></a>`;}
+
+P.shop=()=>`
+${pageHeader({crumbs:[['Home','#/'],['Store']],eyebrow:'Store',title:'Illustrations, publications, and CEUs',lede:'Buy references for your lab, prepare for the CIRCC exam, or earn continuing education units online.'})}
+<section class="section"><div class="container grid three">${Object.keys(PRODUCTS).map(storeCard).join('')}</div><p class="small muted container" style="margin-top:1.5rem">Prototype note: prices other than the $125 prep guide are placeholders.</p></section>`;
+
+P.product=(id)=>{const p=PRODUCTS[id];if(!p)return P.notfound();
+  const isCourse=p.kind==='Course';
+  const desc={
+    'ill-pick3':'Choose any three titles from the Color-Coded Illustrations series. Add a note with your picks at checkout.',
+    'circc-manual':'The Certification Prep Guide for the CIRCC Examination is used during the one-week intensive interventional coding course. It prepares you for the five-hour exam at your own pace, with test cases and questions in the CIRCC format.',
+    'circc-course':'The full one-week intensive course, self-guided in the Academy. Prior approval of the AAPC for 24.0 CEUs and approved by the ASRT. Access starts as soon as you check out.',
+    'ceu-case':'Each case scenario is worth 1.0 CEU, approved by the AAPC for the CIRCC credential. Purchase up to 20 per CIRCC. Code the case in the Academy and your certificate is issued when your codes are received.'
+  }[id]||'Part of the Color-Coded Illustrations series.';
+  return `${pageHeader({crumbs:[['Home','#/'],['Store','#/shop'],[p.short]],eyebrow:p.kind,title:esc(p.name)})}
+<section class="section"><div class="container product"><div class="product__gallery">${p.img?`<img src="${p.img}" alt="${esc(p.name)} cover">`:bookPlaceholder(esc(p.short),p.kind)}</div><div><p class="price">${money(p.price)}</p><p>${desc}</p>${isCourse?`<div class="notice blue" style="margin-bottom:1rem">Purchasing enrolls you in <a href="#/academy/course/circc">CIRCC Certification Prep</a> right away.</div>`:''}<div class="button-group"><button class="button primary" data-add="${id}">Add to cart</button><a class="textlink" href="#/shop">Back to store</a></div></div></div></section>`;};
+
+/* Cart, checkout, confirmation: the shortened flow */
+P.cart=()=>{const t=cartTotals();
+  if(!S.cart.length)return `${pageHeader({crumbs:[['Home','#/'],['Cart']],title:'Your cart'})}<section class="section"><div class="container narrow" style="text-align:center"><p class="lede">Your cart is empty.</p><div class="button-group" style="justify-content:center"><a class="button secondary" href="#/shop">Browse the store</a><a class="button tertiary" href="#/academy">Explore the Academy</a></div></div></section>`;
+  return `${pageHeader({crumbs:[['Home','#/'],['Cart']],title:'Your cart'})}
+<section class="section"><div class="container layout-aside"><div><ol class="steps"><li class="on">Cart</li><li>Checkout</li><li>Confirmation</li></ol>
+${S.cart.map(l=>{const p=PRODUCTS[l.id];return `<div class="cart-line"><div style="width:72px;height:72px;border-radius:6px;overflow:hidden">${productThumb(l.id)}</div><div><strong>${esc(p.name)}</strong><div class="small muted">${p.kind}${p.course?' · instant Academy access':''}</div><div class="qty" style="margin-top:.5rem"><button data-line="${l.id}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${l.qty}</span><button data-line="${l.id}" data-d="1" aria-label="Increase quantity">+</button></div></div><div style="text-align:right"><strong>${money(p.price*l.qty)}</strong><br><button class="textlink" style="background:none;border:0;border-bottom:2px solid var(--brand-gold);cursor:pointer;font:inherit;font-size:.85rem;margin-top:.5rem" data-remove="${l.id}">Remove</button></div></div>`;}).join('')}
+</div><aside class="summary"><h3>Order summary</h3><dl><dt>Subtotal</dt><dd>${money(t.sub)}</dd><dt>Shipping</dt><dd>${t.ship?money(t.ship):'None'}</dd><dt class="total">Total</dt><dd class="total">${money(t.total)}</dd></dl><a class="button primary" href="#/checkout" style="width:100%;justify-content:center">Check out</a><p class="small muted" style="margin-top:.75rem">Prototype pricing. No payment is processed.</p></aside></div></section>`;};
+
+P.checkout=()=>{if(!S.cart.length){location.hash='#/cart';return '';}const t=cartTotals();const ship=S.cart.some(l=>PRODUCTS[l.id].ship);
+  return `${pageHeader({crumbs:[['Home','#/'],['Cart','#/cart'],['Checkout']],title:'Checkout',lede:'One page: your details, then payment. No account required.'})}
+<section class="section"><div class="container layout-aside"><form class="form" id="checkout-form" novalidate><ol class="steps"><li class="done">Cart</li><li class="on">Checkout</li><li>Confirmation</li></ol>
+<h3>Your details</h3><div class="two"><div><label for="co-name">Full name</label><input id="co-name" required autocomplete="name"></div><div><label for="co-email">Email</label><input id="co-email" type="email" required autocomplete="email"><p class="hint">We&rsquo;ll send your receipt and Academy access here.</p></div></div>
+<div class="two"><div><label for="co-org">Facility or organization <span class="muted">(optional)</span></label><input id="co-org" autocomplete="organization"></div><div><label for="co-circc">AAPC member ID <span class="muted">(for CEUs, optional)</span></label><input id="co-circc"></div></div>
+${ship?`<h3>Shipping address</h3><div><label for="co-addr">Street address</label><input id="co-addr" autocomplete="street-address"></div><div class="two"><div><label for="co-city">City</label><input id="co-city" autocomplete="address-level2"></div><div class="two" style="gap:.75rem"><div><label for="co-state">State</label><input id="co-state" autocomplete="address-level1"></div><div><label for="co-zip">ZIP</label><input id="co-zip" autocomplete="postal-code" inputmode="numeric"></div></div></div>`:''}
+<h3>Payment</h3><div class="notice blue">Prototype: card fields are disabled and nothing is charged.</div><div><label for="co-card">Card number</label><input id="co-card" disabled placeholder="Card entry handled by payment provider"></div>
+<button class="button primary" type="submit" style="justify-content:center">Place order · ${money(t.total)}</button><p class="hint" id="co-error" role="alert"></p></form>
+<aside class="summary"><h3>${S.cart.reduce((a,l)=>a+l.qty,0)} item(s)</h3>${S.cart.map(l=>`<p class="small" style="display:flex;justify-content:space-between;gap:1rem"><span>${esc(PRODUCTS[l.id].short)} &times; ${l.qty}</span><strong>${money(PRODUCTS[l.id].price*l.qty)}</strong></p>`).join('')}<dl><dt>Shipping</dt><dd>${t.ship?money(t.ship):'None'}</dd><dt class="total">Total</dt><dd class="total">${money(t.total)}</dd></dl></aside></div></section>`;};
+
+P.confirmation=()=>{const o=S.orders[0];if(!o)return `${pageHeader({crumbs:[['Home','#/'],['Order confirmation']],title:'No recent order',lede:'Place an order and your confirmation appears here.'})}<section class="section"><div class="container"><a class="button primary" href="#/shop">Browse the store</a></div></section>`;const course=o.lines.some(l=>PRODUCTS[l.id].course);
+  return `${pageHeader({crumbs:[['Home','#/'],['Order confirmation']],eyebrow:'Order '+o.num,title:'Thank you, '+esc(o.name.split(' ')[0]||'there')+'!',lede:'Your receipt is on its way to '+esc(o.email)+'.'})}
+<section class="section"><div class="container narrow"><ol class="steps"><li class="done">Cart</li><li class="done">Checkout</li><li class="on">Confirmation</li></ol>${course?`<div class="notice green" style="margin-bottom:1.5rem"><strong>You&rsquo;re enrolled.</strong> Your course is ready in the Academy. <a href="#/academy/course/circc">Start now</a></div>`:''}<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead><tbody>${o.lines.map(l=>`<tr><td>${esc(PRODUCTS[l.id].name)}</td><td>${l.qty}</td><td>${money(PRODUCTS[l.id].price*l.qty)}</td></tr>`).join('')}<tr><td colspan="2"><strong>Total</strong></td><td><strong>${money(o.total)}</strong></td></tr></tbody></table></div><div class="button-group" style="margin-top:1.5rem"><a class="button secondary" href="#/orders">View your orders</a><a class="button tertiary" href="#/">Back to home</a></div></div></section>`;};
+
+P.orders=()=>`${pageHeader({crumbs:[['Home','#/'],['Your orders']],title:'Your orders'})}<section class="section"><div class="container narrow">${S.orders.length?`<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td class="mono">${o.num}</td><td>${o.date}</td><td>${o.lines.map(l=>esc(PRODUCTS[l.id].short)+' &times; '+l.qty).join('<br>')}</td><td>${money(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="lede">No orders yet in this browser.</p><a class="button secondary" href="#/shop">Browse the store</a>'}</div></section>`;
+
+/* Academy */
+P.academy=()=>{const f=S.filter;const list=ACADEMY.filter(c=>f==='all'||c.cat===f);
+  return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy']],eyebrow:'Academy',title:'Learn interventional coding at your own pace',lede:'Our in-person courses and customer training, rebuilt as self-guided playlists. Earn CEUs, prepare for the CIRCC exam, and onboard new staff without flying in a trainer.'})}
+<section class="section"><div class="container"><div class="filters" role="group" aria-label="Filter courses">${[['all','All'],['certification','Certification'],['software','Software training'],['ceu','CEUs']].map(x=>`<button class="chip" data-filter="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}</button>`).join('')}</div>
+<div class="grid two">${list.map(c=>{const pr=courseProgress(c);const owned=!c.paid||S.enrolled[c.id];const n=lessons(c).length;return `<a class="card course-card" href="${c.route||'#/academy/course/'+c.id}"><span class="tag ${c.cat==='certification'?'gold':c.cat==='ceu'?'green':'blue'}">${c.tag}</span><h3>${c.title}</h3><p class="small">${c.desc}</p>${n?`<p class="small muted">${n} lessons · ${fmtMin(lessons(c).reduce((a,l)=>a+l.min,0))}</p>`:''}<div class="card__foot">${n&&owned?`<div class="progress" aria-label="${pr}% complete"><span style="width:${pr}%"></span></div><p class="small muted" style="margin-top:.35rem">${pr?pr+'% complete':'Not started'}</p>`:c.paid?`<strong>${money(PRODUCTS[c.paid].price)}</strong> <span class="small muted">· enroll to start</span>`:'<span class="textlink">Open</span>'}</div></a>`;}).join('')}</div>
+<div class="notice blue" style="margin-top:2rem">Customer courses unlock with your iRCODER sign-in. In this prototype they&rsquo;re open so you can try the player.</div></div></section>
+<section class="section gray"><div class="container row"><div><h2>Why we moved training online</h2><p>Customers used to travel to Atlanta for a week and leave with a 300-page manual. Trainers flew to every new hospital with printed workbooks. The Academy keeps the expertise and drops the travel: subject matter experts update lessons themselves, and learners keep access after the course ends.</p></div><div class="stats"><div class="stats__item"><span class="stats__number">24</span><span class="stats__text">CEUs in the CIRCC prep course</span></div><div class="stats__item"><span class="stats__number">0.5</span><span class="stats__text">CEU per newsletter quiz passed</span></div></div></div></section>`;};
+
+P.course=(id,lessonIdx)=>{const c=ACADEMY.find(x=>x.id===id);if(!c||!c.groups)return P.notfound();
+  const all=lessons(c);const owned=!c.paid||S.enrolled[c.id];
+  let cur=lessonIdx!=null?+lessonIdx:(all.find(l=>!S.progress[c.id+':'+l.i])||all[0]).i;
+  const L=all[cur]||all[0];const pr=courseProgress(c);
+  let lastGroup='';
+  const list=all.map(l=>{let g='';if(l.group!==lastGroup){g=`<li class="group">${esc(l.group)}</li>`;lastGroup=l.group;}const done=S.progress[c.id+':'+l.i];return g+`<li><button data-lesson="${l.i}" aria-current="${l.i===L.i}"><span class="tick ${done?'done':''}">${done?'✓':''}</span><span>${esc(l.title)}</span><span class="dur">${fmtMin(l.min)}</span></button></li>`;}).join('');
+  const body=owned?lessonBody(c,L):`<div class="locked">${ICON.lock}<h2 style="font-size:1.4rem">Enroll to start this course</h2><p class="muted" style="max-width:28rem">The full playlist is ${all.length} lessons. Your access starts right after checkout, and your progress saves as you go.</p><div class="button-group" style="justify-content:center"><button class="button primary" data-add="${c.paid}">Add to cart · ${money(PRODUCTS[c.paid].price)}</button><button class="button tertiary" id="demo-enroll">Preview as enrolled</button></div></div>`;
+  return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],[c.title]],eyebrow:c.tag,title:c.title,lede:c.desc})}
+<section class="section tight"><div class="container"><div class="player"><aside class="playlist" aria-label="Course playlist"><div class="playlist__head"><strong>${all.length} lessons</strong><div class="small" style="opacity:.75">${pr}% complete</div><div class="progress"><span style="width:${pr}%"></span></div></div><ol>${list}</ol></aside><article class="lesson" aria-live="polite">${body}</article></div></div></section>`;};
+
+function lessonBody(c,L){
+  const all=lessons(c);const done=S.progress[c.id+':'+L.i];const prev=all[L.i-1],next=all[L.i+1];
+  let content='';
+  if(c.id==='ircoder'){
+    const notes={
+      'Signing in and your user profile':['Your Operator ID is your last name and first initial.','Add a phone number to your profile. Support uses it to reach you about a case.','Only Account or Global admins can change your email. An alternate email lets a manager receive messages for staff without email access.'],
+      'Audit and Train practice mode':['Check Audit/Train above the Account Number field to practice. Pages turn yellow.','Practice cases never send charges, never appear on the Case Output Report, and never count toward productivity.','You can only switch practice mode on or off on the Case Header page.'],
+      'Unfinished cases':['If you started a case and never finished it, iRCODER offers to resume or delete it before you begin a new one.','Cases under 2 hours old appear just before demographics. Older or saved cases also appear under Case Administration.'],
+      'Patient picklist for interface clients':['Search by Account Number when possible. Select the patient by clicking the blue text.','The default list shows the last 14 days. Uncheck the box to see up to 30 days.','You&rsquo;ll be alerted if an accession number was already used.'],
+      'Demographics and Medicare status':['Enter at least one numeric ID and three letters of a name.','Date of birth drives results for some procedures.','Medicare status: Yes and Not Sure both report Medicare codes. Interface clients get this filled automatically.'],
+      'Choosing a module':['Biliary and enteral, Biopsy and drainage, CVAD, Coronary, Diagnostic imaging, Injection, Inventory, Operating room, Urinary, and Vascular.','Coronary includes the vascular module when done with a cardiac cath. Vascular includes CVAD when done with another vascular case.'],
+      'Navigation, editing, and finishing a case':['Continue and Proceed move forward. Navigation links only ever move back.','Save and Finish Later adds the case to your unfinished list.','Finish Case and Send Charges closes the case and sends the DFT for HL7 clients.'],
+      'View, modify, and case history':['Find cases under Case Administration, then View or Modify.','Modifying creates a new case ID and, for HL7 clients, sends credits and charges.','History shows the original, current, and every version in between.'],
+      'PIIMS inventory on a case':['Verify the PIIMS location on the case settings page.','Choose Skip This when no inventory was used, or note that another user scanned it on a separate PC.']
+    }[L.title];
+    content=notes?`<h3>Key points</h3><ul class="checklist">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:`<p>Watch the walkthrough, then try it in Audit/Train mode in your own iRCODER account.</p>`;
+    content=`<div class="video-mock" style="margin-bottom:1.5rem"><button aria-label="Play lesson video">${ICON.play}</button><span class="caption">${esc(L.title)} · ${fmtMin(L.min)}</span></div>`+content+`<div class="notice" style="margin-top:1.25rem"><strong>Try it:</strong> code one practice case in Audit/Train mode before marking this lesson complete.</div>`;
+  }else if(c.id==='skills'){
+    content=`<p>Open iRCODER in Audit/Train mode in a second window. For each case in this set, read the procedure report, select the procedures performed in the intelligent maps, and finish the case.</p><div class="table-wrap"><table><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody><tr><td>1</td><td>Read the case report in the workbook panel</td></tr><tr><td>2</td><td>Code the case in iRCODER practice mode</td></tr><tr><td>3</td><td>Enter your CPT codes and modifiers below</td></tr><tr><td>4</td><td>Compare with the answer key and the trainer&rsquo;s explanation</td></tr></tbody></table></div><div style="margin-top:1.25rem"><label for="sc-codes">Your codes for case 1</label><input id="sc-codes" class="mono" placeholder="e.g. 36247, 75716-26"><p class="hint">Answer keys come from the 2020 Skill Challenge workbooks.</p></div>`;
+  }else{
+    content=`<div class="video-mock" style="margin-bottom:1.5rem"><button aria-label="Play lesson video">${ICON.play}</button><span class="caption">${esc(L.group)} · ${fmtMin(L.min)}</span></div><h3>In this lesson</h3><ul class="checklist"><li>The coding rules and guidelines for this topic, as taught in the one-week intensive</li><li>Tracing catheter movement on the Color-Coded Illustrations</li><li>Case studies drawn from real interventional reports</li></ul><p class="small muted">Lessons are authored as portable HTML, so content can move between platforms without being rebuilt.</p>${/exam/i.test(L.title)?`<div class="notice"><strong>Timed practice exam.</strong> Allow 5 hours 40 minutes. Your score report shows which body systems to review.</div>`:''}`;
+  }
+  return `<div class="lesson__meta"><span class="tag">${esc(L.group)}</span><span class="tag">${fmtMin(L.min)}</span>${done?'<span class="tag green">Completed</span>':''}</div><h2>${esc(L.title)}</h2><div class="lesson__body">${content}</div>
+<div class="lesson__nav">${prev?`<button class="button tertiary" data-lesson="${prev.i}">&larr; Previous</button>`:'<span></span>'}<div class="button-group"><button class="button ${done?'tertiary':'secondary'}" data-complete="${L.i}">${done?'Mark incomplete':'Mark complete'}</button>${next?`<button class="button primary" data-lesson="${next.i}" data-complete-next="${L.i}">Next lesson &rarr;</button>`:''}</div></div>`;
+}
+
+P.newsletter=()=>`${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],['Newsletter CEUs']],eyebrow:'0.5 CEU per issue',title:'Quarterly newsletter',lede:'Our comprehensive analysis of industry-specific coding guidelines, published online. Pass each issue’s 10-question quiz with 70% or better to download your CEU certificate.'})}
+<section class="section"><div class="container grid two">${ISSUES.map(i=>{const r=S.quiz[i.id];return `<div class="card"><span class="tag gold">${i.title}</span><h3>${i.topics.slice(0,3).join(', ')}${i.topics.length>3?', and more':''}</h3><p class="small muted">${i.topics.length} topics${i.quiz?' · CEU quiz':''}</p><div class="card__foot button-group">${i.quiz?`<a class="button secondary" href="#/academy/newsletter/${i.id}">${r&&r.pass?'View certificate':'Read and take quiz'}</a>`:`<a class="button tertiary" href="#/academy/newsletter/${i.id}">Read issue</a>`}${r?`<span class="tag ${r.pass?'green':''}">${r.score}/10</span>`:''}</div></div>`;}).join('')}</div></section>`;
+
+P.issue=(id)=>{const i=ISSUES.find(x=>x.id===id);if(!i)return P.notfound();const r=S.quiz[id];
+  return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],['Newsletter','#/academy/newsletter'],[i.title]],eyebrow:'Quarterly newsletter',title:i.title+' issue'})}
+<section class="section"><div class="container narrow"><h2>In this issue</h2><ol>${i.topics.map(t=>`<li style="margin-bottom:.35rem"><a href="#/academy/newsletter/${id}" onclick="return false" style="text-decoration:none;font-weight:600">${esc(t)}</a></li>`).join('')}</ol>
+<p class="small muted">Each article is published as a web page instead of a PDF, so customers can find it from iRCODER&rsquo;s bulletin, email, or search.</p>
+${i.quiz?(r&&r.pass?certificate(i,r):quizForm(i,r)):'<div class="notice">The CEU quiz for this archived issue has closed.</div>'}</div></section>`;};
+
+function quizForm(i,r){return `<h2 style="margin-top:2.5rem">CEU credit quiz</h2>${r?`<div class="notice" role="status">You scored ${r.score}/10. You need 7 to pass. Review the highlighted answers and try again.</div>`:''}<form class="quiz" id="quiz" data-issue="${i.id}"><ol>${QUIZ.map((q,n)=>`<li><fieldset><legend>${esc(q.q)}</legend>${q.a.map((a,j)=>`<label${r&&r.answers?(j===q.k&&r.answers[n]!==q.k?' class="right"':(r.answers[n]===j&&j!==q.k?' class="wrong"':'')):''}><input type="radio" name="q${n}" value="${j}" ${r&&r.answers&&r.answers[n]===j?'checked':''} required> ${esc(a)}</label>`).join('')}</fieldset></li>`).join('')}</ol><div style="margin-top:1.5rem" class="two form"><div><label for="cert-name">Name for your certificate</label><input id="cert-name" required value="${r?esc(r.name||''):''}"></div><div><label for="cert-id">AAPC member ID <span class="muted">(optional)</span></label><input id="cert-id" value="${r?esc(r.id||''):''}"></div></div><button class="button primary" style="margin-top:1.25rem">Submit answers</button><p class="hint" id="quiz-err" role="alert"></p></form>`;}
+function certificate(i,r){return `<h2 style="margin-top:2.5rem">You passed with ${r.score}/10</h2><div class="certificate" id="cert"><img src="images/logo-monogram-onyx.png" alt=""><span class="eyebrow" style="color:var(--brand-onyx)">Certificate of completion</span><p>This certifies that</p><div class="name">${esc(r.name)}</div><p>has completed the <strong>${i.title} Quarterly Newsletter</strong> continuing education quiz<br>and is awarded <strong>0.5 continuing education units</strong>.</p><p class="small muted">${r.id?'AAPC member '+esc(r.id)+' · ':''}Issued ${r.date} · Medical Asset Management, Inc., Atlanta, Georgia</p></div><div class="button-group no-print" style="margin-top:1.25rem"><button class="button primary" onclick="window.print()">Download or print certificate</button><button class="button tertiary" data-retake="${i.id}">Retake quiz</button></div>`;}
+
+P.help=()=>`${pageHeader({crumbs:[['Home','#/'],['Help center']],eyebrow:'Support',title:'Help center',lede:'The iRCODER user guide, rewritten as short, searchable pages. Support is also available 24/7 by phone and in the application.'})}
+<section class="section"><div class="container layout-aside"><div><label for="help-q">Search the user guide</label><input id="help-q" type="search" placeholder="e.g. modify a case"><ul class="results" id="help-results">${GUIDE.map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')}</ul></div><aside class="summary"><h3>Prefer to learn by doing?</h3><p class="small">Take iRCODER User Training in the Academy, with practice cases in Audit/Train mode.</p><a class="button secondary" href="#/academy/course/ircoder">Start training</a><hr style="border:0;border-top:1px solid var(--line);margin:1.25rem 0"><p class="small"><strong>24/7 support</strong><br><a href="tel:4043461900">404-346-1900</a></p></aside></div></section>`;
+
+/* News */
+P.news=()=>`${pageHeader({crumbs:[['Home','#/'],['About'],['Newsroom']],eyebrow:'Newsroom',title:'News and press releases',lede:'Client installations, product updates, and code-change coverage from our newsletter.'})}<section class="section"><div class="container grid three">${NEWS.map(newsCard).join('')}</div></section>`;
+P.article=(id)=>{const n=NEWS.find(x=>x.id===id);if(!n)return P.notfound();
+  const paras=n.body.map((p,i)=>p.startsWith('Q:')?`<blockquote>${esc(p.slice(2).split(' — ')[0])}<footer class="small" style="font-family:var(--font-sans);margin-top:.5rem;color:var(--gray-60)">${esc(p.split(' — ')[1]||'')}</footer></blockquote>`:`<p>${i===0?`<span class="dateline">${n.place}, ${fmtDate(n.date)} —</span> `:''}${esc(p)}</p>`).join('');
+  return `${pageHeader({crumbs:[['Home','#/'],['Newsroom','#/news'],[n.tag]],eyebrow:n.tag+' · '+fmtDate(n.date),title:esc(n.title)})}<section class="section"><div class="container narrow article">${n.img?`<img src="${n.img}" alt="" style="border-radius:var(--radius-l);margin-bottom:2rem;width:100%">`:''}${paras}<p class="small muted">Medical Asset Management, Inc., is headquartered in Atlanta, with hospital clients nationwide.</p><hr style="border:0;border-top:1px solid var(--line);margin:2rem 0"><h3>More news</h3><div class="grid two">${NEWS.filter(x=>x.id!==id).slice(0,2).map(newsCard).join('')}</div></div></section>`;};
+
+/* About */
+P.about=()=>`${pageHeader({crumbs:[['Home','#/'],['About'],['History and leadership']],eyebrow:'About us',title:'Three decades of interventional expertise',lede:'Since 1993, Medical Asset Management has fostered a generation of coding professionals, performing hundreds of audits and reimbursement reviews.'})}
+<section class="section"><div class="container row" style="align-items:start"><div><h2>Our story</h2><p>Multi-specialty providers formed the company&rsquo;s base in the early years, but principals Belinda Stanley-Majors and Gary Burns found MAMI&rsquo;s services uniquely suited to minimally invasive cardiovascular specialties, a niche where MAMI continues to innovate.</p><p>Their reference books, study guides, and Color-Coded Illustrations by Vascular Order help coders tackle interventional radiology head-on. In 2003, they brought that expertise to the web with iRCODER, and later introduced PIIMS, the first web-based inventory manager to integrate with procedure charging.</p></div>
+<ol class="timeline"><li><strong>1993</strong>Belinda Stanley-Majors founds Medical Asset Management in Atlanta.</li><li><strong>1996</strong>Gary Burns joins as a principal owner.</li><li><strong>1998</strong>Color-Coded Illustrations by Vascular Order are introduced.</li><li><strong>2003</strong>iRCODER launches as web-based charge capture.</li><li><strong>2008</strong>MAMI&rsquo;s Certified Interventional Coder program rolls into the AAPC&rsquo;s CIRCC credential.</li><li><strong>2014</strong>PIIMS adds procedure-integrated inventory.</li><li><strong>2021</strong>The Academy brings training online.</li></ol></div></section>
+<section class="section gray"><div class="container"><h2>Leadership</h2><div class="grid two" style="margin-top:1.5rem">
+<div class="card"><div style="display:flex;gap:1rem;align-items:center"><div class="headshot" aria-hidden="true">BSM</div><div><h3>Belinda Stanley-Majors</h3><p class="small muted">Founder and principal · CPC</p></div></div><p>Belinda founded Medical Asset Management to raise the level of expertise in an industry that relies heavily on non-clinical personnel for coding, billing, and reimbursement. A former consultant for Coopers &amp; Lybrand and national reimbursement manager, she is a sought-after speaker at national conferences and co-founded the National Medical Coding Institute.</p></div>
+<div class="card"><div style="display:flex;gap:1rem;align-items:center"><div class="headshot" aria-hidden="true">GB</div><div><h3>Gary Burns</h3><p class="small muted">Principal · RHIA, MBA</p></div></div><p>Gary joined as a principal in 1996. A former director of reimbursement supporting 350 physician billing locations, he has personally performed more than 250 coding, billing, and reimbursement assessments nationwide, each paired with training to improve compliance.</p></div>
+</div></div></section>
+${ctaBand('Work with us','Whether you need software, an audit, or training, we’ll tailor it to your department.','Request a consultation','#/about/contact')}`;
+
+P.careers=()=>`${pageHeader({crumbs:[['Home','#/'],['About'],['Careers']],eyebrow:'Careers',title:'Bring your coding expertise to our team'})}<section class="section"><div class="container layout-aside"><div><h2>Open positions</h2><div class="card"><span class="tag blue">Full time · Atlanta or remote</span><h3>Interventional and cardiovascular coder</h3><p>Code interventional radiology, cardiac catheterization, and EP procedures for our contract clients, and help keep iRCODER&rsquo;s coding intelligence current.</p><ul class="checklist"><li>CIRCC credential, or CPC with interventional experience</li><li>Working knowledge of CMS and AMA guidelines</li></ul><div class="card__foot"><a class="button secondary" href="#/about/contact?topic=careers">Apply for this role</a></div></div></div><aside class="summary"><h3>Not seeing your role?</h3><p class="small">We post every opening here first. Check back after each quarterly newsletter.</p><a class="textlink" href="#/academy/newsletter">Read the newsletter</a></aside></div></section>`;
+
+P.contact=(q)=>{const topic=(q.get('topic')||'');return `${pageHeader({crumbs:[['Home','#/'],['About'],['Contact']],eyebrow:'Contact',title:'We’re here for you',lede:'Tell us what you need, and the right person will follow up within one business day.'})}
+<section class="section"><div class="container layout-aside"><form class="form" id="contact-form"><div><label for="c-topic">What can we help with?</label><select id="c-topic">${[['demo','A software demo (iRCODER or PIIMS)'],['audit','An audit or on-site training'],['coding','Contract coding'],['order','An order or the store'],['careers','A job opening'],['other','Something else']].map(o=>`<option value="${o[0]}" ${topic===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div><div class="two"><div><label for="c-name">Name</label><input id="c-name" required autocomplete="name"></div><div><label for="c-email">Work email</label><input id="c-email" type="email" required autocomplete="email"></div></div><div class="two"><div><label for="c-org">Facility</label><input id="c-org" autocomplete="organization"></div><div><label for="c-phone">Phone <span class="muted">(optional)</span></label><input id="c-phone" type="tel" autocomplete="tel"></div></div><div><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div><button class="button primary" type="submit">Send message</button><p class="hint" id="c-status" role="status"></p></form>
+<aside class="summary"><h3>Medical Asset Management, Inc.</h3><p class="small">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326</p><p class="small"><strong>Phone</strong> <a href="tel:4043461900">404-346-1900</a><br><strong>Fax</strong> 404-346-0502<br><strong>Email</strong> <a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></p><p class="small muted">iRCODER customers: 24/7 support is available by phone and inside the application.</p></aside></div></section>`;};
+
+P.legal=(k)=>{const t={terms:['Terms of use','These terms govern use of this website and the online store, including Academy course access.'],privacy:['Privacy policy','How we collect, use, and protect personal information submitted through forms, the store, and the Academy.'],hipaa:['HIPAA','iRCODER and PIIMS are HIPAA-compliant, with encryption that protects the transmission of patient data. This website does not collect protected health information.'],accessibility:['Accessibility','We aim to meet WCAG 2.1 AA across the site and Academy. Contact us if anything is hard to use.']}[k];if(!t)return P.notfound();return `${pageHeader({crumbs:[['Home','#/'],['Policies'],[t[0]]],eyebrow:'Policies',title:t[0]})}<section class="section"><div class="container narrow"><p class="lede">${t[1]}</p><div class="notice">Prototype placeholder. Final policy copy comes from legal review.</div></div></section>`;};
+
+P.sitemap=()=>`${pageHeader({crumbs:[['Home','#/'],['Sitemap']],title:'Sitemap'})}<section class="section"><div class="container"><div class="ia">${iaTree()}</div><img src="images/ia-sitemap-tree.png" alt="FigJam sitemap tree of the planned information architecture" style="margin-top:2.5rem;border-radius:var(--radius-l);box-shadow:var(--shadow-card)"></div></section>`;
+
+P.notfound=()=>`${pageHeader({title:'We can’t find that page',eyebrow:'404'})}<section class="section"><div class="container narrow"><p class="lede">It may have moved when we reorganized the site.</p><div class="button-group"><a class="button secondary" href="#/">Go home</a><button class="button tertiary" onclick="document.getElementById('open-search').click()">Search the site</button></div></div></section>`;
+
+/* ------------------------------------------------------------------
+   IA, routing, search
+------------------------------------------------------------------ */
+const IA=[
+  {h:'Home',c:'',items:[['Home','#/']]},
+  {h:'Software',c:'',items:[['iRCODER','#/software/ircoder'],['PIIMS','#/software/piims'],['iRCODER sign-in','#/software/ircoder/login'],['PIIMS sign-in','#/software/piims/login'],['Help center','#/help']]},
+  {h:'Services',c:'',items:[['Audits and training','#/services/audits'],['Contract coding','#/services/coding'],['Color-Coded Illustrations','#/services/illustrations']]},
+  {h:'About',c:'',items:[['History','#/about'],['Newsroom','#/news'],['Careers','#/about/careers'],['Contact','#/about/contact']]},
+  {h:'Academy',c:'green',items:[['Course catalog','#/academy'],['CIRCC prep','#/academy/course/circc'],['iRCODER training','#/academy/course/ircoder'],['Skill Challenges','#/academy/course/skills'],['Newsletter CEUs','#/academy/newsletter']]},
+  {h:'Cart',c:'green',items:[['Store','#/shop'],['Cart','#/cart'],['Checkout','#/checkout'],['Your orders','#/orders']]},
+  {h:'Policies',c:'purple',items:[['Terms','#/legal/terms'],['Privacy','#/legal/privacy'],['HIPAA','#/legal/hipaa'],['Accessibility','#/legal/accessibility']]},
+  {h:'System',c:'orange',items:[['404 Not found','#/missing-page'],['Sitemap','#/sitemap']]}
+];
+function iaTree(){const h=location.hash||'#/';return IA.map(col=>`<div class="ia__col ${col.c}"><h4>${col.h}</h4><ul>${col.items.map(i=>`<li><a href="${i[1]}" class="${h.split('?')[0]===i[1]?'here':''}">${i[0]}</a></li>`).join('')}</ul></div>`).join('');}
+
+const INDEX=[].concat(
+  IA.flatMap(c=>c.items.map(i=>({t:i[0],s:c.h,h:i[1]}))),
+  Object.entries(PRODUCTS).map(([id,p])=>({t:p.name,s:'Store · '+p.kind,h:'#/shop/'+id})),
+  NEWS.map(n=>({t:n.title,s:'Newsroom · '+fmtDate(n.date),h:'#/news/'+n.id})),
+  ACADEMY.flatMap(c=>lessons(c).map(l=>({t:l.title,s:'Academy · '+c.title,h:'#/academy/course/'+c.id+'/'+l.i}))),
+  [{t:'CEU certificate',s:'Academy · Newsletter quiz',h:'#/academy/newsletter/2023-01'},{t:'Request a consultation',s:'Contact',h:'#/about/contact'},{t:'Inventory management',s:'Software · PIIMS',h:'#/software/piims'}]
+);
+
+function route(){
+  const raw=(location.hash||'#/').slice(1);const [path,qs]=raw.split('?');const q=new URLSearchParams(qs||'');
+  const seg=path.split('/').filter(Boolean);let html='';let top='';
+  const m=(a)=>seg[0]===a;
+  if(!seg.length){html=P.home();}
+  else if(m('software')&&seg[1]==='ircoder'&&seg[2]==='login'){html=P.login('ircoder');top='software';}
+  else if(m('software')&&seg[1]==='piims'&&seg[2]==='login'){html=P.login('piims');top='software';}
+  else if(m('software')&&seg[1]==='ircoder'){html=P.ircoder();top='software';}
+  else if(m('software')&&seg[1]==='piims'){html=P.piims();top='software';}
+  else if(m('services')&&seg[1]==='audits'){html=P.audits();top='services';}
+  else if(m('services')&&seg[1]==='coding'){html=P.coding();top='services';}
+  else if(m('services')&&seg[1]==='illustrations'){html=P.illustrations();top='services';}
+  else if(m('about')&&seg[1]==='careers'){html=P.careers();top='about';}
+  else if(m('about')&&seg[1]==='contact'){html=P.contact(q);top='about';}
+  else if(m('about')){html=P.about();top='about';}
+  else if(m('news')&&seg[1]){html=P.article(seg[1]);top='about';}
+  else if(m('news')){html=P.news();top='about';}
+  else if(m('academy')&&seg[1]==='course'){html=P.course(seg[2],seg[3]);top='academy';}
+  else if(m('academy')&&seg[1]==='newsletter'&&seg[2]){html=P.issue(seg[2]);top='academy';}
+  else if(m('academy')&&seg[1]==='newsletter'){html=P.newsletter();top='academy';}
+  else if(m('academy')){html=P.academy();top='academy';}
+  else if(m('shop')&&seg[1]){html=P.product(seg[1]);}
+  else if(m('shop')){html=P.shop();}
+  else if(m('cart')){html=P.cart();}
+  else if(m('checkout')){html=P.checkout();}
+  else if(m('confirmation')){html=P.confirmation();}
+  else if(m('orders')){html=P.orders();}
+  else if(m('help')){html=P.help();top='software';}
+  else if(m('legal')){html=P.legal(seg[1]);}
+  else if(m('sitemap')){html=P.sitemap();}
+  else html=P.notfound();
+  const main=$('#page__content');main.innerHTML=html;
+  document.querySelectorAll('.header__link').forEach(b=>b.classList.toggle('is-current',(b.dataset.menu||b.dataset.top)===top));
+  closeMenus();$('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
+  const t=main.querySelector('h1');document.title=(t?t.textContent+' | ':'')+'Medical Asset Management';
+  if(!route._first){main.focus({preventScroll:true});}route._first=false;
+  window.scrollTo(0,0);startCarousels();updateCount();$('#ia-tree').innerHTML=iaTree();
+}
+route._first=true;
+
+/* Carousels */
+let timers=[];
+function startCarousels(){timers.forEach(clearInterval);timers=[];
+  document.querySelectorAll('.testimonial__track').forEach(tr=>{const slides=[...tr.children];const dots=[...document.querySelector(`.dots[data-for="${tr.id}"]`).children];let i=0;
+    const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('active',k===i));dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));};
+    dots.forEach((d,k)=>d.onclick=()=>{show(k);});
+    if(slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const id=setInterval(()=>show(i+1),7000);timers.push(id);tr.parentElement.addEventListener('mouseenter',()=>clearInterval(id),{once:true});}
+  });
+}
+
+/* Menus */
+function closeMenus(except){document.querySelectorAll('[data-menu]').forEach(b=>{if(b===except)return;b.setAttribute('aria-expanded','false');$('#menu-'+b.dataset.menu).classList.remove('open');});}
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';closeMenus(b);b.setAttribute('aria-expanded',!open);$('#menu-'+b.dataset.menu).classList.toggle('open',!open);}));
+document.addEventListener('click',e=>{if(!e.target.closest('.header__menu'))closeMenus();});
+$('#menu-toggle').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',o);});
+
+/* Overlays */
+function openOverlay(id){const o=$('#'+id);o.classList.add('open');o._ret=document.activeElement;(o.querySelector('input')||o.querySelector('.close')).focus();}
+function closeOverlay(o){o.classList.remove('open');if(o._ret)o._ret.focus();}
+$('#open-search').addEventListener('click',()=>{openOverlay('search');renderSearch('');});
+$('#open-ia').addEventListener('click',()=>{$('#ia-tree').innerHTML=iaTree();openOverlay('ia');});
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o||e.target.hasAttribute('data-close'))closeOverlay(o);if(e.target.closest('a'))closeOverlay(o);});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(closeOverlay);closeMenus();}if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();$('#open-search').click();}});
+function renderSearch(q){q=q.trim().toLowerCase();const hits=(q?INDEX.filter(x=>(x.t+' '+x.s).toLowerCase().includes(q)):INDEX.slice(0,8)).slice(0,12);$('#search-results').innerHTML=hits.length?hits.map(x=>`<li><a href="${x.h}">${esc(x.t)}<small>${esc(x.s)}</small></a></li>`).join(''):'<li class="muted" style="padding:.75rem">No matches. Try a product name or a topic like &ldquo;audit&rdquo;.</li>';}
+$('#search-input').addEventListener('input',e=>renderSearch(e.target.value));
+
+/* Page interactions (delegated) */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-add]');if(!t)return;
+  if(t.dataset.add){addToCart(t.dataset.add);}
+  if(t.dataset.filter){S.filter=t.dataset.filter;save();route();}
+  if(t.dataset.line){const l=S.cart.find(x=>x.id===t.dataset.line);l.qty+= +t.dataset.d;if(l.qty<1)S.cart=S.cart.filter(x=>x!==l);save();route();}
+  if(t.dataset.remove){S.cart=S.cart.filter(x=>x.id!==t.dataset.remove);save();route();}
+  if(t.id==='demo-enroll'){S.enrolled.circc=true;save();route();toast('Previewing as an enrolled learner');}
+  if(t.dataset.lesson!=null||t.dataset.complete!=null){
+    const m=location.hash.match(/course\/([^/]+)/);if(!m)return;const cid=m[1];
+    if(t.dataset.completeNext!=null){S.progress[cid+':'+t.dataset.completeNext]=true;save();}
+    if(t.dataset.complete!=null&&t.dataset.lesson==null){const k=cid+':'+t.dataset.complete;S.progress[k]=!S.progress[k];save();route();return;}
+    if(t.dataset.lesson!=null){location.hash='#/academy/course/'+cid+'/'+t.dataset.lesson;}
+  }
+  if(t.dataset.retake){delete S.quiz[t.dataset.retake];save();route();}
+  if(t.dataset.q&&document.getElementById('ill-qty')){const el=$('#ill-qty');el.textContent=Math.max(1,Math.min(10,+el.textContent+ +t.dataset.q));}
+  if(t.id==='ill-add'){const id=document.querySelector('input[name="ill"]:checked').value;addToCart(id,+$('#ill-qty').textContent);}
+});
+document.addEventListener('change',e=>{if(e.target.name==='ill'){const p=PRODUCTS[e.target.value];$('#ill-main').src=p.img;$('#ill-name').textContent=p.name;$('#ill-price').textContent=money(p.price);}});
+document.addEventListener('input',e=>{if(e.target.id==='help-q'){const q=e.target.value.toLowerCase();$('#help-results').innerHTML=GUIDE.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')||'<li class="muted" style="padding:.75rem">No matching pages.</li>';}});
+document.addEventListener('submit',e=>{
+  const f=e.target;e.preventDefault();
+  if(f.id==='checkout-form'){const name=$('#co-name').value.trim(),email=$('#co-email').value.trim();if(!name||!/.+@.+\..+/.test(email)){$('#co-error').textContent='Add your name and a valid email to place the order.';return;}
+    const t=cartTotals();const o={num:'MAM-'+String(Date.now()).slice(-6),date:new Date().toLocaleDateString('en-US'),name,email,lines:S.cart.map(l=>({...l})),total:t.total};
+    o.lines.forEach(l=>{const c=PRODUCTS[l.id].course;if(c)S.enrolled[c]=true;});S.orders.unshift(o);S.cart=[];save();location.hash='#/confirmation';}
+  if(f.id==='contact-form'){$('#c-status').textContent='Thanks! In the live site this routes to the right team by topic. (Prototype: nothing was sent.)';f.reset();}
+  if(f.id==='quiz'){const answers=QUIZ.map((q,n)=>{const c=f.querySelector(`input[name="q${n}"]:checked`);return c?+c.value:-1;});
+    if(answers.includes(-1)||!$('#cert-name').value.trim()){$('#quiz-err').textContent='Answer every question and add your name for the certificate.';return;}
+    const score=answers.reduce((a,v,n)=>a+(v===QUIZ[n].k?1:0),0);
+    S.quiz[f.dataset.issue]={score,pass:score>=7,answers,name:$('#cert-name').value.trim(),id:$('#cert-id').value.trim(),date:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};save();route();}
+});
+
+window.MAMI={toast};
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
