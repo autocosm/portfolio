@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Asset Management</title>
+<meta name="description" content="Prototype recreation of the 2020 Webflow build of medicalassetmanagement.com (v3), for portfolio use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   MAMI v3 — Webflow build (2020), recreated as a static prototype.
+   Sizing follows the "ssot" (single source of truth) page from the Webflow
+   project: html stays at 100%, body sets an 18px base (1.125rem), and
+   components size in em so they scale from their parent. At each Webflow
+   breakpoint only the body size changes, and everything follows.
+   ========================================================================== */
+:root{
+  --nav:#191923;
+  --blue:#3d7ca4;
+  --blue-dark:#2c5976;
+  --purple:#4b3f72;
+  --gold:#e0b824;
+  --gold-hover:#ecc63f;
+  --mint:#9ce9d5;
+  --ink:#333333;
+  --ink-soft:#5b5f66;
+  --bg:#eeeeee;
+  --white:#ffffff;
+  --line:#d6d6d6;
+  --radius:.25em;
+  --shadow:0 .5em 1.5em rgb(25 25 35 / 18%);
+  --container:62em;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;font-size:1.125rem;line-height:1.5;color:var(--ink);background:var(--bg)}
+@media (max-width:991px){body{font-size:1.1rem}}
+@media (max-width:767px){body{font-size:1rem}}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.15;font-weight:600;color:inherit}
+h1{font-size:3.125em}          /* 56px at the 18px base */
+h2{font-size:2.25em}           /* 40px */
+h3{font-size:1.5em}            /* 27px */
+h4{font-size:1.125em}
+p{margin:0 0 1em}
+@media (max-width:767px){h1{font-size:2.375em}h2{font-size:1.75em}h3{font-size:1.3em}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.container{max-width:var(--container);margin:0 auto;padding:0 1em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Buttons */
+.button{display:inline-block;font:inherit;font-size:.875em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;border-radius:var(--radius);padding:.9em 1.6em;cursor:pointer;background:var(--gold);color:var(--nav);transition:background .2s,transform .2s}
+.button:hover{background:var(--gold-hover);transform:translateY(-1px)}
+.button.is-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.button.is-dark{background:var(--nav);color:#fff}
+.button.is-block{display:block;width:100%;text-align:center}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:var(--nav);color:#fff}
+.header__bar{display:flex;align-items:center;justify-content:space-between;height:4.25em}
+.brand{display:flex;align-items:center;gap:.6em;color:#fff;text-decoration:none;font-weight:700;font-size:.8em;line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
+.brand img{width:2.6em;height:2.6em}
+.nav{display:flex;align-items:center;gap:.25em}
+.nav a,.nav button{font:inherit;font-size:.85em;font-weight:600;color:#fff;text-decoration:none;background:none;border:0;padding:.6em .9em;border-radius:var(--radius);cursor:pointer}
+.nav a:hover,.nav a.is-current{color:var(--gold)}
+.cart-button{display:flex;align-items:center;gap:.4em}
+.cart-button .count{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:1em;background:var(--gold);color:var(--nav);font-size:.8em;font-weight:700}
+.menu-button{display:none}
+@media (max-width:767px){
+  .menu-button{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:var(--nav);flex-direction:column;align-items:stretch;padding:.5em 1em 1em;display:none}
+  .nav.is-open{display:flex}
+  .nav a,.nav button{padding:.8em 0;text-align:left}
+}
+
+/* Toast banner (announcement bar) */
+.toast{background:var(--mint);color:var(--nav);font-size:.85em;font-weight:500;text-align:center;padding:.75em 3em .75em 1em;position:relative}
+.toast a{color:var(--nav);font-weight:700}
+.toast__close{position:absolute;right:.5em;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3em;cursor:pointer;color:var(--nav);padding:.2em .5em}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:linear-gradient(115deg,rgb(61 124 164 / 94%) 0%,rgb(61 124 164 / 88%) 45%,rgb(75 63 114 / 92%) 100%),url(images/bg-molecules.jpg) center/cover;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2em;align-items:center;padding-block:5em}
+.hero p{font-size:1.15em;max-width:28em}
+.hero__art{max-width:24em;justify-self:end;width:100%}
+@media (max-width:767px){.hero__grid{grid-template-columns:1fr;padding-block:3em}.hero__art{justify-self:center;max-width:16em}}
+
+/* Sections */
+.section{padding-block:4.5em}
+.section.is-white{background:#fff}
+.section__head{text-align:center;max-width:40em;margin:0 auto 2.5em}
+.eyebrow{display:block;font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:.75em}
+
+/* Feature rows */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:3em;align-items:center}
+.feat + .feat{margin-top:4.5em}
+.feat.is-reverse .feat__media{order:2}
+.feat__media{background:#fff;border-radius:.5em;box-shadow:var(--shadow);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.feat__media img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){.feat{grid-template-columns:1fr;gap:1.5em}.feat.is-reverse .feat__media{order:0}}
+
+/* Proof (testimonials) */
+.proof{color:#fff;background:linear-gradient(0deg,rgb(44 89 118 / 92%),rgb(44 89 118 / 92%)),url(images/bg-molecules.jpg) center/cover}
+.proof__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em}
+.quote{background:rgb(255 255 255 / 8%);border-left:.25em solid var(--gold);padding:1.5em;border-radius:var(--radius);margin:0}
+.quote p{font-size:1.05em;font-weight:500}
+.quote cite{font-style:normal;font-size:.8em;opacity:.85}
+@media (max-width:767px){.proof__grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:3em}
+.contact dl{margin:1.5em 0 0;display:grid;grid-template-columns:auto 1fr;gap:.4em 1em;font-size:.9em}
+.contact dt{font-weight:700}
+.contact dd{margin:0}
+@media (max-width:767px){.contact{grid-template-columns:1fr}}
+.form{display:grid;gap:1em}
+.form label{display:block;font-size:.8em;font-weight:700;margin-bottom:.35em}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:.9em;padding:.75em .9em;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink)}
+.form textarea{min-height:8em;resize:vertical}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+@media (max-width:479px){.form .row{grid-template-columns:1fr}}
+.form-done{background:var(--mint);color:var(--nav);padding:1em;border-radius:var(--radius);font-weight:600}
+
+/* Footer */
+.footer{background:var(--nav);color:rgb(255 255 255 / 80%);font-size:.8em;padding-block:3em}
+.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2em}
+.footer a{color:#fff;text-decoration:none}
+.footer a:hover{color:var(--gold)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4em}
+.footer h4{color:var(--gold);font-size:.85em;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:767px){.footer__grid{grid-template-columns:1fr 1fr}.footer__grid>:first-child{grid-column:1/-1}}
+
+/* Subpage header */
+.subhead{background:var(--blue);color:#fff;padding-block:3.5em;background-image:linear-gradient(115deg,rgb(61 124 164 / 95%),rgb(75 63 114 / 90%)),url(images/bg-molecules.jpg);background-size:cover}
+.subhead p{max-width:36em;font-size:1.05em;margin:0}
+
+/* Product landing (iRCODER / PIIMS) palette swap */
+.product-page{--accent:var(--blue)}
+.product-page.is-piims{--accent:#488dcb}
+.product-page .subhead{background:var(--accent);background-image:none}
+.video{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5em;align-items:center}
+.video__frame{aspect-ratio:16/9;background:var(--nav);border-radius:.5em;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.video__frame::after{content:"";position:absolute;inset:0;background:url(images/bg-molecules.jpg) center/cover;opacity:.25}
+.play{position:relative;z-index:1;width:4em;height:4em;border-radius:50%;background:var(--gold);display:grid;place-items:center;border:0;cursor:pointer}
+.play svg{width:1.4em;height:1.4em;fill:var(--nav);margin-left:.2em}
+@media (max-width:767px){.video{grid-template-columns:1fr}}
+.features4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25em}
+@media (max-width:991px){.features4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:479px){.features4{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:.5em;padding:1.5em;box-shadow:0 .1em .3em rgb(0 0 0 / 8%)}
+.card h4{color:var(--accent,var(--blue))}
+.card p{font-size:.85em;margin:0}
+.slider{position:relative;max-width:42em;margin:0 auto;text-align:center}
+.slider .quote{border:0;background:none;padding:0}
+.slider .quote p{font-size:1.25em}
+.dots{display:flex;gap:.6em;justify-content:center;margin-top:1.5em}
+.dots button{width:.75em;height:.75em;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:#fff}
+.demo-band{background:var(--gold);text-align:center;padding-block:2.5em}
+.demo-band .button{font-size:1.1em}
+
+/* Login template */
+.login{min-height:70vh;display:grid;place-items:center;background:var(--accent,var(--blue));padding:3em 1em}
+.login__card{background:#fff;border-radius:.5em;box-shadow:var(--shadow);padding:2.5em;width:100%;max-width:24em}
+.login__card .brand{color:var(--nav);margin-bottom:1.5em;font-size:.75em}
+
+/* Shop (Webflow Ecommerce) */
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:2em}
+.tabs a{text-decoration:none;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.6em 1.1em;border-radius:2em;background:#fff;color:var(--ink)}
+.tabs a.is-current{background:var(--nav);color:#fff}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em}
+@media (max-width:991px){.products{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:479px){.products{grid-template-columns:1fr}}
+.product-card{background:#fff;border-radius:.5em;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 .1em .3em rgb(0 0 0 / 8%);transition:transform .2s,box-shadow .2s}
+.product-card:hover{transform:translateY(-.2em);box-shadow:var(--shadow)}
+.product-card__img{aspect-ratio:1;background:#f6f6f6;display:grid;place-items:center;padding:1em}
+.product-card__img img{max-height:100%;object-fit:contain}
+.product-card__body{padding:1.1em 1.25em 1.4em}
+.product-card__cat{font-size:.7em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.product-card h3{font-size:1em;margin:.3em 0 .5em}
+.price{font-weight:700}
+.cover{width:70%;aspect-ratio:3/4;border-radius:.3em;background:linear-gradient(160deg,var(--blue),var(--purple));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1em;font-size:.8em;font-weight:700;box-shadow:var(--shadow)}
+.cover small{font-weight:500;opacity:.85}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:3em;align-items:start}
+.pdp__img{background:#fff;border-radius:.5em;padding:2em;display:grid;place-items:center;aspect-ratio:1}
+@media (max-width:767px){.pdp{grid-template-columns:1fr}}
+.qty{width:5em!important}
+.note{font-size:.75em;color:var(--ink-soft)}
+
+/* Cart drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgb(25 25 35 / 55%);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(26em,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+body.cart-open .drawer{transform:none}
+body.cart-open .drawer-backdrop{opacity:1;pointer-events:auto}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:1.25em 1.5em;border-bottom:1px solid var(--line)}
+.drawer__head h2{font-size:1.2em;margin:0}
+.drawer__close{background:none;border:0;font-size:1.6em;cursor:pointer;line-height:1}
+.drawer__body{flex:1;overflow:auto;padding:1em 1.5em}
+.drawer__foot{border-top:1px solid var(--line);padding:1.25em 1.5em;display:grid;gap:.75em}
+.line{display:grid;grid-template-columns:3.5em 1fr auto;gap:.9em;align-items:center;padding:.8em 0;border-bottom:1px solid var(--bg);font-size:.85em}
+.line img,.line .mini{width:3.5em;height:3.5em;object-fit:contain;background:#f6f6f6;border-radius:.25em}
+.line .mini{background:linear-gradient(160deg,var(--blue),var(--purple))}
+.line button{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;font-size:.85em;padding:0;text-decoration:underline}
+.total{display:flex;justify-content:space-between;font-weight:700}
+.empty{color:var(--ink-soft);text-align:center;padding:2em 0}
+
+/* Checkout */
+.checkout{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5em;align-items:start}
+@media (max-width:767px){.checkout{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:.5em;padding:1.75em}
+.panel h3{font-size:1.1em}
+.paypal{background:#ffc439;color:#003087;font-weight:700}
+.paypal:hover{background:#f2b929}
+
+/* Design system (ssot) */
+.ssot table{width:100%;border-collapse:collapse;background:#fff;font-size:.85em;border-radius:.5em;overflow:hidden}
+.ssot th,.ssot td{text-align:left;padding:.75em 1em;border-bottom:1px solid var(--bg);vertical-align:top}
+.ssot th{background:var(--nav);color:#fff;font-weight:600}
+.ssot code{font-size:.9em;background:var(--bg);padding:.1em .35em;border-radius:.2em}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:1em}
+.swatch{background:#fff;border-radius:.5em;overflow:hidden;font-size:.8em}
+.swatch i{display:block;height:4.5em}
+.swatch span{display:block;padding:.6em .8em}
+.scale-demo{display:grid;gap:1em}
+.scale-demo div{background:#fff;padding:1em 1.25em;border-radius:.5em}
+.ruler{display:flex;gap:.25em;align-items:flex-end;margin-top:1em}
+.ruler span{background:var(--blue);width:1.4em;border-radius:.15em .15em 0 0}
+
+/* Utility pages */
+.utility{min-height:60vh;display:grid;place-items:center;text-align:center;padding:4em 1em}
+.utility .code{font-size:5em;font-weight:700;color:var(--blue);line-height:1}
+
+/* Prototype page index (not part of the original site) */
+.pages-fab{position:fixed;right:1em;bottom:1em;z-index:80;background:var(--nav);color:#fff;border:2px solid var(--gold);border-radius:2em;padding:.6em 1.1em;font:inherit;font-size:.8em;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.pages{position:fixed;inset:0;z-index:120;background:rgb(25 25 35 / 60%);display:none;place-items:center;padding:1em}
+.pages.is-open{display:grid}
+.pages__card{background:#fff;border-radius:.5em;max-width:40em;width:100%;max-height:85vh;overflow:auto;padding:1.75em}
+.pages__card ul{list-style:none;padding:0;margin:1em 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.4em}
+.pages__card a{display:block;padding:.55em .8em;border-radius:var(--radius);background:var(--bg);text-decoration:none;color:var(--ink);font-size:.85em;font-weight:600}
+.pages__card a.is-current{background:var(--gold)}
+.pages__card small{display:block;font-weight:500;color:var(--ink-soft);font-size:.85em}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<div class="toast" id="toast" role="region" aria-label="Announcement">
+  Illustrations and case studies for CEUs can now be purchased directly from our <a href="#/shop">online store</a>.
+  <button class="toast__close" aria-label="Dismiss announcement" data-dismiss-toast>&times;</button>
+</div>
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="brand" href="#/"><img src="images/logo-monogram-white.png" alt=""><span>Medical<br>Asset<br>Management</span></a>
+    <button class="menu-button" aria-expanded="false" aria-controls="nav" id="menu-button"></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#/about-us">About</a>
+      <a href="#/ircoder">iRCODER</a>
+      <a href="#/piims">PIIMS</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/shop">Shop</a>
+      <button class="cart-button" data-open-cart aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.6a2 2 0 0 1-2-1.6L4.4 2H2V0"/></svg><span class="count" id="cart-count">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="brand" href="#/"><img src="images/logo-monogram-white.png" alt=""><span>Medical<br>Asset<br>Management</span></a>
+      <p style="margin-top:1.25em">Medical Asset Management, Inc.<br>3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326</p>
+      <p>&copy;2020 Medical Asset Management, Inc.<br>iRCODER.com&reg; and PIIMS&reg; are registered trademarks.<br>All rights reserved.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="#/about-us">About</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/shop">Shop</a></li></ul>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <ul><li><a href="#/ircoder">iRCODER</a></li><li><a href="#/ircoder/login">iRCODER sign-in</a></li><li><a href="#/piims">PIIMS</a></li><li><a href="#/piims/login">PIIMS sign-in</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" data-close-cart></div>
+<aside class="drawer" id="cart" aria-label="Your cart" aria-hidden="true">
+  <div class="drawer__head"><h2>Your cart</h2><button class="drawer__close" data-close-cart aria-label="Close cart">&times;</button></div>
+  <div class="drawer__body" id="cart-body"></div>
+  <div class="drawer__foot" id="cart-foot"></div>
+</aside>
+
+<button class="pages-fab" id="pages-fab" aria-haspopup="dialog">Webflow pages</button>
+<div class="pages" id="pages" role="dialog" aria-modal="true" aria-labelledby="pages-title">
+  <div class="pages__card">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:1em">
+      <div><span class="eyebrow">Prototype navigator</span><h2 id="pages-title" style="font-size:1.4em">Pages in the Webflow project</h2></div>
+      <button class="drawer__close" data-close-pages aria-label="Close">&times;</button>
+    </div>
+    <p class="note">These are the static pages and templates from the 2020 Webflow staging project. The navigator itself is not part of the original site.</p>
+    <ul id="pages-list"></ul>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Data ---------- */
+var PRODUCTS = {
+  'color-coded-illustrations': {
+    name:'Color-Coded Illustrations© Series', cat:'illustrations', price:65, max:10,
+    img:'images/ill-originals.png',
+    desc:'Interventional anatomy drawn by vascular order, so you can count selective catheter placements at a glance. Each set is printed in color and laminated for use at the workstation.',
+    variants:[
+      {id:'originals', label:'The Originals', img:'images/ill-originals.png', price:95},
+      {id:'venous', label:'Venous', img:'images/ill-venous.png', price:65},
+      {id:'bypass', label:'Bypass Grafts', img:'images/ill-bypass-grafts.png', price:65},
+      {id:'angiography', label:'Angiography', img:'images/ill-angiography.png', price:65}
+    ]
+  },
+  'online-course-2020': {
+    name:'Online Course 2020', cat:'certification', price:595, max:1, cover:['Online Course','2020 · 24.0 CEUs'],
+    desc:'The interventional coding course, online. Approved for 24.0 CEUs by AAPC and ASRT. Access details arrive by email after purchase.'
+  },
+  'circc-manual-2020': {
+    name:'CIRCC – Interventional Coding Manual 2020', cat:'certification', price:125, max:5, cover:['CIRCC Manual','Interventional Coding 2020'],
+    desc:'The certification prep guide for the CIRCC examination, updated for 2020 coding changes.'
+  },
+  'case-scenario-1-ceu': {
+    name:'Case Scenario – 1 CEU', cat:'certification', price:35, max:20, cover:['Case Scenario','1 CEU'],
+    desc:'A single interventional case scenario with answer rationale. Complete it to earn one continuing education unit.'
+  }
+};
+var CATS = {illustrations:'Illustrations', certification:'Certification'};
+
+var PAGES = [
+  ['#/','Home','Static page'],
+  ['#/about-us','About','Subpage template'],
+  ['#/contact','Contact','Static page'],
+  ['#/ircoder','iRCODER','Product landing template'],
+  ['#/ircoder/login','iRCODER sign-in','Login template'],
+  ['#/piims','PIIMS','Product landing, palette swap'],
+  ['#/piims/login','PIIMS sign-in','Login template'],
+  ['#/shop','Shop','Ecommerce: all products'],
+  ['#/category/illustrations','Category: Illustrations','Categories template'],
+  ['#/category/certification','Category: Certification','Categories template'],
+  ['#/product/color-coded-illustrations','Product','Products template, with SKUs'],
+  ['#/checkout','Checkout','Ecommerce'],
+  ['#/paypal-checkout','PayPal checkout','Ecommerce'],
+  ['#/order-confirmation','Order confirmation','Ecommerce'],
+  ['#/ssot','Design system (ssot)','Utility page'],
+  ['#/success','Form success','Utility page'],
+  ['#/401','401 Password','Utility page'],
+  ['#/404','404 Not found','Utility page']
+];
+
+/* ---------- State ---------- */
+var KEY='mami-v3-proto', S={cart:[], order:null};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null'); if(saved) S=Object.assign(S,saved);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- Helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n){return '$'+n.toFixed(2)+' USD';}
+function lineFor(l){var p=PRODUCTS[l.id];var v=p.variants?p.variants.filter(function(x){return x.id===l.v;})[0]:null;return {p:p,v:v,price:v?v.price:p.price,img:v?v.img:p.img,label:v?v.label:null};}
+function subtotal(){return S.cart.reduce(function(t,l){return t+lineFor(l).price*l.q;},0);}
+function count(){return S.cart.reduce(function(t,l){return t+l.q;},0);}
+function cover(p){return '<div class="cover">'+esc(p.cover[0])+'<small>'+esc(p.cover[1])+'</small></div>';}
+function thumb(p){return p.img?'<img src="'+p.img+'" alt="">':cover(p);}
+
+var ART = '<svg class="hero__art" viewBox="0 0 320 300" role="img" aria-label="Illustration of a charge capture screen beside a procedure monitor">'
+ +'<!-- Stand-in for the original clinician illustration, which was not recoverable. -->'
+ +'<rect x="30" y="40" width="200" height="140" rx="10" fill="#191923"/><rect x="42" y="52" width="176" height="104" rx="4" fill="#2c5976"/>'
+ +'<polyline points="48,110 80,110 92,80 104,135 116,95 128,110 210,110" fill="none" stroke="#9ce9d5" stroke-width="4" stroke-linejoin="round"/>'
+ +'<rect x="110" y="180" width="40" height="30" fill="#191923"/><rect x="80" y="208" width="100" height="10" rx="5" fill="#191923"/>'
+ +'<rect x="180" y="110" width="120" height="160" rx="10" fill="#fff"/><rect x="200" y="98" width="80" height="22" rx="6" fill="#e0b824"/>'
+ +'<g fill="#3d7ca4"><rect x="198" y="140" width="60" height="8" rx="4"/><rect x="198" y="170" width="84" height="8" rx="4"/><rect x="198" y="200" width="70" height="8" rx="4"/><rect x="198" y="230" width="50" height="8" rx="4"/></g>'
+ +'<g fill="none" stroke="#e0b824" stroke-width="4" stroke-linecap="round"><path d="M268 140l6 6 10-12"/><path d="M290 170l0 0"/></g>'
+ +'<circle cx="60" cy="250" r="26" fill="#9ce9d5" opacity=".9"/><circle cx="60" cy="250" r="10" fill="#fff"/>'
+ +'</svg>';
+
+/* ---------- Page templates ---------- */
+function subhead(eyebrow,title,lede){return '<section class="subhead"><div class="container"><span class="eyebrow" style="color:var(--mint)">'+eyebrow+'</span><h1>'+title+'</h1>'+(lede?'<p>'+lede+'</p>':'')+'</div></section>';}
+
+function contactSection(){
+  return '<section class="section is-white" id="contact"><div class="container contact">'
+   +'<div><h2>We&rsquo;re here for you.</h2><p>Contact us if you need medical coding, billing, or reimbursement audits on an annual, semi-annual, or episodic basis for your interventional, cardiology, or EP cases. All evaluations are tailored to your schedule and needs. We&rsquo;ll work with you to improve billing efficiency, stay current with annual coding changes, and limit errors to receive your full reimbursements the first time.</p>'
+   +'<p>Color-Coded Illustrations by Vascular Order&copy; and case studies for continuing education units (CEU) are now available for direct purchase in the <a href="#/shop">online store</a>.</p>'
+   +'<dl><dt>Email</dt><dd><a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></dd><dt>Phone</dt><dd><a href="tel:4043461900">404-346-1900</a></dd><dt>Fax</dt><dd>404-346-0502</dd></dl></div>'
+   +'<form class="form" data-form="contact"><div class="row"><div><label for="f-name">Name *</label><input id="f-name" required autocomplete="name"></div><div><label for="f-email">Email *</label><input id="f-email" type="email" required autocomplete="email"></div></div>'
+   +'<div><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel"></div>'
+   +'<div><label for="f-msg">Message *</label><textarea id="f-msg" required></textarea></div>'
+   +'<div><button class="button" type="submit">Send message</button></div></form>'
+   +'</div></section>';
+}
+
+var P = {};
+P.home = function(){
+  return '<section class="hero"><div class="container hero__grid"><div>'
+   +'<h1>Does your AR cycle feel more like a cyclone?</h1>'
+   +'<p>Get accounts receivable under control by outsourcing your interventional, cardiology, or EP coding. Our team of certified coders can improve your coding efficiency and productivity. We also perform reviews for your annual or periodic compliance and reimbursement audits.</p>'
+   +'<a class="button" href="#/contact">Contact us</a></div>'+ART+'</div></section>'
+   +'<section class="section"><div class="container">'
+   +'<div class="feat"><div class="feat__media"><img src="images/tornado-effect.jpg" alt="The Tornado Effect: a claim spins through departments before it is paid"></div><div><span class="eyebrow">iRCODER&reg;</span><h2>We have an intelligent charge capture solution.</h2><p>iRCODER&reg; takes the guesswork out of billing, slashing overhead for training, auditing, and refiling that extend your AR timeline for weeks. Current interventional, cardiology, and EP coding rules are embedded in our point-of-procedure charge capture application.</p><a class="button is-dark" href="#/ircoder">Learn more</a></div></div>'
+   +'<div class="feat is-reverse"><div class="feat__media" style="background:linear-gradient(135deg,#488dcb,#3d7ca4)"><svg viewBox="0 0 200 120" width="70%" aria-hidden="true"><g fill="#fff"><rect x="10" y="20" width="4" height="80"/><rect x="20" y="20" width="8" height="80"/><rect x="34" y="20" width="3" height="80"/><rect x="42" y="20" width="10" height="80"/><rect x="58" y="20" width="4" height="80"/><rect x="68" y="20" width="6" height="80"/><rect x="80" y="20" width="3" height="80"/><rect x="88" y="20" width="9" height="80"/><rect x="102" y="20" width="4" height="80"/><rect x="112" y="20" width="7" height="80"/><rect x="124" y="20" width="3" height="80"/><rect x="132" y="20" width="10" height="80"/><rect x="148" y="20" width="4" height="80"/><rect x="158" y="20" width="6" height="80"/><rect x="170" y="20" width="3" height="80"/><rect x="178" y="20" width="10" height="80"/></g><rect x="0" y="58" width="200" height="4" fill="#e0b824"/></svg></div><div><span class="eyebrow">PIIMS&reg;</span><h2>Inventory management has never been easier.</h2><p>We&rsquo;re more than just barcode scanning to track your inventory. With PIIMS&reg;, you&rsquo;ll never forget to charge for supplies. When combined with iRCODER&reg;, PIIMS guarantees inventory used is never overlooked while eliminating back-end edits that impact reimbursement.</p><a class="button is-dark" href="#/piims">Learn more</a></div></div>'
+   +'</div></section>'
+   +'<section class="section proof"><div class="container proof__grid">'
+   +'<blockquote class="quote"><p>Medical Asset Management is the definitive company for learning interventional radiology.</p><cite>CIRCC-certified coder &ndash; Paducah, KY</cite></blockquote>'
+   +'<blockquote class="quote"><p>iRCODER has assisted us in capturing codes our facility would have otherwise not known were billable.</p><cite>Radiology systems analyst &ndash; Goldsboro, NC</cite></blockquote>'
+   +'<blockquote class="quote"><p>PIIMS can and will save your hospital money just by keeping an eye on your inventory.</p><cite>Inventory control specialist &ndash; Little Rock, AR</cite></blockquote>'
+   +'</div></section>'+contactSection();
+};
+
+P.about = function(){
+  return subhead('About','Interventional coding experts','Medical Asset Management helps interventional radiology, cardiology, and EP departments capture every charge and get paid the first time.')
+   +'<section class="section"><div class="container" style="max-width:44em">'
+   +'<h2>Who we are</h2><p>For three decades, Medical Asset Management has offered charge capture software, certification training, coding services, and inventory management to interventional departments across the country. Our team wrote the CIRCC certification prep guide, and our Color-Coded Illustrations are used by coders and auditors nationwide.</p>'
+   +'<h2>What we do</h2><p><strong>Software.</strong> iRCODER&reg; captures charges at the point of procedure, and PIIMS&reg; tracks the supplies and devices used in every case.</p><p><strong>Services.</strong> Contract coding, compliance and reimbursement audits, and on-site training for your team.</p><p><strong>Education.</strong> CIRCC certification prep, case scenarios for CEUs, and our quarterly newsletter.</p>'
+   +'<p class="note">In the Webflow build this page used the shared Subpage Template; the copy above stands in for its placeholder text.</p>'
+   +'</div></section>';
+};
+
+P.contact = function(){return subhead('Contact','We&rsquo;re here for you.','Coding, billing, and reimbursement audits for interventional, cardiology, and EP cases, on your schedule.')+contactSection();};
+
+var LAND = {
+  ircoder:{name:'iRCODER&reg;',title:'Intelligent charge capture at the point of procedure',lede:'Current interventional, cardiology, and EP coding rules are built into every case, so charges are right before they leave the lab.',
+    feats:[['Point-of-procedure entry','Technologists document as they work, and iRCODER builds the codes from what happened.'],['Rules kept current','We update the coding logic for every annual change, so your departments don’t have to.'],['Audit/Train mode','New staff practice on real case types without touching live charges.'],['Fewer back-end edits','Clean claims the first time mean less rework and a shorter AR cycle.']],
+    quotes:[['This invaluable tool has assisted us in capturing codes that our facility would have otherwise not known were billable.','Radiology systems analyst \u2013 Goldsboro, NC'],['Knowing that iRCODER will be updated routinely with coding changes takes the burden and responsibility off the departments.','Budgets and coverage manager \u2013 Cincinnati, OH'],['iRCODER takes the guesswork out of coding peripheral, cardiac, and electrophysiology cases. You can start coding from the moment you start the case.','Cardiovascular services director \u2013 Cincinnati, OH'],['Personally, this has been the fastest ADT interface I have ever implemented.','Integration project manager \u2013 Little Rock, AR'],['The step-by-step instructions and easy-to-understand explanations are very helpful in coding new procedures. iRCODER is a must-have in any interventional lab.','Staff technologist \u2013 Goldsboro, NC']]},
+  piims:{name:'PIIMS&reg;',title:'Inventory management has never been easier',lede:'More than barcode scanning. PIIMS makes sure every supply and device used in a case is charged and restocked.',
+    feats:[['Scan at the table','Barcode every supply as it is opened, and PIIMS attaches it to the case.'],['Never miss a charge','Paired with iRCODER, every device used flows straight to the bill.'],['Par levels and reorders','See what is running low before it becomes a problem.'],['Recall ready','Find every patient who received a recalled lot in seconds.']],
+    quotes:[['PIIMS can and will save your hospital money just by keeping a good eye on your inventory. With the Expired Item report, it\u2019s easy to plan several months away.','Inventory control specialist \u2013 Little Rock, AR'],['By allowing us to see what is on consignment, we can better manage it. PIIMS is very user-friendly and a vital part of running our interventional lab.','Interventional radiology technologist \u2013 Chula Vista, CA']]}
+};
+P.landing = function(k){
+  var L=LAND[k];
+  return '<div class="product-page'+(k==='piims'?' is-piims':'')+'">'
+   +subhead('Software',L.title,L.lede)
+   +'<section class="section"><div class="container video"><div class="video__frame"><button class="play" aria-label="Play overview video" data-play><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>'
+   +'<div><h2>What is '+L.name+'?</h2><p>'+L.lede+'</p><div style="display:flex;gap:.75em;flex-wrap:wrap"><a class="button" href="#/contact">Start your free demo</a><a class="button is-ghost" style="color:var(--accent)" href="#/'+k+'/login">Customer login</a></div></div></div></section>'
+   +'<section class="section is-white"><div class="container"><div class="section__head"><h2>Features</h2></div><div class="features4">'
+   +L.feats.map(function(f){return '<div class="card"><h4>'+f[0]+'</h4><p>'+f[1]+'</p></div>';}).join('')
+   +'</div></div></section>'
+   +'<section class="section proof" style="background:var(--accent)"><div class="container"><div class="slider" id="slider">'
+   +L.quotes.map(function(q,i){return '<blockquote class="quote" '+(i?'hidden':'')+'><p>&ldquo;'+esc(q[0])+'&rdquo;</p><cite>'+esc(q[1])+'</cite></blockquote>';}).join('')
+   +'<div class="dots">'+L.quotes.map(function(q,i){return '<button aria-label="Testimonial '+(i+1)+'" aria-current="'+(i===0)+'" data-dot="'+i+'"></button>';}).join('')+'</div></div></div></section>'
+   +'<section class="demo-band"><div class="container"><a class="button is-dark" href="#/contact">Start your free demo</a></div></section></div>';
+};
+P.login = function(k){
+  return '<div class="product-page'+(k==='piims'?' is-piims':'')+'"><section class="login"><div class="login__card">'
+   +'<a class="brand" href="#/"><img src="images/logo-monogram-onyx.png" alt=""><span>Medical<br>Asset<br>Management</span></a>'
+   +'<h1 style="font-size:1.6em">'+LAND[k].name+' sign-in</h1>'
+   +'<form class="form" data-form="login"><div><label for="l-user">Username</label><input id="l-user" autocomplete="username"></div><div><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password"></div><button class="button is-block" type="submit">Sign in</button><p class="note" id="login-msg">Forgot your password? Call support at 404-346-1900.</p></form>'
+   +'</div></section></div>';
+};
+
+function grid(list){
+  return '<div class="products">'+list.map(function(id){var p=PRODUCTS[id];var from=p.variants?Math.min.apply(null,p.variants.map(function(v){return v.price;})):p.price;
+    return '<a class="product-card" href="#/product/'+id+'"><div class="product-card__img">'+thumb(p)+'</div><div class="product-card__body"><span class="product-card__cat">'+CATS[p.cat]+'</span><h3>'+esc(p.name)+'</h3><span class="price">'+(p.variants?'From ':'')+money(from)+'</span></div></a>';}).join('')+'</div>';
+}
+function tabs(cur){return '<nav class="tabs" aria-label="Categories"><a href="#/shop" class="'+(cur?'':'is-current')+'">All</a>'+Object.keys(CATS).map(function(c){return '<a href="#/category/'+c+'" class="'+(cur===c?'is-current':'')+'">'+CATS[c]+'</a>';}).join('')+'</nav>';}
+P.shop = function(){return subhead('Shop','Online store','Illustrations, manuals, and case studies for continuing education units.')+'<section class="section"><div class="container">'+tabs()+grid(Object.keys(PRODUCTS))+'<p class="note" style="margin-top:2em">Prototype note: only the CIRCC manual price ($125) comes from the source material. Other prices are placeholders.</p></div></section>';};
+P.category = function(c){if(!CATS[c])return P.notfound();return subhead('Shop',CATS[c],null)+'<section class="section"><div class="container">'+tabs(c)+grid(Object.keys(PRODUCTS).filter(function(id){return PRODUCTS[id].cat===c;}))+'</div></section>';};
+P.product = function(id){
+  var p=PRODUCTS[id]; if(!p) return P.notfound();
+  var v=p.variants?p.variants[0]:null;
+  return '<section class="section"><div class="container"><p class="note"><a href="#/shop">Shop</a> / <a href="#/category/'+p.cat+'">'+CATS[p.cat]+'</a></p><div class="pdp">'
+   +'<div class="pdp__img" id="pdp-img">'+(v?'<img src="'+v.img+'" alt="'+esc(v.label)+'">':thumb(p))+'</div>'
+   +'<div><span class="eyebrow">'+CATS[p.cat]+'</span><h1 style="font-size:2em">'+esc(p.name)+'</h1><p class="price" id="pdp-price" style="font-size:1.3em">'+money(v?v.price:p.price)+'</p><p>'+esc(p.desc)+'</p>'
+   +'<form class="form" data-form="add" data-id="'+id+'">'
+   +(p.variants?'<div><label for="pdp-v">Version</label><select id="pdp-v">'+p.variants.map(function(x){return '<option value="'+x.id+'">'+esc(x.label)+'</option>';}).join('')+'</select></div>':'')
+   +'<div><label for="pdp-q">Quantity</label><input id="pdp-q" class="qty" type="number" min="1" max="'+p.max+'" value="1"></div>'
+   +'<div><button class="button" type="submit">Add to cart</button></div><p class="note">Limit '+p.max+' per order.</p></form></div></div></div></section>';
+};
+
+function summary(){
+  return '<div class="panel"><h3>Order summary</h3>'+S.cart.map(function(l){var x=lineFor(l);return '<div class="line"><span>'+(x.img?'<img src="'+x.img+'" alt="">':'<span class="mini" style="display:block"></span>')+'</span><span>'+esc(x.p.name)+(x.label?'<br><small>'+esc(x.label)+'</small>':'')+'<br><small>Qty '+l.q+'</small></span><span>'+money(x.price*l.q)+'</span></div>';}).join('')
+   +'<p class="total" style="margin-top:1em"><span>Total</span><span>'+money(subtotal())+'</span></p></div>';
+}
+P.checkout = function(paypal){
+  if(!S.cart.length) return '<section class="utility"><div><h1 style="font-size:2em">Your cart is empty</h1><p><a class="button" href="#/shop">Continue shopping</a></p></div></section>';
+  return '<section class="section"><div class="container"><h1 style="font-size:2em">'+(paypal?'Review your PayPal order':'Checkout')+'</h1><div class="checkout">'
+   +'<form class="form panel" data-form="checkout">'
+   +(paypal?'<p>You are signed in with PayPal. Confirm your details to place the order.</p>':'<button type="button" class="button paypal is-block" data-paypal>Pay with PayPal</button><p class="note" style="text-align:center">or pay with card</p>')
+   +'<h3>Customer information</h3><div><label for="c-email">Email *</label><input id="c-email" type="email" required autocomplete="email"></div>'
+   +'<h3>Shipping address</h3><div><label for="c-name">Full name *</label><input id="c-name" required autocomplete="name"></div><div><label for="c-addr">Street address *</label><input id="c-addr" required autocomplete="street-address"></div><div class="row"><div><label for="c-city">City *</label><input id="c-city" required autocomplete="address-level2"></div><div><label for="c-zip">ZIP *</label><input id="c-zip" required autocomplete="postal-code"></div></div>'
+   +(paypal?'':'<h3>Payment info</h3><div><label for="c-card">Card number</label><input id="c-card" disabled placeholder="Disabled in this prototype"></div>')
+   +'<button class="button is-block" type="submit">Place order</button></form>'+summary()+'</div></div></section>';
+};
+P.confirmation = function(){
+  var o=S.order; if(!o) return '<section class="utility"><div><h1 style="font-size:2em">No recent order</h1><p><a class="button" href="#/shop">Visit the shop</a></p></div></section>';
+  return '<section class="section"><div class="container" style="max-width:44em"><div class="form-done" style="margin-bottom:1.5em">Thank you! Your order #'+o.num+' has been received.</div><h1 style="font-size:2em">Order confirmation</h1><p>A receipt is on its way to '+esc(o.email)+'.</p><div class="panel"><h3>Items</h3>'
+   +o.lines.map(function(l){return '<p style="display:flex;justify-content:space-between;gap:1em"><span>'+esc(l.n)+' &times; '+l.q+'</span><span>'+money(l.t)+'</span></p>';}).join('')
+   +'<p class="total"><span>Total</span><span>'+money(o.total)+'</span></p></div><p style="margin-top:1.5em"><a class="button" href="#/shop">Continue shopping</a></p></div></section>';
+};
+
+P.ssot = function(){
+  var sw=[['Nav','#191923','--nav'],['Blue','#3d7ca4','--blue'],['Blue dark','#2c5976','--blue-dark'],['Purple','#4b3f72','--purple'],['Gold','#e0b824','--gold'],['Mint','#9ce9d5','--mint'],['Ink','#333333','--ink'],['Background','#eeeeee','--bg']];
+  return subhead('Utility','Design system','The single source of truth for this Webflow project: one base size, relative units, and the classes every page shares.')
+   +'<section class="section ssot"><div class="container">'
+   +'<h2>Sizing</h2><p>The html element stays at the browser default (16px). The body sets the base size to 1.125rem, or 18px. Everything inside sizes in em, in steps of &#8539; em, so a component scales from its parent. At each breakpoint, only the body size changes.</p>'
+   +'<table><thead><tr><th>Breakpoint</th><th>Body size</th><th>Base</th></tr></thead><tbody><tr><td>Desktop (992px and up)</td><td><code>1.125rem</code></td><td>18px</td></tr><tr><td>Tablet (991px and down)</td><td><code>1.1rem</code></td><td>17.6px</td></tr><tr><td>Mobile (767px and down)</td><td><code>1rem</code></td><td>16px</td></tr></tbody></table>'
+   +'<div class="ruler" aria-hidden="true">'+[1,2,3,4,5,6,7,8].map(function(n){return '<span style="height:'+(n/8*4)+'em" title="'+n+'/8 em"></span>';}).join('')+'</div><p class="note">&#8539; em increments, from &#8539; to 1 em, drawn at four times scale.</p>'
+   +'<h2 style="margin-top:2em">Type</h2><div class="scale-demo">'
+   +'<div><h1 style="margin:0">Heading 1</h1><code>3.125em &middot; 56px &middot; 600</code></div>'
+   +'<div><h2 style="margin:0">Heading 2</h2><code>2.25em &middot; 40px &middot; 600</code></div>'
+   +'<div><h3 style="margin:0">Heading 3</h3><code>1.5em &middot; 27px &middot; 600</code></div>'
+   +'<div><p style="margin:0">Body text in Montserrat at the base size, #333 on #eee.</p><code>1em &middot; 18px &middot; 400</code></div></div>'
+   +'<h2 style="margin-top:2em">Color</h2><div class="swatches">'+sw.map(function(s){return '<div class="swatch"><i style="background:'+s[1]+'"></i><span><strong>'+s[0]+'</strong><br>'+s[1]+'<br><code>'+s[2]+'</code></span></div>';}).join('')+'</div>'
+   +'<h2 style="margin-top:2em">Buttons</h2><div style="display:flex;gap:1em;flex-wrap:wrap;align-items:center"><a class="button" href="#/ssot">Primary</a><a class="button is-dark" href="#/ssot">Dark</a><a class="button is-ghost" style="color:var(--blue)" href="#/ssot">Ghost</a></div>'
+   +'<h2 style="margin-top:2em">Sections</h2><table><thead><tr><th>Class</th><th>Use</th></tr></thead><tbody>'
+   +[['header','Sticky navigation bar'],['toast','Announcement bar under the header'],['hero','Blue gradient with the molecule background'],['feat','Alternating image and copy rows'],['proof','Testimonials over the molecule background'],['contact','Contact details and form'],['footer','Address, legal, and links']].map(function(r){return '<tr><td><code>.'+r[0]+'</code></td><td>'+r[1]+'</td></tr>';}).join('')
+   +'</tbody></table></div></section>';
+};
+
+P.utility = function(code,title,text,cta){return '<section class="utility"><div><div class="code">'+code+'</div><h1 style="font-size:2em">'+title+'</h1><p>'+text+'</p>'+(cta||'<a class="button" href="#/">Back to home</a>')+'</div></section>';};
+P.notfound = function(){return P.utility('404','Page not found','The page you are looking for doesn&rsquo;t exist or has been moved.');};
+
+/* ---------- Router ---------- */
+var main=document.getElementById('main');
+function route(){
+  var h=location.hash.replace(/^#\/?/,'').split('/'), html, t='Medical Asset Management';
+  switch(h[0]){
+    case '': html=P.home(); break;
+    case 'about-us': html=P.about(); t='About | '+t; break;
+    case 'contact': html=P.contact(); t='Contact | '+t; break;
+    case 'ircoder': case 'piims': html=h[1]==='login'?P.login(h[0]):P.landing(h[0]); t=(h[0]==='ircoder'?'iRCODER':'PIIMS')+' | '+t; break;
+    case 'shop': html=P.shop(); t='Shop | '+t; break;
+    case 'category': html=P.category(h[1]); t=(CATS[h[1]]||'Shop')+' | '+t; break;
+    case 'product': html=P.product(h[1]); t=(PRODUCTS[h[1]]?PRODUCTS[h[1]].name:'Product')+' | '+t; break;
+    case 'checkout': html=P.checkout(false); t='Checkout | '+t; break;
+    case 'paypal-checkout': html=P.checkout(true); t='PayPal checkout | '+t; break;
+    case 'order-confirmation': html=P.confirmation(); t='Order confirmation | '+t; break;
+    case 'ssot': html=P.ssot(); t='Design system | '+t; break;
+    case 'success': html=P.utility('&#10003;','Thank you!','Your message has been received. We&rsquo;ll be in touch within one business day.'); break;
+    case '401': html=P.utility('401','This page is protected','Enter the password to view the staging site.','<form class="form" data-form="pw" style="max-width:20em;margin:0 auto"><label for="pw" class="sr-only">Password</label><input id="pw" type="password" placeholder="Password"><button class="button is-block" type="submit">Submit</button></form>'); break;
+    default: html=P.notfound(); t='Not found | '+t;
+  }
+  main.innerHTML=html; document.title=t;
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('is-current',a.getAttribute('href')==='#/'+h[0]&&h[0]!=='');});
+  document.getElementById('nav').classList.remove('is-open');
+  renderPages(); startSlider();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Cart ---------- */
+function renderCart(){
+  document.getElementById('cart-count').textContent=count();
+  var body=document.getElementById('cart-body'), foot=document.getElementById('cart-foot');
+  if(!S.cart.length){body.innerHTML='<p class="empty">No items found.</p>';foot.innerHTML='<a class="button is-block" href="#/shop" data-close-cart>Shop now</a>';return;}
+  body.innerHTML=S.cart.map(function(l,i){var x=lineFor(l);return '<div class="line"><span>'+(x.img?'<img src="'+x.img+'" alt="">':'<span class="mini" style="display:block"></span>')+'</span><span><strong>'+esc(x.p.name)+'</strong>'+(x.label?'<br>'+esc(x.label):'')+'<br>'+money(x.price)+'<br><button data-remove="'+i+'">Remove</button></span><span><label class="sr-only" for="q'+i+'">Quantity</label><input id="q'+i+'" class="qty" style="width:3.5em;padding:.4em" type="number" min="1" max="'+x.p.max+'" value="'+l.q+'" data-qty="'+i+'"></span></div>';}).join('');
+  foot.innerHTML='<p class="total"><span>Subtotal</span><span>'+money(subtotal())+'</span></p><a class="button is-block" href="#/checkout" data-close-cart>Continue to checkout</a><button class="button paypal is-block" data-paypal>Pay with PayPal</button>';
+}
+function openCart(o){document.body.classList.toggle('cart-open',o);document.getElementById('cart').setAttribute('aria-hidden',String(!o));if(o)document.querySelector('.drawer__close').focus();}
+
+/* ---------- Testimonial slider ---------- */
+var timer;
+function startSlider(){
+  clearInterval(timer); var s=document.getElementById('slider'); if(!s) return;
+  var qs=s.querySelectorAll('.quote'), ds=s.querySelectorAll('[data-dot]'), i=0;
+  function show(n){i=n;qs.forEach(function(q,j){q.hidden=j!==n;});ds.forEach(function(d,j){d.setAttribute('aria-current',String(j===n));});}
+  s.addEventListener('click',function(e){var d=e.target.closest('[data-dot]');if(d){show(+d.dataset.dot);clearInterval(timer);}});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(function(){show((i+1)%qs.length);},6000);
+}
+
+/* ---------- Page navigator ---------- */
+function renderPages(){
+  var cur='#/'+location.hash.replace(/^#\/?/,'');
+  document.getElementById('pages-list').innerHTML=PAGES.map(function(p){return '<li><a href="'+p[0]+'" class="'+(p[0]===cur||(cur==='#/'&&p[0]==='#/')?'is-current':'')+'" data-close-pages>'+p[1]+'<small>'+p[2]+'</small></a></li>';}).join('');
+}
+function openPages(o){document.getElementById('pages').classList.toggle('is-open',o);if(o)document.querySelector('[data-close-pages]').focus();else document.getElementById('pages-fab').focus();}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('[data-open-cart]')){openCart(true);return;}
+  if(t.closest('[data-close-cart]')){openCart(false);}
+  if(t.closest('#pages-fab')){openPages(true);return;}
+  if(t.closest('[data-close-pages]')||t.id==='pages'){openPages(false);}
+  if(t.closest('[data-dismiss-toast]')){document.getElementById('toast').remove();}
+  if(t.closest('#menu-button')){var n=document.getElementById('nav');var o=!n.classList.contains('is-open');n.classList.toggle('is-open',o);t.closest('#menu-button').setAttribute('aria-expanded',String(o));}
+  var r=t.closest('[data-remove]'); if(r){S.cart.splice(+r.dataset.remove,1);save();renderCart();}
+  if(t.closest('[data-paypal]')){openCart(false);location.hash='#/paypal-checkout';}
+  if(t.closest('[data-play]')){t.closest('.video__frame').innerHTML='<p style="position:relative;z-index:1;padding:1em;text-align:center">The product overview video played here.</p>';}
+});
+document.addEventListener('change',function(e){
+  var q=e.target.closest('[data-qty]'); if(q){var l=S.cart[+q.dataset.qty];l.q=Math.max(1,Math.min(lineFor(l).p.max,+q.value||1));save();renderCart();}
+  if(e.target.id==='pdp-v'){var p=PRODUCTS[location.hash.split('/')[2]];var v=p.variants.filter(function(x){return x.id===e.target.value;})[0];document.getElementById('pdp-img').innerHTML='<img src="'+v.img+'" alt="'+esc(v.label)+'">';document.getElementById('pdp-price').textContent=money(v.price);}
+});
+document.addEventListener('submit',function(e){
+  var f=e.target, k=f.dataset.form; e.preventDefault();
+  if(k==='contact'){location.hash='#/success';}
+  else if(k==='login'){document.getElementById('login-msg').textContent='Prototype only: sign-in would open the application.';}
+  else if(k==='pw'){location.hash='#/';}
+  else if(k==='add'){
+    var id=f.dataset.id,p=PRODUCTS[id],vEl=document.getElementById('pdp-v'),v=vEl?vEl.value:null,q=Math.max(1,Math.min(p.max,+document.getElementById('pdp-q').value||1));
+    var ex=S.cart.filter(function(l){return l.id===id&&l.v===v;})[0]; if(ex) ex.q=Math.min(p.max,ex.q+q); else S.cart.push({id:id,v:v,q:q});
+    save(); renderCart(); openCart(true);
+  }
+  else if(k==='checkout'){
+    S.order={num:String(Date.now()).slice(-6),email:document.getElementById('c-email').value,total:subtotal(),lines:S.cart.map(function(l){var x=lineFor(l);return {n:x.p.name+(x.label?' – '+x.label:''),q:l.q,t:x.price*l.q};})};
+    S.cart=[]; save(); renderCart(); location.hash='#/order-confirmation';
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){openCart(false);if(document.getElementById('pages').classList.contains('is-open'))openPages(false);}});
+
+/* Mobile menu button (rendered here so the markup above stays close to the Webflow navbar structure) */
+(function(){var b=document.getElementById("menu-button");b.setAttribute('aria-label','Menu');b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>';b.style.background='none';b.style.border='0';b.style.cursor='pointer';b.style.padding='.5em';})();
+
+window.addEventListener('hashchange',route);
+renderCart(); route();
+})();
+</script>
+</body>
+</html>
