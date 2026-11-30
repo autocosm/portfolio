@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Cycle Simulator</title>
+<meta name="description" content="Prototype: the Inspiration Martial Arts 8-week social content cycle, from Monday prep to the posts families see in their feeds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== IMA tokens (mirrors inspiration-martial-arts-site.html and ima-customer-phone-simulator.html) ===== */
+:root{
+  --font-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Red Hat Display","Red Hat Text",system-ui,sans-serif;
+  --font-mono:"Red Hat Mono",ui-monospace,monospace;
+  --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  --gray-00:#fbfcfc;--gray-05:#ecefef;--gray-10:#dadee0;--gray-20:#c5cdcf;--gray-30:#adb6ba;--gray-40:#979fa4;--gray-50:#83898e;--gray-60:#6f7379;--gray-70:#5c5f64;--gray-80:#494b50;--gray-90:#37373b;--gray-95:#2c2d30;--gray-99:#232427;
+  --frost-05:#e8f0f3;--frost-10:#d8e6ea;--frost-20:#b8d0d8;--frost-50:#758b99;--frost-90:#343745;
+  --blue-05:#e5f0f5;--blue-10:#cae2ea;--blue-60:#3b76af;--blue-95:#232a52;
+  --green-10:#acead4;--green-80:#035552;
+  --gold-05:#f8edd2;--gold-10:#f2dca9;--gold-70:#81560f;
+  --red-05:#ffeae6;--red-10:#ffd3cb;--red-60:#e80000;--red-70:#c10000;
+  --brand-brick:#940201;--brand-red:#d32f2f;--brand-onyx:#13182b;--brand-volt:#dee800;--brand-indigo:#3b4cc0;--gm-gold:#e6ba4b;
+  --ch-fb:#1877f2;--ch-tt:#111;--ch-yt:#ff0033;--ch-meta:#0866ff;
+  --ink:#13182b;--ink-2:#37373b;--ink-3:#5c5f64;--line:#dadee0;--line-2:#c5cdcf;
+  --panel:#ffffffd9;--page:#e8eef2;
+  --radius-s:.5rem;--radius-m:1rem;--radius-l:1.5rem;
+  --shadow-1:1px 2px 4px 0 rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;
+  background:radial-gradient(60rem 40rem at 85% 10%,rgba(59,76,192,.16),transparent 60%),radial-gradient(50rem 40rem at 70% 100%,rgba(211,47,47,.12),transparent 60%),radial-gradient(40rem 30rem at 0% 0%,rgba(222,232,0,.14),transparent 60%),var(--page);background-attachment:fixed}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #1698d9;outline-offset:2px}
+
+/* ===== Shell layout ===== */
+.app{display:grid;grid-template-columns:minmax(360px,440px) 1fr;height:100vh;height:100dvh}
+.ctrl{overflow-y:auto;padding:1.5rem 1.25rem 2rem 1.5rem;border-right:1px solid rgba(19,24,43,.08);scrollbar-width:thin}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;min-width:0;min-height:0}
+.viewing{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-3);text-align:center;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.viewing b{font-weight:500;color:var(--ink-2)}
+.brand{display:flex;gap:.8rem;align-items:center;margin:0 0 1.25rem}
+.brand svg{width:48px;height:48px;flex:none}
+.brand h1{font-family:var(--font-head);font-weight:900;font-size:1.45rem;letter-spacing:-.02em;margin:0;line-height:1.05}
+.brand p{margin:.2rem 0 0;color:var(--ink-3);font-size:.9rem}
+.card{background:var(--panel);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:var(--radius-l);padding:1.1rem 1.1rem 1.2rem;box-shadow:0 1px 2px rgba(19,24,43,.06),0 8px 24px rgba(19,24,43,.06);margin-bottom:1rem}
+.card h2{font-family:var(--font-mono);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-brick);margin:0 0 .8rem;display:flex;align-items:center;gap:.5rem}
+.card h2:before{content:"";width:1.25rem;height:2px;background:currentColor}
+.card h2 .count{margin-left:auto;color:var(--ink-3);letter-spacing:.04em;text-transform:none;font-family:var(--font-body);font-size:.8rem}
+.lbl{font-weight:700;font-size:.85rem;color:var(--ink-2);margin:.9rem 0 .4rem;display:block}
+
+/* date nav */
+.today{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:center}
+.nbtn{height:2.5rem;min-width:2.5rem;border-radius:.65rem;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;font-weight:700;padding:0 .6rem}
+.nbtn:hover:not(:disabled){border-color:var(--ink)}
+.nbtn:disabled{opacity:.35;cursor:default}
+.datebox{height:2.5rem;border-radius:.65rem;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-family:var(--font-head);font-size:1.02rem}
+.datebox small{font-family:var(--font-mono);font-weight:500;font-size:.7rem;color:var(--ink-3)}
+
+/* cycle calendar (mirrors the content calendar) */
+.cc{margin-top:.9rem;display:grid;grid-template-columns:1.7rem repeat(5,minmax(0,1fr));gap:3px}
+.cc .hd{font-family:var(--font-mono);color:var(--ink-3);text-align:center;font-size:.64rem;padding-bottom:.15rem;letter-spacing:.06em}
+.cc .wn{font-family:var(--font-head);font-weight:900;color:var(--brand-red);font-size:1.1rem;display:grid;place-items:center}
+.mc{position:relative;min-height:3.15rem;border-radius:.5rem;border:1px solid var(--line);background:#fff;cursor:pointer;padding:.22rem .28rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:2px;font-size:.62rem;line-height:1.12;min-width:0;overflow:hidden}
+.mc:disabled{background:transparent;border-style:dashed;cursor:default;opacity:.4}
+.mc .dn{font-size:.6rem;color:var(--ink-3);font-weight:600;display:flex;justify-content:space-between;gap:2px}
+.mc .lb{font-weight:600;color:var(--ink-2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mc.prep{background:var(--gray-05);border-color:var(--gray-05)}
+.mc.prep:hover{border-color:var(--gray-40)}
+.mc.post{background:var(--brand-onyx);border-color:var(--brand-onyx);color:#fff}
+.mc.post .dn{color:var(--gray-30)}
+.mc.post .dn b{font-family:var(--font-mono);font-weight:500;color:var(--brand-volt)}
+.mc.post .lb{color:var(--brand-volt);font-family:var(--font-head);font-weight:800}
+.mc .chs{display:flex;gap:2px}
+.mc[aria-pressed=true]{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--brand-red)}
+.mc.test{grid-column:2/-1;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--gray-05) 0 8px,#fff 8px 16px);border-color:var(--line);text-align:center;min-height:2.7rem}
+.mc.test b{font-family:var(--font-head);font-weight:900;font-size:.95rem;color:var(--gray-60);letter-spacing:-.01em}
+.mc.test small{font-family:var(--font-mono);font-size:.6rem;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.75rem;font-size:.75rem;color:var(--ink-3)}
+.legend span{display:inline-flex;gap:.35rem;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.tally{display:flex;gap:.3rem 1rem;flex-wrap:wrap;margin-top:.8rem;padding-top:.75rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-3)}
+.tally b{color:var(--ink);font-family:var(--font-head);font-weight:800}
+
+/* channel glyphs */
+.cg{width:16px;height:16px;border-radius:4px;display:inline-grid;place-items:center;color:#fff;flex:none}
+.cg svg{width:11px;height:11px}
+.cg.sm{width:11px;height:11px;border-radius:3px}.cg.sm svg{width:8px;height:8px}
+.cg.fb{background:var(--ch-fb);border-radius:50%}
+.cg.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.cg.tt{background:var(--ch-tt)}
+.cg.yt{background:var(--ch-yt)}
+.cg.meta{background:var(--ch-meta)}
+.cg.google{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.cg.prep{background:var(--gray-60)}
+.cg.test{background:var(--gm-gold);color:var(--ink)}
+.cg.home{background:var(--ink)}
+
+/* behind this moment */
+.why h3{font-family:var(--font-head);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;margin:0 0 .25rem;line-height:1.15}
+.why .meta{font-size:.82rem;color:var(--ink-3);margin-bottom:.8rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.src{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.04em;padding:.12rem .45rem;border-radius:99px;background:var(--gold-05);color:var(--gold-70);text-transform:uppercase;white-space:nowrap}
+.src.cal{background:var(--blue-05);color:var(--brand-indigo)}
+.why dl{margin:0;display:grid;grid-template-columns:5.4rem 1fr;gap:.55rem .7rem;font-size:.88rem;line-height:1.4}
+.why dt{font-weight:700;color:var(--ink-3);font-size:.78rem;padding-top:.1rem}
+.why dd{margin:0;color:var(--ink-2)}
+.why dd .src{margin-left:.3rem;vertical-align:1px}
+.why .purpose{background:var(--brand-brick);color:#fff;border-radius:.8rem;padding:.7rem .85rem;font-size:.9rem;line-height:1.4;margin:0 0 .9rem}
+.why .purpose small{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red-10);margin-bottom:.2rem}
+.why ul{margin:.1rem 0 0;padding-left:1.05rem}
+.why li{margin:.15rem 0}
+.linkbtn{background:none;border:0;padding:0;color:var(--brand-indigo);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{padding:.38rem .8rem;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.chip:hover{border-color:var(--gray-40)}
+.chip[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.foot{font-size:.75rem;color:var(--ink-3);line-height:1.45;padding:0 .3rem}
+
+/* app pills above the phone */
+.apps{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;flex:none;max-width:calc(100% - 24px)}
+.ap{display:inline-flex;gap:.4rem;align-items:center;padding:.28rem .7rem .28rem .32rem;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink-2)}
+.ap:hover{border-color:var(--gray-40)}
+.ap[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.ap .cg{width:20px;height:20px;border-radius:50%}
+.ap .cg svg{width:12px;height:12px}
+
+/* mobile bar + drawer */
+.mbar{display:none}
+.scrim{display:none}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;width:100%;max-width:100vw;overflow:hidden}
+  html,body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+  .mbar{display:flex;align-items:center;gap:.5rem;padding:.6rem 16px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(19,24,43,.08);z-index:5;min-width:0;max-width:100vw}
+  .mbar .menu{display:inline-flex;align-items:center;gap:.4rem;height:2.4rem;padding:0 .8rem;border-radius:.65rem;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer;flex:none}
+  .mbar .menu svg{width:18px;height:18px}
+  .mbar .mid{flex:1;min-width:0;text-align:center;line-height:1.1}
+  .mbar .mid b{display:block;font-family:var(--font-head);font-size:.95rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .mid small{display:block;font-size:.72rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .nbtn{height:2.4rem;min-width:2.4rem;flex:none}
+  .viewing{font-size:.66rem}
+  .ctrl{position:fixed;inset:0 auto 0 0;width:min(420px,92vw);background:#eef2f5;z-index:20;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.25);padding:1rem 16px 2rem}
+  .app.open .ctrl{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(19,24,43,.45);z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}
+  .app.open .scrim{opacity:1;pointer-events:auto}
+  .closer{display:inline-flex!important}
+}
+@media (max-width:560px){
+  .mbar .menu span{display:none}
+  .mbar .menu{width:2.4rem;padding:0;justify-content:center}
+  .ap{padding:.28rem;font-size:0;gap:0}
+}
+.closer{display:none;margin-left:auto;align-self:flex-start;border:0;background:#fff;border-radius:.6rem;width:2.3rem;height:2.3rem;align-items:center;justify-content:center;cursor:pointer;font-size:1.3rem}
+
+/* ===== Phone ===== */
+.phone-wrap{position:relative;flex:none}
+.phone{position:absolute;top:0;left:0;width:414px;height:868px;transform-origin:0 0;border-radius:66px;background:#0d0f16;padding:12px;box-shadow:0 0 0 2px #2b2f3a,0 30px 80px rgba(19,24,43,.35),0 8px 20px rgba(19,24,43,.2)}
+.screen{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;background:#fff;font-family:var(--ios);color:#111;isolation:isolate}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:50}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 46px;font-weight:600;font-size:16px;z-index:40;pointer-events:none}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.sbar svg{height:12px;width:auto}
+.screen.dark .sbar{color:#fff}
+.hbar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:138px;height:5px;border-radius:3px;background:#111;z-index:45;cursor:pointer;border:0;padding:0}
+.hbar:after{content:"";position:absolute;inset:-12px -20px}
+.screen.dark .hbar{background:#fff}
+.view{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:30px}
+.scroll::-webkit-scrollbar{display:none}
+.emptyapp{padding:60px 30px;text-align:center;color:#8a8a8e;font-size:15px;line-height:1.45}
+.emptyapp b{display:block;color:#111;font-size:17px;margin-bottom:4px}
+.pav{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:#13182b}
+.pav svg{width:100%;height:100%}
+.isnew{animation:drop .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.ptoast{position:absolute;top:58px;left:12px;right:12px;z-index:70;background:rgba(30,30,34,.92);color:#fff;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(-8px);transition:all .2s;pointer-events:none}
+.ptoast.on{opacity:1;transform:none}
+
+/* home screen */
+.wall{background:radial-gradient(30rem 22rem at 20% 10%,#3b4cc0 0%,transparent 60%),radial-gradient(26rem 26rem at 100% 70%,#940201 0%,transparent 60%),radial-gradient(20rem 20rem at 30% 100%,#035552,transparent 60%),#13182b}
+.homev{padding:74px 22px 0;color:#fff}
+.widget{margin:4px 0 26px;border-radius:22px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);padding:14px 16px}
+.widget small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8;font-weight:600}
+.widget b{display:block;font-size:17px;margin-top:2px}
+.widget p{margin:2px 0 0;font-size:13px;opacity:.85}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.happ{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;cursor:pointer;background:none;border:0;color:#fff;position:relative;padding:0}
+.appic{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;flex:none;color:#fff}
+.appic svg{width:32px;height:32px}
+.happ.dim{cursor:default;opacity:.85}
+.happ.dim .appic{background:rgba(255,255,255,.18)}
+.appic.fb{background:var(--ch-fb)}
+.appic.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.appic.tt{background:#000}
+.appic.yt{background:#fff}
+.appic.yt svg{width:40px}
+.appic.google{background:#fff}
+.appic.photos{background:#fff}
+.appic.tasks{background:#fff}
+.badge{position:absolute;top:-6px;right:2px;min-width:22px;height:22px;border-radius:11px;background:#ff3b30;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.dock{position:absolute;bottom:26px;left:12px;right:12px;height:92px;border-radius:32px;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center}
+
+/* ===== Media: video player, overlays, graphics ===== */
+.vp{position:relative;overflow:hidden;background:#000;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.vp .fr{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.vp .fr.on{opacity:1}
+.vp .fr>img{width:100%;height:100%;object-fit:cover}
+.vp .fr.on>img{animation:kb 3.4s ease-out both}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.vp .sub{position:absolute;left:18px;right:18px;bottom:24%;text-align:center;z-index:3;pointer-events:none}
+.vp .sub span{display:none;background:rgba(19,24,43,.82);color:#fff;font-family:var(--font-head);font-weight:800;font-size:19px;line-height:1.35;padding:3px 10px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vp .sub span.on{display:inline;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0}}
+.vp .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28);z-index:3}
+.vp .pg i{display:block;height:100%;width:0;background:#fff}
+.vp .ply{position:absolute;inset:0;display:none;place-items:center;z-index:4;pointer-events:none}
+.vp .ply i{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.vp .ply svg{width:26px;height:26px;color:#fff;margin-left:4px}
+.vp.paused .ply{display:grid}
+.vp .dur{position:absolute;right:8px;bottom:9px;z-index:3;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:600;padding:1px 5px;border-radius:4px}
+.vp.wide .sub{bottom:14%}
+.vp.wide .sub span{font-size:13px;padding:2px 7px;border-radius:5px}
+.vp.wide .ovl b{font-size:18px}
+.mimg{position:relative;overflow:hidden;background:var(--gray-10)}
+.mimg>img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(19,24,43,.88));z-index:1;pointer-events:none}
+.ovl{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;pointer-events:none;text-align:left}
+.ovl em{display:inline-block;background:var(--brand-volt);color:var(--brand-onyx);font-family:var(--font-mono);font-style:normal;font-size:10.5px;letter-spacing:.1em;padding:3px 8px;border-radius:4px}
+.ovl b{display:block;font-family:var(--font-head);font-weight:900;font-size:26px;line-height:1.02;letter-spacing:-.02em;color:#fff;margin-top:7px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ovl small{display:block;color:var(--gray-10);font-family:var(--font-body);font-size:13px;margin-top:4px}
+
+.gfx{position:relative;width:100%;height:100%;overflow:hidden;color:#fff;font-family:var(--font-body);background:var(--brand-onyx);text-align:left}
+.gfx .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.gfx .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,24,43,.15) 0%,rgba(19,24,43,.92) 52%,#13182b 100%)}
+.gfx.aur{background:radial-gradient(22rem 16rem at 0% 0%,rgba(59,76,192,.75),transparent 60%),radial-gradient(20rem 18rem at 100% 100%,rgba(148,2,1,.8),transparent 60%),var(--brand-onyx)}
+.gfx .lg{position:absolute;top:16px;left:18px;display:flex;gap:7px;align-items:center;z-index:2}
+.gfx .lg svg{width:28px;height:28px}
+.gfx .lg b{font-family:var(--font-head);font-weight:900;font-size:12px;letter-spacing:.06em;line-height:1}
+.gfx .lg b span{display:block;font-weight:600;font-size:6.5px;letter-spacing:.34em;opacity:.85;margin-top:2px}
+.gfx .in{position:absolute;inset:0;padding:22px 20px 20px;display:flex;flex-direction:column;justify-content:flex-end;z-index:2}
+.gfx .eb{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--brand-volt);display:flex;gap:7px;align-items:center}
+.gfx .eb:before{content:"";width:18px;height:2px;background:currentColor}
+.gfx h6{font-family:var(--font-head);font-weight:900;font-size:33px;line-height:.98;letter-spacing:-.02em;margin:8px 0 12px}
+.gfx .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.16)}
+.gfx .pr b{font-family:var(--font-head);font-weight:800;font-size:15.5px;display:block}
+.gfx .pr small{display:block;font-size:11.5px;color:var(--gray-20);line-height:1.3}
+.gfx .pr em{font-style:normal;font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--brand-volt);flex:none}
+.gfx .ft{margin-top:10px;font-size:12px;background:var(--brand-red);padding:7px 10px;border-radius:6px;font-weight:600;line-height:1.3}
+.gfx .dr{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.14)}
+.gfx .db{width:46px;flex:none;text-align:center;background:rgba(255,255,255,.1);border-radius:8px;padding:5px 0 4px}
+.gfx .db small{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--brand-volt)}
+.gfx .db b{display:block;font-family:var(--font-head);font-size:20px;font-weight:900;line-height:1}
+.gfx .dr strong{display:block;font-family:var(--font-head);font-weight:800;font-size:15px}
+.gfx .dr span{display:block;font-size:12px;color:var(--gray-20)}
+.gfx .dr.hot .db{background:var(--brand-red)}
+
+/* ===== Facebook-style feed ===== */
+.fbv{background:#f0f2f5;color:#050505}
+.fbtop{padding:52px 14px 8px;background:#fff;display:flex;justify-content:space-between;align-items:center;flex:none;z-index:5}
+.fbtop b{color:var(--ch-fb);font-size:27px;font-weight:800;letter-spacing:-1px}
+.fbtop .ics{display:flex;gap:8px}
+.fbtop .ics span{width:34px;height:34px;border-radius:50%;background:#e4e6eb;display:grid;place-items:center}
+.fbtop .ics svg{width:18px;height:18px}
+.fbtabs{display:flex;justify-content:space-around;background:#fff;border-bottom:1px solid #e4e6eb;padding:6px 0 0;flex:none}
+.fbtabs span{padding:6px 12px 8px;color:#65676b}
+.fbtabs span.on{color:var(--ch-fb);border-bottom:3px solid var(--ch-fb)}
+.fbtabs svg{width:24px;height:24px}
+.fbp{background:#fff;margin-top:8px;font-size:15px}
+.fbh{display:flex;gap:9px;align-items:center;padding:12px 14px 8px}
+.fbh .nm{flex:1;min-width:0}
+.fbh b{font-size:15px;font-weight:600;display:block}
+.fbh small{font-size:13px;color:#65676b;display:flex;gap:4px;align-items:center}
+.fbh small svg{width:12px;height:12px}
+.fbh .dots3{color:#65676b;width:20px}
+.fbt{padding:0 14px 10px;line-height:1.38;white-space:pre-line}
+.fbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.fbgrid>.mimg{aspect-ratio:1}
+.fbgrid>.mimg.big{grid-column:1/-1;aspect-ratio:4/3}
+.fbgrid .more{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:600;z-index:2}
+.fbm{aspect-ratio:4/5}
+.fbm.sq{aspect-ratio:1}
+.adstrip{display:flex;align-items:center;gap:10px;background:#f0f2f5;padding:10px 14px}
+.adstrip div{flex:1;min-width:0}
+.adstrip small{display:block;font-size:12px;color:#65676b;text-transform:uppercase}
+.adstrip b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+.adbtn{background:#e4e6eb;border:0;border-radius:6px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;font-family:var(--ios)}
+.adbtn:hover{background:#d8dadf}
+.fbs{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;color:#65676b;font-size:14px}
+.fbs .rx{display:flex;align-items:center;gap:6px}
+.fbs .rx i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-right:-8px;box-shadow:0 0 0 2px #fff}
+.fbs .rx i svg{width:11px;height:11px;color:#fff}
+.fbs .rx span{margin-left:8px}
+.fba{display:flex;border-top:1px solid #e4e6eb;margin:0 10px}
+.fba button{flex:1;background:none;border:0;display:flex;gap:6px;align-items:center;justify-content:center;padding:9px 0;font-weight:600;font-size:14.5px;color:#65676b;cursor:pointer;font-family:var(--ios)}
+.fba button svg{width:19px;height:19px}
+.fba button.liked{color:var(--ch-fb)}
+.cms{padding:2px 0 12px}
+.cm{display:flex;gap:8px;padding:5px 14px;font-size:14px;line-height:1.3}
+.cm.r{padding-left:54px}
+.cm .ca{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;overflow:hidden}
+.cm .ca svg{width:32px;height:32px}
+.cm .bb{background:#f0f2f5;border-radius:16px;padding:7px 11px}
+.cm .bb b{display:block;font-size:13px;font-weight:600}
+.cm .bb b em{font-style:normal;color:var(--ch-fb);font-weight:600;font-size:11px;margin-left:4px}
+.cm small{display:block;color:#65676b;font-size:12px;font-weight:600;margin:3px 0 0 11px}
+
+/* ===== Instagram-style feed ===== */
+.igv{background:#fff;color:#000}
+.igtop{padding:52px 14px 6px;display:flex;justify-content:space-between;align-items:center;flex:none}
+.igtop b{font-family:var(--font-head);font-style:italic;font-weight:800;font-size:25px;letter-spacing:-.5px}
+.igtop .ics{display:flex;gap:18px}
+.igtop svg{width:25px;height:25px}
+.stories{display:flex;gap:14px;padding:6px 12px 10px;border-bottom:.5px solid #dbdbdb;overflow:hidden;flex:none}
+.story{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;width:68px;flex:none}
+.ring{padding:2.5px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);display:inline-grid}
+.ring>span{padding:2px;background:#fff;border-radius:50%;display:grid}
+.story .pav{width:58px;height:58px}
+.story img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.igp{border-bottom:.5px solid #efefef;padding-bottom:10px}
+.igh{display:flex;align-items:center;gap:9px;padding:9px 12px}
+.igh .pav{width:30px;height:30px}
+.igh .nm{flex:1;line-height:1.2}
+.igh b{font-size:14px;font-weight:600;display:block}
+.igh small{font-size:12px;color:#262626}
+.igh svg{width:18px;height:18px}
+.car{position:relative;overflow:hidden;aspect-ratio:4/5;background:#efefef}
+.car .track{display:flex;height:100%;transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.car .track>*{flex:0 0 100%;height:100%}
+.car .cnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;border-radius:12px;font-size:12px;padding:3px 8px;z-index:3}
+.carbtn{position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.88);border:0;transform:translateY(-50%);z-index:3;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.carbtn svg{width:9px;height:14px;color:#111}
+.carbtn.l{left:10px}.carbtn.r{right:10px}
+.carbtn.r svg{transform:scaleX(-1)}
+.idots{display:flex;justify-content:center;gap:4px;height:6px;margin:10px 0 -4px}
+.idots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+.idots i.on{background:#0095f6}
+.igi{display:flex;gap:16px;padding:8px 12px 4px;align-items:center}
+.igi button{background:none;border:0;padding:0;cursor:pointer;display:grid}
+.igi svg{width:25px;height:25px}
+.igi .bm{margin-left:auto}
+.igi .liked svg{color:#ff3040;fill:#ff3040}
+.igp p{margin:2px 12px;font-size:14px;line-height:1.38;white-space:pre-line}
+.igp .lk{font-weight:600}
+.igp small{display:block;margin:4px 12px 0;color:#737373;font-size:13.5px}
+.igp small.dt{font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+
+/* ===== TikTok-style vertical video ===== */
+.ttv{background:#000;color:#fff}
+.ttv .vp{position:absolute;inset:0 0 84px;height:auto}
+.ttv .vp .sub{bottom:30%}
+.ttv .ovl{top:112px;bottom:auto;right:84px}
+.ttv .shade{inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 22%,transparent 60%,rgba(0,0,0,.6))}
+.tttabs{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:center;gap:20px;font-weight:700;font-size:16.5px;z-index:5;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tttabs span{opacity:.65;padding-bottom:5px}
+.tttabs span.on{opacity:1;border-bottom:2.5px solid #fff}
+.ttrail{position:absolute;right:8px;bottom:178px;display:flex;flex-direction:column;gap:16px;align-items:center;z-index:5;font-size:12.5px;font-weight:700}
+.ttrail>*{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:0;font-family:var(--ios);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.ttrail svg{width:34px;height:34px}
+.ttrail .pav{width:46px;height:46px;border:1.5px solid #fff}
+.ttrail .plus{width:20px;height:20px;border-radius:50%;background:#fe2c55;display:grid;place-items:center;margin-top:-12px;font-size:15px;font-weight:800;line-height:1}
+.ttrail .liked svg{color:#fe2c55;fill:#fe2c55}
+.ttrail .disc{width:44px;height:44px;border-radius:50%;background:#222;border:8px solid #333;overflow:hidden;animation:spin 4s linear infinite}
+.ttrail .disc .pav{width:28px;height:28px;border:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ttmeta{position:absolute;left:12px;right:84px;bottom:100px;z-index:5;font-size:14.5px;line-height:1.38;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ttmeta b{font-size:16px;display:block;margin-bottom:3px}
+.ttmeta .snd{display:flex;gap:6px;align-items:center;margin-top:7px;font-size:13.5px}
+.ttmeta .snd svg{width:14px;height:14px}
+.ttmeta .new{display:inline-block;background:#fe2c55;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;text-shadow:none;vertical-align:2px}
+.ttpager{position:absolute;right:16px;top:150px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.ttpager button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);border:0;color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.ttpager button:disabled{opacity:.3;cursor:default}
+.ttpager svg{width:14px;height:14px}
+.ttpos{font-size:10.5px;text-align:center;opacity:.75;font-weight:700}
+.ttnav{position:absolute;bottom:0;left:0;right:0;height:84px;background:#000;display:flex;justify-content:space-around;padding-top:8px;font-size:10.5px;z-index:6}
+.ttnav span{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.65}
+.ttnav span.on{opacity:1}
+.ttnav svg{width:25px;height:25px}
+.ttnav .pl{width:44px;height:29px;border-radius:8px;background:#fff;color:#000;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:-3px 0 0 #25f4ee,3px 0 0 #fe2c55;opacity:1;margin-top:2px}
+
+/* ===== YouTube-style watch page ===== */
+.ytv{background:#fff;color:#0f0f0f}
+.yttop{padding:52px 12px 8px;display:flex;align-items:center;gap:5px;font-weight:700;font-size:19px;letter-spacing:-.6px;flex:none}
+.yttop svg{width:30px;height:21px}
+.yttop .ics{margin-left:auto;display:flex;gap:18px}
+.yttop .ics svg{width:22px;height:22px}
+.ytv .vp{aspect-ratio:16/9;flex:none}
+.ytb{padding:12px 12px 4px}
+.ytb h4{font-size:17.5px;font-weight:700;line-height:1.28;margin:0 0 5px;letter-spacing:-.2px}
+.ytb small{font-size:12.5px;color:#606060}
+.ytch{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ytch .pav{width:36px;height:36px}
+.ytch b{font-size:15px;font-weight:600}
+.ytch small{font-size:12px;color:#606060;margin-left:4px}
+.ytch .subbtn{margin-left:auto;background:#0f0f0f;color:#fff;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:var(--ios)}
+.ytch .subbtn.on{background:#f2f2f2;color:#0f0f0f}
+.ytchips{display:flex;gap:8px;padding:2px 12px 12px;overflow:hidden}
+.ytchips span{background:#f2f2f2;border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.ytchips svg{width:17px;height:17px}
+.ytdesc{margin:0 12px;background:#f2f2f2;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.42}
+.ytdesc b{font-size:13px}
+.ytdesc .chap{display:flex;gap:10px;margin-top:4px}
+.ytdesc .chap span{color:#065fd4;font-weight:600;width:34px;flex:none}
+.ytnext{padding:14px 12px 0}
+.ytnext h5{font-size:16px;margin:0 0 10px}
+.ytrow{display:flex;gap:10px;margin-bottom:12px}
+.ytrow .th{width:160px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;flex:none;position:relative}
+.ytrow .th img{width:100%;height:100%;object-fit:cover}
+.ytrow .th i{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.75);color:#fff;font-style:normal;font-size:11px;font-weight:600;padding:1px 4px;border-radius:3px}
+.ytrow b{font-size:14px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ytrow small{display:block;font-size:12px;color:#606060;margin-top:3px}
+
+/* ===== Google-style search results ===== */
+.gv{background:#fff;color:#202124}
+.gtop{padding:54px 14px 0;flex:none}
+.glogo{text-align:center;font-size:26px;font-weight:600;letter-spacing:-1px;margin:2px 0 10px;font-family:var(--ios)}
+.gbox{display:flex;align-items:center;gap:10px;border-radius:24px;box-shadow:0 1px 6px rgba(32,33,36,.28);padding:11px 15px;font-size:16px}
+.gbox svg{width:18px;height:18px;color:#5f6368}
+.gbox span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtabs{display:flex;gap:20px;font-size:14px;color:#5f6368;padding:14px 6px 0;border-bottom:1px solid #ebebeb}
+.gtabs span{padding-bottom:9px}
+.gtabs span.on{color:#202124;border-bottom:3px solid #202124;font-weight:600}
+.gres{padding:14px 16px 16px;border-bottom:6px solid #f1f3f4}
+.gsp{font-weight:700;font-size:13px;margin-bottom:8px}
+.gurl{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.25}
+.gurl .pav{width:28px;height:28px;background:#f1f3f4}
+.gurl small{display:block;color:#4d5156;font-size:12px}
+.gres h4{color:#1a0dab;font-size:19px;font-weight:400;line-height:1.28;margin:8px 0 4px;cursor:pointer;background:none;border:0;padding:0;text-align:left;font-family:var(--ios)}
+.gres h4:hover{text-decoration:underline}
+.gres p{font-size:14px;color:#4d5156;margin:0;line-height:1.45}
+.gsl{margin-top:8px}
+.gsl button{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid #ebebeb;background:none;padding:11px 0;font-size:15px;color:#1a0dab;cursor:pointer;font-family:var(--ios)}
+.gsl button svg{width:8px;height:13px;color:#70757a;transform:scaleX(-1)}
+.gmap{height:140px;border-radius:12px;overflow:hidden;margin-bottom:6px;position:relative;background:#e8eaed}
+.gmap svg{width:100%;height:100%;display:block}
+.gloc{padding:10px 0;border-top:1px solid #ebebeb;font-size:13.5px;line-height:1.4;color:#4d5156}
+.gloc b{display:block;color:#202124;font-size:16px;font-weight:500}
+.gloc .st{color:#e37400}
+.gloc .op{color:#188038}
+.gh3{font-size:18px;font-weight:500;margin:0 0 10px}
+.gnote{margin:14px 16px;padding:10px 12px;border-radius:10px;background:#f1f3f4;font-size:13px;color:#4d5156;line-height:1.4}
+
+/* ===== Staff views: content checklist + camera roll ===== */
+.tkv{background:#fff}
+.tkh{padding:56px 18px 4px;flex:none}
+.tkh .back{color:var(--brand-red);font-size:17px;display:flex;gap:2px;align-items:center;background:none;border:0;padding:0;cursor:pointer;font-family:var(--ios)}
+.tkh .back svg{width:11px;height:18px}
+.tkh h3{color:var(--brand-red);font-size:32px;font-weight:700;margin:8px 0 0;letter-spacing:-.5px}
+.tkh small{color:#8a8a8e;font-size:14px}
+.tsec{font-weight:700;font-size:13px;color:#8a8a8e;text-transform:uppercase;padding:16px 18px 4px;letter-spacing:.03em}
+.trow{display:flex;gap:12px;padding:11px 18px;border-bottom:.5px solid #e2e2e6;align-items:flex-start}
+.trow.today{background:#fbfde2}
+.tck{width:23px;height:23px;border-radius:50%;border:1.5px solid #c7c7cc;flex:none;margin-top:0;background:#fff;cursor:pointer;padding:0;display:grid;place-items:center}
+.tck svg{width:13px;height:13px;color:#fff;opacity:0}
+.done .tck{background:var(--brand-red);border-color:var(--brand-red)}
+.done .tck svg{opacity:1}
+.done .tt{color:#8a8a8e}
+.trow .tb{flex:1;min-width:0}
+.trow .tt{font-size:16px;line-height:1.3}
+.trow .tm{display:flex;flex-wrap:wrap;gap:4px 10px;color:#8a8a8e;font-size:13px;margin-top:3px;align-items:center}
+.trow .tm .due{color:#ff3b30;font-weight:600}
+.own{display:inline-flex;gap:5px;align-items:center}
+.own img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.sl{margin:8px 0 2px;padding:0;list-style:none}
+.sl li{display:flex;gap:8px;font-size:14px;color:#3a3a3c;line-height:1.35;padding:3px 0}
+.sl li:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #c7c7cc;flex:none;margin-top:5px}
+.forpost{display:flex;gap:10px;align-items:center;margin-top:9px;padding:8px 10px;border-radius:12px;background:var(--brand-onyx);color:#fff;font-size:13px;line-height:1.25;cursor:pointer;border:0;width:100%;text-align:left;font-family:var(--ios)}
+.forpost img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.forpost b{display:block;color:var(--brand-volt);font-family:var(--font-head);font-weight:800;font-size:14px}
+.forpost .chs{display:flex;gap:3px;margin-top:3px}
+.phv{background:#fff}
+.phh{padding:56px 16px 8px;flex:none}
+.phh h3{font-size:28px;font-weight:700;margin:0;letter-spacing:-.4px}
+.phh small{color:#8a8a8e;font-size:14px}
+.phg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.phg button{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:#eee;overflow:hidden}
+.phg img{width:100%;height:100%;object-fit:cover}
+.phg button.sel img{opacity:.8}
+.phg button:after{content:"";position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 3px rgba(0,0,0,.4)}
+.phg button.sel:after{background:#0a7aff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.phg .vtag{position:absolute;left:6px;bottom:6px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.phbar{position:absolute;left:12px;right:12px;bottom:30px;background:rgba(19,24,43,.94);color:#fff;border-radius:18px;padding:12px 14px;font-size:13.5px;line-height:1.35;display:flex;gap:12px;align-items:center;z-index:6;backdrop-filter:blur(10px)}
+.phbar b{color:var(--brand-volt);font-family:var(--font-head);font-weight:800;font-size:15px;display:block}
+.phbar button{margin-left:auto;flex:none;background:var(--brand-volt);color:var(--brand-onyx);border:0;border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--ios)}
+
+/* lead form sheet (Meta instant form) */
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:60;display:flex;align-items:flex-end;animation:fade .2s both}
+@keyframes fade{from{opacity:0}}
+.sheet .in{background:#fff;color:#050505;width:100%;border-radius:22px 22px 0 0;padding:12px 18px 36px;animation:up .3s cubic-bezier(.2,.9,.3,1) both;font-family:var(--ios);max-height:88%;overflow-y:auto}
+@keyframes up{from{transform:translateY(40%)}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#ccd0d5;margin:0 auto 12px}
+.sheet .lh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.sheet .lh b{font-size:15px;display:block}
+.sheet .lh small{font-size:12.5px;color:#65676b}
+.sheet h6{font-family:var(--font-head);font-weight:900;font-size:22px;line-height:1.08;margin:6px 0 4px;color:var(--brand-onyx);letter-spacing:-.02em}
+.sheet p{font-size:14px;color:#65676b;margin:0 0 10px;line-height:1.4}
+.lf{display:block;margin-top:8px}
+.lf small{display:block;font-size:12px;color:#65676b;margin-bottom:3px}
+.lf span{display:block;border:1px solid #ccd0d5;border-radius:8px;padding:10px 12px;font-size:15px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px}
+.lchips button{border:1px solid #ccd0d5;background:#fff;border-radius:99px;padding:6px 11px;font-size:13.5px;cursor:pointer;font-family:var(--ios)}
+.lchips button[aria-pressed=true]{background:#e7f0fe;border-color:var(--ch-fb);color:#0a58ca;font-weight:600}
+.lsub{display:block;width:100%;margin-top:14px;background:var(--ch-fb);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:600;font-size:16px;cursor:pointer;font-family:var(--ios)}
+.lfine{font-size:11.5px;color:#8a8d91;margin-top:8px;line-height:1.35}
+.lok{text-align:center;padding:16px 4px 4px}
+.lok i{width:56px;height:56px;border-radius:50%;background:var(--brand-volt);display:grid;place-items:center;margin:0 auto 10px}
+.lok i svg{width:26px;height:26px;color:var(--brand-onyx)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="mbar">
+    <button class="menu" data-act="menu" aria-label="Open prototype controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Controls</span></button>
+    <div class="mid"><b id="mTitle"></b><small id="mDate"></small></div>
+    <button class="nbtn" data-act="prev" aria-label="Previous moment">‹</button>
+    <button class="nbtn" data-act="next" aria-label="Next moment">›</button>
+  </div>
+  <div class="scrim" data-act="close"></div>
+
+  <aside class="ctrl" id="ctrl" aria-label="Prototype controls">
+    <div class="brand"><span id="brandLogo"></span><div><h1>Content cycle simulator</h1><p>Inspiration Martial Arts · prototype · sample data</p></div><button class="closer" data-act="close" aria-label="Close controls">×</button></div>
+
+    <section class="card"><h2>The 8-week cycle <span class="count" id="cyclePos"></span></h2>
+      <div class="today">
+        <button class="nbtn" data-act="prev" aria-label="Previous moment">‹</button>
+        <div class="datebox" id="dateBox" aria-live="polite"></div>
+        <button class="nbtn" data-act="next" aria-label="Next moment">›</button>
+      </div>
+      <div class="cc" id="cc" aria-label="Content calendar"></div>
+      <div class="legend"><span><i style="background:var(--gray-05);box-shadow:inset 0 0 0 1px var(--line)"></i>Prep task</span><span><i style="background:var(--brand-onyx)"></i>Post goes live</span><span><i style="background:repeating-linear-gradient(135deg,var(--gray-10) 0 3px,#fff 3px 6px)"></i>Testing week</span></div>
+      <div class="tally" id="tally"></div>
+    </section>
+
+    <section class="card"><h2 id="whyH">Behind this post</h2><div id="why" class="why"></div></section>
+
+    <section class="card"><h2>Location</h2>
+      <div class="chips" role="radiogroup" aria-label="Location" id="locs"></div>
+    </section>
+    <p class="foot">Sample cycle: spring session, Mon, Mar 2 to Fri, Apr 24, 2026, with belt testing on the last Friday. Purpose notes, prep tasks, post times and channels come from the content calendar. Captions, comments, counts, prices and event dates are placeholders. Each moment has its own link, so you can share or embed it.</p>
+  </aside>
+
+  <main class="stage" id="stage" aria-label="Simulated phone">
+    <div class="viewing" id="viewing"></div>
+    <div class="apps" id="apps" aria-label="Open in"></div>
+    <div class="phone-wrap" id="pwrap"><div class="phone" id="phone"><div class="screen" id="screen"></div></div></div>
+  </main>
+</div>
+
+<script>
+/* =====================================================================
+   ICONS + BRAND
+   ===================================================================== */
+const LOGO=`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#13182b" stroke="#fbfcfc" stroke-width="2"/><circle cx="24" cy="24" r="17" fill="none" stroke="#dee800" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M24 9c5 6 7 9 7 14a7 7 0 01-14 0c0-3 1.5-5 3-6.5 0 3 1.5 4.5 3 4.5-1-4 0-8 1-12z" fill="#d32f2f"/><path d="M24 20c2 2.5 3 4 3 6a3 3 0 01-6 0c0-1.5 1-3 3-6z" fill="#dee800"/><path d="M14 35h20" stroke="#fbfcfc" stroke-width="3" stroke-linecap="round"/><path d="M27 35l3 5M21 35l-2 5" stroke="#fbfcfc" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const I={
+ fb:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></svg>`,
+ ig:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></svg>`,
+ tt:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 3c.3 2.2 1.6 3.6 3.8 3.8v2.6c-1.4.1-2.6-.3-3.8-1.1v6.2c0 3.6-3.2 6-6.4 5.2-3.9-1-4.6-6.3-1.1-8.2 1-.6 2.1-.7 3.2-.5v2.8c-.4-.1-.8-.2-1.2-.1-1.6.2-2.3 2-1.3 3.2.9 1.1 2.9.8 3.3-.8.1-.3.1-.7.1-1V3z"/></svg>`,
+ yt:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.8v8.4l7-4.2z"/></svg>`,
+ meta:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 15c0-4 2-7.5 4-7.5 3 0 5.5 9 8.5 9 1.8 0 3.5-1.6 3.5-4.5s-1.7-4.5-3.5-4.5c-3 0-5.5 9-8.5 9C5.5 16.5 4 16 4 15z"/></svg>`,
+ google:`<svg viewBox="0 0 24 24"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34a853"/><path d="M6.4 14a6 6 0 010-3.9V7.4H3.1a10 10 0 000 9z" fill="#fbbc05"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z" fill="#ea4335"/></svg>`,
+ prep:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M9 12l2 2 4-4"/></svg>`,
+ test:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 11h18M9 11l-3 9M15 11l3 9M12 11v4"/></svg>`,
+ home:`<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>`,
+ photos:`<svg viewBox="0 0 24 24"><g transform="translate(12 12)">${["#f9b233","#f47b20","#e8336d","#9b4fd1","#3d7fe6","#36b3d9","#5cc05a","#c3d936"].map((c,i)=>`<ellipse rx="3" ry="6" cy="-4.4" fill="${c}" opacity=".85" transform="rotate(${i*45})"/>`).join("")}</g></svg>`,
+ tasks:`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="5.5" cy="7" r="2" fill="#d32f2f"/><circle cx="5.5" cy="12" r="2" fill="#3b4cc0"/><circle cx="5.5" cy="17" r="2" fill="#e6ba4b"/><path d="M10 7h10M10 12h10M10 17h10" stroke="#8a8a8e" stroke-width="1.6"/></svg>`,
+ back:`<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>`,
+ play:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`,
+ check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`,
+ like:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 012 2.3l-1.2 7A2 2 0 0117.8 20H7"/></svg>`,
+ likeF:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 10h4v11H2zM8 21V10l4.5-8c1.7 0 3 1.3 2.6 3L14.4 8H20a2 2 0 012 2.3l-1.3 8.2A3 3 0 0117.8 21z"/></svg>`,
+ comment:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8 0 01-12.3 7.1L3.5 20l1.3-4A8.5 8 0 1120.5 11.5z"/></svg>`,
+ share:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-5.5 4-10 11-11z"/></svg>`,
+ heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0112 6a4.8 4.8 0 019 2.8C21 15 12 20.5 12 20.5z"/></svg>`,
+ heartF:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21S2.5 15.3 2.5 8.8A5 5 0 0112 5.7a5 5 0 019.5 3.1C21.5 15.3 12 21 12 21z"/></svg>`,
+ send:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21.5 3L10 14M21.5 3l-7 18.5-4.5-7.5-7.5-4.5z"/></svg>`,
+ bookmark:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5.5 3.5h13v17L12 15l-6.5 5.5z"/></svg>`,
+ more:`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+ search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>`,
+ globe:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>`,
+ note:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V5l11-2v12.5a2.5 2.5 0 11-2-2.45V6.4l-7 1.3v9.8a2.5 2.5 0 11-2 0z"/></svg>`,
+ up:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>`,
+ down:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>`,
+ housei:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9H3z"/></svg>`,
+ users:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.8a3.5 3.5 0 010 6.4M18 14c2 .7 3.2 2.6 3.5 6"/></svg>`,
+ inbox:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5"/></svg>`,
+ me:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.5 4-6.5 8-6.5s7.2 2 8 6.5"/></svg>`,
+ bell:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0"/></svg>`,
+ menu3:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+ play2:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>`,
+ store:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg>`,
+ thumbs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 012 2.3l-1.2 7A2 2 0 0117.8 20H7"/></svg>`,
+ save:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 11h11M4 16h7M18 13v7M14.5 16.5h7"/></svg>`,
+ ytlogo:`<svg viewBox="0 0 30 21"><rect width="30" height="21" rx="6" fill="#ff0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>`
+};
+const SIG=`<svg viewBox="0 0 70 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/><path d="M30 3.5a9 9 0 0112 0l-1.4 1.5a7 7 0 00-9.2 0zM32.6 6.3a5.3 5.3 0 016.8 0L36 10z" fill="currentColor"/><rect x="48" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="50" y="3" width="14" height="6" rx="1.5" fill="currentColor"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const A=k=>`assets/${k}.webp`;
+const img=(k,alt="")=>`<img src="${A(k)}" alt="${esc(alt)}" loading="lazy">`;
+const $=s=>document.querySelector(s);
+
+/* =====================================================================
+   BUSINESS DATA (from the site prototype)
+   ===================================================================== */
+const LOCATIONS=[
+ {slug:"kennesaw",name:"Kennesaw",street:"3895 Cherokee St., Unit #410",city:"Kennesaw, GA",phone:"(770) 555-0184",manager:"chad-hill",chief:"harper-zinicola",rating:"4.9",reviews:212},
+ {slug:"johns-creek",name:"Johns Creek",street:"6000 Medlock Bridge Pkwy, Unit E-1000",city:"Johns Creek, GA",phone:"(678) 555-0143",manager:"jonathan-chapovsky",chief:"magnus-ashley",rating:"4.9",reviews:168},
+ {slug:"free-home",name:"Free Home",street:"12420 Cumming Hwy., Unit 302",city:"Canton, GA",phone:"(678) 555-0158",manager:"josh-chapovsky",chief:"emily-crabtree",rating:"5.0",reviews:47}
+];
+const PEOPLE={
+ "greg-arcemont":{name:"Grand Master Greg Arcemont",first:"Grand Master Arcemont"},
+ "jonathan-chapovsky":{name:"Master Jonathan Chapovsky",first:"Master Jonathan"},
+ "josh-chapovsky":{name:"Josh Chapovsky",first:"Josh"},
+ "emily-crabtree":{name:"Emily Crabtree",first:"Ms. Emily"},
+ "chad-hill":{name:"Senior Master Chad Hill",first:"Master Chad"},
+ "harper-zinicola":{name:"Harper Zinicola",first:"Ms. Harper"},
+ "magnus-ashley":{name:"Magnus Ashley",first:"Mr. Magnus"},
+ "michael-crowe":{name:"Michael Crowe",first:"Michael"}
+};
+const CH={
+ fb:{n:"Facebook",app:"fb"},ig:{n:"Instagram",app:"ig"},tt:{n:"TikTok",app:"tt"},yt:{n:"YouTube",app:"yt"},
+ meta:{n:"Meta ads",app:"fb"},google:{n:"Google Ads",app:"google"}
+};
+const APPS={fb:"Facebook",ig:"Instagram",tt:"TikTok",yt:"YouTube",google:"Google",tasks:"Content checklist",photos:"Photos",home:"Home screen"};
+const glyph=(k,sm)=>`<span class="cg ${k}${sm?" sm":""}" aria-hidden="true">${I[k]}</span>`;
+
+/* dates: spring session, week 1 starts Mon, Mar 2, 2026 */
+const DK=["mon","tue","wed","thu","fri"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dateOf=(w,d)=>new Date(2026,2,2+(w-1)*7+d);
+const fmtD=dt=>`${DOW[dt.getDay()]}, ${MON[dt.getMonth()]} ${dt.getDate()}`;
+const fmtS=dt=>`${MON[dt.getMonth()]} ${dt.getDate()}`;
+const tm=(h,m=0)=>h*60+m;
+const fmtT=(m,ap=true)=>{let h=Math.floor(m/60),mm=m%60,a=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(mm).padStart(2,"0")}${ap?" "+a:""}`};
+const abs=(w,d,m)=>((w-1)*5+d)*1440+m;
+
+/* =====================================================================
+   THE CYCLE (from the content calendar)
+   Each post: week, weekday, time, channels, purpose (calendar), prep
+   tasks (calendar), plus timing + signal notes added in the prototype.
+   Channel content: text, media, sample counts, sample comments.
+   media: {k:"photos",items:[{i,ovl}]} | {k:"video",frames:[...],caps:[...],len}
+          frame/item can be {i:"asset"} or {g:"gear"|"dates"}
+   ===================================================================== */
+const POSTS=[
+{id:"w1",w:1,d:1,at:tm(15,30),title:"Rank congrats announcement",short:"Rank congrats",ch:["fb","ig","tt"],thumb:"gallery-kennesaw-6",
+ purpose:"Great to showcase rank advancements; families respond well and share on socials.",
+ timing:"After-school pickup, when parents scroll in the car line. Early in the week, while testing day is still fresh.",
+ signal:"Shares and tags from families. Every share puts the school in front of their friends.",
+ prep:[{d:0,s:"Gather assets",t:"Gather assets (photo/video) from prior week testing",own:"michael-crowe",list:["Pull testing-day photos and clips from staff phones","Pick shots with clear faces and a photo release on file","Match each student to their new belt for the caption"]}],
+ c:c=>{const ph={k:"photos",items:[{i:"gallery-kennesaw-6",ovl:{tag:"NEW BELTS · WINTER SESSION",t:"Congrats, new belts!"}},{i:"gallery-free-home-6"},{i:"cta-first-class"},{i:"gallery-kennesaw-1"}]};
+  return{
+  fb:{text:`🥋 Congratulations to our newest belts!\n\nFriday's testing was full of loud kiyaps, broken boards and very proud families. Every one of these students earned it over the last 8 weeks at ${c.L.name}.\n\nTag a new belt you know and tell them how proud you are 👇`,media:ph,n:{r:"312",c:"48",s:"27"},
+   cm:[["Andrea L.","So proud of you, Maya!! 🧡 Orange belt looks good on you","#b0560a"],["Daniel R.","That board break in pic 4 😮","#3b4cc0"],["Inspiration Martial Arts","She crushed it. See everyone in class tonight 👊",null,1]]},
+  ig:{text:`New belts, new goals 🥋 Congrats to every student who tested on Friday. 8 weeks of work, one big night. Tag a new belt 👇\n\n#taekwondo #newbelt #${c.L.slug.replace("-","")}`,media:ph,n:{r:"426",c:"31"}},
+  tt:{text:`Testing day at Inspiration ${c.L.name} 🥋 8 weeks of work comes down to one night. #taekwondo #beltpromotion #martialartskids`,media:{k:"video",len:"0:28",frames:["gallery-kennesaw-1","cta-home","cta-program-kids","gallery-free-home-6",{i:"gallery-kennesaw-6",ovl:{tag:"WINTER SESSION",t:"Congrats, new belts!"}}],caps:["Testing day 🥋","8 weeks of work…","…comes down to one kick","Then this moment","Congrats to every new belt!"]},n:{r:"2,140",c:"86",s:"143",v:"18.2K"}}
+ }}},
+{id:"w2",w:2,d:2,at:tm(15,0),title:"Curriculum video",short:"Curriculum video",ch:["tt","fb","yt"],thumb:"about-card-curriculum",
+ purpose:"Instructors demo new requirements as both learning reference and online trust signal.",
+ timing:"Mid-week, before evening classes, so students can watch it before they practice.",
+ signal:"Saves and watch-through. Fewer “what should we practice?” questions at the front desk.",
+ prep:[{d:0,s:"Record video",t:"Record curriculum video (instructor script & B-roll)",own:"chief",list:["Instructor script: the new form in 8 steps, plus 3 common mistakes","B-roll: full form at speed, close-ups on stances","Shoot vertical and horizontal in the same session"]},
+       {d:1,s:"Edit video",t:"Edit curriculum video",own:"michael-crowe",list:["60-second vertical cut for TikTok","Full horizontal cut for YouTube, with chapters","Burn in captions, since most people watch muted"]}],
+ c:c=>{const v={k:"video",len:"4:12",frames:["about-card-curriculum","gallery-kennesaw-3","gallery-free-home-3","hero-curriculum","gallery-johns-creek-3"],caps:["Start in ready stance. Fists at your belt.","Step one: turn left, low block.","Step forward. Middle punch. Kiyap!","Most common mistake? Looking down. Eyes up.","Practice it three times a night this week."]};
+  return{
+  tt:{text:`New this session: the yellow belt form in 60 seconds. Save it for practice nights 📌 #taekwondo #poomsae #practiceathome`,media:{...v,len:"1:00"},n:{r:"1,086",c:"41",s:"212",v:"9.4K"}},
+  fb:{text:`Practicing at home this week? ${c.chief.first} walks through the new yellow belt form step by step, plus the three mistakes we see most on testing day.\n\nSave this one for practice nights 📌`,media:{...v,wide:1},n:{r:"188",c:"22",s:"34"},
+   cm:[["Tasha M.","Watching this with Jayden tonight. Thank you for posting these!","#0b7a55"],["Inspiration Martial Arts","Love it! Three times through and he'll have it down 🙌",null,1]]},
+  yt:{title:`Yellow Belt Form, Step by Step | Spring Session Curriculum`,text:`${c.chief.name} breaks down the yellow belt form for Inspiration Martial Arts students. Use it to practice at home between classes.`,media:{...v,wide:1},n:{v:"1.4K",r:"96",subs:"2.3K"},chap:[["0:00","Ready stance"],["0:38","Steps 1–8"],["2:05","Three common mistakes"],["3:30","How to practice at home"]]}
+ }}},
+{id:"w3",w:3,d:3,at:tm(17,0),title:"Weapon & gear promotion",short:"Gear promo",ch:["fb","ig","tt"],thumb:"program-teens-feature",
+ purpose:"Generate excitement, prime buyers, and publish pricing for required purchases.",
+ timing:"As the evening rush starts, while the same graphic plays on the lobby slideshow.",
+ signal:"DMs and front-desk gear orders before sparring starts.",
+ prep:[{d:0,s:"Promo graphic",t:"Create promo graphic for lobby slideshow",own:"michael-crowe",list:["Get prices and the required-by-rank list from the front desk","Lobby slideshow size (16:9) and social size (4:5)"]},
+       {d:1,s:"Edit & compile",t:"Edit & compile assets (with graphic & B-roll)",own:"michael-crowe",list:["Pair the graphic with gear B-roll from class","Vertical cut ends on the pricing card"]}],
+ c:c=>({
+  fb:{text:`Gear day! 🥊 Sparring sets are in for spring.\n\nGreen belts and up need a full set before sparring starts in Week 5. Pricing is below, and we fit every student at the front desk at ${c.L.name}. Order by Friday, Mar 27.`,media:{k:"photos",items:[{g:"gear"}]},n:{r:"141",c:"26",s:"9"},
+   cm:[["Priya S.","Does the set come in youth sizes?","#940201"],["Inspiration Martial Arts","Yes! Youth XS through adult XL. Stop by and we'll size her before class 👍",null,1]]},
+  ig:{text:`Gear up 🥊 Sparring sets, bo staffs and bags are in. Green belts and up need a full set before Week 5. Order at the front desk by Fri, Mar 27.`,media:{k:"photos",items:[{g:"gear"},{i:"program-teens-feature"},{i:"gallery-free-home-5"}]},n:{r:"203",c:"14"}},
+  tt:{text:`New gear just landed 👀 Sparring sets fitted in-house at Inspiration ${c.L.name}. #taekwondo #sparring #martialarts`,media:{k:"video",len:"0:22",frames:["program-teens-feature","cta-program-little-dragons","gallery-free-home-5",{g:"gear"}],caps:["New gear just landed 👀","Fitted in-house","Required for green belt and up",""]},n:{r:"864",c:"19",s:"37",v:"6.1K"}}
+ })},
+{id:"w4",w:4,d:3,at:tm(18,30),title:"Next cycle dates & events",short:"Next cycle dates",ch:["fb","ig"],thumb:"hero-first-class",
+ purpose:"Notice of upcoming calendar events coincides with internal revenue planning.",
+ timing:"Evening, when families plan the weeks ahead together.",
+ signal:"Event sign-ups, tracked against the revenue plan for next session.",
+ prep:[{d:0,s:"Finalize calendar",t:"Finalize next cycle calendar and gather assets",own:"manager",list:["Lock next session dates with the owners","Confirm event capacity and pricing","Gather photos from past events"]},
+       {d:1,s:"Info post",t:"Edit and create informational post assets and copy",own:"michael-crowe",list:["One graphic with every date","Caption says how to sign up"]}],
+ c:c=>({
+  fb:{text:`Save the dates 🗓️\n\nHere's everything coming up through the end of spring session, plus when summer starts. Parents' Night Out spots are limited, so grab yours at the front desk.`,media:{k:"photos",items:[{g:"dates"}]},n:{r:"97",c:"12",s:"41"},
+   cm:[["Kelly B.","Parents' Night Out!! Signing up both kids 🙌","#3b4cc0"]]},
+  ig:{text:`Save the dates 🗓️ Buddy Week, Parents' Night Out, belt testing and the start of summer session. Sign up at the front desk.`,media:{k:"photos",items:[{g:"dates"},{i:"hero-first-class"}]},n:{r:"158",c:"9"}}
+ })},
+{id:"w5",w:5,d:2,at:tm(15,0),title:"Pre-enrollment launch",short:"Pre-enrollment",ch:["meta","google"],thumb:"cta-first-class",ad:1,
+ purpose:"Launch Meta/Google campaign (via yearly plan) aimed at lead generation.",
+ timing:"Goes live mid-week and runs through orientation. Budget is set in the yearly ad plan.",
+ signal:"Cost per lead and intro bookings, by location.",
+ prep:[{d:0,s:"Record B-roll",t:"Record B-roll in class for Week 6 assets",own:"michael-crowe",list:["Back kick from the side and from behind","Slow-motion takes for the breakdown"]},
+       {d:1,s:"Finalize ads",t:"Repurpose Week 4 assets, finalize ad campaign creative",own:"michael-crowe",list:["Reuse the Week 4 dates for the offer","Final ad copy and audiences by distance from each school","Hand off to the yearly ad plan"]}],
+ c:c=>({
+  meta:{text:`Summer session starts April 27. Try 2 weeks of classes for $20, uniform included. Kids, teens and adults in Kennesaw, Johns Creek and Free Home.`,media:{k:"photos",items:[{i:"cta-first-class",ovl:{tag:"2 WEEKS · $20 · UNIFORM INCLUDED",t:"Start summer session with us"}}]},head:"Start summer session for $20",n:{r:"64",c:"7",s:"5"}},
+  google:{q:`kids martial arts ${c.L.name.toLowerCase()} ga`}
+ })},
+{id:"w6",w:6,d:1,at:tm(15,30),title:"“Technique Tuesday” post",short:"Technique Tuesday",ch:["tt","fb","yt"],thumb:"cta-locations",
+ purpose:"Prime for private lessons as testing nears; lives as deep-dive trust signal.",
+ timing:"Same after-school slot as Week 1. Two weeks before testing, when students want extra help.",
+ signal:"Private lesson requests in the two weeks before testing.",
+ prep:[{d:0,s:"Edit · nominee",t:"Edit previous week assets / Identify nominee for Wk.7 and record in class",own:"michael-crowe",list:["Edit Week 5 B-roll into the back kick breakdown","Instructors nominate a Warrior Wednesday student","Film the nominee in class (photo release on file)"]}],
+ c:c=>{const v={k:"video",len:"3:08",frames:[{i:"cta-locations",ovl:{tag:"TECHNIQUE TUESDAY",t:"The back kick"}},"gallery-johns-creek-4","cta-program-teens","cta-program-kids","video-week5"],caps:["","Look over your shoulder first. Always.","Pivot on the ball of your foot.","Drive the heel straight back.","Want extra reps? Ask about a private lesson."]};
+  return{
+  tt:{text:`Technique Tuesday: the back kick 🦵 Two weeks to testing. Want extra reps? Ask about a private lesson. #taekwondo #techniquetuesday`,media:{...v,len:"0:45"},n:{r:"1,512",c:"58",s:"164",v:"12.7K"}},
+  fb:{text:`Technique Tuesday 🦵\n\nThe back kick is one of the strongest kicks in taekwondo, and one of the most-missed on testing day. ${c.chief.first} breaks it down in under a minute.\n\nWant extra reps before testing? Ask the front desk about a private lesson.`,media:{...v,wide:1},n:{r:"204",c:"17",s:"23"},
+   cm:[["Marcus T.","How do we book a private? Ethan wants to nail this before testing","#035552"],["Inspiration Martial Arts","Reply here or ask at the desk tonight. We have spots Thursday and Saturday 👊",null,1]]},
+  yt:{title:`Technique Tuesday: The Back Kick, Step by Step`,text:`A deep dive on the back kick with ${c.chief.name}. Covers the look, the pivot and the chamber, plus how to fix the most common mistakes before testing.`,media:{...v,wide:1},n:{v:"860",r:"71",subs:"2.4K"},chap:[["0:00","Why the back kick matters"],["0:41","Look and pivot"],["1:30","Chamber and drive"],["2:20","Fixing common mistakes"]]}
+ }}},
+{id:"w7",w:7,d:2,at:tm(15,0),title:"“Warrior Wednesday” spotlight",short:"Warrior Wed.",ch:["fb","ig","tt"],thumb:"program-card-kids",
+ purpose:"Social proof and testimonial highlights individual students for retention efforts.",
+ timing:"Before evening classes, so classmates see it and congratulate the student in person.",
+ signal:"Comments from families and classmates, and whether spotlighted families renew.",
+ prep:[{d:0,s:"Narration",t:"Capture instructor narration for Warrior Wednesday",own:"chief",list:["30 seconds on why this student was nominated","Record in a quiet room, phone close to the speaker"]},
+       {d:1,s:"Edit & compile",t:"Edit and compile Warrior Wednesday assets",own:"michael-crowe",list:["Cut narration over class footage","Caption and schedule for Wednesday at 3:00"]}],
+ c:c=>{const ph={k:"photos",items:[{i:"program-card-kids",ovl:{tag:"WARRIOR WEDNESDAY",t:"Meet Ava",sub:`Yellow belt · Kids program · ${c.L.name}`}},{i:"gallery-kennesaw-3"},{i:"gallery-free-home-3"}]};
+  return{
+  fb:{text:`⭐ Warrior Wednesday ⭐\n\nMeet Ava, yellow belt in our Kids program. ${c.chief.first}: “She used to whisper her kiyap. Now she's the first one to help new white belts line up.”\n\nDrop some love for Ava in the comments 👇`,media:ph,n:{r:"389",c:"64",s:"18"},
+   cm:[["Lauren P.","Way to go, Ava!!! 🧡","#d32f2f"],["Tasha M.","She helped my son on his very first day. Such a sweetheart.","#0b7a55"],["Inspiration Martial Arts","She really is. Proud of you, Ava! 🥋",null,1]]},
+  ig:{text:`⭐ Warrior Wednesday ⭐ Meet Ava. She used to whisper her kiyap. Now she's the first to help new white belts line up. Proud of you, Ava! 🥋`,media:ph,n:{r:"512",c:"47"}},
+  tt:{text:`Warrior Wednesday ⭐ This is Ava. #taekwondo #warriorwednesday #kidsmartialarts`,media:{k:"video",len:"0:34",frames:["program-card-kids","gallery-kennesaw-3","gallery-free-home-3","home-pain-confidence",{i:"program-card-kids",ovl:{tag:"WARRIOR WEDNESDAY",t:"Proud of you, Ava!"}}],caps:["This is Ava. She started in Little Dragons.","She used to whisper her kiyap.","Now she's the first to help new white belts.","That's what a warrior looks like.",""]},n:{r:"3,020",c:"112",s:"95",v:"21.5K"}}
+ }}}
+];
+const TEST={id:"w8-test",kind:"test",w:8,d:4,at:tm(18,20),title:"Testing week",short:"Testing week",
+ roll:["gallery-kennesaw-1","cta-home","cta-program-kids","gallery-johns-creek-1","cta-leadership","gallery-kennesaw-4","cta-program-adults","gallery-free-home-1","cta-locations","gallery-kennesaw-6","gallery-free-home-6","cta-first-class","gallery-johns-creek-2","cta-program-teens","gallery-kennesaw-2"],
+ vids:{1:"0:14",4:"0:09",8:"0:21"},pre:[0,2,5,9,10,11]};
+
+/* moments: every prep task, every post, and testing day */
+const M=[];
+POSTS.forEach(p=>{p.prep.forEach(t=>M.push({id:`w${p.w}-${DK[t.d]}`,kind:"prep",w:p.w,d:t.d,at:tm(9,20+t.d*35),post:p,task:t,title:t.t,short:t.s}));
+ M.push({id:`w${p.w}-post`,kind:"post",w:p.w,d:p.d,at:p.at,post:p,title:p.title,short:p.short})});
+M.push(TEST);
+M.sort((a,b)=>abs(a.w,a.d,a.at)-abs(b.w,b.d,b.at));
+const SRC={cal:["cal","Content calendar"],add:["","Added in prototype"]};
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const S={m:"w1-post",app:null,loc:"kennesaw"};
+const P={tt:0,liked:{},subbed:false,done:{},sel:null,timers:[]};
+const cur=()=>M.find(x=>x.id===S.m);
+function C(){const L=LOCATIONS.find(l=>l.slug===S.loc);return {L,chief:PEOPLE[L.chief],mgr:PEOPLE[L.manager]}}
+const clockOf=m=>m.kind==="post"?m.at+12:m.at;
+const nowAbs=m=>abs(m.w,m.d,clockOf(m));
+const postAbs=p=>abs(p.w,p.d,p.at);
+function defaultApp(m){return m.kind==="prep"?"tasks":m.kind==="test"?"photos":CH[m.post.ch[0]].app}
+function appsFor(m){if(m.kind==="prep")return ["tasks"];if(m.kind==="test")return ["photos"];return m.post.ch}
+/* posts visible in an app's feed at this moment (newest first) */
+function feed(app,m){const n=nowAbs(m),out=[];
+ POSTS.forEach(p=>{if(postAbs(p)>n)return;p.ch.forEach(k=>{if(CH[k].app===app)out.push({p,k})})});
+ return out.sort((a,b)=>postAbs(b.p)-postAbs(a.p));}
+const isToday=(p,m)=>m.kind==="post"&&m.post===p;
+const owner=(t,c)=>t.own==="chief"?PEOPLE[c.L.chief]?{key:c.L.chief,...PEOPLE[c.L.chief]}:null:t.own==="manager"?{key:c.L.manager,...PEOPLE[c.L.manager]}:{key:t.own,...PEOPLE[t.own]};
+
+/* =====================================================================
+   MEDIA
+   ===================================================================== */
+function ovlHTML(o){return o?`<span class="shade"></span><span class="ovl"><em>${esc(o.tag)}</em><b>${esc(o.t)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:""}</span>`:""}
+function gfxHTML(g){
+ const head=`<span class="lg">${LOGO}<b>INSPIRATION<span>MARTIAL ARTS</span></b></span>`;
+ if(g==="gear")return `<div class="gfx">${img("program-teens-feature","").replace("<img","<img class=\"bg\"")}<span class="tint"></span>${head}<div class="in">
+  <span class="eb">GEAR UP · SPRING SESSION</span><h6>Sparring gear is here</h6>
+  <div class="pr"><span><b>Full sparring set</b><small>Headgear, gloves, foot pads, shin guards, mouthguard</small></span><em>$149</em></div>
+  <div class="pr"><span><b>Bo staff</b><small>Hardwood, sized to the student</small></span><em>$29</em></div>
+  <div class="pr"><span><b>Gear bag</b><small>Fits the full set</small></span><em>$39</em></div>
+  <div class="ft">Required for green belt and up · Order at the front desk by Fri, Mar 27</div></div></div>`;
+ return `<div class="gfx aur">${head}<div class="in">
+  <span class="eb">SAVE THE DATES</span><h6>What's next at Inspiration</h6>
+  <div class="dr"><span class="db"><small>APR</small><b>6</b></span><span><strong>Buddy Week</strong><span>Apr 6–10 · bring a friend to class, free</span></span></div>
+  <div class="dr"><span class="db"><small>APR</small><b>11</b></span><span><strong>Parents' Night Out</strong><span>Sat · 6–9 pm · $30 per child</span></span></div>
+  <div class="dr"><span class="db"><small>APR</small><b>24</b></span><span><strong>Belt testing</strong><span>Fri · times by program</span></span></div>
+  <div class="dr hot"><span class="db"><small>APR</small><b>27</b></span><span><strong>Summer session starts</strong><span>New students: orientation Fri, Apr 24 · 5:00 pm</span></span></div></div></div>`;
+}
+function frameHTML(f){const o=typeof f==="string"?{i:f}:f;return o.g?gfxHTML(o.g):`${img(o.i,"")}${ovlHTML(o.ovl)}`}
+let VID=0;
+function videoHTML(v,cls=""){const id="v"+(++VID);
+ return `<button class="vp ${cls}${v.wide?" wide":""}" data-vp="${id}" data-n="${v.frames.length}" aria-label="Play or pause video">
+  ${v.frames.map((f,i)=>`<span class="fr${i?"":" on"}">${frameHTML(f)}</span>`).join("")}
+  <span class="sub">${v.caps.map((t,i)=>`<span class="${i?"":"on"}">${esc(t)}</span>`).join("")}</span>
+  ${v.wide&&!cls.includes("yt")?`<span class="dur">${v.len}</span>`:""}<span class="pg"><i></i></span><span class="ply"><i>${I.play}</i></span></button>`}
+function mediaHTML(md,shape){
+ if(md.k==="video")return videoHTML(md,shape==="yt"?"yt":"");
+ const it=md.items;
+ if(shape==="fb"){
+  if(it.length===1)return `<div class="mimg fbm${it[0].g==="dates"?" sq":""}">${frameHTML(it[0])}</div>`;
+  const rest=it.slice(1,4);
+  return `<div class="fbgrid"><div class="mimg big">${frameHTML(it[0])}</div>${rest.map((x,i)=>`<div class="mimg">${img(x.i||"cta-home","")}</div>`).join("")}${rest.length<3?"":""}</div>`;
+ }
+ /* instagram carousel */
+ const id="c"+(++VID);
+ return `<div class="car" data-car="${id}" data-i="0" data-n="${it.length}"><div class="track">${it.map(x=>`<div class="mimg">${frameHTML(x)}</div>`).join("")}</div>
+  ${it.length>1?`<span class="cnt">1/${it.length}</span><button class="carbtn l" data-cdir="-1" aria-label="Previous photo" hidden>${I.back}</button><button class="carbtn r" data-cdir="1" aria-label="Next photo">${I.back}</button>`:""}</div>
+  ${it.length>1?`<div class="idots">${it.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`;
+}
+
+/* =====================================================================
+   APP VIEWS
+   ===================================================================== */
+const stamp=(p,m)=>{const pd=dateOf(p.w,p.d),diff=nowAbs(m)-postAbs(p);if(diff<60)return `${Math.max(1,Math.round(diff))}m`;if(diff<1440)return `${Math.round(diff/60)}h`;return fmtS(pd)};
+const AVC=["#b0560a","#3b4cc0","#0b7a55","#940201","#035552"];
+function commentsHTML(cm){return `<div class="cms">${cm.map(([n,t,col,page],i)=>`<div class="cm${page?" r":""}"><span class="ca" style="background:${col||"#13182b"}">${page?LOGO:esc(n[0])}</span><div><div class="bb"><b>${esc(n)}${page?`<em>Author</em>`:""}</b>${esc(t)}</div><small>${i+2}m · Like · Reply</small></div></div>`).join("")}</div>`}
+function fbPost(p,k,m,c){const x=p.c(c)[k],today=isToday(p,m),ad=k==="meta",liked=P.liked[p.id+k];
+ return `<article class="fbp${today?" isnew":""}"><div class="fbh"><span class="pav">${LOGO}</span><span class="nm"><b>Inspiration Martial Arts</b><small>${ad?"Sponsored":stamp(p,m)} · ${I.globe}</small></span><span class="dots3">${I.more}</span></div>
+ <div class="fbt">${esc(x.text)}</div>${mediaHTML(x.media,"fb")}
+ ${ad?`<div class="adstrip"><div><small>inspiration-ma.example</small><b>${esc(x.head)}</b></div><button class="adbtn" data-lead="1">Sign up</button></div>`:""}
+ <div class="fbs"><span class="rx"><i style="background:#1877f2">${I.likeF}</i><i style="background:#f33e58">${I.heartF}</i><span>${x.n.r}</span></span><span>${x.n.c} comments${x.n.s?` · ${x.n.s} shares`:""}</span></div>
+ <div class="fba"><button data-like="${p.id+k}" class="${liked?"liked":""}">${liked?I.likeF:I.like}Like</button><button>${I.comment}Comment</button><button>${I.share}Share</button></div>
+ ${today&&x.cm?commentsHTML(x.cm):""}</article>`}
+function fbHTML(m,c){const f=feed("fb",m);
+ return `<div class="view fbv"><div class="fbtop"><b>facebook</b><span class="ics"><span>${I.search}</span><span>${I.menu3}</span></span></div>
+ <div class="fbtabs"><span class="on">${I.housei}</span><span>${I.play2}</span><span>${I.users}</span><span>${I.store}</span><span>${I.bell}</span></div>
+ <div class="scroll">${f.length?f.map(({p,k})=>fbPost(p,k,m,c)).join(""):empty("Nothing from Inspiration this cycle yet")}</div></div>`}
+function empty(t){return `<div class="emptyapp"><b>${t}</b>Posts show up here as the cycle moves forward.</div>`}
+function igPost(p,m,c){const x=p.c(c).ig,today=isToday(p,m),liked=P.liked[p.id+"ig"];
+ return `<article class="igp${today?" isnew":""}"><div class="igh"><span class="ring"><span><span class="pav">${LOGO}</span></span></span><span class="nm"><b>inspiration.ma</b><small>${esc(c.L.name)}, Georgia</small></span>${I.more}</div>
+ ${mediaHTML(x.media,"ig")}
+ <div class="igi"><button data-like="${p.id}ig" class="${liked?"liked":""}" aria-label="Like">${liked?I.heartF:I.heart}</button><button aria-label="Comment">${I.comment}</button><button aria-label="Share">${I.send}</button><button class="bm" aria-label="Save">${I.bookmark}</button></div>
+ <p class="lk">Liked by <b>maya.mom</b> and ${x.n.r} others</p><p><b>inspiration.ma</b> ${esc(x.text)}</p>
+ <small>View all ${x.n.c} comments</small><small class="dt">${today?"12 minutes ago":fmtS(dateOf(p.w,p.d))}</small></article>`}
+function igHTML(m,c){const f=feed("ig",m);
+ const st=LOCATIONS.map(l=>`<span class="story"><span class="ring"><span>${img("location-"+l.slug+"-exterior","").replace("<img","<img style=\"width:58px;height:58px;border-radius:50%;object-fit:cover\"")}</span></span>${l.name}</span>`).join("");
+ return `<div class="view igv"><div class="igtop"><b>Instagram</b><span class="ics">${I.heart}${I.send}</span></div>
+ <div class="stories"><span class="story"><span class="ring"><span><span class="pav">${LOGO}</span></span></span>inspiration.ma</span>${st}</div>
+ <div class="scroll">${f.length?f.map(({p})=>igPost(p,m,c)).join(""):empty("No posts from inspiration.ma yet")}</div></div>`}
+function ttHTML(m,c){const f=feed("tt",m);
+ if(!f.length)return `<div class="view ttv">${empty("No videos yet")}</div>`;
+ const i=Math.min(P.tt,f.length-1),p=f[i].p,x=p.c(c).tt,liked=P.liked[p.id+"tt"],today=isToday(p,m);
+ return `<div class="view ttv">${videoHTML(x.media,"tt")}<span class="shade"></span>
+ <div class="tttabs"><span>Following</span><span class="on">For You</span></div>
+ <div class="ttpager"><button data-tt="-1" ${i?"":"disabled"} aria-label="Newer video">${I.up}</button><span class="ttpos">${i+1}/${f.length}</span><button data-tt="1" ${i<f.length-1?"":"disabled"} aria-label="Older video">${I.down}</button></div>
+ <div class="ttrail"><span><span class="pav">${LOGO}</span><span class="plus">+</span></span>
+  <button data-like="${p.id}tt" class="${liked?"liked":""}" aria-label="Like">${liked?I.heartF:I.heartF.replace('fill="currentColor"','fill="#fff"')}${x.n.r}</button>
+  <button aria-label="Comments">${I.comment.replace('fill="none"','fill="#fff"').replace('stroke="currentColor"','stroke="#fff"')}${x.n.c}</button>
+  <button aria-label="Save">${I.bookmark.replace('fill="none"','fill="#fff"')}${x.n.s}</button>
+  <button aria-label="Share">${I.share.replace('fill="none"','fill="#fff"')}Share</button>
+  <span class="disc"><span class="pav">${LOGO}</span></span></div>
+ <div class="ttmeta"><b>@inspiration.ma${today?`<span class="new">New</span>`:""}</b>${esc(x.text)}<div class="snd">${I.note}original sound · Inspiration Martial Arts · ${x.n.v} views</div></div>
+ <div class="ttnav"><span class="on">${I.housei}Home</span><span>${I.users}Friends</span><span class="pl">+</span><span>${I.inbox}Inbox</span><span>${I.me}Profile</span></div></div>`}
+function ytHTML(m,c){const f=feed("yt",m);
+ if(!f.length)return `<div class="view ytv"><div class="yttop">${I.ytlogo}YouTube</div>${empty("No videos yet")}</div>`;
+ const p=f[0].p,x=p.c(c).yt,today=isToday(p,m),rest=f.slice(1);
+ return `<div class="view ytv"><div class="yttop">${I.ytlogo}YouTube<span class="ics">${I.bell}${I.search}</span></div>${videoHTML(x.media,"yt")}
+ <div class="scroll"><div class="ytb"><h4>${esc(x.title)}</h4><small>${x.n.v} views · ${today?"12 minutes ago":stamp(p,m)+" ago"}</small></div>
+ <div class="ytch"><span class="pav">${LOGO}</span><b>Inspiration Martial Arts</b><small>${x.n.subs}</small><button class="subbtn${P.subbed?" on":""}" data-sub="1">${P.subbed?"Subscribed":"Subscribe"}</button></div>
+ <div class="ytchips"><span>${I.thumbs}${x.n.r}</span><span>${I.share}Share</span><span>${I.save}Save</span></div>
+ <div class="ytdesc">${esc(x.text)}<br><br><b>Chapters</b>${x.chap.map(([t,l])=>`<div class="chap"><span>${t}</span>${esc(l)}</div>`).join("")}</div>
+ ${rest.length?`<div class="ytnext"><h5>More from Inspiration</h5>${rest.map(({p:q})=>{const y=q.c(c).yt;const fr=y.media.frames[0];return `<div class="ytrow"><span class="th">${img(typeof fr==="string"?fr:fr.i,"")}<i>${y.media.len}</i></span><span><b>${esc(y.title)}</b><small>Inspiration Martial Arts · ${y.n.v} views</small></span></div>`}).join("")}</div>`:""}
+ </div></div>`}
+function mapSVG(){return `<svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice"><rect width="360" height="140" fill="#e8eaed"/><path d="M0 92L360 58M120 0l40 140M0 30l360 40M250 0l-30 140" stroke="#fff" stroke-width="8"/><path d="M0 92L360 58" stroke="#fdd663" stroke-width="5"/><path d="M40 0c20 40 10 80 50 140" stroke="#cfe6c8" stroke-width="16" fill="none"/>${[[150,64,"A"],[230,40,"B"],[70,100,"C"]].map(([x,y,l])=>`<g transform="translate(${x} ${y})"><path d="M0 0c-8-10-12-14-12-20a12 12 0 0124 0c0 6-4 10-12 20z" fill="#ea4335"/><text x="0" y="-16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">${l}</text></g>`).join("")}</svg>`}
+function googleHTML(m,c){const p=POSTS.find(x=>x.id==="w5"),live=nowAbs(m)>=postAbs(p),q=p.c(c).google.q;
+ const locs=[c.L,...LOCATIONS.filter(l=>l!==c.L)];
+ return `<div class="view gv"><div class="gtop"><div class="gbox">${I.google.replace("<svg","<svg style=\"width:22px;height:22px\"")}<span>${esc(q)}</span>${I.search}</div>
+ <div class="gtabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>Videos</span><span>News</span></div></div>
+ <div class="scroll">
+ ${live?`<div class="gres${isToday(p,m)?" isnew":""}"><div class="gsp">Sponsored</div><div class="gurl"><span class="pav">${LOGO}</span><span>Inspiration Martial Arts<small>https://www.inspiration-ma.example › trial</small></span></div>
+  <h4 data-gad="1">Inspiration Martial Arts ${esc(c.L.name)} | 2 Weeks for $20 | Uniform Included</h4>
+  <p>Summer session starts Apr 27. Classes for ages 4 to adult. Family-run in north metro Atlanta since 1985. Reserve your intro spot today.</p>
+  <div class="gsl">${["Little Dragons (ages 4–6)","Kids (ages 7–12)","Teens & adults","Class schedule"].map(s=>`<button data-gad="1">${s}${I.back}</button>`).join("")}</div></div>`:""}
+ <div class="gres"><h3 class="gh3">Places</h3><div class="gmap">${mapSVG()}</div>
+  ${locs.map((l,i)=>`<div class="gloc"><b>${"ABC"[i]} · Inspiration Martial Arts ${esc(l.name)}</b><span class="st">${l.rating} ★★★★★</span> (${l.reviews}) · Martial arts school<br>${esc(l.street)}, ${esc(l.city)}<br><span class="op">Open</span> · Closes 9 PM</div>`).join("")}</div>
+ <div class="gres"><div class="gurl"><span class="pav">${LOGO}</span><span>Inspiration Martial Arts<small>https://www.inspiration-ma.example › locations › ${l(c)}</small></span></div>
+  <h4>Taekwondo Classes in ${esc(c.L.name)}, GA | Inspiration Martial Arts</h4><p>Kids, teens and adult taekwondo in ${esc(c.L.name)}. Try two weeks of classes for $20, uniform included.</p></div>
+ ${live?"":`<div class="gnote">No ad yet. The paid campaign goes live on Wed, Apr 1 (Week 5). Until then, families find the school through Maps and the website.</div>`}
+ </div></div>`}
+const l=c=>c.L.slug;
+function tasksHTML(m,c){
+ const w=m.w,rows=M.filter(x=>x.kind==="prep"&&x.w===w),post=POSTS.find(p=>p.w===w);
+ const prevDone=M.filter(x=>x.kind==="prep"&&abs(x.w,x.d,x.at)<abs(m.w,m.d,m.at)).length;
+ const row=(x)=>{const t=x.task,o=owner(t,c),today=x===m,done=P.done[x.id]??(abs(x.w,x.d,x.at)<abs(m.w,m.d,m.at));
+  return `<div class="trow${today?" today":""}${done?" done":""}" data-trow="${x.id}"><button class="tck" data-tck="${x.id}" aria-label="Mark done">${I.check}</button><div class="tb"><div class="tt">${esc(t.t)}</div>
+   <div class="tm"><span class="${today&&!done?"due":""}">${today?"Today":fmtD(dateOf(x.w,x.d))}</span>${o?`<span class="own">${img("staff-"+o.key,"")}${esc(o.name)}</span>`:""}</div>
+   ${today?`<ul class="sl">${t.list.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}</div></div>`};
+ const cp=post?post.c(c):null;
+ return `<div class="view tkv"><div class="tkh"><button class="back" data-app="home">${I.back}Lists</button><h3>Content cycle</h3><small>Spring session · Week ${w} of 8</small></div>
+ <div class="scroll"><div class="tsec">This week's prep</div>${rows.map(row).join("")}
+ ${post?`<div class="tsec">Goes live this week</div><div style="padding:0 18px"><button class="forpost" data-goto="${post.id}-post">${img(post.thumb,"")}<span><b>${esc(post.title)}</b>${fmtD(dateOf(post.w,post.d))} · ${fmtT(post.at)}<span class="chs">${post.ch.map(k=>glyph(k,1)).join("")}</span></span></button></div>`:""}
+ <div class="tsec">Completed this cycle · ${prevDone}</div>
+ <div class="tsec" style="font-weight:500;text-transform:none;font-size:13px;padding-top:2px">Week 8 has no prep. It's testing week, and testing day feeds Week 1.</div></div></div>`}
+function photosHTML(m,c){
+ if(!P.sel)P.sel=new Set(TEST.pre);
+ return `<div class="view phv"><div class="phh"><h3>Belt testing</h3><small>${fmtD(dateOf(8,4))} · Inspiration ${esc(c.L.name)} · ${TEST.roll.length} items</small></div>
+ <div class="scroll" style="padding-bottom:120px"><div class="phg">${TEST.roll.map((k,i)=>`<button class="${P.sel.has(i)?"sel":""}" data-ph="${i}" aria-pressed="${P.sel.has(i)}" aria-label="Photo ${i+1}">${img(k,"")}${TEST.vids[i]?`<span class="vtag">▶ ${TEST.vids[i]}</span>`:""}</button>`).join("")}</div></div>
+ <div class="phbar"><span><b id="phN">${P.sel.size} selected</b>For Week 1: rank congrats post</span><button data-goto="w1-mon">See Week 1</button></div></div>`}
+function homeHTML(m,c){
+ const nx=POSTS.find(p=>postAbs(p)>nowAbs(m))||null;
+ const live=new Set(appsFor(m).map(k=>CH[k]?CH[k].app:k));
+ const ap=(k,label,cls,ic)=>`<button class="happ" data-app="${k}"><span class="appic ${cls}">${ic}</span>${label}${live.has(k)?`<span class="badge">1</span>`:""}</button>`;
+ const dim=l=>`<span class="happ dim"><span class="appic"></span>${l}</span>`;
+ return `<div class="view wall homev"><div class="widget"><small>Content cycle · Week ${m.w}</small>${nx?`<b>Next: ${esc(nx.title)}</b><p>${fmtD(dateOf(nx.w,nx.d))} · ${fmtT(nx.at)}</p>`:`<b>Testing week</b><p>No posts. Capture testing day for Week 1.</p>`}</div>
+ <div class="hgrid">${ap("fb","Facebook","fb",I.fb.replace("<svg","<svg style=\"width:40px;height:40px\""))}${ap("ig","Instagram","ig",I.ig)}${ap("tt","TikTok","tt",I.tt)}${ap("yt","YouTube","yt",I.ytlogo)}
+ ${ap("google","Google","google",I.google)}${ap("photos","Photos","photos",I.photos)}${ap("tasks","Content","tasks",I.tasks)}${dim("Camera")}${dim("Maps")}${dim("Weather")}${dim("Notes")}${dim("Settings")}</div>
+ <div class="dock">${dim("")}${dim("")}${dim("")}${dim("")}</div></div>`}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function statusBar(m){return `<div class="sbar"><span>${fmtT(clockOf(m)+(m.kind==="post"?0:0),false)}</span><span class="ic">${SIG}</span></div>`}
+function stopVideos(){P.timers.forEach(clearInterval);P.timers=[]}
+function startVideos(){document.querySelectorAll("#screen .vp").forEach(el=>{
+ const n=+el.dataset.n,fr=el.querySelectorAll(".fr"),sub=el.querySelectorAll(".sub>span"),bar=el.querySelector(".pg i");let i=0;
+ const paint=()=>{fr.forEach((f,j)=>f.classList.toggle("on",j===i));sub.forEach((s,j)=>s.classList.toggle("on",j===i&&s.textContent!==""));
+  bar.style.transition="none";bar.style.width=(i/n*100)+"%";void bar.offsetWidth;bar.style.transition="width 3.2s linear";bar.style.width=((i+1)/n*100)+"%"};
+ paint();
+ P.timers.push(setInterval(()=>{if(el.classList.contains("paused"))return;i=(i+1)%n;paint()},3200));
+})}
+function renderPhone(){
+ stopVideos();VID=0;
+ const m=cur(),c=C(),scr=$("#screen");let body="",dark=false;
+ switch(S.app){
+  case"home":body=homeHTML(m,c);dark=true;break;
+  case"fb":body=fbHTML(m,c);break;
+  case"ig":body=igHTML(m,c);break;
+  case"tt":body=ttHTML(m,c);dark=true;break;
+  case"yt":body=ytHTML(m,c);break;
+  case"google":body=googleHTML(m,c);break;
+  case"tasks":body=tasksHTML(m,c);break;
+  case"photos":body=photosHTML(m,c);break;
+ }
+ scr.className="screen"+(dark?" dark":"");
+ scr.innerHTML=`<div class="island"></div>${statusBar(m)}${body}<button class="hbar" data-act="homebar" aria-label="Home"></button><div class="ptoast" id="ptoast"></div>`;
+ startVideos();
+}
+function ptoast(msg){const t=$("#ptoast");if(!t)return;t.textContent=msg;t.classList.add("on");clearTimeout(ptoast._t);ptoast._t=setTimeout(()=>t.classList.remove("on"),2600)}
+function leadSheet(){const c=C();const s=document.createElement("div");s.className="sheet";
+ s.innerHTML=`<div class="in"><div class="grab"></div><div class="lh"><span class="pav">${LOGO}</span><span><b>Inspiration Martial Arts</b><small>Sponsored · instant form</small></span></div>
+ <h6>Start summer session for $20</h6><p>2 weeks of classes, uniform included. We'll text you to pick a first class.</p>
+ <label class="lf"><small>Full name</small><span>Dana Reyes</span></label><label class="lf"><small>Email</small><span>dana.reyes@example.com</span></label><label class="lf"><small>Phone number</small><span>(770) 555-0100</span></label>
+ <div class="lf"><small>Program</small><div class="lchips">${["Little Dragons","Kids","Teens","Adults"].map((p,i)=>`<button aria-pressed="${i===1}" data-lchip="1">${p}</button>`).join("")}</div></div>
+ <div class="lf"><small>Closest school</small><div class="lchips">${LOCATIONS.map(l=>`<button aria-pressed="${l===c.L}" data-lchip="1">${l.name}</button>`).join("")}</div></div>
+ <button class="lsub" data-leadsub="1">Submit</button><div class="lfine">Prefilled from the person's profile. Sample data.</div></div>`;
+ $("#screen").appendChild(s)}
+function leadDone(s){const c=C();s.querySelector(".in").innerHTML=`<div class="grab"></div><div class="lok"><i>${I.check}</i><h6>You're on the list</h6><p>${esc(c.mgr.first)} from Inspiration ${esc(c.L.name)} will text you shortly to pick a first class.</p><button class="lsub" data-sheetx="1">Done</button></div>`;
+ setTimeout(()=>ptoast("New lead sent to the school's CRM. The welcome text and email go out next."),400)}
+
+function renderControls(){
+ const m=cur(),c=C(),idx=M.indexOf(m);
+ $("#brandLogo").innerHTML=LOGO;
+ const dt=dateOf(m.w,m.d);
+ $("#dateBox").innerHTML=`${fmtD(dt)} <small>WEEK ${m.w}</small>`;
+ $("#cyclePos").textContent=`Moment ${idx+1} of ${M.length}`;
+ /* calendar */
+ let h=`<span class="hd"></span>${["MON","TUE","WED","THU","FRI"].map(d=>`<span class="hd">${d}</span>`).join("")}`;
+ for(let w=1;w<=8;w++){
+  h+=`<span class="wn">${w}</span>`;
+  if(w===8){h+=`<button class="mc test" data-m="w8-test" aria-pressed="${m.id==="w8-test"}" aria-label="Week 8: testing week"><b>— Testing week —</b><small>No posts · capture testing day</small></button>`;continue}
+  for(let d=0;d<5;d++){const x=M.find(y=>y.w===w&&y.d===d&&y.kind!=="test"),dd=dateOf(w,d).getDate();
+   if(!x){h+=`<button class="mc" disabled aria-hidden="true" tabindex="-1"><span class="dn">${dd}</span></button>`;continue}
+   if(x.kind==="prep")h+=`<button class="mc prep" data-m="${x.id}" aria-pressed="${x===m}" aria-label="${fmtD(dateOf(w,d))}, prep: ${esc(x.task.t)}"><span class="dn"><span>${dd}</span>${glyph("prep",1)}</span><span class="lb">${esc(x.short)}</span></button>`;
+   else h+=`<button class="mc post" data-m="${x.id}" aria-pressed="${x===m}" aria-label="${fmtD(dateOf(w,d))}, ${fmtT(x.at)}: ${esc(x.post.title)} on ${x.post.ch.map(k=>CH[k].n).join(", ")}"><span class="dn"><span>${dd}</span><b>${fmtT(x.at,false)}</b></span><span class="lb">${esc(x.short)}</span><span class="chs">${x.post.ch.map(k=>glyph(k,1)).join("")}</span></button>`;
+  }
+ }
+ $("#cc").innerHTML=h;
+ const chs=new Set(POSTS.flatMap(p=>p.ch));
+ $("#tally").innerHTML=`<span><b>${POSTS.length}</b> posts</span><span><b>${M.filter(x=>x.kind==="prep").length}</b> prep tasks</span><span><b>${chs.size}</b> channels</span><span><b>1</b> testing week</span>`;
+ /* behind this moment */
+ let w="";
+ const tag=k=>`<span class="src ${SRC[k][0]}">${SRC[k][1]}</span>`;
+ if(m.kind==="post"){const p=m.post;
+  $("#whyH").textContent="Behind this post";
+  w=`<h3>${esc(p.title)}</h3><div class="meta">${fmtD(dateOf(p.w,p.d))} · ${fmtT(p.at)} · ${p.ch.map(k=>glyph(k)).join("")} ${tag("cal")}</div>
+  <p class="purpose"><small>Purpose</small>${esc(p.purpose)}</p>
+  <dl><dt>Channels</dt><dd>${p.ch.map(k=>CH[k].n).join(", ")}</dd>
+  <dt>Prep</dt><dd><ul>${p.prep.map(t=>`<li><button class="linkbtn" data-m="w${p.w}-${DK[t.d]}">${DOW[dateOf(p.w,t.d).getDay()]}</button>: ${esc(t.t)}</li>`).join("")}</ul></dd>
+  <dt>Why ${fmtT(p.at)}</dt><dd>${esc(p.timing)}${tag("add")}</dd>
+  <dt>What to watch</dt><dd>${esc(p.signal)}${tag("add")}</dd></dl>`;
+ }else if(m.kind==="prep"){const t=m.task,p=m.post,o=owner(t,c);
+  $("#whyH").textContent="Behind this task";
+  w=`<h3>${esc(t.t)}</h3><div class="meta">${fmtD(dateOf(m.w,m.d))} · Week ${m.w} prep ${tag("cal")}</div>
+  <dl><dt>Feeds</dt><dd><button class="linkbtn" data-m="${p.id}-post">${esc(p.title)}</button>, ${DOW[dateOf(p.w,p.d).getDay()]} at ${fmtT(p.at)}</dd>
+  <dt>Owner</dt><dd>${o?esc(o.name):"Content team"}${tag("add")}</dd>
+  <dt>Checklist</dt><dd><ul>${t.list.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>${tag("add")}</dd></dl>`;
+ }else{
+  $("#whyH").textContent="Behind this week";
+  w=`<h3>Testing week</h3><div class="meta">Week 8 · belt testing ${fmtD(dateOf(8,4))} ${tag("cal")}</div>
+  <p class="purpose"><small>Why it's quiet</small>No posts and no prep. Every class is testing prep, and staff focus on students and families.</p>
+  <dl><dt>Capture</dt><dd>Staff film and photograph testing day. Those shots become the Week 1 rank congrats post, so the cycle feeds itself.${tag("add")}</dd>
+  <dt>Next</dt><dd><button class="linkbtn" data-m="w1-mon">Week 1, Monday: gather assets</button></dd></dl>`;
+ }
+ $("#why").innerHTML=w;
+ $("#locs").innerHTML=LOCATIONS.map(l=>`<button class="chip" role="radio" aria-checked="${l.slug===S.loc}" data-loc="${l.slug}">${l.name}</button>`).join("");
+ /* pills + viewing line */
+ const list=appsFor(m).map(k=>CH[k]?CH[k].app:k);
+ const pills=[...new Set(list)].map(a=>{const k=m.kind==="post"?m.post.ch.find(x=>CH[x].app===a):a;return `<button class="ap" data-app="${a}" aria-pressed="${S.app===a}" title="${CH[k]?CH[k].n:APPS[a]}">${glyph(k==="tasks"?"prep":k==="photos"?"test":k)}${CH[k]?CH[k].n:APPS[a]}</button>`}).join("")
+  +`<button class="ap" data-app="home" aria-pressed="${S.app==="home"}" title="All apps">${glyph("home")}All apps</button>`;
+ $("#apps").innerHTML=pills;
+ const who=m.kind==="post"?"a follower":"staff";
+ $("#viewing").innerHTML=`Viewing as <b>${who}</b> · ${esc(APPS[S.app])} · Week ${m.w}, ${fmtD(dateOf(m.w,m.d))}`;
+ $("#mTitle").textContent=m.kind==="prep"?"Prep: "+m.short:m.title;$("#mDate").textContent=`Week ${m.w} · ${fmtD(dateOf(m.w,m.d))}`;
+ document.querySelectorAll('[data-act="prev"]').forEach(b=>b.disabled=false);
+ document.querySelectorAll('[data-act="next"]').forEach(b=>b.disabled=false);
+ writeHash();
+}
+function update(){renderControls();renderPhone();fit()}
+function go(id,app){S.m=id;S.app=app||defaultApp(cur());P.tt=0;P.sel=null;update()}
+function step(dir){const i=M.indexOf(cur());go(M[(i+dir+M.length)%M.length].id)}
+
+/* hash state, so a specific moment can be linked or embedded */
+function writeHash(){try{history.replaceState(null,"",`#m=${S.m}&app=${S.app}&loc=${S.loc}`)}catch(e){}}
+function readHash(){const q=new URLSearchParams(location.hash.slice(1));
+ if(M.some(x=>x.id===q.get("m")))S.m=q.get("m");
+ if(LOCATIONS.some(l=>l.slug===q.get("loc")))S.loc=q.get("loc");
+ S.app=APPS[q.get("app")]?q.get("app"):defaultApp(cur());}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-act]");if(!t)return;const D=t.dataset;
+ if(D.act){
+  if(D.act==="menu")$("#app").classList.add("open");
+  else if(D.act==="close")$("#app").classList.remove("open");
+  else if(D.act==="prev")step(-1);else if(D.act==="next")step(1);
+  else if(D.act==="homebar"){S.app=S.app==="home"?defaultApp(cur()):"home";renderControls();renderPhone()}
+  return}
+ if(D.m){go(D.m);if(window.innerWidth<=820&&t.closest(".ctrl"))$("#app").classList.remove("open");return}
+ if(D.goto){go(D.goto);return}
+ if(D.loc){S.loc=D.loc;update();return}
+ if(D.app){S.app=D.app;P.tt=0;renderControls();renderPhone();return}
+ if(D.vp){t.classList.toggle("paused");return}
+ if(D.cdir){const car=t.closest(".car"),n=+car.dataset.n;let i=Math.max(0,Math.min(n-1,+car.dataset.i+ +D.cdir));car.dataset.i=i;
+  car.querySelector(".track").style.transform=`translateX(-${i*100}%)`;car.querySelector(".cnt").textContent=`${i+1}/${n}`;
+  car.querySelector(".l").hidden=i===0;car.querySelector(".r").hidden=i===n-1;
+  const dots=car.nextElementSibling;if(dots)dots.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===i));return}
+ if(D.like){P.liked[D.like]=!P.liked[D.like];renderPhone();return}
+ if(D.tt){P.tt=Math.max(0,P.tt+ +D.tt);renderPhone();return}
+ if(D.sub){P.subbed=!P.subbed;renderPhone();return}
+ if(D.lead){leadSheet();return}
+ if(D.lchip){t.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
+ if(D.leadsub){leadDone(t.closest(".sheet"));return}
+ if(D.sheetx){t.closest(".sheet").remove();return}
+ if(D.gad){ptoast(`Opens the 2-week intro page with ${C().L.name} preselected. The visit is tracked as an ad click.`);return}
+ if(D.ph){const i=+D.ph;P.sel.has(i)?P.sel.delete(i):P.sel.add(i);t.classList.toggle("sel");t.setAttribute("aria-pressed",P.sel.has(i));$("#phN").textContent=`${P.sel.size} selected`;return}
+ if(D.tck){const row=t.closest(".trow");const on=!row.classList.contains("done");row.classList.toggle("done",on);P.done[D.tck]=on;return}
+});
+document.addEventListener("click",e=>{if(e.target.matches(".sheet"))e.target.remove()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")step(1);
+ if(e.key==="ArrowLeft")step(-1);
+ if(e.key==="Escape"){$("#app").classList.remove("open");const s=document.querySelector(".sheet");if(s)s.remove()}
+});
+
+/* phone scaling */
+function fit(){const st=$("#stage"),r=st.getBoundingClientRect(),pad=(window.innerWidth<=820?40:44)+$("#viewing").offsetHeight+$("#apps").offsetHeight+20;
+ const k=Math.min(1,(r.height-pad)/868,(r.width-32)/414);
+ const ph=$("#phone"),w=$("#pwrap");ph.style.transform=`scale(${k})`;w.style.width=414*k+"px";w.style.height=868*k+"px"}
+window.addEventListener("resize",fit);
+
+readHash();update();
+</script>
+</body>
+</html>
