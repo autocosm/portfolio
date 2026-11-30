@@ -281,6 +281,26 @@ img{display:block;max-width:100%}
 .fbgrid .more{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:600;z-index:2}
 .fbm{aspect-ratio:4/5}
 .fbm.sq{aspect-ratio:1}
+.reelh{display:flex;align-items:center;gap:6px;padding-bottom:8px;white-space:nowrap}
+.reelh svg{width:20px;height:20px;color:var(--ch-fb)}
+.reelh b{font-weight:700}
+.reelh span{color:#65676b;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
+.reel{position:relative;margin:0 auto;width:100%;aspect-ratio:9/14;background:#000;color:#fff;overflow:hidden}
+.reel .vp{position:absolute;inset:0;height:100%}
+.reel .vp .sub{bottom:36%}
+.reel .vp .pg{z-index:4}
+.reel .ovl{top:16px;bottom:auto;right:70px}
+.rshade{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:3;pointer-events:none}
+.rrail{position:absolute;right:10px;bottom:84px;display:flex;flex-direction:column;gap:16px;z-index:4;font-size:12px;font-weight:600;pointer-events:none}
+.rrail span{display:flex;flex-direction:column;align-items:center;gap:3px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.rrail svg{width:26px;height:26px}
+.rmeta{position:absolute;left:12px;right:64px;bottom:14px;z-index:4;font-size:13.5px;line-height:1.35;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rmeta b{display:flex;align-items:center;gap:7px;font-size:14px}
+.rmeta b .pav{width:28px;height:28px}
+.rmeta u{text-decoration:none;font-weight:600}
+.rmeta p{margin:6px 0 4px}
+.rmeta small{display:flex;gap:5px;align-items:center;font-size:12px;opacity:.9}
+.rmeta small svg{width:12px;height:12px}
 .adstrip{display:flex;align-items:center;gap:10px;background:#f0f2f5;padding:10px 14px}
 .adstrip div{flex:1;min-width:0}
 .adstrip small{display:block;font-size:12px;color:#65676b;text-transform:uppercase}
@@ -658,7 +678,7 @@ const POSTS=[
   ig:{text:`New belts, new goals 🥋 Congrats to every student who tested on Friday. 8 weeks of work, one big night. Tag a new belt 👇\n\n#taekwondo #newbelt #${c.L.slug.replace("-","")}`,media:ph,n:{r:"426",c:"31"}},
   tt:{text:`Testing day at Inspiration ${c.L.name} 🥋 8 weeks of work comes down to one night. #taekwondo #beltpromotion #martialartskids`,media:{k:"video",len:"0:28",frames:["gallery-kennesaw-1","cta-home","cta-program-kids","gallery-free-home-6",{i:"gallery-kennesaw-6",ovl:{tag:"WINTER SESSION",t:"Congrats, new belts!"}}],caps:["Testing day 🥋","8 weeks of work…","…comes down to one kick","Then this moment","Congrats to every new belt!"]},n:{r:"2,140",c:"86",s:"143",v:"18.2K"}}
  }}},
-{id:"w2",w:2,d:2,at:tm(15,0),title:"Curriculum video",short:"Curriculum video",ch:["tt","fb","yt"],thumb:"about-card-curriculum",
+{id:"w2",w:2,d:2,at:tm(15,0),title:"Curriculum video",short:"Curriculum video",fbReel:1,ch:["tt","fb","yt"],thumb:"about-card-curriculum",
  purpose:"Instructors demo new requirements as both learning reference and online trust signal.",
  timing:"Mid-week, before evening classes, so students can watch it before they practice.",
  signal:"Saves and watch-through. Fewer “what should we practice?” questions at the front desk.",
@@ -667,7 +687,7 @@ const POSTS=[
  c:c=>{const v={k:"video",len:"4:12",frames:["about-card-curriculum","gallery-kennesaw-3","gallery-free-home-3","hero-curriculum","gallery-johns-creek-3"],caps:["Start in ready stance. Fists at your belt.","Step one: turn left, low block.","Step forward. Middle punch. Kiyap!","Most common mistake? Looking down. Eyes up.","Practice it three times a night this week."]};
   return{
   tt:{text:`New this session: the yellow belt form in 60 seconds. Save it for practice nights 📌 #taekwondo #poomsae #practiceathome`,media:{...v,len:"1:00"},n:{r:"1,086",c:"41",s:"212",v:"9.4K"}},
-  fb:{text:`Practicing at home this week? ${c.chief.first} walks through the new yellow belt form step by step, plus the three mistakes we see most on testing day.\n\nSave this one for practice nights 📌`,media:{...v,wide:1},n:{r:"188",c:"22",s:"34"},
+  fb:{text:`Practicing at home this week? ${c.chief.first} walks through the new yellow belt form step by step, plus the three mistakes we see most on testing day.\n\nSave this one for practice nights 📌`,reel:1,media:{...v,len:"1:00"},n:{r:"188",c:"22",s:"34"},
    cm:[["Tasha M.","Watching this with Jayden tonight. Thank you for posting these!","#0b7a55"],["Inspiration Martial Arts","Love it! Three times through and he'll have it down 🙌",null,1]]},
   yt:{title:`Yellow Belt Form, Step by Step | Spring Session Curriculum`,text:`${c.chief.name} breaks down the yellow belt form for Inspiration Martial Arts students. Use it to practice at home between classes.`,media:{...v,wide:1},n:{v:"1.4K",r:"96",subs:"2.3K"},chap:[["0:00","Ready stance"],["0:38","Steps 1–8"],["2:05","Three common mistakes"],["3:30","How to practice at home"]]}
  }}},
@@ -704,7 +724,7 @@ const POSTS=[
   meta:{text:`Summer session starts April 27. Try 2 weeks of classes for $20, uniform included. Kids, teens and adults in Kennesaw, Johns Creek and Free Home.`,media:{k:"photos",items:[{i:"cta-first-class",ovl:{tag:"2 WEEKS · $20 · UNIFORM INCLUDED",t:"Start summer session with us"}}]},head:"Start summer session for $20",n:{r:"64",c:"7",s:"5"}},
   google:{q:`kids martial arts ${c.L.name.toLowerCase()} ga`}
  })},
-{id:"w6",w:6,d:1,at:tm(15,30),title:"“Technique Tuesday” post",short:"Technique Tuesday",ch:["tt","fb","yt"],thumb:"cta-locations",
+{id:"w6",w:6,d:1,at:tm(15,30),title:"“Technique Tuesday” post",short:"Technique Tuesday",fbReel:1,ch:["tt","fb","yt"],thumb:"cta-locations",
  purpose:"Prime for private lessons as testing nears; lives as deep-dive trust signal.",
  timing:"Same after-school slot as Week 1. Two weeks before testing, when students want extra help.",
  signal:"Private lesson requests in the two weeks before testing.",
@@ -712,7 +732,7 @@ const POSTS=[
  c:c=>{const v={k:"video",len:"3:08",frames:[{i:"cta-locations",ovl:{tag:"TECHNIQUE TUESDAY",t:"The back kick"}},"gallery-johns-creek-4","cta-program-teens","cta-program-kids","video-week5"],caps:["","Look over your shoulder first. Always.","Pivot on the ball of your foot.","Drive the heel straight back.","Want extra reps? Ask about a private lesson."]};
   return{
   tt:{text:`Technique Tuesday: the back kick 🦵 Two weeks to testing. Want extra reps? Ask about a private lesson. #taekwondo #techniquetuesday`,media:{...v,len:"0:45"},n:{r:"1,512",c:"58",s:"164",v:"12.7K"}},
-  fb:{text:`Technique Tuesday 🦵\n\nThe back kick is one of the strongest kicks in taekwondo, and one of the most-missed on testing day. ${c.chief.first} breaks it down in under a minute.\n\nWant extra reps before testing? Ask the front desk about a private lesson.`,media:{...v,wide:1},n:{r:"204",c:"17",s:"23"},
+  fb:{text:`Technique Tuesday 🦵\n\nThe back kick is one of the strongest kicks in taekwondo, and one of the most-missed on testing day. ${c.chief.first} breaks it down in under a minute.\n\nWant extra reps before testing? Ask the front desk about a private lesson.`,reel:1,media:{...v,len:"0:45"},n:{r:"204",c:"17",s:"23"},
    cm:[["Marcus T.","How do we book a private? Ethan wants to nail this before testing","#035552"],["Inspiration Martial Arts","Reply here or ask at the desk tonight. We have spots Thursday and Saturday 👊",null,1]]},
   yt:{title:`Technique Tuesday: The Back Kick, Step by Step`,text:`A deep dive on the back kick with ${c.chief.name}. Covers the look, the pivot and the chamber, plus how to fix the most common mistakes before testing.`,media:{...v,wide:1},n:{v:"860",r:"71",subs:"2.4K"},chap:[["0:00","Why the back kick matters"],["0:41","Look and pivot"],["1:30","Chamber and drive"],["2:20","Fixing common mistakes"]]}
  }}},
@@ -810,11 +830,14 @@ const AVC=["#b0560a","#3b4cc0","#0b7a55","#940201","#035552"];
 function commentsHTML(cm){return `<div class="cms">${cm.map(([n,t,col,page],i)=>`<div class="cm${page?" r":""}"><span class="ca" style="background:${col||"#13182b"}">${page?LOGO:esc(n[0])}</span><div><div class="bb"><b>${esc(n)}${page?`<em>Author</em>`:""}</b>${esc(t)}</div><small>${i+2}m · Like · Reply</small></div></div>`).join("")}</div>`}
 function fbPost(p,k,m,c){const x=p.c(c)[k],today=isToday(p,m),ad=k==="meta",liked=P.liked[p.id+k];
  return `<article class="fbp${today?" isnew":""}"><div class="fbh"><span class="pav">${LOGO}</span><span class="nm"><b>Inspiration Martial Arts</b><small>${ad?"Sponsored":stamp(p,m)} · ${I.globe}</small></span><span class="dots3">${I.more}</span></div>
- <div class="fbt">${esc(x.text)}</div>${mediaHTML(x.media,"fb")}
+ ${x.reel?reelHTML(x):`<div class="fbt">${esc(x.text)}</div>${mediaHTML(x.media,"fb")}`}
  ${ad?`<div class="adstrip"><div><small>inspiration-ma.example</small><b>${esc(x.head)}</b></div><button class="adbtn" data-lead="1">Sign up</button></div>`:""}
  <div class="fbs"><span class="rx"><i style="background:#1877f2">${I.likeF}</i><i style="background:#f33e58">${I.heartF}</i><span>${x.n.r}</span></span><span>${x.n.c} comments${x.n.s?` · ${x.n.s} shares`:""}</span></div>
  <div class="fba"><button data-like="${p.id+k}" class="${liked?"liked":""}">${liked?I.likeF:I.like}Like</button><button>${I.comment}Comment</button><button>${I.share}Share</button></div>
  ${today&&x.cm?commentsHTML(x.cm):""}</article>`}
+function reelHTML(x){return `<div class="fbt reelh">${I.play2}<b>Reels</b><span>· Also on TikTok and YouTube</span></div><div class="reel">${videoHTML(x.media,"reel")}
+ <span class="rshade"></span><div class="rrail"><span>${I.likeF.replace('fill="currentColor"','fill="#fff"')}${x.n.r}</span><span>${I.comment.replace('stroke="currentColor"','stroke="#fff"')}${x.n.c}</span><span>${I.share.replace('stroke="currentColor"','stroke="#fff"')}${x.n.s}</span></div>
+ <div class="rmeta"><b><span class="pav">${LOGO}</span>Inspiration Martial Arts · <u>Follow</u></b><p>${esc(x.text.split("\n")[0])}</p><small>${I.note}Original audio · Inspiration Martial Arts</small></div></div>`}
 function fbHTML(m,c){const f=feed("fb",m);
  return `<div class="view fbv"><div class="fbtop"><b>facebook</b><span class="ics"><span>${I.search}</span><span>${I.menu3}</span></span></div>
  <div class="fbtabs"><span class="on">${I.housei}</span><span>${I.play2}</span><span>${I.users}</span><span>${I.store}</span><span>${I.bell}</span></div>
@@ -968,7 +991,7 @@ function renderControls(){
   $("#whyH").textContent="Behind this post";
   w=`<h3>${esc(p.title)}</h3><div class="meta">${fmtD(dateOf(p.w,p.d))} · ${fmtT(p.at)} · ${p.ch.map(k=>glyph(k)).join("")} ${tag("cal")}</div>
   <p class="purpose"><small>Purpose</small>${esc(p.purpose)}</p>
-  <dl><dt>Channels</dt><dd>${p.ch.map(k=>CH[k].n).join(", ")}</dd>
+  <dl><dt>Channels</dt><dd>${p.ch.map(k=>k==="fb"&&p.fbReel?"Facebook (Reel)":CH[k].n).join(", ")}${p.fbReel?`<br><small>The Facebook Reel reuses the TikTok and YouTube video.</small>`:""}</dd>
   <dt>Prep</dt><dd><ul>${p.prep.map(t=>`<li><button class="linkbtn" data-m="w${p.w}-${DK[t.d]}">${DOW[dateOf(p.w,t.d).getDay()]}</button>: ${esc(t.t)}</li>`).join("")}</ul></dd>
   <dt>Why ${fmtT(p.at)}</dt><dd>${esc(p.timing)}${tag("add")}</dd>
   <dt>What to watch</dt><dd>${esc(p.signal)}${tag("add")}</dd></dl>`;
