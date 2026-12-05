@@ -58,10 +58,12 @@
 /* ---------- 3. Space, radius, motion ---------- */
 :root{
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-14:56px;--sp-16:64px;
+  --gutter:16px; /* side padding for page content; widens above phone width */
   --r-xs:6px;--r-s:10px;--r-m:16px;--r-l:24px;--r-xl:32px;--r-pill:999px;
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --dur-1:.15s;--dur-2:.25s;--dur-3:.4s;--dur-4:.6s;
 }
+@media (min-width:601px){:root{--gutter:clamp(32px,5vw,56px)}}
 
 /* ---------- 4. Semantic tokens · light ---------- */
 :root,:root[data-theme="light"]{
@@ -206,7 +208,7 @@ button{cursor:pointer}
 @keyframes drift3{to{transform:translate3d(10vmax,-14vmax,0) scale(1.2)}}
 
 /* ---------- layout ---------- */
-.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.wrap{width:min(1200px,100% - 2 * var(--gutter));margin-inline:auto}
 main{padding-bottom:110px;min-height:70vh}
 section{margin-block:56px}
 .eyebrow{font:600 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
@@ -345,12 +347,14 @@ h3{font:650 18px/1.3 var(--font)}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s var(--ease),transform 9s linear}
 .hero .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,78,.05) 20%,rgba(11,11,78,.35) 55%,rgba(11,11,78,.78) 100%)}
-.hero .inner{width:min(1200px,100% - 32px);margin-inline:auto;padding:clamp(36px,6vw,72px) 0 clamp(24px,4vw,48px);color:#fff}
+.hero .inner{width:min(1200px,100% - 2 * var(--gutter));margin-inline:auto;padding:clamp(36px,6vw,72px) 0 clamp(24px,4vw,48px);color:#fff}
 .hero h1{max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero .lead{color:rgba(255,255,255,.88)}
 .hero .eyebrow{display:inline-block;line-height:1.5;padding:6px 12px;border-radius:999px;background:rgba(11,11,78,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--sun-20)}
 .search{margin-top:24px;max-width:980px;display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:6px;padding:6px;border-radius:24px;color:var(--ink)}
-.search .seg{display:grid;text-align:left;gap:2px;padding:10px 16px;border-radius:18px;border:0;background:transparent;min-height:58px;transition:background .2s}
+.search .seg{position:relative;display:grid;text-align:left;gap:2px;padding:10px 16px;border-radius:18px;border:0;background:transparent;min-height:58px;transition:background .2s}
+.search .seg+.seg::before{content:"";position:absolute;left:-3.5px;top:14px;bottom:14px;width:1px;background:var(--line-2);transition:opacity .2s}
+.search .seg:hover::before,.search .seg:hover+.seg::before{opacity:0}
 .search .seg:hover{background:var(--brand-soft)}
 .search .seg small{font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .search .seg span{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -554,10 +558,17 @@ details.qa summary::after{content:"+";font-size:22px;line-height:1;color:var(--b
 details.qa[open] summary::after{transform:rotate(45deg)}
 details.qa p{margin:0 4px 16px;color:var(--ink-2)}
 .triage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.perks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.perk{padding:18px;border-radius:var(--r-m);display:grid;gap:6px;transition:transform .3s var(--spring)}
-.perk:hover{transform:translateY(-3px) rotate(-.5deg)}
-.perk .em{font-size:28px}
+.perks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.perk{position:relative;display:flex;flex-direction:column;border-radius:var(--r-l);background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--sh-1);overflow:hidden;transition:transform .35s var(--spring),box-shadow .35s var(--ease)}
+.perk:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.perk .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2)}
+.perk .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.perk:hover .ph img{transform:scale(1.05)}
+.perk .ph::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);pointer-events:none}
+.perk .tag{position:absolute;left:12px;top:12px;z-index:1;padding:5px 10px;border-radius:999px;font:700 12px/1.3 var(--font);letter-spacing:.02em;background:var(--sun-20);color:var(--sun-90);box-shadow:var(--sh-1)}
+.perk .body{display:grid;align-content:start;gap:6px;padding:14px 16px 18px}
+.perk h3{font-size:17px}
+.perk p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
 .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .area{position:relative;border-radius:var(--r-l);overflow:hidden;min-height:220px;display:grid;align-items:end;color:#fff;box-shadow:var(--sh-2);isolation:isolate}
 .area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
@@ -575,6 +586,7 @@ footer{margin-top:40px;padding:40px 0 140px;border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
 footer a{display:block;color:var(--ink-2);text-decoration:none;padding:3px 0}
 footer a:hover{color:var(--brand)}
+footer .cols .txt{display:block;color:var(--ink-2);padding:3px 0}
 .proto{font-size:12px;color:var(--mute);margin-top:24px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:500}
 .skel{background:linear-gradient(90deg,var(--bg-2) 0,var(--surface-2) 40%,var(--bg-2) 80%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
@@ -605,6 +617,9 @@ footer a:hover{color:var(--brand)}
   .hero{min-height:calc(100svh - 64px - 40px)}
   .search{grid-template-columns:1fr 1fr}
   .search .seg:first-child{grid-column:1/-1}
+  .search .seg:nth-child(2)::before{display:none}
+  .search .seg:first-child::after{content:"";position:absolute;left:16px;right:16px;bottom:-3.5px;height:1px;background:var(--line-2);transition:opacity .2s}
+  .search .seg:first-child:hover::after{opacity:0}
   .search .btn{grid-column:1/-1}
   .gal{grid-template-columns:1fr;grid-template-rows:1fr;height:auto;aspect-ratio:4/3;border-radius:22px}
   .gal button:not(:first-child){display:none}
@@ -677,9 +692,9 @@ footer a:hover{color:var(--brand)}
 @media (max-width:760px){.about-hero,.story,.where{grid-template-columns:minmax(0,1fr)}.values{grid-template-columns:minmax(0,1fr)}.story .ph-frame{order:-1}}
 .sheet .sh-f{flex-wrap:wrap}.sheet .sh-f .btn{flex:1 1 auto}
 
-/* perks: 5 → 3 → 2 columns */
+/* perks: 5 columns → 3 columns → swipeable row on phones */
 @media (max-width:1100px){.perks{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.perks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding:6px var(--gutter) 10px;scroll-padding-inline:var(--gutter)}.perks::-webkit-scrollbar{display:none}.perk{scroll-snap-align:start}}
 .menu-row-chips{display:flex;flex-wrap:wrap;gap:8px}
 
 [tabindex="-1"]:focus{box-shadow:none;outline:none}
@@ -723,11 +738,11 @@ footer a:hover{color:var(--brand)}
    <div>
     <a class="logo" href="#/" aria-label="Above The Rest Cabins, home" style="display:inline-flex"><span class="logo-mark" aria-hidden="true"><img src="images/new/logo.png" alt=""></span><span class="logo-word" aria-hidden="true"><b>Above The Rest</b><small>Luxury Cabins</small></span></a>
     <p class="muted" style="margin:12px 0 4px">Luxury log cabins in the Blue Ridge Mountains.</p>
-    <p class="muted" style="margin:0">Morganton, Georgia 30560 · <a href="tel:18773742057" style="display:inline">1-877-374-2057</a></p>
+    <p class="muted" style="margin:0">Morganton, Georgia 30560 · 1-800-555-0199</p>
    </div>
    <div><strong>Stay</strong><a href="#/stays">All cabins</a><a href="#/compare">Compare</a><a href="#/saved">Saved</a><a href="#/trip">My trip</a></div>
    <div><strong>Plan</strong><a href="#/extras">Extras &amp; packages</a><a href="#/area">Attractions</a><a href="#/help">Policies &amp; FAQ</a></div>
-   <div><strong>Company</strong><a href="#/about">About us</a><a href="tel:18773742057">Call 1-877-374-2057</a><a href="#/help">Send a message</a><a href="atrc-design-system.html">Design system ↗</a></div>
+   <div><strong>Company</strong><a href="#/about">About us</a><span class="txt">Call 1-800-555-0199</span><a href="#/help">Send a message</a><a href="atrc-design-system.html">Design system ↗</a></div>
   </div>
   <div class="seals"><img src="images/new/seal-tripadvisor.png" alt="TripAdvisor" loading="lazy"><img src="images/new/seal-bbb.jpg" alt="Better Business Bureau" loading="lazy"><img src="images/new/seal-logcabinhub.png" alt="Log Cabin Hub" loading="lazy"></div>
   <p class="proto">v4 concept prototype · cabin data and rates from the April 2021 site · availability is simulated · no bookings or payments are made</p>
@@ -796,7 +811,12 @@ const EXTRAS=[
  {id:'honeymoon',name:'Snuggle In Honeymoon',price:725,notice:14,img:NW+'opt-chef.jpg',blurb:'Dinner in your cabin by a private chef, an in-cabin massage, chocolates and wine or champagne. Subject to chef availability.'},
  {id:'grocery',name:'Grocery Essentials',price:null,notice:5,img:NW+'opt-grocery.png',blurb:'Arrive to a stocked fridge, up to 15 items you choose. Groceries are billed at cost after we shop.'}
 ];
-const PERKS=[['🧖','Luxury spa robes','In every home, to snuggle up in.'],['🥿','Spa slippers to keep','A wrapped pair for each adult guest.'],['🍪','A goodie bag of treats','Waiting for you in the kitchen.'],['🧴','Bath amenities tote','Custom-made, high-end products.'],['🎁','Kids’ gift bags','Toys for the children, at check-in.']];
+const PERKS=[
+ ['perk-robes.jpg','Luxury spa robes','Plush robes hang in every home, ready for hot tub nights, slow mornings on the deck and evenings by the fire.'],
+ ['perk-slippers.jpg','Spa slippers to keep','Every adult guest finds a fresh, wrapped pair waiting by the bed. Wear them all week, then take them home with you.'],
+ ['perk-treats.jpg','A goodie bag of treats','Sweet and savory snacks wait on the kitchen counter, so your first night starts with a treat, not a store run.'],
+ ['perk-tote.jpg','Bath amenities tote','Custom-made, high-end bath products for every bathroom. Leave the travel bottles at home.'],
+ ['perk-kids.jpg','Kids’ gift bags','Children get their own bag of toys and games at check-in, something new to open while the grown-ups unpack.']];
 const AREA=[
  ['Waterfalls','Hike to cascading falls: Sea Creek, Helton Creek, Fall Branch, Long Creek and more.',V1+'blue_ridge_mnts_jk.jpg'],
  ['Lake & river','Boating on Lake Blue Ridge, fly fishing the Toccoa, whitewater on the Ocoee.',V1+'attractions_hp.jpg'],
@@ -947,7 +967,7 @@ P.home=()=>{
  '<div class="inner"><h1>Enjoy a better kind of cabin fever</h1><p class="lead" style="margin-top:14px">Get away for family reunions, group retreats, honeymoons, or just a quiet escape. We make your drive to the mountains worth every majestic moment.</p>'+
  '<div class="search glass" role="search"><button class="seg" data-act="dates"><small>When</small><span id="hsDates">'+datesText()+'</span></button><button class="seg" data-act="guests"><small>Who</small><span id="hsGuests">'+guestsText()+'</span></button><button class="seg" data-act="bedsSheet"><small>Bedrooms</small><span id="hsBeds">'+bedsText()+'</span></button><a class="btn gold" href="#/stays">'+I.search.replace('<svg','<svg width="18" height="18"')+' Find a cabin</a></div>'+
  '<div class="chips" style="margin-top:14px">'+[['dogs','🐾 Bringing the dog'],['Sunset view','🌅 Sunset views'],['Game room','🎱 Game rooms'],['big','👨‍👩‍👧‍👦 Groups of 10+'],['two','💞 Just the two of us']].map(x=>'<button class="chip" data-act="quick" data-q="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div></section><div class="wrap">'+
- '<section><div class="sec-head"><div><div class="eyebrow">Every stay includes</div><h2 style="margin-top:8px">The little extras, on us</h2></div></div><div class="perks">'+PERKS.map(p=>'<div class="perk glass"><span class="em" aria-hidden="true">'+p[0]+'</span><b>'+p[1]+'</b><span class="muted" style="font-size:14px">'+p[2]+'</span></div>').join('')+'</div></section>'+
+ '<section><div class="sec-head"><div><div class="eyebrow">Every stay includes</div><h2 style="margin-top:8px">The little extras, on us</h2></div></div><div class="perks">'+PERKS.map(p=>'<article class="perk"><div class="ph"><img src="'+NW+p[0]+'" alt="" loading="lazy"><span class="tag">Included</span></div><div class="body"><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></article>').join('')+'</div></section>'+
  tierRows+
  '<section><div class="sec-head"><div><div class="eyebrow">When to visit</div><h2 style="margin-top:8px">Every season has its own view</h2><p>Rates and minimum stays follow the seasons, so you see them before you pick dates.</p></div></div><div class="seasons">'+SEASONS_TXT.map((s,i)=>'<div class="season glass"><h3>'+['🌸','☀️','🍂','❄️'][i]+' '+s[0]+'</h3><p class="muted" style="margin:8px 0 0;font-size:15px">'+s[1]+'</p></div>').join('')+'</div>'+
  '<div class="row" style="margin-top:14px;font-size:14px"><span><i class="dot off"></i>Off · 2-night minimum</span><span><i class="dot peak"></i>Peak · 3 to 4 nights</span><span><i class="dot prime"></i>Prime · Thanksgiving, Christmas to New Year · 5 nights</span></div></section>'+
@@ -1139,7 +1159,7 @@ P.area=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div
 P.help=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div><div class="eyebrow">Help</div><h1 style="font-size:clamp(32px,4.4vw,48px);margin-top:8px">How can we help?</h1></div></div>'+
  '<div class="triage"><div class="alert alert-error"><h3>🚨 Call the 24/7 hotline now</h3><p>No heat or A/C, water or power out, locked out, door keypad not working, hot tub failure, anything unsafe. The number is in your arrival email. Life-threatening? Call 911 first.</p></div><div class="alert alert-primary"><h3>🌙 Can wait until morning</h3><p>Wi-Fi or TV questions, extra supplies, small repairs. Send a message below and we’ll reply in office hours.</p></div></div>'+
  '<section><div class="field" style="max-width:560px"><label for="faqq">Search questions</label><input class="input" id="faqq" type="search" placeholder="Try “pets”, “deposit” or “check-in”" autocomplete="off"></div><div id="faq" style="margin-top:12px">'+FAQ.map(f=>'<details class="qa" data-q="'+esc((f[0]+' '+f[1]+' '+f[2]).toLowerCase())+'"><summary>'+esc(f[1])+'</summary><p>'+esc(f[2])+'</p></details>').join('')+'</div><p class="muted" id="faqEmpty" hidden>No answers for that. Message us below.</p></section>'+
- '<section class="tiles"><div class="card pad"><h3>📞 Reservations</h3><p style="margin:8px 0 4px"><a href="tel:+18773742057">1-877-374-2057</a> (toll free)</p><p class="muted" style="margin:0">Monday to Saturday, 10 am to 6 pm Eastern. Book online any time.</p></div>'+
+ '<section class="tiles"><div class="card pad"><h3>📞 Reservations</h3><p style="margin:8px 0 4px"><span class="num">1-800-555-0199</span> (toll free)</p><p class="muted" style="margin:0">Monday to Saturday, 10 am to 6 pm Eastern. Book online any time.</p></div>'+
  '<form class="card pad" id="msgForm" style="display:grid;gap:12px"><h3>✉️ Send a message</h3><div class="field"><label for="m_name">Name</label><input class="input" id="m_name" required></div><div class="field"><label for="m_msg">How can we help?</label><textarea class="input" id="m_msg" rows="3" style="padding:12px" required></textarea></div><button class="btn" type="submit">Send</button></form></section></div>';
 P.help.mount=()=>{const q=$('#faqq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;$$('#faq details').forEach(d=>{const m=!v||d.dataset.q.includes(v);d.hidden=!m;if(m)n++;if(v&&m)d.open=true});$('#faqEmpty').hidden=n>0});
  $('#msgForm').addEventListener('submit',e=>{e.preventDefault();toast('Prototype: message not sent','✉️');e.target.reset()})};
@@ -1218,7 +1238,6 @@ const ACT={
 function closeMenu(){const h=$('.hdr');if(!h||!h.classList.contains('menu-open'))return;h.classList.toggle('menu-open',false);const b=$('.menu-btn');if(b)b.setAttribute('aria-expanded','false')}
 document.addEventListener('click',e=>{if(!e.target.closest('.hdr'))closeMenu()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.hdr').classList.contains('menu-open')){closeMenu();$('.menu-btn').focus()}});
-document.addEventListener('click',e=>{const tel=e.target.closest('a[href^="tel:"]');if(tel){e.preventDefault();toast('Prototype: would call '+tel.textContent.replace(/^Call /,'').trim(),'📞');return}},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
  if(['onlyAvail','sort','disc','extra','extraAlt','diff','tcheck'].includes(a))return;if(ACT[a])ACT[a](t,e)});
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.act;if(!a)return;if(a==='onlyAvail'){st.onlyAvail=t.checked;saveSt();refreshStays()}else if(a==='sort'){st.sort=t.value;saveSt();renderResults()}else if(ACT[a])ACT[a](t,e)});
