@@ -3899,7 +3899,7 @@ a:not([class]):hover{color:var(--color-link-hover)}
 <style>
 /* ===== documentation chrome (not part of the system) ===== */
 :root{font-size:112.5%}
-html{overflow:auto;scroll-padding-top:1rem}
+html{overflow:auto;scroll-padding-top:calc(var(--ds-sticky,64px) + 1rem)}
 body.ds{background:var(--gray-02);color:var(--color-text);font-size:.9375rem;line-height:1.5;margin:0}
 .ds *{box-sizing:border-box}
 .ds-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1rem;height:64px;padding:0 1.25rem;background:linear-gradient(var(--gradient-logo));border-bottom:1px solid var(--gray-20)}
@@ -3909,11 +3909,11 @@ body.ds{background:var(--gray-02);color:var(--color-text);font-size:.9375rem;lin
 .ds-top .sp{flex:1}
 .ds-shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);align-items:start}
 .ds-nav{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:1rem .75rem 1.5rem 1rem;border-right:1px solid var(--gray-20);background:var(--gray-00)}
-.ds-nav h6{font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-50);margin:.875rem 0 .25rem .5rem;font-weight:700}
+.ds-nav h6{font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-50);margin:1.75rem 0 .375rem .5rem;font-weight:700}
 .ds-nav h6:first-child{margin-top:0}
 .ds-nav a{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:500;color:var(--blacker);padding:.2rem .5rem;border-radius:.375rem;text-decoration:none}
 .ds-nav a:hover{background:var(--gray-05);color:var(--blackest);text-decoration:none}
-.ds-nav a.on{background:var(--blue-05d);color:var(--blue-70);font-weight:700;box-shadow:inset 3px 0 0 var(--blue-60)}
+.ds-nav a.on{background:var(--blue-05d);color:var(--blue-70);font-weight:700}
 .ds-main{padding:2rem clamp(1rem,3vw,3rem) 5rem;max-width:72rem}
 .ds-hero{background:var(--blue-70);color:var(--whitest);border-radius:1rem;padding:2.25rem 2.5rem;position:relative;overflow:hidden;box-shadow:var(--shadow-onlight-far)}
 .ds-hero::after{content:'';position:absolute;right:-9rem;top:-8rem;width:22rem;height:22rem;border-radius:50%;background:radial-gradient(var(--gradient-blue-glow));opacity:.22}
@@ -3922,11 +3922,11 @@ body.ds{background:var(--gray-02);color:var(--color-text);font-size:.9375rem;lin
 .ds-hero .atoms{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap;position:relative;z-index:1}
 .ds-hero .atoms a{color:var(--whitest);background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .25);padding:.375rem .75rem;border-radius:999px;font-size:.8125rem;font-weight:600}
 .ds-hero .atoms a:hover{background:rgb(255 255 255 / .2);text-decoration:none}
-.ds-level{margin-top:3.5rem;scroll-margin-top:80px}
+.ds-level{margin-top:3.5rem;scroll-margin-top:1rem}
 .ds-level>header{display:flex;align-items:baseline;gap:.75rem;border-bottom:2px solid var(--blue-70);padding-bottom:.5rem;margin-bottom:1.25rem}
 .ds-level>header h2{font-size:1.75rem;font-weight:700;color:var(--blue-70);margin:0;padding:0;letter-spacing:-.02em}
 .ds-level>header p{margin:0 0 0 auto;color:var(--gray-60);font-size:.875rem;max-width:30rem;text-align:right}
-.ds-sec{margin-top:2.25rem;scroll-margin-top:80px}
+.ds-sec{margin-top:2.25rem;scroll-margin-top:1rem}
 .ds-sec>h3{font-size:1.25rem;font-weight:700;color:var(--blacker);margin:0 0 .25rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .ds-sec>p.lead{color:var(--gray-60);margin:.25rem 0 1rem;max-width:52rem}
 .ds-card{background:var(--gray-00);border:1px solid var(--gray-20);border-radius:.75rem;padding:1.25rem;margin-top:1rem}
@@ -4038,6 +4038,18 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
 .ds ul.tight{margin:.25rem 0;padding-left:1.25rem} .ds ul.tight li{margin:.25rem 0}
 .ds p{max-width:60rem}
 .note-box{border-left:4px solid var(--blue-50);background:var(--blue-05d);padding:.75rem 1rem;border-radius:.375rem;font-size:.875rem;margin-top:1rem}
+/* wide specimens: keep the component's real single-row layout and scroll sideways instead of wrapping */
+.ds-hscroll{overflow-x:auto;overscroll-behavior-x:contain}
+.ds-hscroll>.ds-hscroll-inner{width:max-content;min-width:100%}
+.ds-hscroll .menu-app,.ds-hscroll .menu-commands,.ds-hscroll .button-bar{flex-wrap:nowrap}
+.ds-stage.ds-hscroll{flex-wrap:nowrap}
+.ds-stage.ds-hscroll>*{flex:none;max-width:none}
+/* choice controls: the box hangs in the margin; wrapped lines align with the label text */
+.choice-group{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.checkbox-pair>label{min-width:0}
+.option-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:.25rem}
+.option-row>input{margin:.2em .25rem 0 0}
+.option-row .option-text{display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .5rem;min-width:0}
 @media (max-width:1240px){.type-row{grid-template-columns:9rem minmax(0,1fr)}.type-row .meta{grid-column:2}}
 @media (max-width:900px){.ds-hero::after{display:none}.ds-card{overflow-x:clip}.menu-app,.menu-commands{flex-wrap:wrap;row-gap:.375rem}table.spec code,.ds p code{white-space:normal;overflow-wrap:anywhere}table.spec td,table.spec th{padding:.4rem .45rem}.ds-level>header h2{font-size:1.4rem}
   .ds-shell{grid-template-columns:minmax(0,1fr)}
@@ -4284,10 +4296,10 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
     <div class="grid g2">
       <div class="ds-card"><h4>Checkbox &amp; radio</h4><div class="ds-stage light col" style="gap:.25rem">
         <div class="checkbox-pair"><input type="checkbox" id="cb1" checked><label for="cb1">Normal anatomy</label></div>
-        <div class="checkbox-pair"><input type="checkbox" id="cb2"><label for="cb2">Congenital cardiac anomaly</label></div>
+        <div class="checkbox-pair"><input type="checkbox" id="cb2"><label for="cb2">Congenital cardiac anomaly, including repair of a septal defect or anomalous vessel</label></div>
         <div class="checkbox-pair"><input type="checkbox" id="cb3" disabled><label for="cb3">Electrophysiology (not licensed)</label></div>
-        <div style="display:flex;gap:.25rem;margin-top:.5rem;flex-wrap:wrap" role="radiogroup" aria-label="Hospital setting"><span><input type="radio" name="hs" id="r1"><label for="r1">Inpatient</label></span><span><input type="radio" name="hs" id="r2"><label for="r2">Outpatient</label></span><span><input type="radio" name="hs" id="r3" checked><label for="r3">Unknown</label></span></div>
-      </div><p style="font-size:.8125rem;margin:.75rem 0 0;color:var(--gray-60)">Always pair a control with a <code>&lt;label for&gt;</code> so the whole label is clickable. Use <code>.checkbox-pair</code> (flex, 0.25em gap) to align long labels.</p></div>
+        <div class="choice-group" style="margin-top:.5rem" role="radiogroup" aria-label="Hospital setting"><span class="checkbox-pair"><input type="radio" name="hs" id="r1"><label for="r1">Inpatient</label></span><span class="checkbox-pair"><input type="radio" name="hs" id="r2"><label for="r2">Outpatient</label></span><span class="checkbox-pair"><input type="radio" name="hs" id="r3" checked><label for="r3">Unknown</label></span></div>
+      </div><p style="font-size:.8125rem;margin:.75rem 0 0;color:var(--gray-60)">Always pair a control with a <code>&lt;label for&gt;</code> so the whole label is clickable. Wrap each pair in <code>.checkbox-pair</code> (flex, 0.25em gap) so the control hangs like a bullet: when a label runs to a second line, the extra lines align with the label text, never under the box.</p></div>
       <div class="ds-card"><h4>Fieldset</h4><fieldset><legend>Patient / case ID</legend><div class="form-field"><label for="mrn">Medical record #</label><input id="mrn" type="text"></div></fieldset>
       <p style="font-size:.8125rem;margin:.75rem 0 0;color:var(--gray-60)">2px <code>--whiteish</code> border with <code>--radius-md</code>. Legends are 0.875rem, 600 weight, uppercase and onyx. A disabled fieldset fades its legend and labels to <code>neutral-30</code>.</p></div>
     </div>
@@ -4382,11 +4394,11 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
     <h3>Search, options &amp; actions</h3>
     <div class="grid g3">
       <div class="ds-card"><h4>Search field</h4><div class="ds-stage light" style="flex-wrap:nowrap"><label for="sv" class="sr-only">Search vessels</label><input id="sv" type="search" placeholder="Search vessels" style="flex:1;min-width:0"><input type="button" class="input-button icon-search" value="Find"></div><p style="font-size:.75rem;margin:.5rem 0 0;color:var(--gray-60)">Input and secondary button together. Pressing Enter submits. Filter on input wherever the list is client-side.</p></div>
-      <div class="ds-card"><h4>Option row</h4><div style="background:var(--blue-10d);padding:.375rem .5rem;border-radius:.25rem;display:flex;align-items:center;gap:.375rem;flex-wrap:wrap"><input type="checkbox" id="o1" style="margin:0 .25rem 0 0"><label for="o1">Closure devices</label><a class="help-link" href="#mol-misc">What's this?</a></div><p style="font-size:.75rem;margin:.5rem 0 0;color:var(--gray-60)">A procedure option is a checkbox, its label and an optional help link. Rows sit on a tinted band, and the whole row should be clickable.</p></div>
+      <div class="ds-card"><h4>Option row</h4><div class="option-row" style="background:var(--blue-10d);padding:.375rem .5rem;border-radius:.25rem"><input type="checkbox" id="o1"><span class="option-text"><label for="o1">Closure devices</label><a class="help-link" href="#mol-misc">What's this?</a></span></div><p style="font-size:.75rem;margin:.5rem 0 0;color:var(--gray-60)">A procedure option is a checkbox, its label and an optional help link. Rows sit on a tinted band, and the whole row should be clickable. If the help link wraps, it aligns with the label text, not the checkbox.</p></div>
       <div class="ds-card"><h4>Key · value pair</h4><dl style="display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0;font-size:.8125rem"><dt style="font-weight:700">Patient</dt><dd style="margin:0">Lewis, Amy</dd><dt style="font-weight:700">Case ID</dt><dd style="margin:0" class="code">851776</dd></dl><p style="font-size:.75rem;margin:.5rem 0 0;color:var(--gray-60)">Use <code>&lt;dl&gt;</code> for case facts, not layout tables. Labels are 700-weight with no colons.</p></div>
     </div>
     <div class="ds-card"><h4>Action bar</h4>
-      <div class="ds-stage light"><div class="button-bar" style="width:100%"><input type="button" class="input-button icon-back" value="Edit procedures"><input type="button" class="input-button icon-save" value="Save and finish later"><input type="button" class="input-button-confirm icon-next" value="Finish case"><span class="push"></span><input type="button" class="input-button-void icon-delete" value="Void case"></div></div>
+      <div class="ds-stage light ds-hscroll" tabindex="0" aria-label="Action bar specimen, scrolls sideways"><div class="button-bar" style="min-width:100%"><input type="button" class="input-button icon-back" value="Edit procedures"><input type="button" class="input-button icon-save" value="Save and finish later"><input type="button" class="input-button-confirm icon-next" value="Finish case"><span class="push"></span><input type="button" class="input-button-void icon-delete" value="Void case"></div></div>
       <p style="font-size:.8125rem;margin:.75rem 0 0;color:var(--gray-60)">Order from left to right: back, secondary actions, then the single primary action. Destructive actions are pushed to the far right edge. Keep 0.5rem gaps. The bar closes the panel, so the next step is always in the same place.</p></div>
   </div>
 </section>
@@ -4399,7 +4411,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
     <h3>App header</h3>
     <p class="lead">The header combines the logo band, the session panel, the application menu and the user menu.</p>
     <div class="ds-card" style="padding:0;overflow:visible">
-      <div style="position:relative;border-radius:.75rem .75rem 0 0;overflow:visible">
+      <div class="ds-hscroll" tabindex="0" aria-label="App header specimen, scrolls sideways" style="border-radius:.75rem .75rem 0 0"><div class="ds-hscroll-inner" style="position:relative">
         <div class="site-header" style="border-radius:.75rem .75rem 0 0"><img src="data:image/gif;base64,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" alt="iRCODER.COM home" class="header-logo"><div class="session-info-container" style="position:absolute"><div class="session-info-content"><b>Session expires in: <span id="SessionTimer">1 hour, 59 minutes</span></b></div></div></div>
         <nav class="menu-app" aria-label="Application"><menu class="menu-commands">
           <li class="menu-group"><a class="menu-label" href="#header" aria-current="page">Home</a></li>
@@ -4409,7 +4421,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
           <li class="menu-group"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Help</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Quick support</a><a href="#header">Videos</a></div></div></li>
           <li class="menu-group menu-global"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Admin</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Companies</a><a href="#header">Users</a></div></div></li>
         </menu><menu class="menu-user"><li><a href="#header"><span class="avatar" aria-hidden="true">D</span>David</a></li><li><a class="icon-onoff" href="#header">Log out</a></li></menu></nav>
-      </div>
+      </div></div>
       <div style="padding:1rem 1.25rem">
         <table class="spec"><tbody>
           <tr><td>Logo band</td><td>min-height 71px, <code>--gradient-logo</code>, logo blended with <code>multiply</code></td></tr>
@@ -4432,7 +4444,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
       <div class="page-header">Coronary code(s) confirmation</div>
       <div class="page-content">
         <p class="sub-header" style="margin:0">The following will be reported for this coronary procedure:</p>
-        <div class="button-bar" style="margin-top:1rem"><input type="button" class="input-button icon-back" value="Edit procedures"><input type="button" class="input-button-confirm icon-next" value="Finish case"><span class="push"></span><input type="button" class="input-button-void icon-delete" value="Void case"></div>
+        <div class="ds-hscroll" tabindex="0" aria-label="Action bar specimen, scrolls sideways" style="margin-top:.75rem;padding:.25rem"><div class="button-bar ds-hscroll-inner"><input type="button" class="input-button icon-back" value="Edit procedures"><input type="button" class="input-button-confirm icon-next" value="Finish case"><span class="push"></span><input type="button" class="input-button-void icon-delete" value="Void case"></div></div>
       </div>
     </div>
   </div>
@@ -4726,15 +4738,57 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.querySelectorAll('.menu-group.is-open').forEach(function(g){ g.classList.remove('is-open'); g.querySelector('.menu-label').setAttribute('aria-expanded','false'); }); });
   document.querySelectorAll('input[type=button]').forEach(function(i){ i.addEventListener('click', function(){ toast('Specimen only'); }); });
 
+  /* sticky offset: the top bar, plus the nav when it collapses into a top menu */
+  var nav = document.querySelector('.ds-nav'), top = document.querySelector('.ds-top');
+  var narrow = window.matchMedia('(max-width:900px)'), sticky = 64;
+  function measure(){
+    sticky = Math.round(narrow.matches ? nav.getBoundingClientRect().height + top.offsetHeight : top.offsetHeight);
+    document.documentElement.style.setProperty('--ds-sticky', sticky + 'px');
+  }
   /* scrollspy */
   var links = Array.prototype.slice.call(document.querySelectorAll('.ds-nav a'));
   var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  function spy(){
-    var y = window.scrollY + 120, cur = 0;
-    targets.forEach(function(t, i){ if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
-    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  var last = -1;
+  function follow(a){
+    /* keep the active item in view inside the nav only, without moving the page */
+    var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (narrow.matches) {
+      var x = nav.scrollLeft + (r.left - n.left) - (n.width - r.width) / 2;
+      nav.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+    } else if (r.top < n.top + 8 || r.bottom > n.bottom - 8) {
+      nav.scrollTo({ top: nav.scrollTop + (r.top - n.top) - (n.height - r.height) / 2, behavior: 'smooth' });
+    }
   }
-  window.addEventListener('scroll', spy, { passive: true }); spy();
+  function spy(){
+    var y = window.scrollY + sticky + 32, cur = 0;
+    targets.forEach(function(t, i){ if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && pinned < 0) cur = links.length - 1;
+    if (pinned >= 0) cur = pinned;
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if (cur !== last) { last = cur; follow(links[cur]); }
+  }
+  /* a tapped item stays selected until the jump finishes, even if its section is too short to reach the top */
+  var pinned = -1, unpin;
+  links.forEach(function(a, i){ a.addEventListener('click', function(){ pinned = i; clearTimeout(unpin); unpin = setTimeout(function(){ pinned = -1; }, 1200); spy(); }); });
+  window.addEventListener('wheel', function(){ pinned = -1; }, { passive: true });
+  window.addEventListener('touchmove', function(){ pinned = -1; }, { passive: true });
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', function(){ measure(); spy(); });
+  measure(); spy();
+
+  /* menus inside a sideways-scrolling specimen: pin each dropdown to its label so the scroll box does not clip it */
+  var pinnedMenus = Array.prototype.slice.call(document.querySelectorAll('.ds-hscroll .menu-group'));
+  function place(g){
+    var d = g.querySelector('.menu-dropdown'); if (!d) return;
+    var r = g.getBoundingClientRect();
+    d.style.position = 'fixed'; d.style.top = r.bottom + 'px'; d.style.left = r.left + 'px'; d.style.zIndex = 30;
+  }
+  function placeAll(){ pinnedMenus.forEach(place); }
+  pinnedMenus.forEach(function(g){ g.addEventListener('mouseenter', function(){ place(g); }); g.addEventListener('focusin', function(){ place(g); }); });
+  document.querySelectorAll('.ds-hscroll').forEach(function(h){ h.addEventListener('scroll', placeAll, { passive: true }); });
+  window.addEventListener('scroll', placeAll, { passive: true });
+  window.addEventListener('resize', placeAll);
+  placeAll();
 })();
 </script>
 </body>
