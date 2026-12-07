@@ -143,8 +143,8 @@ button{font:inherit}
 .text-field{font:inherit;padding:.6rem .8rem;border:1px solid var(--line-2);border-radius:var(--radius-s);background:var(--surface);color:var(--text-primary);transition:border-color .12s,box-shadow .12s,background-color .2s;width:100%}
 .text-field:focus{outline:0;border-color:var(--brand-indigo);box-shadow:0 0 0 3px rgba(59,76,192,.2)}
 .field.invalid .text-field{border-color:var(--red-70);background:var(--red-tint)}
-.field .err{display:none;font-size:.8125rem;color:var(--err);font-weight:600}
-.field.invalid .err{display:block}
+.field .err{display:block;visibility:hidden;min-height:1.25rem;font-size:.8125rem;line-height:1.25rem;color:var(--err);font-weight:600}
+.field.invalid .err{visibility:visible}
 .choice-group{display:flex;flex-wrap:wrap;gap:.4rem}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -392,6 +392,29 @@ button{font:inherit}
 .optcard input:checked+span{border-color:var(--brand-red);background:var(--red-tint);box-shadow:0 4px 12px rgba(211,47,47,.15)}
 .optcard input:focus-visible+span{outline:3px solid var(--link-hover);outline-offset:2px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.6rem}
+.slot-group{border:0;padding:0;margin:0 0 1.25rem}
+.slot .slot__k{opacity:.72;font-size:.8125rem}
+.slot-group legend{display:flex;gap:.45rem;align-items:center;font-family:var(--font-head);font-weight:700;font-size:1.0625rem;margin-bottom:.6rem}
+.slot-group legend small{font-family:var(--font-body);font-weight:500;color:var(--ink-3);font-size:.875rem}
+.handoff{display:flex;gap:.6rem;align-items:flex-start;padding:.75rem 1rem;margin-bottom:1rem;border-radius:var(--radius-s);background:var(--ok-tint);color:var(--ink);font-size:.9375rem}
+.handoff svg{width:1.1rem;height:1.1rem;flex:none;margin-top:.15rem;color:var(--ok)}
+.sum-list{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.35rem}
+.sum-list li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.sum-list li span:first-child{font-weight:600}
+.sum-list--done{max-width:30rem;margin:1rem auto;text-align:left;padding:1rem;border-radius:var(--radius-m);background:var(--surface-sunken)}
+.sum-total{display:flex;justify-content:space-between;padding-top:.6rem;margin:.6rem 0 .35rem;border-top:1px solid var(--line-2)}
+.safety h3{margin-top:.75rem}
+.safety__ic{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;background:var(--brand-onyx);color:var(--brand-volt)}
+.safety__ic svg{width:1.4rem;height:1.4rem}
+.plan{position:relative}
+.plan--pop{outline:2px solid var(--brand-volt);outline-offset:-2px}
+.plan__badge{position:absolute;top:-.75rem;left:1.75rem;background:var(--brand-volt);color:var(--brand-onyx);font-family:var(--font-head);font-weight:800;font-size:.8125rem;padding:.2rem .6rem;border-radius:var(--radius-s)}
+.plan__price{margin:.25rem 0!important;color:var(--ink)!important}
+.plan__price b{font-family:var(--font-head);font-size:2.5rem;font-weight:900}
+.plan__price span{color:var(--ink-3);margin-left:.25rem}
+.plan__note{margin-bottom:1rem!important;color:var(--ink-3)!important}
+@media (max-width:900px){.safety-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.safety-grid{grid-template-columns:1fr}}
 .slot{border:1px solid var(--line-2);background:var(--surface);border-radius:var(--radius-s);padding:.6rem .75rem;text-align:left;cursor:pointer;font-size:.875rem}
 .slot b{display:block;font-family:var(--font-head);font-size:1rem}
 .slot:hover{border-color:var(--brand-onyx)}
@@ -821,6 +844,7 @@ body{transition:background-color .3s}
           <hr><a href="#/first-class" data-link>Your first class<small>What to expect, week by week</small></a>
         </div>
       </div>
+      <a href="#/pricing" class="nav__link" data-link data-route-group="pricing">Pricing</a>
       <a href="#/testimonials" class="nav__link" data-link data-route-group="testimonials">Reviews</a>
       <button class="nav__link theme-toggle" id="theme-toggle" type="button" aria-label="Color theme"><span class="theme-ic" aria-hidden="true"></span><span class="theme-label">Theme</span></button>
       <a href="#/trial" class="btn btn--volt nav__cta" data-link>Try 2 weeks for $20</a>
@@ -975,13 +999,27 @@ const TESTIMONIALS=[
 ];
 const FAQS=[
  ["What does the 2-week trial include?","Two weeks of unlimited classes in your program for $20, plus a uniform you keep. There's no contract and no obligation to enroll afterward."],
+ ["What does membership cost after the trial?","Most families pay <b>$139–$179 a month</b>, month to month, with no long-term contract. In week 2 your instructor walks you through the options, and you're free to say no. <a href=\"#/pricing\" data-link>See pricing</a>"],
+ ["Will my child get hurt?","It's rare. Beginners learn every technique without contact, on padded mats, with a black belt instructor for every 8 students. Light-contact sparring starts only after the first belt test, and only in full protective gear. <a href=\"#/first-class\" data-link>How we keep class safe</a>"],
  ["My child has never done martial arts. Is that okay?","Absolutely. Nearly every student starts with zero experience. Beginner classes are built for brand-new students, and instructors pair newcomers with experienced classmates."],
  ["What should we wear to the first class?","Comfortable athletic clothes are perfect for day one. We train barefoot, so skip the jewelry. You'll receive your uniform during your first visit."],
  ["Can parents watch?","Yes, and we encourage it. Every location has a viewing area. Your job is simple: smile, encourage, and watch your kid have a blast."],
  ["Can adults and kids train together?","Teens and adults share classes. Many parents train in the adult class while their children are in Little Dragons or Kids classes at the same time or right before."],
- ["Is taekwondo safe?","Safety comes first. Beginners learn technique without contact, and sparring is introduced gradually with protective gear and close supervision."],
  ["How often should my child come?","Two classes a week is the sweet spot for steady progress. The first 8 weeks matter most: stick with it and you'll see a real change."],
- ["Do you offer family or sibling discounts?","Yes. Ask the front desk about family memberships when you visit for your trial."]
+ ["Do you offer family or sibling discounts?","Yes. Each added family member saves $30 a month, and siblings can try together for $20 each. <a href=\"#/pricing\" data-link>See family pricing</a>"]
+];
+/* Round 2 (usability): pricing + safety answers. PLACEHOLDER figures — verify with the school before publishing. */
+const PLANS=[
+ {name:"Twice a week",price:139,note:"Most popular for kids",items:["2 classes a week in your program","Belt testing every 8 weeks","Train at any of our 3 schools"]},
+ {name:"Unlimited",price:179,note:"For fast progress or adults",items:["Every class in your program","Open mat and Saturday events","Train at any of our 3 schools"]},
+ {name:"Family",price:-30,note:"Each added family member",items:["$30 off every added student, any age","One bill, one schedule","Parents and kids can train at the same time"]}
+];
+const EXTRAS=[["Uniform","Included with your trial"],["Belt testing","$49 every 8 weeks, only when your instructor says you're ready"],["Sparring gear","About $129, needed after your first belt test"],["Contract","None. Month to month, cancel with 30 days' notice"]];
+const SAFETY=[
+ ["shield","No contact for beginners","White belts learn every kick, block and fall without hitting anyone. Partner drills use handheld pads."],
+ ["users","1 black belt per 8 students","Every class has a certified black belt instructor and an assistant, so no one practices unsupervised."],
+ ["check","Sparring only in full gear","Light-contact sparring starts after the first belt test, with head, hand, foot and mouth guards required."],
+ ["star","Trained, background-checked staff","All instructors are CPR and first-aid certified and background-checked. Mats are padded and cleaned daily."]
 ];
 const BELTS=[
  {n:"White",c:"#f5f5f2",t:"#13182b",wk:"Start",learn:["Bowing in and dojang etiquette","Ready stance and basic blocks","Front kick and low block","Counting to ten in Korean"]},
@@ -1238,6 +1276,8 @@ function mapArt(loc){
 function iconSvg(name){
  const I={
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#dee800"/>',
+  users:'<circle cx="9" cy="8" r="3.5" fill="#dee800"/><path d="M2 20c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5z" fill="#dee800"/><circle cx="17" cy="9" r="2.6" fill="#dee800" opacity=".7"/><path d="M17 13.5c2.9 0 5 2 5 5.5h-4.6" fill="#dee800" opacity=".7"/>',
+  star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#dee800"/>',
   shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#dee800"/><path d="M8 12l3 3 5-6" stroke="#13182b" stroke-width="2" fill="none" stroke-linecap="round"/>',
   heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="#dee800"/>',
   pin:'<path d="M12 22s7-7.2 7-12.5A7 7 0 005 9.5C5 14.8 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/>',
@@ -1270,7 +1310,7 @@ const pm=t=>t+" pm";
 function isOpenNow(loc){const i=todayIdx();if(i<0)return false;const [a,b]=loc.hours[i];const toM=t=>{const [h,m]=t.split(":").map(Number);return (h+12)*60+m};const n=new Date(),m=n.getHours()*60+n.getMinutes();return m>=toM(a)&&m<=toM(b)}
 function stars(n=5){return `<div class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}</div>`}
 function toast(msg){const t=$("#toast");$("span",t).textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2800)}
-const state={trial:{ages:[],loc:"",prog:"",slot:null},sched:{}};
+const state={trial:{ages:[],loc:"",prog:"",slots:{},contact:null},sched:{}};
 
 /* =====================================================================
    SHARED COMPONENTS
@@ -1279,7 +1319,7 @@ function trialForm(opt={}){
  const id="f"+(++uid);
  return `<form class="form-card trial-form" novalidate data-form="quick" id="${id}"${opt.loc?' data-user-loc="1"':""}>
   <h2>${opt.title||"Start with 2 weeks for $20"}</h2>
-  <p class="sub">${opt.sub||"Uniform included. No contract. We'll text you within one business day to pick your first class."}</p>
+  <p class="sub">${opt.sub||"Uniform included. No contract. Next, you'll pick a first class time, or skip and we'll text you to choose."}</p>
   <div class="field"><label for="${id}n">Name</label><input class="text-field" id="${id}n" name="name" autocomplete="name" required><span class="err">Please tell us your name.</span></div>
   <div class="form-row">
    <div class="field"><label for="${id}e">Email</label><input class="text-field" id="${id}e" name="email" type="email" autocomplete="email" required><span class="err">Enter a valid email.</span></div>
@@ -1291,7 +1331,7 @@ function trialForm(opt={}){
   <div class="field" data-group="loc"><div class="legend-row"><span class="legend">Which location?</span><button type="button" class="geo-link" data-action="locate">${iconSvg("pin")}Find nearest</button></div><div class="choice-group">
    ${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<label class="choice"><input type="radio" name="loc" value="${l.slug}" ${opt.loc===l.slug?"checked":""}><span>${l.name}<small class="dist" data-dist-for="${l.slug}" hidden></small></span></label>`).join("")}
   </div><span class="err">Choose a location.</span></div>
-  <div class="form-foot"><span>Protected by reCAPTCHA. We never share your info.</span><button class="btn" type="submit">Get my trial</button></div>
+  <div class="form-foot"><span>Protected by reCAPTCHA. We never share your info.</span><button class="btn" type="submit">Next: pick a class</button></div>
  </form>`;
 }
 function successHTML(name,loc){
@@ -1343,6 +1383,17 @@ function icon(n){return `<span style="display:inline-block;width:14px;height:14p
 function personCard(key,role){
  const p=PEOPLE[key];
  return `<div class="person reveal"><div class="person__pic" style="--belt:${p.belt}">${portrait(key)}</div><span class="role">${role||p.title}</span><h3>${p.name}</h3><small style="color:var(--ink-3)">${p.rank}</small><p>${p.bio}</p></div>`;
+}
+function safetyBlock(opt={}){
+ return `<section class="section${opt.bg?" "+opt.bg:""}" id="safety"><div class="u_wrapper">
+  <div class="reveal" style="max-width:44rem;margin-bottom:2rem"><span class="u_eyebrow">Safety first</span><h2>${opt.h||"Will my child get hurt?"}</h2><p class="u_dek">${opt.p||"It's the question parents ask us most, so here's the straight answer. Injuries are rare, because every class is built around these four rules."}</p></div>
+  <div class="grid g4 safety-grid">${SAFETY.map(([ic,h,t])=>`<div class="offer safety reveal"><span class="safety__ic" aria-hidden="true">${iconSvg(ic)}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div>
+ </div></section>`;
+}
+function afterTrialCard(){
+ return `<div class="offer after-trial" style="background:var(--surface)"><span class="u_eyebrow" style="margin:0">After your 2 weeks</span><h3 style="margin-top:.5rem">Plans from $${PLANS[0].price}/month</h3>
+  <ul class="pains__list" style="font-size:.9375rem;margin:.25rem 0 1rem"><li><i>✓</i>Month to month, no contract</li><li><i>✓</i>$30 off each added family member</li><li><i>✓</i>A no-pressure plan review in week 2</li></ul>
+  <a class="link-arrow" href="#/pricing" data-link>See full pricing</a></div>`;
 }
 function faqList(items){
  return `<div class="faq">${items.map(([q,a],i)=>`<div class="faq__item"><button class="faq__q" aria-expanded="false" id="fq${i}">${q}<i aria-hidden="true">+</i></button><div class="faq__a" role="region" aria-labelledby="fq${i}"><div><p>${a}</p></div></div></div>`).join("")}</div>`;
@@ -1507,11 +1558,12 @@ PAGES.program=(slug)=>{
   <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">Every class includes</span><h2>How a ${p.key==="ld"?"30":"45"}-minute class flows</h2></div>
   <div class="journey reveal" style="--bg:var(--bg-primary)">${[["Bow in","0:00","Students line up by rank and bow in. Instructors greet every student by name."],["Warm up","0:05","Games and drills that build balance, flexibility, and listening."],["Technique","0:12","Kicks, blocks, forms, and self-defense, taught in small groups by rank."],["Bow out","0:"+(p.key==="ld"?"25":"40"),"A quick life-skill lesson, high-fives, and a word with parents."]].map(([h,w,t])=>`<div class="jstep"><span class="when">${w}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div>
  </div></section>
+ ${p.slug==="adults"?safetyBlock({h:"Is it safe to start as an adult?",p:"Yes. You set your own intensity, and nobody spars until they're ready. Every class follows the same four rules."}):safetyBlock()}
  ${testimonialSlider(tl.length?tl:TESTIMONIALS.slice(0,3),{head:p.tHead})}
  <section class="section bg-schedule" id="avail"><div class="u_wrapper split split--wide" style="align-items:start">
   <div class="reveal"><div data-geo-bar class="geo-on-dark" style="margin-bottom:.75rem"></div><div class="choice-group" style="margin-bottom:1rem" role="radiogroup" aria-label="Choose location">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map((l,i)=>`<label class="choice"><input type="radio" name="ploc" value="${l.slug}" ${i===0?"checked":""} data-ploc><span>${l.name}<small class="dist" data-dist-for="${l.slug}" hidden></small></span></label>`).join("")}</div>
    <div id="psched">${scheduleWidget(LOCATIONS.find(l=>l.sort===1),{filter:p.key})}</div></div>
-  <div class="reveal"><span class="u_eyebrow">Location schedule</span><h2>Class times for new ${p.name.toLowerCase()}</h2><p class="u_dek">Choose your school to see ${p.name} times this week. Every location offers this program.</p><a class="btn btn--volt" href="#/trial?prog=${p.key}" data-link style="margin-top:1rem">${p.cta}</a></div>
+  <div class="reveal"><span class="u_eyebrow">Location schedule</span><h2>Class times for new ${p.name.toLowerCase()}</h2><p class="u_dek">Choose your school to see ${p.name} times this week. Every location offers this program.</p><p style="margin:.5rem 0 0;color:var(--frost-10)">2-week trial $20. After that, plans from $${PLANS[0].price}/month. <a href="#/pricing" data-link style="color:inherit">See pricing</a></p><a class="btn btn--volt" href="#/trial?prog=${p.key}" data-link style="margin-top:1rem">${p.cta}</a></div>
  </div></section>
  <section class="section"><div class="u_wrapper"><div class="reveal" style="margin-bottom:1.5rem"><span class="u_eyebrow">Keep exploring</span><h2>Other programs</h2></div><div class="grid g3">${PROGRAMS.filter(x=>x!==p).map(x=>programCard(x,PROGRAMS.indexOf(x))).join("")}</div></div></section>
  ${ctaBlock({id:`cta-program-${p.slug}`,seed:90+idx,hue,q:`?prog=${p.key}`})}`;
@@ -1597,7 +1649,8 @@ ${pageHero({art:scene({id:"hero-first-class",seed:160,hue:"red",figs:[{pose:"sta
  <div class="journey reveal" style="--bg:var(--bg-primary)">
   <div class="jstep"><span class="when">Day 0</span><h3>We text you</h3><p>Within one business day, your location's front desk confirms your first class and sends a 1-minute welcome video.</p></div>
   <div class="jstep"><span class="when">Day 1</span><h3>First class</h3><p>Arrive 10 minutes early. We'll fit your uniform, show you the viewing area, and introduce your instructor.</p></div>
-  <div class="jstep"><span class="when">Weeks 1–4</span><h3>Build the habit</h3><p>Two classes a week. Short videos and texts help parents know what's being taught and how to cheer at home.</p></div>
+  <div class="jstep"><span class="when">Week 2</span><h3>Choose a plan, or don't</h3><p>A 10-minute, no-pressure plan review after class. Plans start at $139/month, month to month. <a href="#/pricing" data-link>See pricing</a></p></div>
+  <div class="jstep"><span class="when">Weeks 3–4</span><h3>Build the habit</h3><p>Two classes a week. Short videos and texts help parents know what's being taught and how to cheer at home.</p></div>
   <div class="jstep"><span class="when">Weeks 5–8</span><h3>It clicks</h3><p>Students start to move and carry themselves differently. Your first stripe and belt test are within reach.</p></div>
  </div>
 </div></section>
@@ -1610,6 +1663,7 @@ ${pageHero({art:scene({id:"hero-first-class",seed:160,hue:"red",figs:[{pose:"sta
   <ul class="pains__list" style="margin-top:1.5rem"><li><i>✓</i>Wear comfortable athletic clothes</li><li><i>✓</i>Remove jewelry; we train barefoot</li><li><i>✓</i>Bring a water bottle with your name on it</li><li><i>✓</i>Eat a light snack an hour before</li><li><i>✓</i>Arrive 10 minutes early for your uniform fitting</li></ul></div>
  <div class="reveal">${faqList(FAQS.slice(0,5))}</div>
 </div></section>
+${safetyBlock({bg:"bg-gray"})}
 ${ctaBlock({id:"cta-first-class",seed:161,hue:"red",h:"Ready when you are"})}`;
 
 PAGES.trial=(q)=>{
@@ -1621,13 +1675,13 @@ PAGES.trial=(q)=>{
   <div class="wizard reveal in" id="wizard">
    <div class="wizard__head">${["Who's training","Location","Pick a class","Your info"].map((s,i)=>`<div class="wstep ${i===0?"on":""}" data-wstep="${i}"><i>${i+1}</i><span>${s}</span></div>`).join("")}</div>
    <form class="wizard__body" novalidate data-form="wizard">
-    <div class="wpane on" data-pane="0"><h3>Who's training?</h3><p style="color:var(--ink-3)">Choose everyone who'd like to try. Families often train together.</p>
+    <div class="wpane on" data-pane="0"><h3>Who's training?</h3><p style="color:var(--ink-3)">Choose everyone who'd like to try. Each student gets their own first class, $20 each.</p>
      <div class="optcards">${[["ld","Little Dragons","Ages 4–6"],["kids","Kids","Ages 7–12"],["teens","Teens","Ages 13–17"],["adults","Adults","Ages 18+"]].map(([v,n,a])=>`<label class="optcard"><input type="checkbox" name="w-ages" value="${v}" ${t.ages.includes(v)?"checked":""}><span><b>${n}</b><small>${a}</small></span></label>`).join("")}</div>
      <p class="err-msg" style="color:var(--err);font-weight:600;display:none;margin-top:.75rem">Pick at least one program to continue.</p></div>
     <div class="wpane" data-pane="1"><h3>Which school is closest?</h3><p style="color:var(--ink-3)">You can train at any location, but your trial is booked at one.</p><div data-geo-bar style="margin-bottom:1rem"></div>
      <div class="optcards">${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<label class="optcard"><input type="radio" name="w-loc" value="${l.slug}" ${t.loc===l.slug?"checked":""}><span><b>${l.name}</b><small>${l.street}</small><small>Serving ${l.serves.slice(0,2).join(", ")}</small><small class="dist" data-dist-for="${l.slug}" data-dist-fmt="card" hidden></small></span></label>`).join("")}</div>
      <p class="err-msg" style="color:var(--err);font-weight:600;display:none;margin-top:.75rem">Choose a location to continue.</p></div>
-    <div class="wpane" data-pane="2"><h3>Pick your first class</h3><p style="color:var(--ink-3)" id="slot-help">These are beginner-friendly classes in the next week.</p><div class="slots" id="slots"></div>
+    <div class="wpane" data-pane="2"><div id="handoff-note"></div><h3 id="slot-title">Pick your first class</h3><p style="color:var(--ink-3)" id="slot-help">These are beginner-friendly classes in the next week.</p><div id="slots"></div>
      <p style="font-size:.875rem;color:var(--ink-3);margin-top:1rem">Not sure? <a href="#" data-action="skip-slot">Skip and we'll help you choose.</a></p></div>
     <div class="wpane" data-pane="3"><h3>Where should we send your confirmation?</h3>
      <div class="field"><label for="wn">Parent or student name</label><input class="text-field" id="wn" name="name" required autocomplete="name"><span class="err">Please tell us your name.</span></div>
@@ -1642,11 +1696,28 @@ PAGES.trial=(q)=>{
   </div>
   <aside class="reveal in stack">
    <div class="offer" style="background:var(--surface)"><span class="price-tag" style="font-size:1.5rem">$20</span><h3 style="margin-top:1rem">What's included</h3><ul class="pains__list" style="font-size:1rem;margin:0"><li><i>✓</i>2 weeks of beginner classes</li><li><i>✓</i>Uniform you keep</li><li><i>✓</i>Welcome videos &amp; first-class guide</li><li><i>✓</i>No contract, no pressure</li></ul></div>
+   ${afterTrialCard()}
    ${TESTIMONIALS[6]?`<div class="tcard">${stars()}<p>${TESTIMONIALS[6].q}</p><div class="meta"><b>${TESTIMONIALS[6].n}</b><small style="color:var(--ink-3)">· ${locBy(TESTIMONIALS[6].loc).name}</small></div></div>`:""}
    <div class="trust"><span>${iconSvg("check")}No commitment</span><span>${iconSvg("check")}Safe &amp; fun</span><span>${iconSvg("check")}Private &amp; secure</span></div>
   </aside>
  </div></section>`;
 };
+
+PAGES.pricing=()=>`
+${pageHero({art:scene({id:"hero-programs",seed:52,hue:"indigo",figs:[{pose:"stand",tone:1,s:1.3},{pose:"kick",tone:2}]}),eyebrow:"Pricing",h:"Simple pricing, no surprises",p:"Start with 2 weeks for $20. If you love it, choose a month-to-month plan. If not, you owe nothing more.",crumbs:`<a href="#/" data-link>Home</a> / Pricing`,actions:`<a class="btn btn--lg btn--volt" href="#/trial" data-link>Try 2 weeks for $20</a>`})}
+<section class="section"><div class="u_wrapper">
+ <div class="u_center reveal" style="margin-bottom:2.5rem"><span class="u_eyebrow">After your trial</span><h2>Membership plans</h2><p class="u_dek">Same price at all three schools. Every plan includes belt-rank curriculum and lets you train at any location.</p></div>
+ <div class="grid g3 plans">${PLANS.map((pl,i)=>`<div class="offer plan reveal${i===0?" plan--pop":""}">${i===0?`<span class="plan__badge">Most popular</span>`:""}<h3>${pl.name}</h3><p class="plan__price">${pl.price>0?`<b>$${pl.price}</b><span>/month</span>`:`<b>$${-pl.price} off</b><span>/month per added person</span>`}</p><p class="plan__note">${pl.note}</p><ul class="pains__list">${pl.items.map(x=>`<li><i>✓</i>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+</div></section>
+<section class="section bg-gray"><div class="u_wrapper split" style="align-items:start">
+ <div class="reveal"><span class="u_eyebrow">The fine print</span><h2>Everything else it costs</h2><p class="u_dek">No registration fee, no long-term contract, no pressure at the end of your trial.</p></div>
+ <div class="reveal"><table class="hours extras" style="font-size:1rem">${EXTRAS.map(([a,b])=>`<tr><td><b>${a}</b></td><td style="text-align:left;font-family:var(--font-body)">${b}</td></tr>`).join("")}</table></div>
+</div></section>
+<section class="section"><div class="u_wrapper split" style="align-items:start">
+ <div class="reveal"><span class="u_eyebrow">Week 2</span><h2>What the plan review is like</h2><p class="u_dek">About 10 minutes, after class. Your instructor shares how your student is doing, answers questions, and walks you through the plans above. Saying "not right now" is completely fine.</p></div>
+ <div class="reveal">${faqList(FAQS.filter(f=>/cost|discount|include/i.test(f[0])))}</div>
+</div></section>
+${ctaBlock({id:"cta-programs",seed:19,hue:"indigo",h:"Try it before you decide"})}`;
 
 PAGES.notfound=()=>`<section class="section"><div class="u_wrapper u_center"><span class="u_eyebrow">404</span><h1>This page took a day off</h1><p class="u_dek">Let's get you back on the mat.</p><a class="btn" href="#/" data-link>Go home</a></div></section>`;
 
@@ -1667,6 +1738,7 @@ function resolve(){
  if(a==="testimonials")return {html:PAGES.testimonials(),group:"testimonials",title:"Reviews | Inspiration Martial Arts"};
  if(a==="first-class")return {html:PAGES.firstclass(),group:"about",title:"Your first class | Inspiration Martial Arts"};
  if(a==="trial")return {html:PAGES.trial(q),group:"",title:"2-week trial | Inspiration Martial Arts"};
+ if(a==="pricing")return {html:PAGES.pricing(),group:"pricing",title:"Pricing | Inspiration Martial Arts"};
  return {html:PAGES.notfound(),group:"",title:"Not found"};
 }
 let first=true;
@@ -1749,15 +1821,21 @@ function initWizard(){
  const panes=$$(".wpane",w),steps=$$(".wstep",w),back=$('[data-wnav="-1"]',w),next=$('[data-wnav="1"]',w);
  const show=n=>{step=n;panes.forEach((p,i)=>p.classList.toggle("on",i===n));steps.forEach((s,i)=>{s.classList.toggle("on",i===n);s.classList.toggle("done",i<n)});back.style.visibility=n>0&&n<4?"visible":"hidden";next.style.display=n>=4?"none":"";next.textContent=n===3?"Book my trial":"Continue";
   if(n===2)buildSlots();if(n===3)buildSummary();const top=w.getBoundingClientRect().top+scrollY-90;if(scrollY>top)scrollTo({top,behavior:"smooth"})};
- const buildSlots=()=>{const s=slotsFor(t.loc,t.ages);const el=$("#slots");
-  if(!s.length){el.innerHTML=`<p>No matching classes this week. We'll help you choose.</p>`;return}
-  const pref=t.prefDay;let preIdx=t.slot?s.findIndex(x=>x.day===t.slot.day&&x.a===t.slot.a&&x.k===t.slot.k):pref!=null?s.findIndex(x=>x.wd===pref&&(!t.prog||x.k===t.prog)):-1;
-  el.innerHTML=s.map((x,i)=>`<button type="button" class="slot" data-slot="${i}" aria-pressed="${i===preIdx}"><b>${x.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</b>${x.a}–${x.b} pm<br><span style="display:inline-flex;gap:.3rem;align-items:center"><i class="swatch" style="background:${PROG[x.k].color}"></i>${PROG[x.k].name}</span></button>`).join("");
-  if(preIdx>=0)t.slot=s[preIdx];
-  el.onclick=e=>{const b=e.target.closest("[data-slot]");if(!b)return;$$(".slot",el).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");t.slot=s[+b.dataset.slot]};
-  $("#slot-help").textContent=`Beginner-friendly ${[...new Set(s.map(x=>PROG[x.k].name))].join(" & ")} classes at ${locBy(t.loc).name} in the next week.`;
+ const AGE_NAME={ld:"Little Dragons",kids:"Kids",teens:"Teens",adults:"Adults"},AGE_RANGE={ld:"ages 4–6",kids:"ages 7–12",teens:"ages 13–17",adults:"18+"};
+ const fmtShort=d=>d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),fmtLong=d=>d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+ const buildSlots=()=>{const el=$("#slots");t.slots=t.slots||{};const multi=t.ages.length>1;
+  $("#slot-title").textContent=multi?"Pick a first class for each student":"Pick your first class";
+  $("#handoff-note").innerHTML=t.contact?`<div class="handoff">${iconSvg("check")}<span>Thanks, ${esc(t.contact.name.split(" ")[0])}! We saved your details. Pick a class time to finish booking, or skip and we'll text you.</span></div>`:"";
+  el.innerHTML=t.ages.map(age=>{const s=slotsFor(t.loc,[age]);const cur=t.slots[age];
+   let pre=cur?s.findIndex(x=>x.day===cur.day&&x.a===cur.a):(t.prefDay!=null?s.findIndex(x=>x.wd===t.prefDay):-1);if(pre>=0)t.slots[age]=s[pre];
+   const k=age==="adults"?"teens":age;
+   return `<fieldset class="slot-group" data-age="${age}"><legend><i class="swatch" style="background:${PROG[k].color}"></i>${multi?"Student: ":""}${AGE_NAME[age]} <small>${AGE_RANGE[age]}</small></legend>
+    ${s.length?`<div class="slots">${s.map((x,i)=>`<button type="button" class="slot" data-age="${age}" data-slot="${i}" aria-pressed="${i===pre}"><b>${fmtShort(x.date)}</b>${x.a}–${x.b} pm<br><span class="slot__k">${PROG[x.k].name} class</span></button>`).join("")}</div>`:`<p>No matching classes this week. We'll help you choose.</p>`}</fieldset>`}).join("");
+  el.onclick=e=>{const b=e.target.closest("[data-slot]");if(!b)return;const age=b.dataset.age;$$(`.slot[data-age="${age}"]`,el).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");t.slots[age]=slotsFor(t.loc,[age])[+b.dataset.slot]};
+  $("#slot-help").textContent=`Beginner-friendly classes at ${locBy(t.loc).name} in the next week.${multi?" Siblings can share a time or pick different ones.":""}`;
  };
- const buildSummary=()=>{const l=locBy(t.loc);$("#summary").innerHTML=`<b>Your trial:</b> ${t.ages.map(a=>({ld:"Little Dragons",kids:"Kids",teens:"Teens",adults:"Adults"}[a])).join(", ")} at <b>${l.name}</b>${t.slot?`, first class <b>${t.slot.date.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})} at ${t.slot.a} pm</b>`:", class time to be scheduled"}. <a href="#" data-action="wiz-edit">Edit</a>`};
+ const buildSummary=()=>{const l=locBy(t.loc),n=t.ages.length;t.slots=t.slots||{};
+  $("#summary").innerHTML=`<b>Your trial at ${l.name}</b> <a href="#" data-action="wiz-edit">Edit</a><ul class="sum-list">${t.ages.map(a=>{const x=t.slots[a];return `<li><span>${AGE_NAME[a]}</span><span>${x?`${fmtLong(x.date)}, ${x.a} pm`:"We'll text you to pick a time"}</span></li>`}).join("")}</ul><div class="sum-total"><span>${n} student${n>1?"s":""} × $20</span><b>$${20*n}</b></div><small style="color:var(--ink-3)">Paid at your first class. After the trial, plans start at $${PLANS[0].price}/month, with $30 off each added family member.</small>`};
  const validate=()=>{
   if(step===0){t.ages=$$('[name=w-ages]:checked',form).map(i=>i.value);const ok=t.ages.length>0;$(".err-msg",panes[0]).style.display=ok?"none":"block";return ok}
   if(step===1){const c=$('[name=w-loc]:checked',form);t.loc=c?c.value:"";$(".err-msg",panes[1]).style.display=c?"none":"block";return !!c}
@@ -1766,19 +1844,21 @@ function initWizard(){
  };
  next.addEventListener("click",()=>{if(!validate())return;if(step===3){submitWizard();return}show(step+1)});
  back.addEventListener("click",()=>show(Math.max(0,step-1)));
- w.addEventListener("click",e=>{if(e.target.closest('[data-action="skip-slot"]')){e.preventDefault();t.slot=null;show(3)}if(e.target.closest('[data-action="wiz-edit"]')){e.preventDefault();show(0)}});
+ w.addEventListener("click",e=>{if(e.target.closest('[data-action="skip-slot"]')){e.preventDefault();t.slots={};show(3)}if(e.target.closest('[data-action="wiz-edit"]')){e.preventDefault();show(0)}});
  steps.forEach((s,i)=>s.addEventListener("click",()=>{if(i<step)show(i)}));
  const submitWizard=()=>{
   next.disabled=true;next.textContent="Booking…";
   setTimeout(()=>{next.disabled=false;const l=locBy(t.loc),name=$("#wn").value.trim();
    $("#wizard-done").innerHTML=`<div class="success"><div class="success__icon">${iconSvg("check")}</div><h3>You're booked, ${esc(name.split(" ")[0])}!</h3>
-   <p>${t.slot?`See you <b>${t.slot.date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})} at ${t.slot.a} pm</b> at ${l.name}.`:`The ${l.name} front desk will text you to choose a class time.`} We just sent a confirmation to <b>${esc($("#we").value)}</b>.</p>
+   <ul class="sum-list sum-list--done">${t.ages.map(a=>{const x=(t.slots||{})[a];return `<li><span>${AGE_NAME[a]}</span><span>${x?`<b>${fmtLong(x.date)} at ${x.a} pm</b>`:"We'll text you to pick a time"}</span></li>`}).join("")}</ul>
+   <p>At ${l.name}. We just sent a confirmation to <b>${esc($("#we").value)}</b>.</p>
    <div class="grid g3" style="text-align:left;margin:1.5rem 0">${[["Today","Watch “What to expect at your first class”"],["Day before","We text a reminder with parking tips"],["Class day","Arrive 10 min early for your uniform"]].map(([a,b])=>`<div class="offer" style="padding:1rem"><small class="u_eyebrow" style="margin:0">${a}</small><p style="margin:.25rem 0 0;font-size:.9375rem">${b}</p></div>`).join("")}</div>
    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" data-video="expect">▶ Watch the welcome video</button><button class="btn btn--ghost" type="button" data-action="ics">Add to calendar</button></div></div>`;
    show(4);toast("Trial booked! Confirmation sent.");
   },900);
  };
- // prefill + jump
+ // prefill + jump (quick forms hand off here with contact details saved)
+ if(t.contact){$("#wn").value=t.contact.name;$("#we").value=t.contact.email;$("#wp").value=t.contact.phone}
  if(t.ages.length&&t.loc&&t.locByUser)show(2);else if(t.ages.length)show(1);
 }
 
@@ -1789,7 +1869,7 @@ function validateFields(scope){
   const f=inp.closest(".field");let v=inp.value.trim(),good=!!v;
   if(inp.type==="email")good=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   if(inp.type==="tel")good=v.replace(/\D/g,"").length>=10;
-  f.classList.toggle("invalid",!good);if(!good&&ok){inp.focus();ok=false}
+  f.classList.toggle("invalid",!good);inp.setAttribute("aria-invalid",String(!good));const er=$(".err",f);if(er){er.id=er.id||inp.id+"-err";inp.setAttribute("aria-describedby",er.id);er.setAttribute("role","alert")}if(!good&&ok){inp.focus();ok=false}
  });
  return ok;
 }
@@ -1800,15 +1880,15 @@ document.addEventListener("submit",e=>{
   const ages=$$('[name=ages]:checked',f),loc=$('[name=loc]:checked',f);
   $('[data-group=ages]',f).classList.toggle("invalid",!ages.length);$('[data-group=loc]',f).classList.toggle("invalid",!loc);
   if(!ok||!ages.length||!loc)return;
-  const btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent="Sending…";
-  state.trial.ages=ages.map(a=>a.value);state.trial.loc=loc.value;state.trial.locByUser=true;
-  const nm=$('[name=name]',f).value.trim(),lv=loc.value;
-  setTimeout(()=>{f.innerHTML=successHTML(nm,lv);toast("Request received. Check your phone!")},700);
+  const btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent="Saving…";
+  const tr=state.trial;tr.ages=ages.map(a=>a.value);tr.loc=loc.value;tr.locByUser=true;tr.slots={};
+  tr.contact={name:$('[name=name]',f).value.trim(),email:$('[name=email]',f).value.trim(),phone:$('[name=phone]',f).value.trim()};
+  setTimeout(()=>{location.hash="#/trial"},350);
  }
  if(f.dataset.form==="review"){if(!validateFields(f))return;f.innerHTML=`<div class="success"><div class="success__icon">${iconSvg("check")}</div><h3>Thank you!</h3><p>Your review was submitted for approval.</p></div>`;toast("Review submitted")}
  if(f.dataset.form==="news"){const i=$("input",f);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value)){i.focus();i.style.borderColor="#ff7261";return}i.value="";toast("You're on the list!")}
 });
-document.addEventListener("input",e=>{const f=e.target.closest(".field.invalid");if(f)f.classList.remove("invalid");if(e.target.type==="tel"){const d=e.target.value.replace(/\D/g,"").slice(0,10);e.target.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d}});
+document.addEventListener("input",e=>{const f=e.target.closest(".field.invalid");if(f){f.classList.remove("invalid");e.target.setAttribute("aria-invalid","false")}if(e.target.type==="tel"){const d=e.target.value.replace(/\D/g,"").slice(0,10);e.target.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d}});
 document.addEventListener("change",e=>{const g=e.target.closest("[data-group]");if(g)g.classList.remove("invalid")});
 
 /* =====================================================================
@@ -1893,7 +1973,7 @@ $("#footer-grid").innerHTML=`<div><a href="#/" class="nav__brand" data-link styl
  <form data-form="news" novalidate><label for="nl" style="font-weight:700;color:#fff;font-size:.875rem">Events &amp; tournament news</label><div class="news"><input id="nl" type="email" placeholder="Email address" autocomplete="email"><button class="btn btn--sm" type="submit">Join</button></div></form>
  <div class="social"><a href="#" data-action="social" aria-label="Facebook">${iconSvg("fb")}</a><a href="#" data-action="social" aria-label="Instagram">${iconSvg("ig")}</a><a href="#" data-action="social" aria-label="YouTube">${iconSvg("yt")}</a></div></div>
  <div><h4>Locations</h4>${LOCATIONS.slice().sort((a,b)=>a.sort-b.sort).map(l=>`<div class="footer__loc"><a href="#/locations/${l.slug}" data-link><b>${l.name}</b></a><span>${l.street}</span><span>${l.city}, GA ${l.zip}</span><a href="#" data-action="call" data-num="${l.phone}">${l.phone}</a></div>`).join("")}</div>
- <div><h4>Programs</h4><ul>${PROGRAMS.map(p=>`<li><a href="#/programs/${p.slug}" data-link>${p.name} <span style="color:var(--gray-50)">${p.age}</span></a></li>`).join("")}</ul><h4 style="margin-top:1.5rem">New students</h4><ul><li><a href="#/trial" data-link>2-week trial</a></li><li><a href="#/first-class" data-link>Your first class</a></li><li><a href="#/testimonials" data-link>Reviews</a></li></ul></div>
+ <div><h4>Programs</h4><ul>${PROGRAMS.map(p=>`<li><a href="#/programs/${p.slug}" data-link>${p.name} <span style="color:var(--gray-50)">${p.age}</span></a></li>`).join("")}</ul><h4 style="margin-top:1.5rem">New students</h4><ul><li><a href="#/trial" data-link>2-week trial</a></li><li><a href="#/first-class" data-link>Your first class</a></li><li><a href="#/pricing" data-link>Pricing</a></li><li><a href="#/testimonials" data-link>Reviews</a></li></ul></div>
  <div><h4>About</h4><ul><li><a href="#/about" data-link>Our school</a></li><li><a href="#/about/history" data-link>History</a></li><li><a href="#/about/leadership" data-link>Leadership</a></li><li><a href="#/about/curriculum" data-link>Curriculum</a></li></ul><h4 style="margin-top:1.5rem">Front desk hours</h4><p style="color:var(--gray-30);margin:0">Mon–Fri, afternoons &amp; evenings.<br>Hours vary by location.</p></div>`;
 $("#year").textContent=new Date().getFullYear();
 
