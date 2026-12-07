@@ -146,8 +146,6 @@ p{margin:0 0 var(--space-m)}
 .pitch p{max-width:52rem;margin:0 auto}
 
 /* Clients */
-.clients__logo-group{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-s) var(--space-xl);align-items:center}
-.clients__logo{font-family:var(--font-serif);font-size:1.15rem;color:var(--gray-60);white-space:nowrap}
 
 /* Cards */
 .card{background:#fff;border-radius:var(--radius-l);box-shadow:var(--shadow-card);padding:var(--space-l);display:flex;flex-direction:column;gap:var(--space-s)}
@@ -352,6 +350,195 @@ textarea{min-height:8rem;resize:vertical}
 .wordmark em{font-style:normal;color:var(--brand-gold)}
 .wordmark.piims em{color:var(--piims-mist)}
 
+
+/* Clients: placeholder logos, marquee when they overflow */
+.clients__viewport{overflow:hidden;position:relative}
+.clients__track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;row-gap:var(--space-m)}
+.clients__track > *{margin:0 calc(var(--space-xl) / 2)}
+.clients__logo{display:block;height:52px;width:auto;flex-shrink:0;filter:grayscale(1);opacity:.7;transition:filter .2s,opacity .2s}
+.clients__logo:hover{filter:none;opacity:1}
+.clients__viewport.is-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.clients__viewport.is-marquee .clients__track{flex-wrap:nowrap;justify-content:flex-start;width:max-content;animation:marquee var(--marquee-dur,40s) linear infinite}
+.clients__viewport.is-marquee:hover .clients__track,.clients__viewport.is-marquee:focus-within .clients__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.clients__viewport.is-marquee{-webkit-mask-image:none;mask-image:none}.clients__viewport.is-marquee .clients__track{flex-wrap:wrap;justify-content:center;width:auto}.clients__track [data-clone]{display:none}}
+
+/* Video mock: playing state */
+.video-mock{cursor:default}
+.video-mock .video-mock__play{transition:transform .15s}
+.video-mock .video-mock__play:hover{transform:scale(1.06)}
+.video-mock__hud{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transition:opacity .2s;cursor:pointer}
+.video-mock.is-playing .video-mock__hud,.video-mock.is-paused .video-mock__hud{visibility:visible;opacity:1}
+.video-mock.is-playing .video-mock__play,.video-mock.is-playing .caption{display:none}
+.video-mock.is-paused .caption{display:none}
+.video-mock.is-paused .video-mock__play{z-index:3}
+.video-mock__status{align-self:flex-start;margin:.75rem;display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:99px;background:rgb(0 0 0 / 45%);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.video-mock__status i{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:blink 1.2s steps(2) infinite}
+.video-mock.is-paused .video-mock__status i{animation:none;background:var(--gray-30)}
+@keyframes blink{50%{opacity:.2}}
+.video-mock__eq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:5px;align-items:flex-end;height:40px;opacity:.85}
+.video-mock__eq span{width:6px;border-radius:3px;background:var(--brand-gold);animation:eq .9s ease-in-out infinite alternate}
+.video-mock__eq span:nth-child(2){animation-delay:-.3s}.video-mock__eq span:nth-child(3){animation-delay:-.6s}.video-mock__eq span:nth-child(4){animation-delay:-.15s}.video-mock__eq span:nth-child(5){animation-delay:-.45s}
+@keyframes eq{from{height:8px}to{height:40px}}
+.video-mock.is-paused .video-mock__eq{display:none}
+.video-mock__cc{align-self:center;margin:0 1rem .5rem;max-width:36rem;text-align:center;background:rgb(0 0 0 / 70%);padding:.3rem .6rem;border-radius:4px;font-size:.88rem;line-height:1.35;min-height:1.6em}
+.video-mock__cc:empty{visibility:hidden}
+.video-mock__bar{display:grid;grid-template-columns:auto auto 1fr auto;gap:.75rem;align-items:center;padding:.55rem .75rem;background:linear-gradient(transparent,rgb(0 0 0 / 65%))}
+.video-mock__bar button{width:32px;height:32px;border:0;border-radius:50%;background:rgb(255 255 255 / 15%);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.video-mock__bar button svg{width:14px;height:14px;margin:0}
+.video-mock__time{font-family:var(--font-mono);font-size:.78rem;white-space:nowrap}
+.video-mock__track{height:5px;border-radius:3px;background:rgb(255 255 255 / 25%);overflow:hidden}
+.video-mock__track span{display:block;height:100%;width:0;background:var(--brand-gold);transition:width .25s linear}
+.video-mock__note{font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+@media (max-width:560px){.video-mock__note{display:none}.video-mock__cc{font-size:.78rem}}
+
+/* Playlist: collapsible chapters, and a collapsed drawer on narrow screens */
+.playlist .playlist__toggle{display:none}
+.playlist .chapter__toggle{width:100%;display:flex;align-items:center;gap:.5rem;padding:.75rem .75rem .5rem;background:none;border:0;color:var(--brand-gold);font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;cursor:pointer;text-align:left}
+.playlist .chapter__toggle:hover{background:rgb(255 255 255 / 4%)}
+.chapter__toggle svg{width:12px;height:12px;flex-shrink:0;transition:transform .15s}
+.chapter__toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.chapter__count{margin-left:auto;color:rgb(255 255 255 / 55%);letter-spacing:.02em}
+.playlist ol ol{padding:0 0 .25rem}
+.pl-type{display:flex;align-items:center;gap:.3rem;margin-top:.15rem;font-size:.72rem;color:rgb(255 255 255 / 55%);font-weight:500}
+.pl-type svg{width:12px;height:12px}
+@media (max-width:900px){
+  .player{min-height:0}
+  .playlist{max-height:none}
+  .playlist__head{padding:var(--space-m)}
+  .playlist__head > strong,.playlist__head > .small{display:none}
+  .playlist__head .progress{margin-top:0}
+  .playlist .playlist__toggle{display:flex;width:100%;margin-top:.75rem;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem .8rem;border-radius:var(--radius);border:1px solid rgb(255 255 255 / 20%);background:rgb(255 255 255 / 6%);color:#fff;font:inherit;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer}
+  .playlist__toggle small{display:block;font-weight:500;color:rgb(255 255 255 / 65%);font-size:.75rem}
+  .playlist__toggle svg{width:14px;height:14px;flex-shrink:0;transition:transform .15s}
+  .playlist.is-open .playlist__toggle svg{transform:rotate(180deg)}
+  .playlist:not(.is-open) .playlist__body{display:none}
+  .playlist.is-open .playlist__body{max-height:60vh;overflow:auto;border-top:1px solid rgb(255 255 255 / 10%)}
+  .lesson{padding:var(--space-l) var(--space-m)}
+}
+
+/* Lesson module types */
+.module-tag{display:inline-flex;align-items:center;gap:.3rem}
+.module-tag svg{width:13px;height:13px}
+.app{border:1px solid #c9ced8;border-radius:var(--radius-l);overflow:hidden;background:#fff;box-shadow:var(--shadow-card);font-size:.82rem;user-select:none}
+.app__bar{display:flex;align-items:center;gap:.6rem;padding:.4rem .7rem;background:#e9ecf1;border-bottom:1px solid #d5d9e0}
+.app__dots{display:flex;gap:4px}.app__dots i{width:9px;height:9px;border-radius:50%;background:#c3c8d1}
+.app__url{flex:1;background:#fff;border-radius:4px;padding:.1rem .5rem;font-family:var(--font-mono);font-size:.7rem;color:var(--gray-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app__head{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:var(--brand-onyx);color:#fff}
+.app__logo{font-weight:700;letter-spacing:-.02em}.app__logo em{font-style:normal;color:var(--brand-gold)}
+.app__layout{display:grid;grid-template-columns:9.5rem 1fr;min-height:15rem}
+.app__nav{background:var(--gray-05);border-right:1px solid var(--line);padding:.5rem;display:grid;align-content:start;gap:.2rem}
+.app__nav span{padding:.4rem .5rem;border-radius:4px;font-weight:600;color:var(--ink-soft)}
+.app__main{padding:.8rem;display:grid;gap:.6rem;align-content:start}
+.app__main h5{margin:0;font-size:.95rem}
+.app__field{display:grid;gap:.2rem}
+.app__field b{font-size:.72rem;color:var(--gray-60);font-weight:600}
+.app__input{border:1px solid #c7ccd5;border-radius:4px;padding:.35rem .5rem;background:#fff;min-height:1.9rem;color:var(--ink-soft)}
+.app__input.is-locked{background:var(--gray-05);color:var(--gray-60)}
+.app__btn{display:inline-flex;align-items:center;justify-content:center;padding:.4rem .7rem;border-radius:4px;background:var(--brand-blue);color:#fff;font-weight:600;white-space:nowrap}
+.app__btn.alt{background:#fff;color:var(--brand-blue);border:1px solid var(--brand-blue)}
+.app__btn.gold{background:var(--brand-gold);color:var(--ink)}
+.app__check{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.app__check i{width:14px;height:14px;border:2px solid var(--gray-60);border-radius:3px;display:inline-block}
+.app__check.is-on i{background:var(--brand-blue);border-color:var(--brand-blue)}
+.app__table{width:100%;border-collapse:collapse;font-size:.78rem}
+.app__table th,.app__table td{padding:.35rem .45rem;border-bottom:1px solid var(--line);text-align:left}
+.app__table th{background:var(--gray-05);font-size:.68rem}
+.app__table .lnk{color:var(--brand-blue);text-decoration:underline;font-weight:600}
+.app__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.4rem}
+.app__tile{padding:.6rem .5rem;border:1px solid var(--line);border-radius:6px;text-align:center;font-weight:600;background:#fff}
+.app__crumbs{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.75rem}.app__crumbs span{color:var(--brand-blue);text-decoration:underline}
+.app__alert{padding:.4rem .6rem;border-radius:4px;background:#fdf0d5;border-left:3px solid #d89b00;font-size:.75rem}
+.app.is-practice .app__main{background:#fffbe0}
+@media (max-width:560px){.app__layout{grid-template-columns:1fr}.app__nav{grid-auto-flow:column;grid-template-columns:none;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}.app__nav span{white-space:nowrap}}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:1.35rem;height:1.35rem;border-radius:50%;background:#e5484d;color:#fff;font-size:.7rem;font-weight:700;box-shadow:0 0 0 2px #fff;cursor:pointer;border:0;padding:0;font-family:var(--font-sans);vertical-align:middle;flex-shrink:0}
+.pin.is-active,.annot__legend li.is-active .pin{background:var(--brand-onyx);box-shadow:0 0 0 3px var(--brand-gold)}
+.annot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-l);align-items:start}
+@media (max-width:1100px){.annot{grid-template-columns:1fr}}
+.annot__legend{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.annot__legend li{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:start;padding:.6rem .7rem;border-radius:var(--radius);border:1px solid var(--line);cursor:pointer;font-size:.92rem}
+.annot__legend li.is-active{border-color:var(--brand-onyx);background:var(--gold-10)}
+.annot__legend strong{display:block}
+.hit{position:relative}
+.app.is-hotspot .pin{display:none}
+.app.is-hotspot .app__body{cursor:crosshair}
+.app.is-hotspot .hit.is-reveal{outline:3px solid var(--brand-gold);outline-offset:2px;animation:pulse 1s ease-in-out infinite alternate}
+.app.is-hotspot .hit.is-correct{outline:3px solid var(--ok);outline-offset:2px}
+@keyframes pulse{from{outline-color:var(--brand-gold)}to{outline-color:transparent}}
+.app__body{position:relative}
+.miss{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--warn);pointer-events:none;animation:fade .3s ease}
+.miss::after{content:"\00d7";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--warn);font-weight:700;line-height:1}
+.task{display:flex;gap:.75rem;align-items:flex-start;padding:var(--space-m);border-radius:var(--radius);background:var(--brand-onyx);color:#fff;margin-bottom:var(--space-m)}
+.task svg{width:22px;height:22px;flex-shrink:0;color:var(--brand-gold)}
+.task p{margin:0}
+.feedback:empty{display:none}
+.feedback{margin-top:var(--space-m)}
+.reading{font-size:1.02rem;max-width:44rem}
+.reading h3{margin-top:var(--space-l)}
+.reading .readtime{display:flex;gap:1rem;align-items:center;margin-bottom:var(--space-m)}
+.reading aside{margin:var(--space-l) 0;padding:var(--space-m) var(--space-l);border-radius:var(--radius);background:#e8f1f7;border-left:4px solid var(--brand-blue)}
+.reading aside strong{display:block;margin-bottom:.25rem;color:var(--brand-blue-deep);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.report{font-family:var(--font-mono);font-size:.82rem;line-height:1.6;background:var(--warm-05);border:1px solid #eadfb8;border-radius:var(--radius);padding:var(--space-m) var(--space-l);white-space:pre-wrap;margin:0 0 var(--space-m)}
+.anatomy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-l);align-items:start}
+@media (max-width:1100px){.anatomy{grid-template-columns:1fr}}
+.anatomy__fig{background:#fbf7f4;border-radius:var(--radius-l);border:1px solid var(--line);padding:.5rem;position:relative}
+.anatomy__fig svg{width:100%;height:auto;max-height:30rem;display:block}
+.vessel{fill:none;stroke:#e3b5ad;stroke-linecap:round;transition:stroke .2s}
+.vessel.is-hit{cursor:pointer}
+.vessel.is-hit:hover{stroke:#c98c80}
+.vessel.o0{stroke:#7b8190}.vessel.o1{stroke:var(--brand-blue)}.vessel.o2{stroke:var(--ok)}.vessel.o3{stroke:#d0661f}
+.vessel.is-sel{filter:drop-shadow(0 0 4px rgb(236 198 63 / 95%))}
+.anatomy__legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;font-weight:600;margin:.4rem .4rem .2rem}
+.anatomy__legend i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:.3rem;vertical-align:middle}
+.anatomy__info{min-height:4.5rem}
+.vlabel{font:600 11px var(--font-sans);fill:var(--gray-60)}
+.qcheck .explain{display:none;margin:.35rem 0 0;font-size:.88rem;color:var(--ink-soft)}
+.qcheck.is-checked .explain{display:block}
+.codes-in{display:flex;gap:.5rem;flex-wrap:wrap}.codes-in input{flex:1;min-width:12rem}
+
+/* Newsletter issue articles */
+.issue-toc{display:grid;gap:.35rem;padding-left:1.25rem}
+.issue-toc button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--brand-blue);cursor:pointer;text-align:left}
+.issue-toc button:hover{text-decoration:underline}
+.issue-article{padding:var(--space-l) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h) + 1rem)}
+.issue-article h3{margin-bottom:.5rem}
+.issue-article .codes{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+
+/* Store: Pick 3, courses, card fields */
+.pick3 .variant.is-locked{background:var(--gold-10);border-color:#e9d48a;cursor:default}
+.pick3 .variant:has(input:disabled:not(:checked)){opacity:.45;cursor:not-allowed}
+.pick3__count{font-weight:700}
+.pick3__preview{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem}
+.pick3__preview div{aspect-ratio:1;border-radius:var(--radius);background:var(--gray-05);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--gray-60);font-size:.75rem;font-weight:600;text-align:center;padding:.25rem;overflow:hidden}
+.pick3__preview img{width:100%;height:100%;object-fit:cover}
+.store-section{margin-bottom:var(--space-xxl)}
+.store-section > h2{display:flex;align-items:baseline;gap:.75rem;margin-bottom:var(--space-l)}
+.store-section > h2 small{font-size:.9rem;font-weight:500;color:var(--gray-60);letter-spacing:0}
+.start-choice{display:grid;gap:.5rem;margin:1rem 0}
+.start-choice .variant{align-items:flex-start;font-weight:500}
+.start-choice .variant strong{display:block}
+.syllabus{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.35rem;font-size:.9rem}
+.syllabus li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .75rem;border-radius:var(--radius);background:var(--gray-05)}
+.card-fields{display:grid;gap:var(--space-m);padding:var(--space-l);border:1px solid var(--line);border-radius:var(--radius-l);background:#fff}
+.card-fields .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-m)}
+@media (max-width:560px){.card-fields .three{grid-template-columns:1fr 1fr}.card-fields .three > :last-child{grid-column:1/-1}}
+.card-input{position:relative}
+.card-input input{padding-right:9.5rem;font-family:var(--font-mono);letter-spacing:.04em}
+.card-brands{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);display:flex;gap:.25rem;pointer-events:none}
+.card-brands span{font-size:.6rem;font-weight:700;padding:.2rem .3rem;border-radius:3px;border:1px solid var(--line);color:var(--gray-60);background:#fff;letter-spacing:.02em;transition:opacity .15s}
+.card-brands.has-brand span{opacity:.25}
+.card-brands span.is-brand{opacity:1;border-color:var(--brand-blue);color:var(--brand-blue-deep);background:#e8f1f7}
+.card-fields input.mono{font-family:var(--font-mono)}
+.card-fields input[aria-invalid="true"]{border-color:var(--warn);background:#fdf6f2}
+.field-error{color:var(--warn);font-size:.78rem;font-weight:600;margin-top:.25rem;min-height:0}
+.field-error:empty{display:none}
+.secure{display:flex;gap:.5rem;align-items:center;color:var(--gray-60);margin:0}
+.secure svg{width:16px;height:16px;flex-shrink:0;color:var(--ok)}
+.summary .place-order{width:100%;justify-content:center;margin-top:.25rem}
+.toast{display:flex;align-items:center;gap:.6rem}
+.toast svg{width:20px;height:20px;flex-shrink:0;color:var(--brand-gold)}
+.toast small{display:block;font-weight:500;opacity:.7}
+
 @media print{.site__header,.site__footer,.proto-fab,.no-print{display:none!important}.certificate{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -410,7 +597,7 @@ textarea{min-height:8rem;resize:vertical}
     <div class="footer__grid">
       <div class="footer__column">
         <a class="brand" href="#/" style="margin-bottom:1rem"><img src="images/logo-monogram-white.png" alt=""><span>Medical<br>Asset<br>Management</span></a>
-        <address class="footer__address">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326<br><a href="tel:4043461900">404-346-1900</a><br><a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></address>
+        <address class="footer__address">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326<br><a href="#" data-contact="call" data-value="404-555-0123">404-555-0123</a><br><a href="#" data-contact="email" data-value="info@example.com">info@example.com</a></address>
       </div>
       <div class="footer__column"><h4>Software</h4><ul><li><a href="#/software/ircoder">iRCODER</a></li><li><a href="#/software/piims">PIIMS</a></li><li><a href="#/software/ircoder/login">Customer sign-in</a></li><li><a href="#/help">Help center</a></li></ul></div>
       <div class="footer__column"><h4>Services</h4><ul><li><a href="#/services/audits">Audits and training</a></li><li><a href="#/services/coding">Contract coding</a></li><li><a href="#/services/illustrations">Illustrations</a></li><li><a href="#/shop">Store</a></li></ul></div>
@@ -454,8 +641,9 @@ textarea{min-height:8rem;resize:vertical}
    State (per-viewer conveniences only; safe if storage is blocked)
 ------------------------------------------------------------------ */
 const KEY='mami-v4-proto';
-const S={cart:[],enrolled:{ircoder:true,skills:true},progress:{},orders:[],quiz:{},filter:'all'};
+const S={cart:[],enrolled:{ircoder:true,skills:true},progress:{},orders:[],quiz:{},checks:{},filter:'all'};
 try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(S,JSON.parse(raw));}catch(e){}
+S.checks=S.checks||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 const $=s=>document.querySelector(s);
@@ -477,6 +665,15 @@ const ICON={
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="#262a33"><path d="M6 4l14 8-14 8z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  playw:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  playSm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  pinSm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="15" cy="10" r="2.5" fill="currentColor"/><path d="M8 21h8"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
+  body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v11M12 13l-5 4v5M12 13l5 4v5M12 7L7 6M12 7l5-1"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
@@ -505,9 +702,9 @@ const PRODUCTS={
   'ill-bypass':{name:'Illustrations by Vascular Order: Bypass Grafts',short:'Bypass Grafts',img:'images/ill-bypass-grafts.png',price:65,kind:'Illustration',ship:true},
   'ill-angio':{name:'Interventional Illustrations for Angiography',short:'Angiography',img:'images/ill-angiography.png',price:65,kind:'Illustration',ship:true},
   'ill-cardio':{name:'Interventional Illustrations for Cardiology',short:'Cardiology',img:'images/ill-cardiology.png',price:65,kind:'Illustration',ship:true},
-  'ill-pick3':{name:'Pick 3 Illustrations Bundle',short:'Pick 3 Bundle',img:'images/ill-pick3-bundle.png',price:165,kind:'Bundle',ship:true},
+  'ill-pick3':{name:'Pick 3 Illustrations Bundle',short:'Pick 3 Bundle',img:'images/ill-pick3-bundle.png',price:165,kind:'Bundle',ship:true,max:5},
   'circc-manual':{name:'Certification Prep Guide for the CIRCC Examination',short:'CIRCC Prep Guide',img:null,price:125,kind:'Publication',ship:true},
-  'circc-course':{name:'CIRCC Certification Prep — Self-guided Academy course',short:'CIRCC online course',img:null,price:595,kind:'Course',course:'circc'},
+  'circc-course':{name:'CIRCC Certification Prep — Self-guided Academy course',short:'CIRCC online course',img:null,price:595,kind:'Course',course:'circc',max:1},
   'ceu-case':{name:'Case Scenario — 1 CEU',short:'Case scenario (1 CEU)',img:null,price:35,kind:'CEU',max:20}
 };
 
@@ -569,13 +766,6 @@ const ACADEMY=[
    desc:'Read each quarterly issue online, take the 10-question quiz, and download your CEU certificate the moment you pass.'}
 ];
 
-const ISSUES=[
-  {id:'2023-01',title:'January 2023',topics:['Pulmonary stenting','Pulmonary angiography','AV graft code updates','Nephrolithotomy','Nerve injections','Ablation','Coronary sinus reduction device','Nerve field stimulator','Diagnostic radiology'],quiz:true},
-  {id:'2022-01',title:'January 2022',topics:['2022 CPT code changes','Annual charge master review'],quiz:false},
-  {id:'2019-3',title:'December 2019',topics:['2020 CPT preview'],quiz:false},
-  {id:'2018-4',title:'December 2018',topics:['2019 CPT preview'],quiz:false},
-  {id:'2018-1',title:'March 2018',topics:['First-quarter coding updates'],quiz:false}
-];
 
 /* January 2023 quiz. Answer key is a placeholder for the prototype and needs SME review. */
 const QUIZ=[
@@ -603,6 +793,229 @@ const GUIDE=[
   ['Reports','Productivity, case output, and PIIMS reports',38]
 ];
 
+
+/* ------------------------------------------------------------------
+   Contact details: anonymized placeholders. Links show a toast
+   instead of dialing or opening a mail client.
+------------------------------------------------------------------ */
+const CONTACT={phone:'404-555-0123',fax:'404-555-0199',email:'info@example.com'};
+const callLink=cls=>`<a ${cls?`class="${cls}" `:''}href="#" data-contact="call" data-value="${CONTACT.phone}">${CONTACT.phone}</a>`;
+const mailLink=()=>`<a href="#" data-contact="email" data-value="${CONTACT.email}">${CONTACT.email}</a>`;
+function contactToast(kind,value){const call=kind==='call';toast(`${call?ICON.phone:ICON.mail}<span>${call?'Calling '+esc(value)+'&hellip;':'Email sent to '+esc(value)}<small>Prototype: placeholder contact details. Nothing was ${call?'dialed':'sent'}.</small></span>`);}
+
+/* Client logos: generic placeholder marks, not the hospitals' real logos */
+const CLIENTS=[['Silver Cross','Hospital','cross','#1f5f99'],['Heritage Valley','Health','leaf','#2f7d4f'],['Mercy','Health','heart','#b3324a'],['Manatee','Memorial Hospital','wave','#127a8a'],['Arkansas Heart','Hospital','shield','#a3352b'],['Sharp','Chula Vista','ring','#6a3d9a'],['Peterson','Regional Medical Center','cross','#2c5976'],['Providence','Hospital of North Houston','leaf','#7a5c00'],['Southeast Alabama','Medical Center','shield','#1d6b4f']];
+const MARKS={
+  cross:'<path d="M17 5h14v12h12v14H31v12H17V31H5V17h12z"/>',
+  leaf:'<path d="M24 3c12 9 16 22 0 42C8 25 12 12 24 3z"/><path d="M24 12v30" stroke="#fff" stroke-width="2.5" fill="none"/>',
+  heart:'<path d="M24 43S5 31 5 17a9.5 9.5 0 0 1 19-4 9.5 9.5 0 0 1 19 4c0 14-19 26-19 26z"/>',
+  wave:'<circle cx="24" cy="24" r="20"/><path d="M8 25c5-5 10-5 16 0s11 5 16 0M10 33c5-4 9-4 14 0s10 4 14 0" stroke="#fff" stroke-width="3" fill="none"/>',
+  shield:'<path d="M24 3l18 7v13c0 11-8 19-18 23C14 42 6 34 6 23V10z"/>',
+  ring:'<circle cx="24" cy="24" r="17" fill="none" stroke-width="6" stroke="currentColor"/>'
+};
+function clientLogo(c){const w=Math.round(64+Math.max(c[0].length*9.4,c[1].length*6.4));return `<svg class="clients__logo" role="img" aria-label="${esc(c[0]+' '+c[1])} (placeholder logo)" viewBox="0 0 ${w} 48" width="${Math.round(w*52/48)}" height="52" style="color:${c[3]}"><g fill="currentColor">${MARKS[c[2]]}</g>${c[2]==='ring'?`<text x="24" y="30" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="16" fill="currentColor">${esc(c[0][0])}</text>`:''}<text x="58" y="24" font-family="Montserrat,sans-serif" font-weight="700" font-size="16" letter-spacing="-.3" fill="currentColor">${esc(c[0])}</text><text x="58" y="40" font-family="Montserrat,sans-serif" font-weight="500" font-size="11" fill="#5d6270">${esc(c[1])}</text></svg>`;}
+
+/* ------------------------------------------------------------------
+   Academy lesson module types
+------------------------------------------------------------------ */
+const TYPES={
+  video:{label:'Video',icon:ICON.playSm},
+  reading:{label:'Reading',icon:ICON.book},
+  annotated:{label:'Annotated screen',icon:ICON.pinSm},
+  hotspot:{label:'Find it',icon:ICON.target},
+  anatomy:{label:'Anatomy',icon:ICON.body},
+  check:{label:'Knowledge check',icon:ICON.check},
+  case:{label:'Case study',icon:ICON.file},
+  exam:{label:'Practice exam',icon:ICON.clock}
+};
+const LTYPE={
+  'circc:Interventional coding rules and guidelines':'reading',
+  'circc:Interventional anatomy with skill challenge':'anatomy',
+  'circc:Head and neck case studies':'case',
+  'circc:Upper extremity system workshop':'check',
+  'circc:Lower extremity vascular system workshop':'anatomy',
+  'circc:Pulmonary and venous system workshop':'reading',
+  'circc:Angioplasty, stents, and atherectomy':'check',
+  'circc:AV dialysis graft and fistula declot':'case',
+  'circc:Nephrostomy procedures with case studies':'check',
+  'circc:Gastrostomy, gastrojejunostomy, and jejunostomy tubes':'reading',
+  'ircoder:Signing in and your user profile':'annotated',
+  'ircoder:The Latest Updates page':'reading',
+  'ircoder:Starting a new case':'hotspot',
+  'ircoder:Audit and Train practice mode':'hotspot',
+  'ircoder:Patient picklist for interface clients':'annotated',
+  'ircoder:Demographics and Medicare status':'check',
+  'ircoder:Choosing a module':'hotspot',
+  'ircoder:Navigation, editing, and finishing a case':'annotated',
+  'ircoder:View, modify, and case history':'hotspot',
+  'ircoder:Credits, charges, and resends (HL7 clients)':'reading',
+  'skills:SC-1 Peripheral vascular cases':'case',
+  'skills:Module 1.1 Diagnostic cardiac catheterization':'check',
+  'skills:SC-2 Cardiac catheterization cases':'case',
+  'skills:SC-3 Other IR cases':'case'
+};
+
+const IRC_NOTES={
+  'Signing in and your user profile':['Your Operator ID is your last name and first initial.','Add a phone number to your profile. Support uses it to reach you about a case.','Only Account or Global admins can change your email. An alternate email lets a manager receive messages for staff without email access.'],
+  'Audit and Train practice mode':['Check Audit/Train above the Account Number field to practice. Pages turn yellow.','Practice cases never send charges, never appear on the Case Output Report, and never count toward productivity.','You can only switch practice mode on or off on the Case Header page.'],
+  'Unfinished cases':['If you started a case and never finished it, iRCODER offers to resume or delete it before you begin a new one.','Cases under 2 hours old appear just before demographics. Older or saved cases also appear under Case Administration.'],
+  'Patient picklist for interface clients':['Search by Account Number when possible. Select the patient by clicking the blue text.','The default list shows the last 14 days. Uncheck the box to see up to 30 days.','You&rsquo;ll be alerted if an accession number was already used.'],
+  'Demographics and Medicare status':['Enter at least one numeric ID and three letters of a name.','Date of birth drives results for some procedures.','Medicare status: Yes and Not Sure both report Medicare codes. Interface clients get this filled automatically.'],
+  'Choosing a module':['Biliary and enteral, Biopsy and drainage, CVAD, Coronary, Diagnostic imaging, Injection, Inventory, Operating room, Urinary, and Vascular.','Coronary includes the vascular module when done with a cardiac cath. Vascular includes CVAD when done with another vascular case.'],
+  'Navigation, editing, and finishing a case':['Continue and Proceed move forward. Navigation links only ever move back.','Save and Finish Later adds the case to your unfinished list.','Finish Case and Send Charges closes the case and sends the DFT for HL7 clients.'],
+  'View, modify, and case history':['Find cases under Case Administration, then View or Modify.','Modifying creates a new case ID and, for HL7 clients, sends credits and charges.','History shows the original, current, and every version in between.'],
+  'PIIMS inventory on a case':['Verify the PIIMS location on the case settings page.','Choose Skip This when no inventory was used, or note that another user scanned it on a separate PC.']
+};
+
+/* Lesson content by course:title. Answer keys are placeholders for SME review. */
+const LC={
+  'circc:Interventional coding rules and guidelines':{by:'From the CIRCC course manual, chapter 1',sections:[
+    ['Component coding','Interventional procedures are reported in parts: the catheter placement, the procedure itself, and the radiological supervision and interpretation (S&amp;I). Many newer code families bundle these into a single code, so always check whether imaging is already included before you add an S&amp;I code.'],
+    ['Vascular families and orders','Each first-order branch of the aorta starts its own vascular family. Code the highest order reached in each family, and add a code for each additional family. Non-selective placement (36200) isn&rsquo;t reported when you go selective in the same family.'],
+    ['tip','Trace the catheter on the Color-Coded Illustrations. Every time the color changes, the vascular order changes.','Coding tip'],
+    ['Documentation drives the code','Code only what the report supports: the access site, every vessel selected, the imaging performed, and the findings. If the order reached isn&rsquo;t clear from the report, query the physician before you code.']],
+   check:{q:'From femoral access, the catheter selects the left renal artery and then the superior mesenteric artery. How many vascular families are involved?',a:['One','Two','Three','None, because both are non-selective'],k:1,x:'The renal artery and SMA are each first-order branches of the aorta, so each one starts its own vascular family.'}},
+  'circc:Interventional anatomy with skill challenge':{task:'From right common femoral access, the catheter is advanced up the aorta and into the <strong>left renal artery</strong> for selective renal angiography. Click vessels to trace the path and reveal each one&rsquo;s vascular order.',
+   q:{q:'Which catheter placement code is reported for the left renal artery?',a:['36200','36245','36246','36247'],k:1,x:'The renal artery is a first-order branch of the aorta, so report 36245. Non-selective placement in the aorta (36200) isn&rsquo;t added when you go selective in the same family.'}},
+  'circc:Lower extremity vascular system workshop':{task:'From right common femoral access, the catheter crosses the aortic bifurcation and is advanced into the <strong>left superficial femoral artery</strong>. Click vessels along the path to reveal each order.',
+   q:{q:'Which catheter placement code reflects this study?',a:['36245','36246','36247','36245, 36246, and 36247'],k:2,x:'Code only the highest order reached in a vascular family. Left common iliac is first order, external iliac is second, and the SFA is third, so report 36247 alone.'}},
+  'circc:Head and neck case studies':{intro:'Read the report, then enter the catheter placement codes. Laterality modifiers are optional here.',
+   report:'PROCEDURE: Diagnostic cerebral angiography\nACCESS: Right common femoral artery, 5 Fr sheath\n\nA 5 Fr catheter was advanced into the aortic arch. The left internal\ncarotid artery was selected, and cervical and intracranial images\nwere obtained. The catheter was withdrawn and the right common\ncarotid artery was selected. Cervical carotid imaging only was\nperformed on the right.\n\nFINDINGS: 60% stenosis at the left ICA origin. Intracranial\ncirculation is normal.',
+   key:['36224','36222'],display:'36224-LT, 36222-RT',why:'Left: selective internal carotid with intracranial imaging is 36224, which includes the cervical images. Right: selective common carotid with cervical imaging only is 36222. No arch study was performed, so 36221 isn&rsquo;t reported.'},
+  'circc:AV dialysis graft and fistula declot':{intro:'Code the dialysis circuit work in this report.',
+   report:'PROCEDURE: Declot of left forearm AV graft\n\nThe graft was accessed in two directions. Mechanical thrombectomy\ncleared thrombus throughout the graft. A fistulogram showed a 75%\nstenosis at the venous anastomosis, which was treated with 8 mm\nballoon angioplasty. Final images show brisk flow with 20%\nresidual stenosis. No central venous stenosis.',
+   key:['36905'],display:'36905',why:'36905 covers thrombectomy of the dialysis circuit, the circuit angiography, and angioplasty in the peripheral segment. Don&rsquo;t add 36902 or a separate fistulogram code.'},
+  'circc:Upper extremity system workshop':{qs:[
+    {q:'From femoral access, the catheter is advanced into the right subclavian artery. Which code is reported?',a:['36215','36216','36217','36200'],k:1,x:'The innominate artery is first order and the right subclavian is second order in that family, so report 36216.'},
+    {q:'From femoral access, the catheter is placed in the left subclavian artery. Which code is reported?',a:['36215','36216','36217','36218'],k:0,x:'The left subclavian comes directly off the arch, so it&rsquo;s first order: 36215.'}]},
+  'circc:Angioplasty, stents, and atherectomy':{qs:[
+    {q:'Angioplasty and stent placement are performed on the same lesion in the left SFA. What&rsquo;s reported?',a:['37224 and 37226','37226','37224','37226 and 37224-59'],k:1,x:'The femoral and popliteal stent code, 37226, includes angioplasty in the same vessel.'},
+    {q:'Lower extremity revascularization codes (37220 to 37235) are reported per:',a:['Lesion','Vessel, using the most intensive service','Leg, once per day','Physician'],k:1,x:'Report the most intensive service per vessel. The femoral and popliteal arteries together count as one vessel.'}]},
+  'circc:Nephrostomy procedures with case studies':{qs:[
+    {q:'A new nephrostomy catheter is placed percutaneously, including imaging. What&rsquo;s reported?',a:['50432','50433','50430','50432 and 76942'],k:0,x:'50432 includes imaging guidance and the nephrostogram. 50433 is for a nephroureteral catheter.'},
+    {q:'An existing nephrostomy catheter is exchanged through the same tract. What&rsquo;s reported?',a:['50432','50435','50387','50434'],k:1,x:'50435 reports a nephrostomy catheter exchange. 50434 converts a nephrostomy to a nephroureteral catheter.'}]},
+  'circc:Pulmonary and venous system workshop':{by:'From the CIRCC course manual, chapter 6',sections:[
+    ['Pulmonary artery catheterization','Catheter placement in the pulmonary arteries is coded by how far the catheter goes: 36013 for the right heart or main pulmonary artery, 36014 for the left or right pulmonary artery, and 36015 for a segmental or subsegmental branch.'],
+    ['Venous selective catheterization','Selective venous placement is 36011 for a first-order branch, such as a renal or jugular vein, and 36012 for second order or beyond. Central venous access devices have their own code set.'],
+    ['tip','Venous anatomy doesn&rsquo;t follow the arterial vascular families. Code the vessel the report says the catheter reached.','Coding tip'],
+    ['IVC filters','Placement (37191), repositioning (37192), and retrieval (37193) include vascular access, catheterization, and imaging guidance, so don&rsquo;t add selective catheter or S&amp;I codes.']],
+   check:{q:'A catheter is placed in a segmental branch of the right pulmonary artery. Which code is reported?',a:['36013','36014','36015','36011'],k:2,x:'36015 covers segmental or subsegmental pulmonary artery placement.'}},
+  'circc:Gastrostomy, gastrojejunostomy, and jejunostomy tubes':{by:'From the CIRCC course manual, chapter 11',sections:[
+    ['Initial placement','A new percutaneous gastrostomy tube is 49440. A duodenostomy or jejunostomy tube is 49441, and a cecostomy is 49442. Imaging guidance is included.'],
+    ['Conversions and replacements','Converting a gastrostomy to a gastrojejunostomy tube is 49446. Replacements are 49450 (gastrostomy or cecostomy), 49451 (duodenostomy or jejunostomy), and 49452 (gastrojejunostomy).'],
+    ['tip','A gastrostomy placed with magnetic gastropexy under ultrasound guidance has its own Category III code, 0647T. Don&rsquo;t report 49440 for that technique.','New for 2022']],
+   check:{q:'An existing gastrostomy tube is converted to a gastrojejunostomy tube. What&rsquo;s reported?',a:['49440','49446','49452','49450'],k:1,x:'49446 reports conversion of a gastrostomy to a gastrojejunostomy tube.'}},
+  'ircoder:The Latest Updates page':{by:'From the iRCODER support team',sections:[
+    ['What you&rsquo;ll find','Latest Updates is the first page you see after signing in. It lists coding changes loaded into iRCODER, bulletins from our coding team, and links to each quarterly newsletter.'],
+    ['When rules change','New CPT codes are loaded before January 1, and Medicare rule changes reach you within 24 hours. Rules apply by date of service, so a December case still codes with December&rsquo;s rules, even if you finish it in January.'],
+    ['tip','Newsletter quizzes now live in the Academy. Pass with 70% to download a CEU certificate.','Good to know']],
+   check:{q:'A case performed December 30 is coded on January 3, after the annual update. Which rules apply?',a:['January rules, because that&rsquo;s when it&rsquo;s coded','December rules, by date of service','Whichever the tech chooses','Neither until a coder reviews it'],k:1,x:'iRCODER applies rules by date of service.'}},
+  'ircoder:Credits, charges, and resends (HL7 clients)':{by:'From the iRCODER support team',sections:[
+    ['How charges flow','When you finish a case, iRCODER sends a detailed financial transaction (DFT) message to your hospital&rsquo;s billing system.'],
+    ['Modifying a finished case','Modifying creates a new case ID. iRCODER sends credits for the original charges and new charges for the corrected case, so billing always matches the latest version.'],
+    ['tip','If the interface was down when a case finished, ask your administrator to resend it from Case Administration. Check with billing first so nothing posts twice.','Before you resend']],
+   check:{q:'You modify a finished case to fix a modifier. What does billing receive?',a:['Nothing until the next day','Only the new charges','Credits for the original charges, then new charges','A duplicate of the original charges'],k:2,x:'Modify sends credits and new charges so billing matches the corrected case.'}},
+  'ircoder:Signing in and your user profile':{screen:'profile',intro:'Your profile is where support finds you. Select a number on the screen or in the list to see what each field does.',
+   legend:[['Operator ID','Your last name and first initial. You can&rsquo;t change it here.'],['Phone','Add a direct number. Support uses it to reach you about a case.'],['Email','Only Account or Global admins can change your email.'],['Alternate email','Lets a manager receive messages for staff who don&rsquo;t have email.']]},
+  'ircoder:Patient picklist for interface clients':{screen:'picklist',intro:'Interface clients pick the patient from a list instead of typing demographics. Select a number to learn each part of the screen.',
+   legend:[['Account Number search','Search by account number when you can. It&rsquo;s the fastest, most reliable match.'],['Date range','The list shows the last 14 days. Uncheck the box to see up to 30 days.'],['Patient name','Select the patient by clicking the blue name.'],['Accession alert','You&rsquo;re warned when an accession number was already used on another case.']]},
+  'ircoder:Navigation, editing, and finishing a case':{screen:'finish',intro:'The summary page is your last check before charges go out. Select a number to learn each control.',
+   legend:[['Navigation links','These only ever move back, so you can fix an earlier page without losing work.'],['Continue','Continue and Proceed move forward through the case.'],['Save and Finish Later','Adds the case to your unfinished list without sending charges.'],['Finish Case and Send Charges','Closes the case. For HL7 clients, it sends the charges to billing.']]},
+  'ircoder:Starting a new case':{screen:'updates',target:'nav-new-case',prompt:'You&rsquo;ve just signed in. Click where you&rsquo;d start coding today&rsquo;s first case.',hint:'Look at the menu on the left.',success:'New Case opens the Case Header, where every case begins.'},
+  'ircoder:Audit and Train practice mode':{screen:'caseHeader',target:'audit',prompt:'A new tech wants to practice without sending charges. Click what they should turn on before entering the account number.',hint:'It sits just above the Account Number field.',success:'Checking Audit/Train turns the pages yellow. Practice cases never send charges or count toward productivity.'},
+  'ircoder:Choosing a module':{screen:'modules',target:'mod-urinary',prompt:'The patient is having a percutaneous nephrostomy tube placed. Click the module you&rsquo;d choose.',hint:'Think about which organ system the tube drains.',success:'Nephrostomy tubes, nephroureteral catheters, and ureteral stents are all in the Urinary module.'},
+  'ircoder:View, modify, and case history':{screen:'caseAdmin',target:'act-modify-10482',prompt:'Case 10482 for SMITH, ANN went out with the wrong modifier. Click the action that lets you correct it.',hint:'Find the row for case 10482 first.',success:'Modify creates a new case ID. For HL7 clients, iRCODER sends credits for the original charges and new charges for the corrected case.'},
+  'ircoder:Demographics and Medicare status':{qs:[
+    {q:'A patient&rsquo;s Medicare status is unknown at the time of the case. What should the tech select?',a:['No','Not Sure','Leave it blank','Yes, then edit it later'],k:1,x:'Not Sure reports Medicare codes, the same as Yes, so the case isn&rsquo;t under-coded.'},
+    {q:'What&rsquo;s the minimum patient identification iRCODER needs?',a:['Full name and date of birth','One numeric ID and three letters of a name','Account number only','Medical record and accession numbers'],k:1,x:'At least one numeric ID and three letters of a name.'}]},
+  'skills:Module 1.1 Diagnostic cardiac catheterization':{qs:[
+    {q:'Left heart catheterization with selective coronary angiography and left ventriculography. No bypass grafts. Which code?',a:['93454','93458','93459','93460'],k:1,x:'93458 includes coronary angiography, left heart catheterization, and left ventriculography when performed.'},
+    {q:'Same study, but the patient&rsquo;s bypass grafts are also imaged. Which code?',a:['93455','93458','93459','93461'],k:2,x:'93459 adds bypass graft angiography to the left heart study.'}]},
+  'skills:SC-1 Peripheral vascular cases':{intro:'Code this case in iRCODER practice mode, then enter your codes here.',
+   report:'PROCEDURE: Abdominal aortogram with bilateral lower extremity runoff\nACCESS: Right common femoral artery, 5 Fr sheath\n\nA pigtail catheter was advanced to the level of L1. Abdominal\naortography was performed. The catheter was pulled back to the\naortic bifurcation, and bilateral iliofemoral runoff images were\nobtained.\n\nFINDINGS: Left SFA occlusion with reconstitution at the\nabove-knee popliteal artery. Right lower extremity is patent.',
+   key:['36200','75630'],display:'36200, 75630',why:'The catheter stays in the aorta, so placement is non-selective (36200). Aortography with bilateral iliofemoral runoff is one S&amp;I code, 75630. Don&rsquo;t add 75625 or 75716.'},
+  'skills:SC-2 Cardiac catheterization cases':{intro:'Code this case in iRCODER practice mode, then enter your codes here.',
+   report:'PROCEDURE: Left heart catheterization, selective coronary\nangiography, left ventriculography\nACCESS: Right radial artery, 6 Fr sheath\n\nSelective injections of the left and right coronary arteries were\nperformed in multiple views. A pigtail catheter was advanced into\nthe left ventricle, pressures were recorded, and a ventriculogram\nwas performed. No bypass grafts.\n\nFINDINGS: 80% mid-LAD stenosis. LVEF 55%.',
+   key:['93458'],display:'93458',why:'93458 includes the coronary angiography, left heart catheterization, and left ventriculography. Don&rsquo;t add 93454 or a separate ventriculography code.'},
+  'skills:SC-3 Other IR cases':{intro:'Code this case in iRCODER practice mode, then enter your codes here.',
+   report:'PROCEDURE: CT-guided percutaneous drainage, pelvic abscess\n\nUnder CT guidance, an 18-gauge needle was advanced into a 6 cm\nfluid collection in the right lower quadrant of the peritoneal\ncavity. A 10 Fr drainage catheter was placed and left to bag\ndrainage. 80 mL of purulent fluid was aspirated and sent for\nculture.',
+   key:['49406'],display:'49406',why:'49406 reports percutaneous catheter drainage of a peritoneal or retroperitoneal collection. Imaging guidance is included, so don&rsquo;t add 77012.'}
+};
+
+/* Anatomy figure: aorta and iliac tree, anterior view. [name, order, code, note, path, width] */
+const VESSELS={
+  aorta:['Abdominal aorta',0,'36200','Non-selective. The catheter stays in the aorta.','M160 20V250',16],
+  rrenal:['Right renal artery',1,'36245','A first-order branch of the aorta.','M160 118L92 108',7],
+  lrenal:['Left renal artery',1,'36245','A first-order branch of the aorta.','M160 118L228 108',7],
+  rcia:['Right common iliac (access side)',0,'36200','Vessels between the sheath and the aorta are non-selective.','M160 250L118 305',10],
+  reia:['Right external iliac and common femoral (access side)',0,'36200','The access vessel. Placement here is non-selective.','M118 305L98 400',8],
+  lcia:['Left common iliac artery',1,'36245','Crossing the bifurcation into the opposite iliac is first order.','M160 250L202 305',10],
+  leia:['Left external iliac and common femoral',2,'36246','Second order. The common femoral continues the external iliac.','M202 305L222 400',8],
+  liia:['Left internal iliac artery',2,'36246','Second order, off the left common iliac.','M202 305L184 360',6],
+  lsfa:['Left superficial femoral artery',3,'36247','Third order and beyond.','M222 400L216 465',7],
+  lpfa:['Left profunda femoris artery',3,'36247','Third order and beyond.','M222 400L242 455',6]
+};
+const ORDERS=['Non-selective','First order','Second order','Third order and beyond'];
+
+/* Newsletter issues. Archived issues summarize that year's real CPT changes; quizzes are practice only. */
+const ISSUES=[
+  {id:'2023-01',title:'January 2023',quiz:true,articles:[
+    {t:'Pulmonary artery stenting',codes:['33900','33901','33902','33903','33904'],p:'New for 2023, codes 33900 to 33904 report percutaneous pulmonary artery revascularization by stent. Code selection depends on normal or abnormal native connections and whether one or both sides are treated, with add-on 33904 for each additional vessel or separate lesion stented.'},
+    {t:'Pulmonary angiography',codes:['93568','93569','93573','93574','93575'],p:'Pulmonary angiography during a cardiac catheterization is no longer all reported with 93568. New codes separate selective unilateral (93569) and bilateral (93573) pulmonary arterial angiography, pulmonary venous angiography (93574), and major aortopulmonary collateral arteries imaged from the aorta (93575).'},
+    {t:'AV graft code updates',codes:['36836','36837'],p:'Percutaneous arteriovenous fistula creation moves from HCPCS G2170 and G2171 to Category I codes: 36836 for a single-access technique, and 36837 for separate artery and vein access sites, as with the WavelinQ device.'},
+    {t:'Nephrolithotomy',codes:['50080','50081'],p:'Percutaneous nephrolithotomy codes were revised to update outdated terminology and technique: 50080 for simple stones up to 2 cm, and 50081 for larger or complex stones. Nephrostogram, nephroureteral catheter placement, and nephrostomy exchange in the same collecting system are included.'},
+    {t:'Nerve injections and extremity ultrasound',codes:['76883','76882'],p:'76883 reports a complete ultrasound evaluation of a nerve along its course in one extremity. A limited evaluation of joint structures in the same extremity is reported separately with 76882 and modifier XS.'},
+    {t:'Ablation',codes:['0714T'],p:'Transperineal laser ablation of benign prostatic hyperplasia, including imaging guidance, is reported with Category III code 0714T.'},
+    {t:'Coronary sinus reduction device',codes:['C9783'],p:'Transcatheter placement of a coronary sinus reduction device for refractory angina is a clinical-trial service. Report HCPCS C9783 along with any trial-specific code your payer requires.'},
+    {t:'Nerve field stimulator',codes:[],p:'Percutaneous nerve field stimulators placed in the outer ear have new coding guidance. Coverage varies widely, so confirm your payer&rsquo;s policy before scheduling the procedure.'},
+    {t:'Diagnostic radiology',codes:[],p:'Several diagnostic imaging descriptors were revised. Review your charge description master so the department&rsquo;s charges match the new descriptors before January 1.'}]},
+  {id:'2022-01',title:'January 2022',quiz:false,closed:'December 31, 2022',articles:[
+    {t:'Congenital heart catheterization',codes:['93593','93594','93595','93596','93597','93598'],p:'Codes 93530 to 93533 are deleted. Right heart catheterization for congenital defects is now split by normal (93593) or abnormal (93594) native connections. Left heart is 93595, and combined right and left is 93596 (normal) or 93597 (abnormal). Add-on 93598 reports cardiac output measurement.'},
+    {t:'Aortic coarctation repair',codes:['33894','33895','33897'],p:'Endovascular stent repair of aortic coarctation is 33894 when the stent crosses major side branches and 33895 when it doesn&rsquo;t. Balloon angioplasty of native or recurrent coarctation without a stent is 33897.'},
+    {t:'Cerebral embolic protection',codes:['33370'],p:'Add-on code 33370 reports transcatheter placement and removal of a cerebral embolic protection device during transcatheter aortic valve replacement.'},
+    {t:'Electrophysiology ablation bundling',codes:['93653','93654','93656'],p:'The comprehensive EP evaluation with ablation codes were revised, and 93653 and 93656 now bundle more related services. Check the new CPT table of what each code includes before adding separate codes.'},
+    {t:'New Category III codes',codes:['0644T','0647T'],p:'0644T reports percutaneous removal or debulking of an intracardiac mass with a suction device and reinfusion of aspirated blood. 0647T reports a gastrostomy tube placed with magnetic gastropexy under ultrasound guidance. Don&rsquo;t report 49440 for that technique.'}],
+   practice:[
+    {q:'Which codes replace 93530 to 93533 for congenital cardiac catheterization?',a:['93451 to 93461','93593 to 93598','93563 to 93568','33894 to 33897'],k:1,x:'93593 to 93598 are the new congenital catheterization codes.'},
+    {q:'Right and left heart catheterization for a congenital defect with abnormal native connections:',a:['93596','93597','93595','93594'],k:1,x:'93597 is right and left heart catheterization with abnormal native connections.'},
+    {q:'Stent repair of aortic coarctation where the stent crosses major side branches:',a:['33894','33895','33897','37236'],k:0,x:'33894 is for a stent across major side branches. 33895 is for one that doesn&rsquo;t cross them.'},
+    {q:'Gastrostomy tube placed with magnetic gastropexy under ultrasound guidance:',a:['49440','0647T','43246','49446'],k:1,x:'Report 0647T. 49440 isn&rsquo;t used for this technique.'},
+    {q:'Cerebral embolic protection during TAVR is reported with:',a:['Add-on 33370','37215','0623T','It&rsquo;s not separately reported'],k:0,x:'33370 is an add-on to the TAVR codes.'}]},
+  {id:'2019-3',title:'December 2019',quiz:false,closed:'December 31, 2020',articles:[
+    {t:'Branched iliac endografts',codes:['34717','34718'],p:'Category III code 0254T is deleted. Add-on 34717 reports a branched iliac endograft placed during aortic endograft repair, with 34703 to 34706. Stand-alone 34718 reports one placed as a separate procedure or to extend a prior repair. Report each once per side.'},
+    {t:'Pericardiocentesis and pericardial drainage',codes:['33016','33017','33018','33019'],p:'Codes 33010, 33011, and 33015 are deleted. 33016 is pericardiocentesis with the drain removed at the end. When a catheter is left in place, report 33017 (age 6 and older, no congenital anomaly), 33018 (age 5 and younger, or any congenital anomaly), or 33019 (CT guidance). Imaging guidance is included in all four.'},
+    {t:'Spinal puncture with imaging',codes:['62328','62329','62270','62272'],p:'62270 and 62272 are now reported only when fluoroscopic or CT guidance isn&rsquo;t used. New codes 62328 (diagnostic) and 62329 (therapeutic) include fluoroscopic or CT guidance, so 77003 and 77012 aren&rsquo;t added.'},
+    {t:'Hemodialysis access mapping',codes:['93985','93986'],p:'Two new duplex codes replace G-codes for vessel mapping before hemodialysis access creation: 93985 for a bilateral study and 93986 for unilateral. Both arterial inflow and venous outflow must be assessed.'}],
+   practice:[
+    {q:'Branched iliac endograft placed at the time of aortic endograft repair:',a:['34717','34718','0254T','37221'],k:0,x:'34717 is the add-on used with 34703 to 34706.'},
+    {q:'Pericardiocentesis with no drain left in place:',a:['33010','33016','33017','33019'],k:1,x:'33010 was deleted. 33016 is used when the drain is removed at the end.'},
+    {q:'Pericardial drainage with a catheter left in place under CT guidance:',a:['33017','33018','33019','33017 and 77012'],k:2,x:'33019 includes CT guidance.'},
+    {q:'A 4-year-old has a pericardial drainage catheter left in place under fluoroscopy:',a:['33016','33017','33018','33019'],k:2,x:'33018 is for patients age 5 and younger, or any patient with a congenital anomaly.'},
+    {q:'Diagnostic spinal puncture under fluoroscopic guidance:',a:['62270 and 77003','62328','62270','62329'],k:1,x:'62328 includes fluoroscopic or CT guidance.'}]},
+  {id:'2018-4',title:'December 2018',quiz:false,closed:'December 31, 2019',articles:[
+    {t:'PICC placement with imaging',codes:['36572','36573','36584'],p:'New codes 36572 (under age 5) and 36573 (age 5 and older) report PICC insertion including all imaging guidance and tip confirmation, and 36584 covers replacement. Non-imaging PICC codes remain but can&rsquo;t be reported with 76937 or 77001. A chest x-ray done only to confirm the tip isn&rsquo;t billed separately.'},
+    {t:'Fine needle aspiration by modality',codes:['10021','10004','10005','10007','10009','10011'],p:'FNA biopsy is now coded by imaging modality, with guidance included: ultrasound (10005), fluoroscopy (10007), CT (10009), and MR (10011), each with an add-on for each additional lesion. 10021 is FNA without imaging, with add-on 10004. Report once per lesion, however many passes.'},
+    {t:'Endovenous femoropopliteal bypass',codes:['0505T'],p:'Category III code 0505T reports an endovenous arterial bypass with covered stents through the femoropopliteal vein. It&rsquo;s all-inclusive: ultrasound guidance, catheterization, imaging, angioplasty, and stenting aren&rsquo;t reported separately.'},
+    {t:'Interprofessional consultations',codes:['99451','99452'],p:'New code 99451 lets a consultant report a written-only interprofessional consultation of 5 minutes or more. New code 99452 lets the referring physician report 16 to 30 minutes of preparation and communication time.'}],
+   practice:[
+    {q:'PICC placed under ultrasound and fluoroscopy in a 10-year-old, no port:',a:['36569 and 76937','36572','36573','36584'],k:2,x:'36573 is for patients age 5 and older and includes imaging guidance.'},
+    {q:'A chest x-ray done only to confirm PICC tip position is:',a:['Reported separately','Included in the PICC code','Reported with modifier 59','Reported with 76937'],k:1,x:'Tip confirmation is included in 36572 and 36573.'},
+    {q:'FNA of a single thyroid nodule under ultrasound guidance:',a:['10021','10005','10005 and 76942','10009'],k:1,x:'10005 includes the ultrasound guidance.'},
+    {q:'FNA of two separate lesions, both under CT guidance:',a:['10009 twice','10009 and 10010','10011 and 10012','10021 and 77012'],k:1,x:'Report 10009 for the first lesion and add-on 10010 for the second.'},
+    {q:'Can 76937 be reported separately with 0505T?',a:['Yes','No'],k:1,x:'0505T includes ultrasound guidance for access.'}]},
+  {id:'2018-1',title:'March 2018',quiz:false,closed:'December 31, 2018',articles:[
+    {t:'Foam sclerosant injection',codes:['36465','36466'],p:'Ultrasound-guided injection of non-compounded foam sclerosant into an incompetent truncal vein is 36465 for a single vein, such as the great saphenous, and 36466 for multiple truncal veins in the same leg.'},
+    {t:'Cyanoacrylate vein ablation',codes:['36482','36483'],p:'Endovenous ablation with a chemical adhesive such as cyanoacrylate is 36482 for the first vein treated, with add-on 36483 for each additional vein in the same extremity through a separate access.'},
+    {t:'Extremity ultrasound revisions',codes:['76881','76882'],p:'76881 is now for a complete joint exam, and the report must show both the joint space and the periarticular soft tissues. If only one is documented, code 76882 for a limited exam or query the provider.'},
+    {t:'FFR derived from coronary CT',codes:['0501T','0502T','0503T','0504T'],p:'New Category III codes report noninvasive fractional flow reserve estimated from coronary CT angiography data. 0501T is the complete service, and 0502T to 0504T report its data preparation, analysis, and interpretation separately.'}],
+   practice:[
+    {q:'Cyanoacrylate ablation of the great saphenous vein, first vein treated:',a:['36478','36482','36475','36465'],k:1,x:'36482 is the first vein treated with a chemical adhesive.'},
+    {q:'A second vein in the same leg is treated with adhesive through a separate access:',a:['36483','36482-59','36479','36466'],k:0,x:'Add-on 36483 is reported for each additional vein.'},
+    {q:'Non-compounded foam sclerosant injected into multiple truncal veins in the same leg:',a:['36465','36466','36471','36468'],k:1,x:'36466 is for multiple truncal veins in the same leg.'},
+    {q:'An extremity ultrasound report documents the joint space only. What&rsquo;s reported?',a:['76881','76882','76881-52','76942'],k:1,x:'A complete exam needs both the joint space and the periarticular soft tissues. Otherwise, it&rsquo;s limited: 76882.'},
+    {q:'Which code reports the complete FFR-CT service?',a:['0501T','0502T','0503T','0504T'],k:0,x:'0501T is the complete service.'}]}
+];
+
 /* ------------------------------------------------------------------
    Shared fragments
 ------------------------------------------------------------------ */
@@ -614,23 +1027,126 @@ function carousel(list,id){
   return `<section class="section testimonial tight" aria-roledescription="carousel" aria-label="Customer testimonials"><div class="container"><div class="testimonial__track" id="${id}">${list.map((t,i)=>`<figure class="testimonial__slide${i?'':' active'}" aria-roledescription="slide" aria-label="${i+1} of ${list.length}"><blockquote class="testimonial__quote">${esc(t.q)}</blockquote><figcaption class="testimonial__source">${esc(t.s)}</figcaption></figure>`).join('')}</div><div class="dots" data-for="${id}">${list.map((t,i)=>`<button aria-label="Show testimonial ${i+1}" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div></section>`;
 }
 function ctaBand(title,text,btn,href){
-  return `<section class="section dark tight"><div class="container row"><div><h2 style="margin-bottom:.5rem">${title}</h2><p style="margin:0;color:rgb(255 255 255 / 82%)">${text}</p></div><div class="button-group" style="justify-content:flex-end"><a class="button primary" href="${href}">${btn} ${ICON.arrow}</a><a class="button ghost" href="tel:4043461900">404-346-1900</a></div></div></section>`;
+  return `<section class="section dark tight"><div class="container row"><div><h2 style="margin-bottom:.5rem">${title}</h2><p style="margin:0;color:rgb(255 255 255 / 82%)">${text}</p></div><div class="button-group" style="justify-content:flex-end"><a class="button primary" href="${href}">${btn} ${ICON.arrow}</a>${callLink('button ghost')}</div></div></section>`;
 }
 function bookPlaceholder(title,sub){
   return `<div style="aspect-ratio:1;border-radius:var(--radius-l);background:linear-gradient(90deg,var(--brand-onyx) 0 30%,#f4f6f9 30%);display:flex;align-items:flex-end;padding:8%;box-shadow:var(--shadow-card);position:relative;overflow:hidden"><img src="images/logo-monogram-white.png" alt="" style="position:absolute;left:7%;top:7%;width:17%"><div style="margin-left:34%;color:var(--ink)"><div style="font-weight:700;font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.1">${title}</div><div style="margin-top:.5rem;color:var(--gray-60)">${sub}</div></div></div>`;
 }
 function productThumb(id){const p=PRODUCTS[id];return p.img?`<img src="${p.img}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--brand-onyx),var(--brand-blue));display:flex;align-items:center;justify-content:center"><img src="images/logo-monogram-white.png" alt="" style="width:40%"></div>`;}
-function addToCart(id,qty){
-  qty=qty||1;const p=PRODUCTS[id];const line=S.cart.find(l=>l.id===id);
-  if(line){line.qty=Math.min(p.max||10,line.qty+qty);}else S.cart.push({id,qty});
-  save();updateCount();toast(`Added ${esc(p.short)} to your cart <a href="#/cart">View cart</a>`);
+function addToCart(id,qty,opts){
+  qty=qty||1;opts=opts||{};const p=PRODUCTS[id];const nl=Object.assign({id,qty},opts);if(p.course&&!nl.start)nl.start='now';
+  const k=lineKey(nl);const line=S.cart.find(l=>lineKey(l)===k);
+  if(line){line.qty=Math.min(p.max||10,line.qty+qty);if(opts.start)line.start=opts.start;}else S.cart.push(nl);
+  save();updateCount();toast(`<span>Added ${esc(p.short)} to your cart <a href="#/cart">View cart</a></span>`);
 }
 function cartTotals(){const sub=S.cart.reduce((n,l)=>n+PRODUCTS[l.id].price*l.qty,0);const ship=S.cart.some(l=>PRODUCTS[l.id].ship)?12:0;return{sub,ship,total:sub+ship};}
 function updateCount(){const n=S.cart.reduce((a,l)=>a+l.qty,0);const b=$('#cart-count');b.textContent=n;b.hidden=!n;}
 function courseProgress(c){const all=lessons(c);if(!all.length)return 0;const done=all.filter(l=>S.progress[c.id+':'+l.i]).length;return Math.round(done/all.length*100);}
-function lessons(c){let i=0;const out=[];(c.groups||[]).forEach(g=>g[1].forEach(l=>out.push({i:i++,group:g[0],title:l[0],min:l[1]})));return out;}
+function lessons(c){let i=0;const out=[];(c.groups||[]).forEach((g,gi)=>g[1].forEach(l=>out.push({i:i++,gi,group:g[0],title:l[0],min:l[1],type:LTYPE[c.id+':'+l[0]]||(/exam/i.test(l[0])?'exam':'video')})));return out;}
 function fmtMin(m){return m>=60?(Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':'')):m+' min';}
 function fmtDate(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+
+/* ------------------------------------------------------------------
+   Lesson components
+------------------------------------------------------------------ */
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&rsquo;/g,'’').replace(/&amp;/g,'&');
+const CHECKS={},CASES={},HOTS={};
+function fmtClock(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`;}
+
+function videoMock(o){const dur=o.dur||108;return `<div class="video-mock" data-dur="${dur}" data-cc="${esc(JSON.stringify(o.cc||[]))}"${o.style?` style="${o.style}"`:''}${o.mb?' data-mb':''}>
+<button class="video-mock__play" aria-label="Play ${esc(o.label)}">${ICON.play}</button><span class="caption">${o.caption}</span>
+<div class="video-mock__hud" data-vtoggle><span class="video-mock__status"><i></i><span data-vstate>Playing</span></span><div class="video-mock__eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div><p class="video-mock__cc"></p><div class="video-mock__bar"><button type="button" class="video-mock__pause" aria-label="Pause">${ICON.pause}</button><span class="video-mock__time">0:00 / ${fmtClock(dur)}</span><div class="video-mock__track" role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><span class="video-mock__note">Simulated</span></div></div></div></div>`;}
+
+const V={el:null,timer:null};
+function stopVideo(){clearInterval(V.timer);V.timer=null;V.el=null;}
+function playVideo(el){
+  if(V.el&&V.el!==el&&document.body.contains(V.el))pauseVideo(V.el);
+  const dur=+el.dataset.dur;let cc=[];try{cc=JSON.parse(el.dataset.cc||'[]');}catch(e){}
+  if(!el._t||el._t>=dur)el._t=0;
+  el.classList.add('is-playing');el.classList.remove('is-paused');
+  el.querySelector('[data-vstate]').textContent='Playing';
+  const pb=el.querySelector('.video-mock__pause');pb.innerHTML=ICON.pause;pb.setAttribute('aria-label','Pause');
+  V.el=el;clearInterval(V.timer);
+  const tick=()=>{el._t=Math.min(dur,el._t+1);const pct=el._t/dur*100;el.querySelector('.video-mock__track span').style.width=pct+'%';el.querySelector('.video-mock__track').setAttribute('aria-valuenow',Math.round(pct));el.querySelector('.video-mock__time').textContent=fmtClock(el._t)+' / '+fmtClock(dur);el.querySelector('.video-mock__cc').textContent=cc.length?cc[Math.floor((el._t-1)/5)%cc.length]:'';if(el._t>=dur)pauseVideo(el,true);};
+  tick();V.timer=setInterval(tick,1000);pb.focus({preventScroll:true});
+}
+function pauseVideo(el,ended){if(V.el===el){clearInterval(V.timer);V.timer=null;V.el=null;}el.classList.remove('is-playing');el.classList.add('is-paused');el.querySelector('[data-vstate]').textContent=ended?'Ended':'Paused';const pb=el.querySelector('.video-mock__pause');pb.innerHTML=ICON.playw;pb.setAttribute('aria-label',ended?'Replay':'Resume');el.querySelector('.video-mock__play').setAttribute('aria-label',ended?'Replay video':'Resume video');}
+
+function checkForm(id,qs){CHECKS[id]=qs;const r=S.checks[id];return `<form class="quiz check" data-check="${id}"><ol>${qs.map((q,n)=>`<li class="qcheck"><fieldset><legend>${q.q}</legend>${q.a.map((a,j)=>`<label><input type="radio" name="${id}-${n}" value="${j}"> ${a}</label>`).join('')}</fieldset>${q.x?`<p class="explain">${q.x}</p>`:''}</li>`).join('')}</ol><div class="button-group" style="margin-top:1.25rem"><button class="button secondary" type="submit">Check ${qs.length>1?'answers':'answer'}</button><span class="small muted" data-check-score>${r!=null?'Last score: '+r+' of '+qs.length:''}</span></div><p class="hint" role="status" data-check-msg></p></form>`;}
+
+function caseStudy(id,cs){CASES[id]=cs;return `<p>${cs.intro}</p><pre class="report">${esc(cs.report)}</pre><form class="case-form" data-case="${id}"><label for="cs-${id}">Your CPT codes</label><div class="codes-in"><input id="cs-${id}" class="mono" placeholder="e.g. 36247, 75716" autocomplete="off"><button class="button secondary" type="submit">Check codes</button></div><p class="hint">Separate codes with commas. Modifiers are optional here.</p><div class="feedback" data-case-fb role="status"></div></form>`;}
+
+function readingBody(lc,key){const words=lc.sections.reduce((n,s)=>n+s[1].split(' ').length,0);return `<article class="reading"><div class="readtime"><span class="tag">${Math.max(2,Math.round(words/120))} min read</span><span class="small muted">${lc.by||''}</span></div>${lc.sections.map(s=>s[0]==='tip'?`<aside><strong>${s[2]||'Coding tip'}</strong>${s[1]}</aside>`:`<h3>${s[0]}</h3><p>${s[1]}</p>`).join('')}</article>${lc.check?`<h3 style="margin-top:2rem">Check your understanding</h3>`+checkForm(slug('rd-'+key),[lc.check]):''}`;}
+
+/* Mock iRCODER screens for annotated and find-it modules */
+const pin=n=>`<button type="button" class="pin" data-pin="${n}" aria-label="Callout ${n}">${n}</button>`;
+const hitAttr=k=>`class="hit" data-hit="${k}"`;
+function appNav(cur){return `<nav class="app__nav">${['Latest Updates','New Case','Case Administration','Reports','My Profile'].map(x=>`<span ${hitAttr('nav-'+slug(x))}${x===cur?' style="background:#fff;color:var(--brand-blue)"':''}>${x}</span>`).join('')}</nav>`;}
+function appFrame(kind,cur,main,o){o=o||{};return `<div class="app${o.hot?' is-hotspot':''}${o.practice?' is-practice':''}"${o.hot?` data-hot="${o.id}" data-target="${o.target}"`:''}><div class="app__bar" aria-hidden="true"><span class="app__dots"><i></i><i></i><i></i></span><span class="app__url">ircoder.example/${kind}</span></div><div class="app__head"><span class="app__logo">iR<em>CODER</em></span><span class="small">ADAMSJ &#9662;</span></div><div class="app__body"><div class="app__layout">${appNav(cur)}<div class="app__main">${main}</div></div></div></div>`;}
+const SCREENS={
+  profile:o=>appFrame('profile','My Profile',`<h5>My Profile</h5>
+    <div class="app__field"><b>Operator ID ${pin(1)}</b><div class="app__input is-locked">ADAMSJ</div></div>
+    <div class="app__field"><b>Phone ${pin(2)}</b><div class="app__input">555-0147</div></div>
+    <div class="app__field"><b>Email ${pin(3)}</b><div class="app__input is-locked">j.adams@hospital.example (admin only)</div></div>
+    <div class="app__field"><b>Alternate email ${pin(4)}</b><div class="app__input">cathlab.manager@hospital.example</div></div>
+    <div><span class="app__btn">Save profile</span></div>`,o),
+  updates:o=>appFrame('latest-updates','Latest Updates',`<h5>Latest Updates</h5>
+    <div class="app__alert"><strong>2023 CPT codes are loaded.</strong> They apply to cases with a date of service on or after January 1.</div>
+    <table class="app__table"><thead><tr><th>Posted</th><th>Bulletin</th></tr></thead><tbody><tr><td>12/19</td><td>January 2023 newsletter and CEU quiz now in the Academy</td></tr><tr><td>12/12</td><td>Pulmonary artery stenting added to the Vascular module</td></tr><tr><td>12/05</td><td>Scheduled maintenance, Sunday 2 to 3 AM Eastern</td></tr></tbody></table>`,o),
+  caseHeader:o=>appFrame('case-header','New Case',`<h5>Case Header</h5>
+    <span ${hitAttr('audit')} style="justify-self:start"><span class="app__check"><i></i>Audit/Train (practice mode)</span></span>
+    <div class="app__field hit" data-hit="account"><b>Account Number</b><div class="app__input"></div></div>
+    <div class="app__field"><b>Accession Number</b><div class="app__input"></div></div>
+    <div class="app__field"><b>Date of service</b><div class="app__input">12/07/2022</div></div>
+    <div><span ${hitAttr('continue')}><span class="app__btn">Continue</span></span></div>`,o),
+  picklist:o=>appFrame('picklist','New Case',`<h5>Patient Picklist</h5>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><div class="app__input" style="flex:1;min-width:8rem">Search Account Number&hellip;</div>${pin(1)}<span class="app__check is-on"><i></i>Last 14 days only</span>${pin(2)}</div>
+    <table class="app__table"><thead><tr><th>Account</th><th>Patient ${pin(3)}</th><th>Arrived</th></tr></thead><tbody><tr><td>40019312</td><td><span class="lnk">DOE, JANE</span></td><td>12/06</td></tr><tr><td>40019288</td><td><span class="lnk">LEE, ROBERT</span></td><td>12/06</td></tr><tr><td>40019104</td><td><span class="lnk">SMITH, ANN</span></td><td>12/04</td></tr></tbody></table>
+    <div class="app__alert">${pin(4)} Accession 7731045 was already used on case 10477.</div>`,o),
+  modules:o=>appFrame('modules','New Case',`<h5>Select a module</h5><p class="small muted" style="margin:0">Case 10491 &middot; DOE, JANE</p>
+    <div class="app__grid">${['Biliary and enteral','Biopsy and drainage','CVAD','Coronary','Diagnostic imaging','Injection','Inventory','Operating room','Urinary','Vascular'].map(m=>`<span ${hitAttr('mod-'+slug(m))}><span class="app__tile" style="display:block">${m}</span></span>`).join('')}</div>`,o),
+  finish:o=>appFrame('summary','New Case',`<div class="app__crumbs">${pin(1)}<span>Case Header</span>&rsaquo;<span>Demographics</span>&rsaquo;<span>Vascular</span>&rsaquo;<b>Summary</b></div><h5>Case summary</h5>
+    <table class="app__table"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="mono">36245</td><td>Selective catheter placement, first order, abdominal</td></tr><tr><td class="mono">75625</td><td>Abdominal aortography, S&amp;I</td></tr></tbody></table>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="app__btn alt">Continue</span>${pin(2)}<span class="app__btn alt">Save and Finish Later</span>${pin(3)}<span class="app__btn gold">Finish Case and Send Charges</span>${pin(4)}</div>`,o),
+  caseAdmin:o=>appFrame('case-administration','Case Administration',`<h5>Case Administration</h5>
+    <table class="app__table"><thead><tr><th>Case</th><th>Patient</th><th>Date</th><th>Actions</th></tr></thead><tbody>${[['10477','DOE, JOHN','12/05'],['10482','SMITH, ANN','12/05'],['10488','LEE, ROBERT','12/06']].map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="white-space:nowrap">${['View','Modify','History'].map(a=>`<span ${hitAttr('act-'+a.toLowerCase()+'-'+r[0])}><span class="lnk" style="margin-right:.4rem">${a}</span></span>`).join('')}</td></tr>`).join('')}</tbody></table>`,o)
+};
+function annotatedBody(lc){return `<p>${lc.intro}</p><div class="annot" data-annot>${SCREENS[lc.screen]({})}<ol class="annot__legend">${lc.legend.map((l,i)=>`<li data-pin="${i+1}" tabindex="0"><span class="pin" aria-hidden="true">${i+1}</span><span><strong>${l[0]}</strong><span class="small">${l[1]}</span></span></li>`).join('')}</ol></div>`;}
+function hotspotBody(lc,key){const id=slug(key);HOTS[id]=lc;return `<div class="task">${ICON.target}<p><strong>Find it.</strong> ${lc.prompt}</p></div>${SCREENS[lc.screen]({hot:true,target:lc.target,id})}<div class="feedback" data-hot-fb="${id}" role="status"></div>`;}
+
+function vesselSVG(){return `<svg viewBox="0 0 320 475" role="group" aria-label="Abdominal aorta and iliac arteries, front view">
+<text x="12" y="26" class="vlabel" style="font-size:15px">R</text><text x="296" y="26" class="vlabel" style="font-size:15px">L</text>
+<ellipse cx="66" cy="110" rx="17" ry="30" fill="#f1dcd6"/><ellipse cx="254" cy="110" rx="17" ry="30" fill="#f1dcd6"/>
+${[['M118 305L136 360',6],['M98 400L104 465',7],['M98 400L78 455',6]].map(d=>`<path class="vessel" d="${d[0]}" stroke-width="${d[1]}"/>`).join('')}
+${Object.entries(VESSELS).map(([k,v])=>`<path class="vessel" data-vis="${k}" d="${v[4]}" stroke-width="${v[5]}"/>`).join('')}
+${Object.entries(VESSELS).map(([k,v])=>`<path class="is-hit" data-v="${k}" d="${v[4]}" stroke="transparent" stroke-width="${v[5]+16}" stroke-linecap="round" fill="none" style="cursor:pointer" tabindex="0" role="button" aria-label="${v[0]}"/>`).join('')}
+<text x="172" y="66" class="vlabel">Aorta</text><text x="200" y="138" class="vlabel">Renal</text><text x="212" y="296" class="vlabel">Common iliac</text><text x="232" y="380" class="vlabel">Ext. iliac</text><text x="160" y="378" class="vlabel">Int. iliac</text><text x="224" y="472" class="vlabel">SFA</text>
+<circle cx="99" cy="394" r="8" fill="none" stroke="#323844" stroke-width="2.5" stroke-dasharray="3 2"/><text x="8" y="430" class="vlabel">Access: right</text><text x="8" y="444" class="vlabel">common femoral</text></svg>`;}
+function anatomyBody(lc,key){return `<div class="task">${ICON.body}<p>${lc.task}</p></div><div class="anatomy" data-anatomy><div class="anatomy__fig">${vesselSVG()}<div class="anatomy__legend">${[['#7b8190','Non-selective'],['var(--brand-blue)','1st order'],['var(--ok)','2nd order'],['#d0661f','3rd order+']].map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')}</div></div><div><div class="notice blue anatomy__info" data-vinfo>Click a vessel to see its vascular order and catheter code.</div><button class="button tertiary" type="button" data-vall style="margin:.75rem 0 1.25rem">Color every vessel</button>${checkForm(slug('anat-'+key),[lc.q])}</div></div><p class="small muted" style="margin-top:1rem">Colors follow the Color-Coded Illustrations: each time the color changes, the vascular order changes.</p>`;}
+function selectVessel(h){const wrap=h.closest('[data-anatomy]');const k=h.dataset.v;const v=VESSELS[k];wrap.querySelectorAll('.vessel.is-sel').forEach(x=>x.classList.remove('is-sel'));const vis=wrap.querySelector(`[data-vis="${k}"]`);vis.classList.add('o'+v[1],'is-sel');wrap.querySelector('[data-vinfo]').innerHTML=`<strong>${v[0]}</strong><br>${ORDERS[v[1]]} &middot; <span class="mono">${v[2]}</span><br><span class="small">${v[3]}</span>`;}
+
+/* Store helpers */
+const PICK3=['ill-venous','ill-bypass','ill-angio','ill-cardio'];
+function lineKey(l){return l.id+(l.picks?':'+l.picks.join('+'):'');}
+function lineNote(l){const p=PRODUCTS[l.id];const b=[];if(l.picks)b.push('Originals 3rd Ed. + '+l.picks.map(x=>PRODUCTS[x].short).join(' + '));if(p.course)b.push(l.start==='later'?'Start later: access link emailed':'Starts right after checkout');return b.join(' · ');}
+function pick3Preview(picks){const slots=['ill-originals'].concat(picks);while(slots.length<3)slots.push(null);return slots.map(s=>s?`<div><img src="${PRODUCTS[s].img}" alt="${esc(PRODUCTS[s].short)}"></div>`:'<div>Choose a title</div>').join('');}
+const cardBrand=d=>/^4/.test(d)?'visa':/^(5[1-5]|2[2-7])/.test(d)?'mc':/^3[47]/.test(d)?'amex':/^6(011|5)/.test(d)?'disc':'';
+function luhn(d){let s=0,alt=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];if(alt){n*=2;if(n>9)n-=9;}s+=n;alt=!alt;}return s%10===0;}
+function courseThumb(c){return `<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--brand-onyx),var(--brand-blue-deep));display:flex;flex-direction:column;justify-content:flex-end;padding:1rem 1.25rem;color:#fff;position:relative"><img src="images/logo-monogram-white.png" alt="" style="position:absolute;right:1rem;top:1rem;width:2.25rem;opacity:.85"><span class="eyebrow" style="color:var(--brand-gold);margin:0 0 .2rem">Academy course</span><strong style="font-size:1.15rem;line-height:1.2">${c.title}</strong></div>`;}
+function courseStoreCard(c){const ls=lessons(c);const meta=ls.length?`<p class="small muted">${ls.length} lessons &middot; ${fmtMin(ls.reduce((a,l)=>a+l.min,0))}</p>`:'';
+  if(c.paid){const p=PRODUCTS[c.paid];const en=S.enrolled[c.id];return `<a class="card" href="#/shop/${c.paid}"><div class="card__media">${courseThumb(c)}</div><span class="tag gold">${c.tag}</span><h3 style="font-size:1.05rem">${c.title}</h3>${meta}<p class="card__foot" style="font-weight:700">${en?'<span class="tag green">Enrolled</span>':money(p.price)}</p></a>`;}
+  return `<a class="card" href="${c.route||'#/academy/course/'+c.id}"><div class="card__media">${courseThumb(c)}</div><span class="tag ${c.cat==='ceu'?'green':'blue'}">${c.cat==='ceu'?'Included for newsletter subscribers':'Included with iRCODER'}</span><h3 style="font-size:1.05rem">${c.title}</h3>${meta}<p class="card__foot"><span class="textlink">Open in the Academy</span></p></a>`;}
+
+/* Marquee for client logos: only scrolls when the logos don't fit one row */
+function setupMarquee(){document.querySelectorAll('.clients__viewport').forEach(v=>{const tr=v.querySelector('.clients__track');tr.querySelectorAll('[data-clone]').forEach(n=>n.remove());v.classList.remove('is-marquee');
+  const kids=[...tr.children];if(kids.length<2)return;
+  if(kids[kids.length-1].getBoundingClientRect().top>kids[0].getBoundingClientRect().top+4){kids.forEach(k=>{const c=k.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.removeAttribute('role');c.removeAttribute('aria-label');tr.appendChild(c);});v.classList.add('is-marquee');v.style.setProperty('--marquee-dur',Math.max(20,Math.round(tr.scrollWidth/2/45))+'s');}
+});}
+let resizeT;window.addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(setupMarquee,200);});
+
+const UI={plOpen:false,ch:{}};
 
 /* ------------------------------------------------------------------
    Pages
@@ -656,11 +1172,11 @@ P.home=()=>`
   </aside>
 </div></section>
 <div class="pitch"><div class="container"><p>For 30 years, Medical Asset Management has offered charge capture software, certification training, coding services, and inventory management to interventional radiology, cardiology, and EP departments, so clinicians can get back to taking care of patients.</p></div></div>
-<section class="section tight"><div class="container"><p class="eyebrow" style="text-align:center">Trusted by interventional departments at</p><div class="clients__logo-group"><span class="clients__logo">Silver Cross Hospital</span><span class="clients__logo">Heritage Valley Health</span><span class="clients__logo">Mercy Health</span><span class="clients__logo">Manatee Memorial</span><span class="clients__logo">Arkansas Heart Hospital</span><span class="clients__logo">Sharp Chula Vista</span></div></div></section>
+<section class="section tight"><div class="container"><p class="eyebrow" style="text-align:center">Trusted by interventional departments at</p><div class="clients__viewport"><div class="clients__track">${CLIENTS.map(clientLogo).join('')}</div></div></div></section>
 <section class="section gray"><div class="container">
   <div class="row">
     <div><span class="eyebrow">Software</span><h2>We give you the tools</h2><h3>Capture charges at the point of procedure</h3><p>iRCODER, our web-based charge capture software, is user-friendly and Medicare-compliant. It shortens your revenue cycle by reducing the number of touches needed to generate a clean claim, applying up-to-date coding rules by procedure and date of service.</p><h3>Never forget to charge for supplies</h3><p>PIIMS is more than barcode scanning. Combined with iRCODER, it guarantees devices used during a procedure are subtracted from inventory and billed correctly.</p><div class="button-group"><a class="button secondary" href="#/software/ircoder">Explore iRCODER</a><a class="textlink" href="#/software/piims">Explore PIIMS</a></div></div>
-    <div class="video-mock"><button aria-label="Play iRCODER overview video (1:48)">${ICON.play}</button><span class="caption">iRCODER in two minutes · 1:48</span></div>
+    ${videoMock({label:'iRCODER overview video (1:48)',caption:'iRCODER in two minutes · 1:48',dur:108,cc:['In the control room, the tech answers a few clinical questions.','iRCODER applies the coding rules for that date of service.','Charges reach billing before the patient leaves the lab.','Coders validate results instead of filling in blanks.']})}
   </div>
 </div></section>
 <section class="section"><div class="container">
@@ -689,7 +1205,7 @@ function newsCard(n){return `<a class="card" href="#/news/${n.id}"><div class="c
 P.ircoder=()=>`
 ${pageHeader({cls:'product-ircoder',crumbs:[['Home','#/'],['Software'],['iRCODER']],eyebrow:'Software · iRCODER',title:'Accurate charges at the point of procedure',lede:'iRCODER is a web-based charge capture application for interventional cardiology, interventional radiology, and endovascular procedures. Techs answer a short series of clinical questions, and iRCODER applies the coding rules.',actions:`<a class="button primary" href="#/about/contact?topic=demo">Start your free demo</a><a class="button ghost" href="#/software/ircoder/login">Customer sign-in</a>`})}
 <section class="section"><div class="container row">
-  <div class="video-mock"><button aria-label="Play iRCODER overview video">${ICON.play}</button><span class="caption">See a case coded in under 2 minutes</span></div>
+  ${videoMock({label:'iRCODER case walkthrough',caption:'See a case coded in under 2 minutes',dur:115,cc:['We start a new case from the patient picklist.','Demographics come in from the ADT interface.','The tech picks the Vascular module and answers the procedure map.','Finish Case sends charges to billing.']})}
   <div><h2>Stop the Tornado Effect</h2><p>When coding happens miles and days away from the procedure, claims spin through billing, HIM, and the lab for corrections. Each reworked case costs about $1,000 on average to repair.</p><p>iRCODER moves capture to the people who saw the procedure. Coders shift from filling in blanks to validating results.</p></div>
 </div></section>
 <section class="section gray"><div class="container"><h2>Built for the interventional workflow</h2><div class="grid four" style="margin-top:1.5rem">
@@ -715,7 +1231,7 @@ P.piims=()=>`
 ${pageHeader({cls:'product-piims',crumbs:[['Home','#/'],['Software'],['PIIMS']],eyebrow:'Software · PIIMS',title:'Never lose a charge for a device you used',lede:'PIIMS (Procedure-Integrated Inventory Management System) is a scan-based inventory system that follows supplies from intake to billing to reorder, and connects every device to the procedure it was used in.',actions:`<a class="button primary" href="#/about/contact?topic=demo">Start your free demo</a><a class="button ghost" href="#/software/piims/login">Customer sign-in</a>`})}
 <section class="section"><div class="container row">
   <div><h2>Procedure-to-device edits, at the point of procedure</h2><p>If a balloon angioplasty is selected in iRCODER and no balloon is scanned, PIIMS holds the final charges until it is. If a device is scanned with no matching procedure, it flags that too. We&rsquo;re the only system that connects the two this way.</p><p>PIIMS also runs on its own, and it&rsquo;s priced at a 50% discount when paired with iRCODER.</p></div>
-  <div class="video-mock" style="background:linear-gradient(135deg,var(--brand-onyx),var(--piims-blue))"><button aria-label="Play PIIMS overview video">${ICON.play}</button><span class="caption">PIIMS scan-to-bill walkthrough</span></div>
+  ${videoMock({label:'PIIMS overview video',caption:'PIIMS scan-to-bill walkthrough',dur:96,style:'background:linear-gradient(135deg,var(--brand-onyx),var(--piims-blue))',cc:['Every device is scanned in at intake.','During the case, scanning a device ties it to the procedure.','If a balloon is billed but never scanned, PIIMS holds the charges.']})}
 </div></section>
 <section class="section gray"><div class="container"><h2>Everything on the shelf, accounted for</h2><div class="grid four" style="margin-top:1.5rem">
   ${[['scan','Scan in, scan out','Add, transfer, and remove inventory by barcode, with a reason recorded for every removal.'],['clock','Expiration and recall alerts','Track model and lot numbers, and see expired or expiring items months ahead.'],['chart','Par levels and ordering','Set minimum, alert, and maximum quantities, then print an order form for what’s low.'],['shield','Consignment and cost','See the dollar value on hand and what’s on consignment, in real time.']].map(f=>`<div class="card" style="border-top:4px solid var(--piims-blue)"><div class="feature__icon" style="background:#e3eef8">${ICON[f[0]]}</div><h3 style="font-size:1.05rem">${f[1]}</h3><p class="small">${f[2]}</p></div>`).join('')}
@@ -726,7 +1242,7 @@ ${ctaBand('Pair PIIMS with iRCODER','Save 50% on PIIMS when you run both, and cl
 P.login=(prod)=>{const piims=prod==='piims';return `
 <section class="login">
   <div class="login__brand ${piims?'piims':''}"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> / <a href="#/software/${prod}">${piims?'PIIMS':'iRCODER'}</a> / <span>Sign in</span></nav><div class="wordmark ${piims?'piims':''}">${piims?'PII<em>MS</em>':'iR<em>CODER</em>'}</div><p style="font-size:1.15rem;max-width:26rem;color:rgb(255 255 255 / 85%);margin-top:1rem">${piims?'Procedure-integrated inventory management.':'Point-of-procedure charge capture.'} Same header and footer as the rest of the site, so customers are never stranded in a separate product site.</p><p class="small" style="color:rgb(255 255 255 / 65%)">Template note: the developer team renders the application workspace in this body region.</p></div>
-  <div class="login__form"><div><h1 style="font-size:1.8rem">Sign in</h1><form class="form" onsubmit="event.preventDefault();window.MAMI.toast('Prototype only: sign-in hands off to the application.')"><div><label for="li-user">Operator ID</label><input id="li-user" autocomplete="username" placeholder="LastnameF"></div><div><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password"></div><button class="button secondary" type="submit">Sign in</button><p class="small muted">Need help? Call 24/7 support at <a href="tel:4043461900">404-346-1900</a>, or browse the <a href="#/help">help center</a>.</p><p class="small">Switch to <a href="#/software/${piims?'ircoder':'piims'}/login">${piims?'iRCODER':'PIIMS'} sign-in</a></p></form></div></div>
+  <div class="login__form"><div><h1 style="font-size:1.8rem">Sign in</h1><form class="form" onsubmit="event.preventDefault();window.MAMI.toast('Prototype only: sign-in hands off to the application.')"><div><label for="li-user">Operator ID</label><input id="li-user" autocomplete="username" placeholder="LastnameF"></div><div><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password"></div><button class="button secondary" type="submit">Sign in</button><p class="small muted">Need help? Call 24/7 support at ${callLink()}, or browse the <a href="#/help">help center</a>.</p><p class="small">Switch to <a href="#/software/${piims?'ircoder':'piims'}/login">${piims?'iRCODER':'PIIMS'} sign-in</a></p></form></div></div>
 </section>`;};
 
 P.audits=()=>`
@@ -765,26 +1281,44 @@ ${carousel([{q:'I don’t code without these graphics, ever.',s:'Customer commen
 function storeCard(id){const p=PRODUCTS[id];return `<a class="card" href="#/shop/${id}"><div class="card__media square">${productThumb(id)}</div><span class="tag">${p.kind}</span><h3 style="font-size:1.05rem">${esc(p.name)}</h3><p class="card__foot" style="font-weight:700">${money(p.price)}</p></a>`;}
 
 P.shop=()=>`
-${pageHeader({crumbs:[['Home','#/'],['Store']],eyebrow:'Store',title:'Illustrations, publications, and CEUs',lede:'Buy references for your lab, prepare for the CIRCC exam, or earn continuing education units online.'})}
-<section class="section"><div class="container grid three">${Object.keys(PRODUCTS).map(storeCard).join('')}</div><p class="small muted container" style="margin-top:1.5rem">Prototype note: prices other than the $125 prep guide are placeholders.</p></section>`;
+${pageHeader({crumbs:[['Home','#/'],['Store']],eyebrow:'Store',title:'Courses, illustrations, and CEUs',lede:'Start a self-guided course, buy references for your lab, prepare for the CIRCC exam, or earn continuing education units online.'})}
+<section class="section"><div class="container">
+<div class="store-section"><h2>Courses <small>Self-guided in the Academy</small></h2><div class="grid three">${ACADEMY.map(courseStoreCard).join('')}</div></div>
+<div class="store-section"><h2>Color-Coded Illustrations <small>Laminated and shipped</small></h2><div class="grid three">${['ill-originals','ill-pick3','ill-venous','ill-bypass','ill-angio','ill-cardio'].map(storeCard).join('')}</div></div>
+<div class="store-section" style="margin-bottom:0"><h2>Publications and CEUs</h2><div class="grid three">${['circc-manual','ceu-case'].map(storeCard).join('')}</div></div>
+<p class="small muted" style="margin-top:1.5rem">Prototype note: prices other than the $125 prep guide are placeholders.</p></div></section>`;
 
 P.product=(id)=>{const p=PRODUCTS[id];if(!p)return P.notfound();
-  const isCourse=p.kind==='Course';
+  const head=pageHeader({crumbs:[['Home','#/'],['Store','#/shop'],[p.short]],eyebrow:p.kind,title:esc(p.name)});
+  if(id==='ill-pick3'){return `${head}
+<section class="section"><div class="container product"><div class="product__gallery"><img src="${p.img}" alt="Three laminated Color-Coded Illustrations"><p class="small muted" style="margin:1rem 0 0">Your bundle</p><div class="pick3__preview" id="pick3-preview" aria-live="polite">${pick3Preview([])}</div></div>
+<div><p class="price">${money(p.price)} <span class="small muted" style="font-weight:500">saves $60 over buying all three separately</span></p><p>Every bundle includes the Originals, 3rd Edition. Pick the other two titles for your lab.</p>
+<form id="pick3-form" class="pick3">
+<fieldset style="border:0;padding:0;margin:0 0 1.25rem"><legend style="font-weight:700;margin-bottom:.5rem">Included in every bundle</legend><div class="variant-list"><label class="variant is-locked"><input type="checkbox" checked disabled><img src="${PRODUCTS['ill-originals'].img}" alt="">${PRODUCTS['ill-originals'].name}</label></div></fieldset>
+<fieldset style="border:0;padding:0;margin:0 0 1.25rem"><legend style="font-weight:700;margin-bottom:.5rem;display:flex;gap:.75rem;width:100%">Choose two more <span class="pick3__count muted" id="pick3-count" aria-live="polite">0 of 2 selected</span></legend><div class="variant-list">${PICK3.map(c=>`<label class="variant"><input type="checkbox" name="pick3" value="${c}"><img src="${PRODUCTS[c].img}" alt="">${PRODUCTS[c].name}</label>`).join('')}</div></fieldset>
+<div class="button-group"><button class="button primary" id="pick3-add" type="submit" disabled>Add bundle to cart</button><a class="textlink" href="#/services/illustrations">Buy titles individually</a></div><p class="hint" id="pick3-hint">Choose two titles to add the bundle.</p></form></div></div></section>`;}
+  if(p.kind==='Course'){const c=ACADEMY.find(x=>x.id===p.course);const ls=lessons(c);const en=S.enrolled[c.id];const inCart=S.cart.find(l=>l.id===id);
+    return `${head}
+<section class="section"><div class="container product"><div><div class="card__media" style="margin:0;border-radius:var(--radius-l);box-shadow:var(--shadow-card)">${courseThumb(c)}</div><h3 style="margin-top:1.5rem">What&rsquo;s in the course</h3><ul class="syllabus">${c.groups.map(g=>`<li><span>${esc(g[0])}</span><span class="muted">${g[1].length} lesson${g[1].length>1?'s':''}</span></li>`).join('')}</ul><p class="small muted">${ls.length} lessons &middot; ${fmtMin(ls.reduce((a,l)=>a+l.min,0))} &middot; videos, readings, anatomy exercises, case studies, and a timed practice exam</p></div>
+<div><span class="tag gold">${c.tag}</span><p class="price" style="margin-top:.75rem">${money(p.price)}</p><p>The full one-week intensive course, self-guided in the Academy. Prior approval of the AAPC for 24.0 CEUs and approved by the ASRT. Your progress saves as you go, and you keep access after you finish.</p>
+${en?`<div class="notice green" style="margin-bottom:1rem"><strong>You&rsquo;re enrolled.</strong> Pick up where you left off.</div><div class="button-group"><a class="button primary" href="#/academy/course/${c.id}">Go to the course ${ICON.arrow}</a><a class="textlink" href="#/shop">Back to store</a></div>`
+:`<fieldset class="start-choice" style="border:0;padding:0"><legend style="font-weight:700;margin-bottom:.5rem">When do you want to start?</legend>
+<label class="variant"><input type="radio" name="start" value="now" ${!inCart||inCart.start!=='later'?'checked':''}><span><strong>Start right away</strong><span class="small muted">After checkout, we&rsquo;ll take you straight to your first lesson in the Academy.</span></span></label>
+<label class="variant"><input type="radio" name="start" value="later" ${inCart&&inCart.start==='later'?'checked':''}><span><strong>Start later</strong><span class="small muted">We&rsquo;ll email your access link. The course waits in the Academy until you&rsquo;re ready.</span></span></label></fieldset>
+<div class="button-group"><button class="button primary" data-add-course="${id}">${inCart?'Update cart':'Add to cart'}</button><a class="textlink" href="#/academy/course/${c.id}">Preview the playlist</a></div>`}</div></div></section>`;}
   const desc={
-    'ill-pick3':'Choose any three titles from the Color-Coded Illustrations series. Add a note with your picks at checkout.',
     'circc-manual':'The Certification Prep Guide for the CIRCC Examination is used during the one-week intensive interventional coding course. It prepares you for the five-hour exam at your own pace, with test cases and questions in the CIRCC format.',
-    'circc-course':'The full one-week intensive course, self-guided in the Academy. Prior approval of the AAPC for 24.0 CEUs and approved by the ASRT. Access starts as soon as you check out.',
     'ceu-case':'Each case scenario is worth 1.0 CEU, approved by the AAPC for the CIRCC credential. Purchase up to 20 per CIRCC. Code the case in the Academy and your certificate is issued when your codes are received.'
   }[id]||'Part of the Color-Coded Illustrations series.';
-  return `${pageHeader({crumbs:[['Home','#/'],['Store','#/shop'],[p.short]],eyebrow:p.kind,title:esc(p.name)})}
-<section class="section"><div class="container product"><div class="product__gallery">${p.img?`<img src="${p.img}" alt="${esc(p.name)} cover">`:bookPlaceholder(esc(p.short),p.kind)}</div><div><p class="price">${money(p.price)}</p><p>${desc}</p>${isCourse?`<div class="notice blue" style="margin-bottom:1rem">Purchasing enrolls you in <a href="#/academy/course/circc">CIRCC Certification Prep</a> right away.</div>`:''}<div class="button-group"><button class="button primary" data-add="${id}">Add to cart</button><a class="textlink" href="#/shop">Back to store</a></div></div></div></section>`;};
+  return `${head}
+<section class="section"><div class="container product"><div class="product__gallery">${p.img?`<img src="${p.img}" alt="${esc(p.name)} cover">`:bookPlaceholder(esc(p.short),p.kind)}</div><div><p class="price">${money(p.price)}</p><p>${desc}</p>${p.kind==='Illustration'?`<div class="notice" style="margin-bottom:1rem"><strong>Need three?</strong> The <a href="#/shop/ill-pick3">Pick 3 bundle</a> includes the Originals plus any two titles.</div>`:''}<div class="button-group"><button class="button primary" data-add="${id}">Add to cart</button><a class="textlink" href="#/shop">Back to store</a></div></div></div></section>`;};
 
 /* Cart, checkout, confirmation: the shortened flow */
 P.cart=()=>{const t=cartTotals();
   if(!S.cart.length)return `${pageHeader({crumbs:[['Home','#/'],['Cart']],title:'Your cart'})}<section class="section"><div class="container narrow" style="text-align:center"><p class="lede">Your cart is empty.</p><div class="button-group" style="justify-content:center"><a class="button secondary" href="#/shop">Browse the store</a><a class="button tertiary" href="#/academy">Explore the Academy</a></div></div></section>`;
   return `${pageHeader({crumbs:[['Home','#/'],['Cart']],title:'Your cart'})}
 <section class="section"><div class="container layout-aside"><div><ol class="steps"><li class="on">Cart</li><li>Checkout</li><li>Confirmation</li></ol>
-${S.cart.map(l=>{const p=PRODUCTS[l.id];return `<div class="cart-line"><div style="width:72px;height:72px;border-radius:6px;overflow:hidden">${productThumb(l.id)}</div><div><strong>${esc(p.name)}</strong><div class="small muted">${p.kind}${p.course?' · instant Academy access':''}</div><div class="qty" style="margin-top:.5rem"><button data-line="${l.id}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${l.qty}</span><button data-line="${l.id}" data-d="1" aria-label="Increase quantity">+</button></div></div><div style="text-align:right"><strong>${money(p.price*l.qty)}</strong><br><button class="textlink" style="background:none;border:0;border-bottom:2px solid var(--brand-gold);cursor:pointer;font:inherit;font-size:.85rem;margin-top:.5rem" data-remove="${l.id}">Remove</button></div></div>`;}).join('')}
+${S.cart.map(l=>{const p=PRODUCTS[l.id];const k=lineKey(l);const note=lineNote(l);return `<div class="cart-line"><div style="width:72px;height:72px;border-radius:6px;overflow:hidden">${productThumb(l.id)}</div><div><strong>${esc(p.name)}</strong><div class="small muted">${p.kind}${note?' · '+esc(note):''}</div>${p.course?`<a class="small" href="#/shop/${l.id}">Change start date</a>`:`<div class="qty" style="margin-top:.5rem"><button data-line="${k}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${l.qty}</span><button data-line="${k}" data-d="1" aria-label="Increase quantity">+</button></div>`}${l.picks?` <a class="small" href="#/shop/ill-pick3">Pick different titles</a>`:''}</div><div style="text-align:right"><strong>${money(p.price*l.qty)}</strong><br><button class="textlink" style="background:none;border:0;border-bottom:2px solid var(--brand-gold);cursor:pointer;font:inherit;font-size:.85rem;margin-top:.5rem" data-remove="${k}">Remove</button></div></div>`;}).join('')}
 </div><aside class="summary"><h3>Order summary</h3><dl><dt>Subtotal</dt><dd>${money(t.sub)}</dd><dt>Shipping</dt><dd>${t.ship?money(t.ship):'None'}</dd><dt class="total">Total</dt><dd class="total">${money(t.total)}</dd></dl><a class="button primary" href="#/checkout" style="width:100%;justify-content:center">Check out</a><p class="small muted" style="margin-top:.75rem">Prototype pricing. No payment is processed.</p></aside></div></section>`;};
 
 P.checkout=()=>{if(!S.cart.length){location.hash='#/cart';return '';}const t=cartTotals();const ship=S.cart.some(l=>PRODUCTS[l.id].ship);
@@ -793,15 +1327,23 @@ P.checkout=()=>{if(!S.cart.length){location.hash='#/cart';return '';}const t=car
 <h3>Your details</h3><div class="two"><div><label for="co-name">Full name</label><input id="co-name" required autocomplete="name"></div><div><label for="co-email">Email</label><input id="co-email" type="email" required autocomplete="email"><p class="hint">We&rsquo;ll send your receipt and Academy access here.</p></div></div>
 <div class="two"><div><label for="co-org">Facility or organization <span class="muted">(optional)</span></label><input id="co-org" autocomplete="organization"></div><div><label for="co-circc">AAPC member ID <span class="muted">(for CEUs, optional)</span></label><input id="co-circc"></div></div>
 ${ship?`<h3>Shipping address</h3><div><label for="co-addr">Street address</label><input id="co-addr" autocomplete="street-address"></div><div class="two"><div><label for="co-city">City</label><input id="co-city" autocomplete="address-level2"></div><div class="two" style="gap:.75rem"><div><label for="co-state">State</label><input id="co-state" autocomplete="address-level1"></div><div><label for="co-zip">ZIP</label><input id="co-zip" autocomplete="postal-code" inputmode="numeric"></div></div></div>`:''}
-<h3>Payment</h3><div class="notice blue">Prototype: card fields are disabled and nothing is charged.</div><div><label for="co-card">Card number</label><input id="co-card" disabled placeholder="Card entry handled by payment provider"></div>
-<button class="button primary" type="submit" style="justify-content:center">Place order · ${money(t.total)}</button><p class="hint" id="co-error" role="alert"></p></form>
-<aside class="summary"><h3>${S.cart.reduce((a,l)=>a+l.qty,0)} item(s)</h3>${S.cart.map(l=>`<p class="small" style="display:flex;justify-content:space-between;gap:1rem"><span>${esc(PRODUCTS[l.id].short)} &times; ${l.qty}</span><strong>${money(PRODUCTS[l.id].price*l.qty)}</strong></p>`).join('')}<dl><dt>Shipping</dt><dd>${t.ship?money(t.ship):'None'}</dd><dt class="total">Total</dt><dd class="total">${money(t.total)}</dd></dl></aside></div></section>`;};
+<h3>Payment</h3>
+<div class="card-fields">
+  <div><label for="co-cardname">Name on card</label><input id="co-cardname" autocomplete="cc-name" aria-describedby="err-cardname"><p class="field-error" id="err-cardname"></p></div>
+  <div><label for="co-card">Card number</label><div class="card-input"><input id="co-card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" aria-describedby="err-card"><span class="card-brands" id="co-brands" aria-hidden="true"><span data-brand="visa">VISA</span><span data-brand="mc">MC</span><span data-brand="amex">AMEX</span><span data-brand="disc">DISC</span></span></div><p class="field-error" id="err-card"></p></div>
+  <div class="three"><div><label for="co-exp">Expiration</label><input id="co-exp" class="mono" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" aria-describedby="err-exp"><p class="field-error" id="err-exp"></p></div><div><label for="co-cvc">Security code</label><input id="co-cvc" class="mono" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4" aria-describedby="err-cvc"><p class="field-error" id="err-cvc"></p></div><div><label for="co-bzip">Billing ZIP</label><input id="co-bzip" class="mono" inputmode="numeric" autocomplete="billing postal-code" maxlength="5" aria-describedby="err-bzip"><p class="field-error" id="err-bzip"></p></div></div>
+  <p class="secure small">${ICON.lock}Encrypted and processed by our payment provider. We never store your full card number.</p>
+</div>
+<div class="notice blue">Prototype: use test card 4242 4242 4242 4242 with any future date and any CVC. Nothing is charged.</div>
+</form>
+<aside class="summary"><h3>Order summary</h3>${S.cart.map(l=>{const n=lineNote(l);return `<p class="small" style="display:flex;justify-content:space-between;gap:1rem;margin-bottom:.6rem"><span>${esc(PRODUCTS[l.id].short)} &times; ${l.qty}${n?`<br><span class="muted">${esc(n)}</span>`:''}</span><strong>${money(PRODUCTS[l.id].price*l.qty)}</strong></p>`;}).join('')}<dl><dt>Subtotal</dt><dd>${money(t.sub)}</dd><dt>Shipping</dt><dd>${t.ship?money(t.ship):'None'}</dd><dt class="total">Total</dt><dd class="total">${money(t.total)}</dd></dl><button class="button primary place-order" type="submit" form="checkout-form">Place order &middot; ${money(t.total)}</button><p class="hint" id="co-error" role="alert"></p><p class="small muted" style="margin:.5rem 0 0">By placing your order, you agree to our <a href="#/legal/terms">terms</a>.</p></aside></div></section>`;};
 
-P.confirmation=()=>{const o=S.orders[0];if(!o)return `${pageHeader({crumbs:[['Home','#/'],['Order confirmation']],title:'No recent order',lede:'Place an order and your confirmation appears here.'})}<section class="section"><div class="container"><a class="button primary" href="#/shop">Browse the store</a></div></section>`;const course=o.lines.some(l=>PRODUCTS[l.id].course);
+P.confirmation=()=>{const o=S.orders[0];if(!o)return `${pageHeader({crumbs:[['Home','#/'],['Order confirmation']],title:'No recent order',lede:'Place an order and your confirmation appears here.'})}<section class="section"><div class="container"><a class="button primary" href="#/shop">Browse the store</a></div></section>`;
+  const cl=o.lines.find(l=>PRODUCTS[l.id].course);const cid=cl&&PRODUCTS[cl.id].course;
   return `${pageHeader({crumbs:[['Home','#/'],['Order confirmation']],eyebrow:'Order '+o.num,title:'Thank you, '+esc(o.name.split(' ')[0]||'there')+'!',lede:'Your receipt is on its way to '+esc(o.email)+'.'})}
-<section class="section"><div class="container narrow"><ol class="steps"><li class="done">Cart</li><li class="done">Checkout</li><li class="on">Confirmation</li></ol>${course?`<div class="notice green" style="margin-bottom:1.5rem"><strong>You&rsquo;re enrolled.</strong> Your course is ready in the Academy. <a href="#/academy/course/circc">Start now</a></div>`:''}<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead><tbody>${o.lines.map(l=>`<tr><td>${esc(PRODUCTS[l.id].name)}</td><td>${l.qty}</td><td>${money(PRODUCTS[l.id].price*l.qty)}</td></tr>`).join('')}<tr><td colspan="2"><strong>Total</strong></td><td><strong>${money(o.total)}</strong></td></tr></tbody></table></div><div class="button-group" style="margin-top:1.5rem"><a class="button secondary" href="#/orders">View your orders</a><a class="button tertiary" href="#/">Back to home</a></div></div></section>`;};
+<section class="section"><div class="container narrow"><ol class="steps"><li class="done">Cart</li><li class="done">Checkout</li><li class="on">Confirmation</li></ol>${cl?(cl.start==='later'?`<div class="notice green" style="margin-bottom:1.5rem"><strong>Your course is saved in the Academy.</strong> We emailed the access link to ${esc(o.email)}. Start whenever you&rsquo;re ready. <a href="#/academy/course/${cid}">Start now instead</a></div>`:`<div class="notice green" style="margin-bottom:1.5rem"><strong>You&rsquo;re enrolled.</strong> Your course is ready in the Academy. <a href="#/academy/course/${cid}">Go to your course</a></div>`):''}<div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead><tbody>${o.lines.map(l=>{const n=lineNote(l);return `<tr><td>${esc(PRODUCTS[l.id].name)}${n?`<br><span class="small muted">${esc(n)}</span>`:''}</td><td>${l.qty}</td><td>${money(PRODUCTS[l.id].price*l.qty)}</td></tr>`;}).join('')}<tr><td colspan="2"><strong>Total</strong>${o.card?`<br><span class="small muted">Paid with ${esc(o.card)}</span>`:''}</td><td><strong>${money(o.total)}</strong></td></tr></tbody></table></div><div class="button-group" style="margin-top:1.5rem"><a class="button secondary" href="#/orders">View your orders</a><a class="button tertiary" href="#/">Back to home</a></div></div></section>`;};
 
-P.orders=()=>`${pageHeader({crumbs:[['Home','#/'],['Your orders']],title:'Your orders'})}<section class="section"><div class="container narrow">${S.orders.length?`<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td class="mono">${o.num}</td><td>${o.date}</td><td>${o.lines.map(l=>esc(PRODUCTS[l.id].short)+' &times; '+l.qty).join('<br>')}</td><td>${money(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="lede">No orders yet in this browser.</p><a class="button secondary" href="#/shop">Browse the store</a>'}</div></section>`;
+P.orders=()=>`${pageHeader({crumbs:[['Home','#/'],['Your orders']],title:'Your orders'})}<section class="section"><div class="container narrow">${S.orders.length?`<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td class="mono">${o.num}</td><td>${o.date}</td><td>${o.lines.map(l=>{const n=lineNote(l);return esc(PRODUCTS[l.id].short)+' &times; '+l.qty+(n?`<br><span class="small muted">${esc(n)}</span>`:'');}).join('<br>')}</td><td>${money(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="lede">No orders yet in this browser.</p><a class="button secondary" href="#/shop">Browse the store</a>'}</div></section>`;
 
 /* Academy */
 P.academy=()=>{const f=S.filter;const list=ACADEMY.filter(c=>f==='all'||c.cat===f);
@@ -815,52 +1357,52 @@ P.course=(id,lessonIdx)=>{const c=ACADEMY.find(x=>x.id===id);if(!c||!c.groups)re
   const all=lessons(c);const owned=!c.paid||S.enrolled[c.id];
   let cur=lessonIdx!=null?+lessonIdx:(all.find(l=>!S.progress[c.id+':'+l.i])||all[0]).i;
   const L=all[cur]||all[0];const pr=courseProgress(c);
-  let lastGroup='';
-  const list=all.map(l=>{let g='';if(l.group!==lastGroup){g=`<li class="group">${esc(l.group)}</li>`;lastGroup=l.group;}const done=S.progress[c.id+':'+l.i];return g+`<li><button data-lesson="${l.i}" aria-current="${l.i===L.i}"><span class="tick ${done?'done':''}">${done?'✓':''}</span><span>${esc(l.title)}</span><span class="dur">${fmtMin(l.min)}</span></button></li>`;}).join('');
-  const body=owned?lessonBody(c,L):`<div class="locked">${ICON.lock}<h2 style="font-size:1.4rem">Enroll to start this course</h2><p class="muted" style="max-width:28rem">The full playlist is ${all.length} lessons. Your access starts right after checkout, and your progress saves as you go.</p><div class="button-group" style="justify-content:center"><button class="button primary" data-add="${c.paid}">Add to cart · ${money(PRODUCTS[c.paid].price)}</button><button class="button tertiary" id="demo-enroll">Preview as enrolled</button></div></div>`;
+  const wide=matchMedia('(min-width:901px)').matches;const ov=UI.ch[c.id]||{};
+  const chevron='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const chapters=c.groups.map((g,gi)=>{const ls=all.filter(l=>l.gi===gi);const open=ov[gi]!=null?ov[gi]:(wide||L.gi===gi);const nd=ls.filter(l=>S.progress[c.id+':'+l.i]).length;
+    return `<li><button class="chapter__toggle" data-chapter="${gi}" aria-expanded="${open}" aria-controls="ch-${gi}">${chevron}<span>${esc(g[0])}</span><span class="chapter__count">${nd}/${ls.length}</span></button><ol id="ch-${gi}"${open?'':' hidden'}>${ls.map(l=>{const done=S.progress[c.id+':'+l.i];const ty=TYPES[l.type];return `<li><button data-lesson="${l.i}" aria-current="${l.i===L.i}"><span class="tick ${done?'done':''}">${done?'✓':''}</span><span>${esc(l.title)}<span class="pl-type">${ty.icon}${ty.label}</span></span><span class="dur">${fmtMin(l.min)}</span></button></li>`;}).join('')}</ol></li>`;}).join('');
+  const body=owned?lessonBody(c,L):`<div class="locked">${ICON.lock}<h2 style="font-size:1.4rem">Enroll to start this course</h2><p class="muted" style="max-width:28rem">The full playlist is ${all.length} lessons. Your access starts right after checkout, and your progress saves as you go.</p><div class="button-group" style="justify-content:center"><a class="button primary" href="#/shop/${c.paid}">Enroll · ${money(PRODUCTS[c.paid].price)}</a><button class="button tertiary" id="demo-enroll">Preview as enrolled</button></div></div>`;
   return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],[c.title]],eyebrow:c.tag,title:c.title,lede:c.desc})}
-<section class="section tight"><div class="container"><div class="player"><aside class="playlist" aria-label="Course playlist"><div class="playlist__head"><strong>${all.length} lessons</strong><div class="small" style="opacity:.75">${pr}% complete</div><div class="progress"><span style="width:${pr}%"></span></div></div><ol>${list}</ol></aside><article class="lesson" aria-live="polite">${body}</article></div></div></section>`;};
+<section class="section tight"><div class="container"><div class="player"><aside class="playlist${UI.plOpen?' is-open':''}" aria-label="Course playlist"><div class="playlist__head"><strong>${all.length} lessons</strong><div class="small" style="opacity:.75">${pr}% complete</div><div class="progress"><span style="width:${pr}%"></span></div><button class="playlist__toggle" aria-expanded="${UI.plOpen}" aria-controls="pl-body"><span><small>Lesson ${L.i+1} of ${all.length} &middot; ${pr}% complete</small>${esc(L.title)}</span><span style="display:flex;align-items:center;gap:.35rem;white-space:nowrap;font-size:.8rem;color:var(--brand-gold)"><span data-pl-label>${UI.plOpen?'Hide':'All'} lessons</span>${chevron}</span></button></div><div class="playlist__body" id="pl-body"><ol>${chapters}</ol></div></aside><article class="lesson" aria-live="polite">${body}</article></div></div></section>`;};
 
 function lessonBody(c,L){
   const all=lessons(c);const done=S.progress[c.id+':'+L.i];const prev=all[L.i-1],next=all[L.i+1];
-  let content='';
-  if(c.id==='ircoder'){
-    const notes={
-      'Signing in and your user profile':['Your Operator ID is your last name and first initial.','Add a phone number to your profile. Support uses it to reach you about a case.','Only Account or Global admins can change your email. An alternate email lets a manager receive messages for staff without email access.'],
-      'Audit and Train practice mode':['Check Audit/Train above the Account Number field to practice. Pages turn yellow.','Practice cases never send charges, never appear on the Case Output Report, and never count toward productivity.','You can only switch practice mode on or off on the Case Header page.'],
-      'Unfinished cases':['If you started a case and never finished it, iRCODER offers to resume or delete it before you begin a new one.','Cases under 2 hours old appear just before demographics. Older or saved cases also appear under Case Administration.'],
-      'Patient picklist for interface clients':['Search by Account Number when possible. Select the patient by clicking the blue text.','The default list shows the last 14 days. Uncheck the box to see up to 30 days.','You&rsquo;ll be alerted if an accession number was already used.'],
-      'Demographics and Medicare status':['Enter at least one numeric ID and three letters of a name.','Date of birth drives results for some procedures.','Medicare status: Yes and Not Sure both report Medicare codes. Interface clients get this filled automatically.'],
-      'Choosing a module':['Biliary and enteral, Biopsy and drainage, CVAD, Coronary, Diagnostic imaging, Injection, Inventory, Operating room, Urinary, and Vascular.','Coronary includes the vascular module when done with a cardiac cath. Vascular includes CVAD when done with another vascular case.'],
-      'Navigation, editing, and finishing a case':['Continue and Proceed move forward. Navigation links only ever move back.','Save and Finish Later adds the case to your unfinished list.','Finish Case and Send Charges closes the case and sends the DFT for HL7 clients.'],
-      'View, modify, and case history':['Find cases under Case Administration, then View or Modify.','Modifying creates a new case ID and, for HL7 clients, sends credits and charges.','History shows the original, current, and every version in between.'],
-      'PIIMS inventory on a case':['Verify the PIIMS location on the case settings page.','Choose Skip This when no inventory was used, or note that another user scanned it on a separate PC.']
-    }[L.title];
-    content=notes?`<h3>Key points</h3><ul class="checklist">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:`<p>Watch the walkthrough, then try it in Audit/Train mode in your own iRCODER account.</p>`;
-    content=`<div class="video-mock" style="margin-bottom:1.5rem"><button aria-label="Play lesson video">${ICON.play}</button><span class="caption">${esc(L.title)} · ${fmtMin(L.min)}</span></div>`+content+`<div class="notice" style="margin-top:1.25rem"><strong>Try it:</strong> code one practice case in Audit/Train mode before marking this lesson complete.</div>`;
+  const key=c.id+':'+L.title;const lc=LC[key]||{};const notes=c.id==='ircoder'?IRC_NOTES[L.title]:null;
+  const keyPoints=notes?`<h3>Key points</h3><ul class="checklist">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:'';
+  const ty=TYPES[L.type];let content='';
+  if(L.type==='reading')content=readingBody(lc,key);
+  else if(L.type==='annotated')content=annotatedBody(lc);
+  else if(L.type==='hotspot')content=hotspotBody(lc,key)+keyPoints;
+  else if(L.type==='anatomy')content=anatomyBody(lc,key);
+  else if(L.type==='check')content=`<p>${lc.intro||'Answer each question, then check your work. Explanations appear after you check.'}</p>`+checkForm(slug('chk-'+key),lc.qs);
+  else if(L.type==='case')content=caseStudy(slug('case-'+key),lc);
+  else if(L.type==='exam')content=`<div class="notice" style="margin-bottom:1.25rem"><strong>Timed practice exam.</strong> Allow 5 hours 40 minutes. Your score report shows which body systems to review.</div><ul class="checklist"><li>Timed like the real exam, with a pause for breaks</li><li>Questions modeled on the CIRCC format</li><li>A score report by body system, linked back to the lessons</li></ul><button class="button primary" type="button" data-exam>Start practice exam</button>`;
+  else if(c.id==='ircoder'){
+    content=videoMock({label:'lesson video',caption:esc(L.title)+' · '+fmtMin(L.min),dur:L.min*60,cc:(notes||[]).map(plain),mb:1})+(keyPoints||`<p>Watch the walkthrough, then try it in Audit/Train mode in your own iRCODER account.</p>`)+`<div class="notice" style="margin-top:1.25rem"><strong>Try it:</strong> code one practice case in Audit/Train mode before marking this lesson complete.</div>`;
   }else if(c.id==='skills'){
-    content=`<p>Open iRCODER in Audit/Train mode in a second window. For each case in this set, read the procedure report, select the procedures performed in the intelligent maps, and finish the case.</p><div class="table-wrap"><table><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody><tr><td>1</td><td>Read the case report in the workbook panel</td></tr><tr><td>2</td><td>Code the case in iRCODER practice mode</td></tr><tr><td>3</td><td>Enter your CPT codes and modifiers below</td></tr><tr><td>4</td><td>Compare with the answer key and the trainer&rsquo;s explanation</td></tr></tbody></table></div><div style="margin-top:1.25rem"><label for="sc-codes">Your codes for case 1</label><input id="sc-codes" class="mono" placeholder="e.g. 36247, 75716-26"><p class="hint">Answer keys come from the 2020 Skill Challenge workbooks.</p></div>`;
+    content=videoMock({label:'lesson video',caption:esc(L.title)+' · '+fmtMin(L.min),dur:L.min*60,cc:['The trainer reads the procedure report aloud.','Each selection in iRCODER is matched to the documentation.','Compare the output with the workbook answer key.'],mb:1})+`<h3>In this lesson</h3><ul class="checklist"><li>A trainer codes a sample case from the workbook in iRCODER</li><li>Where documentation changes the code selection</li><li>Common mistakes from on-site training sessions</li></ul>`;
   }else{
-    content=`<div class="video-mock" style="margin-bottom:1.5rem"><button aria-label="Play lesson video">${ICON.play}</button><span class="caption">${esc(L.group)} · ${fmtMin(L.min)}</span></div><h3>In this lesson</h3><ul class="checklist"><li>The coding rules and guidelines for this topic, as taught in the one-week intensive</li><li>Tracing catheter movement on the Color-Coded Illustrations</li><li>Case studies drawn from real interventional reports</li></ul><p class="small muted">Lessons are authored as portable HTML, so content can move between platforms without being rebuilt.</p>${/exam/i.test(L.title)?`<div class="notice"><strong>Timed practice exam.</strong> Allow 5 hours 40 minutes. Your score report shows which body systems to review.</div>`:''}`;
+    content=videoMock({label:'lesson video',caption:esc(L.group)+' · '+fmtMin(L.min),dur:L.min*60,cc:['Let’s start with the coding rules for this topic.','Trace the catheter on your Color-Coded Illustration.','Each color change marks a new vascular order.','Now let’s apply that to a real interventional report.'],mb:1})+`<h3>In this lesson</h3><ul class="checklist"><li>The coding rules and guidelines for this topic, as taught in the one-week intensive</li><li>Tracing catheter movement on the Color-Coded Illustrations</li><li>Case studies drawn from real interventional reports</li></ul><p class="small muted">Lessons are authored as portable HTML, so content can move between platforms without being rebuilt.</p>`;
   }
-  return `<div class="lesson__meta"><span class="tag">${esc(L.group)}</span><span class="tag">${fmtMin(L.min)}</span>${done?'<span class="tag green">Completed</span>':''}</div><h2>${esc(L.title)}</h2><div class="lesson__body">${content}</div>
+  return `<div class="lesson__meta"><span class="tag module-tag">${ty.icon}${ty.label}</span><span class="tag">${esc(L.group)}</span><span class="tag">${fmtMin(L.min)}</span>${done?'<span class="tag green">Completed</span>':''}</div><h2>${esc(L.title)}</h2><div class="lesson__body">${content}</div>
 <div class="lesson__nav">${prev?`<button class="button tertiary" data-lesson="${prev.i}">&larr; Previous</button>`:'<span></span>'}<div class="button-group"><button class="button ${done?'tertiary':'secondary'}" data-complete="${L.i}">${done?'Mark incomplete':'Mark complete'}</button>${next?`<button class="button primary" data-lesson="${next.i}" data-complete-next="${L.i}">Next lesson &rarr;</button>`:''}</div></div>`;
 }
 
 P.newsletter=()=>`${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],['Newsletter CEUs']],eyebrow:'0.5 CEU per issue',title:'Quarterly newsletter',lede:'Our comprehensive analysis of industry-specific coding guidelines, published online. Pass each issue’s 10-question quiz with 70% or better to download your CEU certificate.'})}
-<section class="section"><div class="container grid two">${ISSUES.map(i=>{const r=S.quiz[i.id];return `<div class="card"><span class="tag gold">${i.title}</span><h3>${i.topics.slice(0,3).join(', ')}${i.topics.length>3?', and more':''}</h3><p class="small muted">${i.topics.length} topics${i.quiz?' · CEU quiz':''}</p><div class="card__foot button-group">${i.quiz?`<a class="button secondary" href="#/academy/newsletter/${i.id}">${r&&r.pass?'View certificate':'Read and take quiz'}</a>`:`<a class="button tertiary" href="#/academy/newsletter/${i.id}">Read issue</a>`}${r?`<span class="tag ${r.pass?'green':''}">${r.score}/10</span>`:''}</div></div>`;}).join('')}</div></section>`;
+<section class="section"><div class="container grid two">${ISSUES.map(i=>{const r=S.quiz[i.id];const pr=S.checks['nl-'+i.id];return `<div class="card"><span class="tag gold">${i.title}</span><h3>${i.articles.slice(0,3).map(a=>a.t).join(', ')}${i.articles.length>3?', and more':''}</h3><p class="small muted">${i.articles.length} articles &middot; ${i.quiz?'CEU quiz open':'Practice quiz &middot; CEU credit closed '+i.closed}</p><div class="card__foot button-group">${i.quiz?`<a class="button secondary" href="#/academy/newsletter/${i.id}">${r&&r.pass?'View certificate':'Read and take quiz'}</a>`:`<a class="button tertiary" href="#/academy/newsletter/${i.id}">Read and practice</a>`}${r?`<span class="tag ${r.pass?'green':''}">${r.score}/10</span>`:''}${pr!=null?`<span class="tag">Practice ${pr}/${i.practice.length}</span>`:''}</div></div>`;}).join('')}</div></section>`;
 
 P.issue=(id)=>{const i=ISSUES.find(x=>x.id===id);if(!i)return P.notfound();const r=S.quiz[id];
-  return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],['Newsletter','#/academy/newsletter'],[i.title]],eyebrow:'Quarterly newsletter',title:i.title+' issue'})}
-<section class="section"><div class="container narrow"><h2>In this issue</h2><ol>${i.topics.map(t=>`<li style="margin-bottom:.35rem"><a href="#/academy/newsletter/${id}" onclick="return false" style="text-decoration:none;font-weight:600">${esc(t)}</a></li>`).join('')}</ol>
+  return `${pageHeader({cls:'academy',crumbs:[['Home','#/'],['Academy','#/academy'],['Newsletter','#/academy/newsletter'],[i.title]],eyebrow:'Quarterly newsletter'+(i.quiz?'':' · Archive'),title:i.title+' issue',lede:i.quiz?'':'CEU credit for this issue closed '+i.closed+'. You can still read every article and take the practice quiz.'})}
+<section class="section"><div class="container narrow"><h2>In this issue</h2><ol class="issue-toc">${i.articles.map((a,n)=>`<li><button type="button" data-jump="art-${n}">${esc(a.t)}</button></li>`).join('')}</ol>
+<div style="margin-top:2rem">${i.articles.map((a,n)=>`<section class="issue-article" id="art-${n}"><h3>${esc(a.t)}</h3>${a.codes.length?`<div class="codes">${a.codes.map(x=>`<span class="tag blue mono">${x}</span>`).join('')}</div>`:''}<p>${a.p}</p></section>`).join('')}</div>
 <p class="small muted">Each article is published as a web page instead of a PDF, so customers can find it from iRCODER&rsquo;s bulletin, email, or search.</p>
-${i.quiz?(r&&r.pass?certificate(i,r):quizForm(i,r)):'<div class="notice">The CEU quiz for this archived issue has closed.</div>'}</div></section>`;};
+${i.quiz?(r&&r.pass?certificate(i,r):quizForm(i,r)):`<h2 style="margin-top:2.5rem">Practice quiz</h2><div class="notice" style="margin-bottom:1.25rem">The CEU quiz for this issue closed ${i.closed}. Take it for practice: you&rsquo;ll see your score and explanations, but no certificate is issued.</div>${checkForm('nl-'+id,i.practice)}`}</div></section>`;};
 
 function quizForm(i,r){return `<h2 style="margin-top:2.5rem">CEU credit quiz</h2>${r?`<div class="notice" role="status">You scored ${r.score}/10. You need 7 to pass. Review the highlighted answers and try again.</div>`:''}<form class="quiz" id="quiz" data-issue="${i.id}"><ol>${QUIZ.map((q,n)=>`<li><fieldset><legend>${esc(q.q)}</legend>${q.a.map((a,j)=>`<label${r&&r.answers?(j===q.k&&r.answers[n]!==q.k?' class="right"':(r.answers[n]===j&&j!==q.k?' class="wrong"':'')):''}><input type="radio" name="q${n}" value="${j}" ${r&&r.answers&&r.answers[n]===j?'checked':''} required> ${esc(a)}</label>`).join('')}</fieldset></li>`).join('')}</ol><div style="margin-top:1.5rem" class="two form"><div><label for="cert-name">Name for your certificate</label><input id="cert-name" required value="${r?esc(r.name||''):''}"></div><div><label for="cert-id">AAPC member ID <span class="muted">(optional)</span></label><input id="cert-id" value="${r?esc(r.id||''):''}"></div></div><button class="button primary" style="margin-top:1.25rem">Submit answers</button><p class="hint" id="quiz-err" role="alert"></p></form>`;}
 function certificate(i,r){return `<h2 style="margin-top:2.5rem">You passed with ${r.score}/10</h2><div class="certificate" id="cert"><img src="images/logo-monogram-onyx.png" alt=""><span class="eyebrow" style="color:var(--brand-onyx)">Certificate of completion</span><p>This certifies that</p><div class="name">${esc(r.name)}</div><p>has completed the <strong>${i.title} Quarterly Newsletter</strong> continuing education quiz<br>and is awarded <strong>0.5 continuing education units</strong>.</p><p class="small muted">${r.id?'AAPC member '+esc(r.id)+' · ':''}Issued ${r.date} · Medical Asset Management, Inc., Atlanta, Georgia</p></div><div class="button-group no-print" style="margin-top:1.25rem"><button class="button primary" onclick="window.print()">Download or print certificate</button><button class="button tertiary" data-retake="${i.id}">Retake quiz</button></div>`;}
 
 P.help=()=>`${pageHeader({crumbs:[['Home','#/'],['Help center']],eyebrow:'Support',title:'Help center',lede:'The iRCODER user guide, rewritten as short, searchable pages. Support is also available 24/7 by phone and in the application.'})}
-<section class="section"><div class="container layout-aside"><div><label for="help-q">Search the user guide</label><input id="help-q" type="search" placeholder="e.g. modify a case"><ul class="results" id="help-results">${GUIDE.map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')}</ul></div><aside class="summary"><h3>Prefer to learn by doing?</h3><p class="small">Take iRCODER User Training in the Academy, with practice cases in Audit/Train mode.</p><a class="button secondary" href="#/academy/course/ircoder">Start training</a><hr style="border:0;border-top:1px solid var(--line);margin:1.25rem 0"><p class="small"><strong>24/7 support</strong><br><a href="tel:4043461900">404-346-1900</a></p></aside></div></section>`;
+<section class="section"><div class="container layout-aside"><div><label for="help-q">Search the user guide</label><input id="help-q" type="search" placeholder="e.g. modify a case"><ul class="results" id="help-results">${GUIDE.map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')}</ul></div><aside class="summary"><h3>Prefer to learn by doing?</h3><p class="small">Take iRCODER User Training in the Academy, with practice cases in Audit/Train mode.</p><a class="button secondary" href="#/academy/course/ircoder">Start training</a><hr style="border:0;border-top:1px solid var(--line);margin:1.25rem 0"><p class="small"><strong>24/7 support</strong><br>${callLink()}</p></aside></div></section>`;
 
 /* News */
 P.news=()=>`${pageHeader({crumbs:[['Home','#/'],['About'],['Newsroom']],eyebrow:'Newsroom',title:'News and press releases',lede:'Client installations, product updates, and code-change coverage from our newsletter.'})}<section class="section"><div class="container grid three">${NEWS.map(newsCard).join('')}</div></section>`;
@@ -882,7 +1424,7 @@ P.careers=()=>`${pageHeader({crumbs:[['Home','#/'],['About'],['Careers']],eyebro
 
 P.contact=(q)=>{const topic=(q.get('topic')||'');return `${pageHeader({crumbs:[['Home','#/'],['About'],['Contact']],eyebrow:'Contact',title:'We’re here for you',lede:'Tell us what you need, and the right person will follow up within one business day.'})}
 <section class="section"><div class="container layout-aside"><form class="form" id="contact-form"><div><label for="c-topic">What can we help with?</label><select id="c-topic">${[['demo','A software demo (iRCODER or PIIMS)'],['audit','An audit or on-site training'],['coding','Contract coding'],['order','An order or the store'],['careers','A job opening'],['other','Something else']].map(o=>`<option value="${o[0]}" ${topic===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div><div class="two"><div><label for="c-name">Name</label><input id="c-name" required autocomplete="name"></div><div><label for="c-email">Work email</label><input id="c-email" type="email" required autocomplete="email"></div></div><div class="two"><div><label for="c-org">Facility</label><input id="c-org" autocomplete="organization"></div><div><label for="c-phone">Phone <span class="muted">(optional)</span></label><input id="c-phone" type="tel" autocomplete="tel"></div></div><div><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div><button class="button primary" type="submit">Send message</button><p class="hint" id="c-status" role="status"></p></form>
-<aside class="summary"><h3>Medical Asset Management, Inc.</h3><p class="small">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326</p><p class="small"><strong>Phone</strong> <a href="tel:4043461900">404-346-1900</a><br><strong>Fax</strong> 404-346-0502<br><strong>Email</strong> <a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></p><p class="small muted">iRCODER customers: 24/7 support is available by phone and inside the application.</p></aside></div></section>`;};
+<aside class="summary"><h3>Medical Asset Management, Inc.</h3><p class="small">3355 Lenox Road, Suite 1150<br>Atlanta, Georgia 30326</p><p class="small"><strong>Phone</strong> ${callLink()}<br><strong>Fax</strong> ${CONTACT.fax}<br><strong>Email</strong> ${mailLink()}</p><p class="small muted">iRCODER customers: 24/7 support is available by phone and inside the application.</p></aside></div></section>`;};
 
 P.legal=(k)=>{const t={terms:['Terms of use','These terms govern use of this website and the online store, including Academy course access.'],privacy:['Privacy policy','How we collect, use, and protect personal information submitted through forms, the store, and the Academy.'],hipaa:['HIPAA','iRCODER and PIIMS are HIPAA-compliant, with encryption that protects the transmission of patient data. This website does not collect protected health information.'],accessibility:['Accessibility','We aim to meet WCAG 2.1 AA across the site and Academy. Contact us if anything is hard to use.']}[k];if(!t)return P.notfound();return `${pageHeader({crumbs:[['Home','#/'],['Policies'],[t[0]]],eyebrow:'Policies',title:t[0]})}<section class="section"><div class="container narrow"><p class="lede">${t[1]}</p><div class="notice">Prototype placeholder. Final policy copy comes from legal review.</div></div></section>`;};
 
@@ -914,6 +1456,7 @@ const INDEX=[].concat(
 );
 
 function route(){
+  stopVideo();
   const raw=(location.hash||'#/').slice(1);const [path,qs]=raw.split('?');const q=new URLSearchParams(qs||'');
   const seg=path.split('/').filter(Boolean);let html='';let top='';
   const m=(a)=>seg[0]===a;
@@ -949,7 +1492,9 @@ function route(){
   closeMenus();$('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
   const t=main.querySelector('h1');document.title=(t?t.textContent+' | ':'')+'Medical Asset Management';
   if(!route._first){main.focus({preventScroll:true});}route._first=false;
-  window.scrollTo(0,0);startCarousels();updateCount();$('#ia-tree').innerHTML=iaTree();
+  const pl=(m('academy')&&seg[1]==='course'&&seg[3]!=null)?main.querySelector('.player'):null;
+  if(pl){window.scrollTo({top:0,behavior:'instant'});window.scrollTo({top:pl.getBoundingClientRect().top-parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))-12,behavior:'instant'});}else window.scrollTo({top:0,behavior:'instant'});
+  startCarousels();updateCount();setupMarquee();$('#ia-tree').innerHTML=iaTree();
 }
 route._first=true;
 
@@ -981,29 +1526,81 @@ $('#search-input').addEventListener('input',e=>renderSearch(e.target.value));
 
 /* Page interactions (delegated) */
 document.addEventListener('click',e=>{
+  const ct=e.target.closest('[data-contact]');if(ct){e.preventDefault();contactToast(ct.dataset.contact,ct.dataset.value);return;}
+  const vm=e.target.closest('.video-mock');
+  if(vm&&(e.target.closest('.video-mock__play')||e.target.closest('[data-vtoggle]'))){if(vm.classList.contains('is-playing'))pauseVideo(vm);else playVideo(vm);return;}
+  const vh=e.target.closest('[data-v]');if(vh){selectVessel(vh);return;}
+  const pn=e.target.closest('[data-annot] [data-pin]');if(pn){const w=pn.closest('[data-annot]');const n=pn.dataset.pin;const on=!pn.classList.contains('is-active');w.querySelectorAll('[data-pin]').forEach(x=>x.classList.toggle('is-active',on&&x.dataset.pin===n));return;}
+  const app=e.target.closest('.app.is-hotspot');
+  if(app&&e.target.closest('.app__body')){const id=app.dataset.hot;const lc=HOTS[id];const fb=document.querySelector(`[data-hot-fb="${id}"]`);if(app.dataset.done)return;
+    const hit=e.target.closest('[data-hit]');
+    if(hit&&hit.dataset.hit===app.dataset.target){app.dataset.done='1';app.querySelectorAll('.is-reveal').forEach(x=>x.classList.remove('is-reveal'));app.querySelectorAll('.miss').forEach(x=>x.remove());hit.classList.add('is-correct');if(hit.dataset.hit==='audit'){hit.querySelector('.app__check').classList.add('is-on');app.classList.add('is-practice');}fb.innerHTML=`<div class="notice green"><strong>That&rsquo;s it.</strong> ${lc.success}</div>`;return;}
+    const body=app.querySelector('.app__body');const r=body.getBoundingClientRect();const mk=document.createElement('span');mk.className='miss';mk.style.left=(e.clientX-r.left)+'px';mk.style.top=(e.clientY-r.top)+'px';body.appendChild(mk);
+    app._miss=(app._miss||0)+1;fb.innerHTML=`<div class="notice"><strong>Not quite.</strong> ${lc.hint}${app._miss>=2?' <button type="button" class="textlink" style="background:none;border:0;border-bottom:2px solid var(--brand-gold);cursor:pointer;font:inherit" data-reveal="'+id+'">Show me</button>':''}</div>`;return;}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target;if(t.matches&&(t.matches('[data-v]')||t.matches('[data-annot] li[data-pin]'))){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-add]');if(!t)return;
   if(t.dataset.add){addToCart(t.dataset.add);}
+  if(t.dataset.addCourse){const ch=document.querySelector('input[name="start"]:checked');const start=ch?ch.value:'now';const ex=S.cart.find(l=>l.id===t.dataset.addCourse);if(ex){ex.start=start;save();toast(`<span>Updated: ${start==='later'?'start later':'start right after checkout'} <a href="#/cart">View cart</a></span>`);}else addToCart(t.dataset.addCourse,1,{start});route();}
+  if(t.classList.contains('playlist__toggle')){UI.plOpen=!UI.plOpen;t.closest('.playlist').classList.toggle('is-open',UI.plOpen);t.setAttribute('aria-expanded',UI.plOpen);t.querySelector('[data-pl-label]').textContent=(UI.plOpen?'Hide':'All')+' lessons';return;}
+  if(t.dataset.chapter!=null){const cid=(location.hash.match(/course\/([^/]+)/)||[])[1];const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);document.getElementById('ch-'+t.dataset.chapter).hidden=!open;(UI.ch[cid]=UI.ch[cid]||{})[t.dataset.chapter]=open;return;}
+  if(t.dataset.reveal){const app=document.querySelector(`.app[data-hot="${t.dataset.reveal}"]`);const h=app.querySelector(`[data-hit="${app.dataset.target}"]`);h.classList.add('is-reveal');return;}
+  if(t.hasAttribute('data-vall')){const w=t.closest('[data-anatomy]');Object.entries(VESSELS).forEach(([k,v])=>w.querySelector(`[data-vis="${k}"]`).classList.add('o'+v[1]));return;}
+  if(t.hasAttribute('data-exam')){toast('<span>Prototype: the timed exam opens in a full-screen test mode.</span>');return;}
+  if(t.dataset.jump){document.getElementById(t.dataset.jump).scrollIntoView({behavior:'smooth'});return;}
   if(t.dataset.filter){S.filter=t.dataset.filter;save();route();}
-  if(t.dataset.line){const l=S.cart.find(x=>x.id===t.dataset.line);l.qty+= +t.dataset.d;if(l.qty<1)S.cart=S.cart.filter(x=>x!==l);save();route();}
-  if(t.dataset.remove){S.cart=S.cart.filter(x=>x.id!==t.dataset.remove);save();route();}
+  if(t.dataset.line){const l=S.cart.find(x=>lineKey(x)===t.dataset.line);l.qty=Math.min(PRODUCTS[l.id].max||10,l.qty+ +t.dataset.d);if(l.qty<1)S.cart=S.cart.filter(x=>x!==l);save();route();}
+  if(t.dataset.remove){S.cart=S.cart.filter(x=>lineKey(x)!==t.dataset.remove);save();route();}
   if(t.id==='demo-enroll'){S.enrolled.circc=true;save();route();toast('Previewing as an enrolled learner');}
   if(t.dataset.lesson!=null||t.dataset.complete!=null){
     const m=location.hash.match(/course\/([^/]+)/);if(!m)return;const cid=m[1];
     if(t.dataset.completeNext!=null){S.progress[cid+':'+t.dataset.completeNext]=true;save();}
     if(t.dataset.complete!=null&&t.dataset.lesson==null){const k=cid+':'+t.dataset.complete;S.progress[k]=!S.progress[k];save();route();return;}
-    if(t.dataset.lesson!=null){location.hash='#/academy/course/'+cid+'/'+t.dataset.lesson;}
+    if(t.dataset.lesson!=null){UI.plOpen=false;location.hash='#/academy/course/'+cid+'/'+t.dataset.lesson;}
   }
   if(t.dataset.retake){delete S.quiz[t.dataset.retake];save();route();}
   if(t.dataset.q&&document.getElementById('ill-qty')){const el=$('#ill-qty');el.textContent=Math.max(1,Math.min(10,+el.textContent+ +t.dataset.q));}
   if(t.id==='ill-add'){const id=document.querySelector('input[name="ill"]:checked').value;addToCart(id,+$('#ill-qty').textContent);}
 });
-document.addEventListener('change',e=>{if(e.target.name==='ill'){const p=PRODUCTS[e.target.value];$('#ill-main').src=p.img;$('#ill-name').textContent=p.name;$('#ill-price').textContent=money(p.price);}});
-document.addEventListener('input',e=>{if(e.target.id==='help-q'){const q=e.target.value.toLowerCase();$('#help-results').innerHTML=GUIDE.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')||'<li class="muted" style="padding:.75rem">No matching pages.</li>';}});
+document.addEventListener('change',e=>{
+  if(e.target.name==='pick3'){const boxes=[...document.querySelectorAll('input[name="pick3"]')];const picks=boxes.filter(b=>b.checked).map(b=>b.value);boxes.forEach(b=>{b.disabled=!b.checked&&picks.length>=2;});$('#pick3-count').textContent=picks.length+' of 2 selected';$('#pick3-add').disabled=picks.length!==2;$('#pick3-hint').textContent=picks.length===2?'Ready to add. Uncheck a title to swap it.':'Choose '+(2-picks.length)+' more title'+(picks.length===1?'':'s')+' to add the bundle.';$('#pick3-preview').innerHTML=pick3Preview(picks);return;}
+  if(e.target.name==='ill'){const p=PRODUCTS[e.target.value];$('#ill-main').src=p.img;$('#ill-name').textContent=p.name;$('#ill-price').textContent=money(p.price);}});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.closest('.card-fields')&&el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid','false');const er=$('#err-'+el.id.slice(3));if(er)er.textContent='';}
+  if(el.id==='co-card'){const d=el.value.replace(/\D/g,'').slice(0,19);const b=cardBrand(d);const groups=b==='amex'?[4,6,5]:[4,4,4,4,3];let out='',i=0;for(const g of groups){if(i>=d.length)break;out+=(out?' ':'')+d.slice(i,i+g);i+=g;}el.value=out;const br=$('#co-brands');br.classList.toggle('has-brand',!!b);br.querySelectorAll('span').forEach(x=>x.classList.toggle('is-brand',x.dataset.brand===b));$('#co-cvc').placeholder=b==='amex'?'4 digits':'CVC';$('#co-cvc').maxLength=b==='amex'?4:3;return;}
+  if(el.id==='co-exp'){let d=el.value.replace(/\D/g,'').slice(0,4);if(d.length===1&&+d>1)d='0'+d;el.value=d.length>2?d.slice(0,2)+' / '+d.slice(2):d;return;}
+  if(el.id==='co-cvc'||el.id==='co-bzip'){el.value=el.value.replace(/\D/g,'');return;}
+  if(e.target.id==='help-q'){const q=e.target.value.toLowerCase();$('#help-results').innerHTML=GUIDE.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<li><a href="#/help"><span>${g[0]}</span><small>${g[1]} · page ${g[2]}</small></a></li>`).join('')||'<li class="muted" style="padding:.75rem">No matching pages.</li>';}});
 document.addEventListener('submit',e=>{
   const f=e.target;e.preventDefault();
-  if(f.id==='checkout-form'){const name=$('#co-name').value.trim(),email=$('#co-email').value.trim();if(!name||!/.+@.+\..+/.test(email)){$('#co-error').textContent='Add your name and a valid email to place the order.';return;}
-    const t=cartTotals();const o={num:'MAM-'+String(Date.now()).slice(-6),date:new Date().toLocaleDateString('en-US'),name,email,lines:S.cart.map(l=>({...l})),total:t.total};
-    o.lines.forEach(l=>{const c=PRODUCTS[l.id].course;if(c)S.enrolled[c]=true;});S.orders.unshift(o);S.cart=[];save();location.hash='#/confirmation';}
+  if(f.id==='pick3-form'){const picks=[...f.querySelectorAll('input[name="pick3"]:checked')].map(b=>b.value);if(picks.length!==2)return;addToCart('ill-pick3',1,{picks});return;}
+  if(f.dataset.check){const qs=CHECKS[f.dataset.check];const ans=qs.map((q,n)=>{const c=f.querySelector(`input[name="${f.dataset.check}-${n}"]:checked`);return c?+c.value:-1;});const msg=f.querySelector('[data-check-msg]');
+    if(ans.includes(-1)){msg.textContent='Answer '+(qs.length>1?'every question':'the question')+' first.';return;}
+    let score=0;f.querySelectorAll('.qcheck').forEach((li,n)=>{li.classList.add('is-checked');li.querySelectorAll('label').forEach((lb,j)=>{lb.classList.toggle('right',j===qs[n].k);lb.classList.toggle('wrong',j===ans[n]&&j!==qs[n].k);});if(ans[n]===qs[n].k)score++;});
+    S.checks[f.dataset.check]=score;save();const nl=f.dataset.check.startsWith('nl-');
+    msg.innerHTML=`<strong>${score} of ${qs.length} correct.</strong> ${nl?'Practice only: no certificate is issued for an archived issue.':score===qs.length?'Nice work. Mark the lesson complete when you&rsquo;re ready.':'Review the explanations, then try again.'}`;f.querySelector('[data-check-score]').textContent='';return;}
+  if(f.dataset.case){const cs=CASES[f.dataset.case];const got=[...new Set((f.querySelector('input').value.match(/\b\d{4}[0-9T]\b/gi)||[]).map(x=>x.toUpperCase()))];const fb=f.querySelector('[data-case-fb]');
+    if(!got.length){fb.innerHTML='<div class="notice">Enter at least one five-character CPT code.</div>';return;}
+    const missing=cs.key.filter(k=>!got.includes(k)),extra=got.filter(g=>!cs.key.includes(g));const ok=!missing.length&&!extra.length;
+    fb.innerHTML=`<div class="notice ${ok?'green':''}"><strong>${ok?'Correct.':'Not quite.'}</strong> ${ok?'':[missing.length?'Missing '+missing.length+' code'+(missing.length>1?'s':'')+'.':'',extra.length?'Not supported by the report: '+extra.join(', ')+'.':''].join(' ')}</div><details style="margin-top:.75rem"${ok?' open':''}><summary style="cursor:pointer;font-weight:600">Answer key</summary><p class="mono" style="margin:.5rem 0">${cs.display}</p><p class="small">${cs.why}</p><p class="small muted">Answer key is a prototype placeholder pending SME review.</p></details>`;return;}
+  if(f.id==='checkout-form'){const name=$('#co-name').value.trim(),email=$('#co-email').value.trim();let bad=null;
+    const setErr=(id,msg)=>{const el=$('#'+id);el.setAttribute('aria-invalid',msg?'true':'false');$('#err-'+id.slice(3)).textContent=msg;if(msg&&!bad)bad=el;};
+    const num=$('#co-card').value.replace(/\D/g,'');const b=cardBrand(num);
+    setErr('co-cardname',$('#co-cardname').value.trim()?'':'Enter the name on the card.');
+    setErr('co-card',!num?'Enter a card number.':(num.length<(b==='amex'?15:16)||!luhn(num))?'That card number isn’t valid. Try 4242 4242 4242 4242.':'');
+    const m=$('#co-exp').value.match(/^(\d{2}) \/ (\d{2})$/);let expOk=false;if(m){const mm=+m[1],yy=2000+ +m[2],now=new Date();expOk=mm>=1&&mm<=12&&(yy>now.getFullYear()||(yy===now.getFullYear()&&mm>=now.getMonth()+1));}
+    setErr('co-exp',expOk?'':'Enter a future date as MM / YY.');
+    const cl=b==='amex'?4:3;setErr('co-cvc',new RegExp('^\\d{'+cl+'}$').test($('#co-cvc').value)?'':'Enter the '+cl+'-digit code.');
+    setErr('co-bzip',/^\d{5}$/.test($('#co-bzip').value)?'':'Enter a 5-digit ZIP.');
+    if(!name||!/.+@.+\..+/.test(email)){$('#co-error').textContent='Add your name and a valid email to place the order.';(name?$('#co-email'):$('#co-name')).focus();return;}
+    if(bad){$('#co-error').textContent='Check the highlighted payment fields.';bad.focus();return;}
+    const t=cartTotals();const o={num:'MAM-'+String(Date.now()).slice(-6),date:new Date().toLocaleDateString('en-US'),name,email,card:({visa:'Visa',mc:'Mastercard',amex:'American Express',disc:'Discover'}[b]||'Card')+' ending '+num.slice(-4),lines:S.cart.map(l=>({...l})),total:t.total};
+    o.lines.forEach(l=>{const c=PRODUCTS[l.id].course;if(c)S.enrolled[c]=true;});S.orders.unshift(o);S.cart=[];save();
+    const now=o.lines.find(l=>PRODUCTS[l.id].course&&l.start!=='later');
+    if(now){location.hash='#/academy/course/'+PRODUCTS[now.id].course;toast(`<span>You&rsquo;re enrolled. Welcome to your first lesson. <a href="#/confirmation">View receipt</a></span>`);}
+    else location.hash='#/confirmation';return;}
   if(f.id==='contact-form'){$('#c-status').textContent='Thanks! In the live site this routes to the right team by topic. (Prototype: nothing was sent.)';f.reset();}
   if(f.id==='quiz'){const answers=QUIZ.map((q,n)=>{const c=f.querySelector(`input[name="q${n}"]:checked`);return c?+c.value:-1;});
     if(answers.includes(-1)||!$('#cert-name').value.trim()){$('#quiz-err').textContent='Answer every question and add your name for the certificate.';return;}
