@@ -1514,7 +1514,7 @@ PAGES.location=(slug)=>{
    <table class="hours" aria-label="Front desk hours">${DAYS.map((d,i)=>`<tr class="${i===ti?"is-today":""}"><td>${d}${i===ti?" (today)":""}</td><td>${l.hours[i][0]}–${l.hours[i][1]} pm</td></tr>`).join("")}<tr><td>Saturday–Sunday</td><td>Events only</td></tr></table>
    <p style="font-size:.875rem;color:var(--ink-3)">Near ${l.schools.join(", ")}.</p>
   </div>
-  <div class="reveal" style="position:sticky;top:6rem">${trialForm({loc:slug,title:`Try ${l.name} for 2 weeks`,sub:`$20, uniform included. Our ${l.name} front desk will text you to pick a class.`})}</div>
+  <div class="reveal" style="position:sticky;top:6rem">${trialForm({loc:slug,title:`Try ${l.name} for 2 weeks`,sub:`$20 per student, uniform included. Next, pick a class time at ${l.name}, or skip and our front desk will text you.`})}</div>
  </div></section>`;
 };
 
