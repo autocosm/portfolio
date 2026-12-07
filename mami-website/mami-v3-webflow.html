@@ -122,6 +122,10 @@ p{margin:0 0 1em}
 .form textarea{min-height:8em;resize:vertical}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 @media (max-width:479px){.form .row{grid-template-columns:1fr}}
+.snack{position:fixed;left:50%;bottom:1.25em;transform:translate(-50%,calc(100% + 2em));display:flex;align-items:center;gap:.6em;background:var(--nav);color:#fff;padding:.75em 1.1em;border-radius:var(--radius);box-shadow:0 2px 20px rgba(0,0,0,.25);z-index:400;font-size:.85em;font-weight:600;transition:transform .25s;max-width:calc(100vw - 2em)}
+.snack.is-shown{transform:translate(-50%,0)}
+.snack svg{width:1.2em;height:1.2em;flex-shrink:0;color:var(--mint)}
+.snack small{display:block;font-weight:500;opacity:.7}
 .form-done{background:var(--mint);color:var(--nav);padding:1em;border-radius:var(--radius);font-weight:600}
 
 /* Footer */
@@ -390,7 +394,7 @@ function contactSection(){
   return '<section class="section is-white" id="contact"><div class="container contact">'
    +'<div><h2>We&rsquo;re here for you.</h2><p>Contact us if you need medical coding, billing, or reimbursement audits on an annual, semi-annual, or episodic basis for your interventional, cardiology, or EP cases. All evaluations are tailored to your schedule and needs. We&rsquo;ll work with you to improve billing efficiency, stay current with annual coding changes, and limit errors to receive your full reimbursements the first time.</p>'
    +'<p>Color-Coded Illustrations by Vascular Order&copy; and case studies for continuing education units (CEU) are now available for direct purchase in the <a href="#/shop">online store</a>.</p>'
-   +'<dl><dt>Email</dt><dd><a href="mailto:info@medicalassetmanagement.com">info@medicalassetmanagement.com</a></dd><dt>Phone</dt><dd><a href="tel:4043461900">404-346-1900</a></dd><dt>Fax</dt><dd>404-346-0502</dd></dl></div>'
+   +'<dl><dt>Email</dt><dd><a href="#" data-contact="email" data-value="info@example.com">info@example.com</a></dd><dt>Phone</dt><dd><a href="#" data-contact="call" data-value="404-555-0123">404-555-0123</a></dd><dt>Fax</dt><dd>404-555-0199</dd></dl></div>'
    +'<form class="form" data-form="contact"><div class="row"><div><label for="f-name">Name *</label><input id="f-name" required autocomplete="name"></div><div><label for="f-email">Email *</label><input id="f-email" type="email" required autocomplete="email"></div></div>'
    +'<div><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel"></div>'
    +'<div><label for="f-msg">Message *</label><textarea id="f-msg" required></textarea></div>'
@@ -452,7 +456,7 @@ P.login = function(k){
   return '<div class="product-page'+(k==='piims'?' is-piims':'')+'"><section class="login"><div class="login__card">'
    +'<a class="brand" href="#/"><img src="images/logo-monogram-onyx.png" alt=""><span>Medical<br>Asset<br>Management</span></a>'
    +'<h1 style="font-size:1.6em">'+LAND[k].name+' sign-in</h1>'
-   +'<form class="form" data-form="login"><div><label for="l-user">Username</label><input id="l-user" autocomplete="username"></div><div><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password"></div><button class="button is-block" type="submit">Sign in</button><p class="note" id="login-msg">Forgot your password? Call support at 404-346-1900.</p></form>'
+   +'<form class="form" data-form="login"><div><label for="l-user">Username</label><input id="l-user" autocomplete="username"></div><div><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password"></div><button class="button is-block" type="submit">Sign in</button><p class="note" id="login-msg">Forgot your password? Call support at <a href="#" data-contact="call" data-value="404-555-0123">404-555-0123</a>.</p></form>'
    +'</div></section></div>';
 };
 
@@ -573,8 +577,14 @@ function renderPages(){
 function openPages(o){document.getElementById('pages').classList.toggle('is-open',o);if(o)document.querySelector('[data-close-pages]').focus();else document.getElementById('pages-fab').focus();}
 
 /* ---------- Events ---------- */
+function snack(kind,value){var el=document.getElementById('snack');if(!el){el=document.createElement('div');el.id='snack';el.className='snack';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+  var call=kind==='call';
+  el.innerHTML=(call?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>')
+   +'<span>'+(call?'Calling '+esc(value)+'&hellip;':'Email sent to '+esc(value))+'<small>Prototype: contact details are placeholders, nothing was '+(call?'dialed':'sent')+'.</small></span>';
+  el.classList.add('is-shown');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('is-shown');},3600);}
 document.addEventListener('click',function(e){
   var t=e.target;
+  var ct=t.closest('[data-contact]'); if(ct){e.preventDefault();snack(ct.dataset.contact,ct.dataset.value);return;}
   if(t.closest('[data-open-cart]')){openCart(true);return;}
   if(t.closest('[data-close-cart]')){openCart(false);}
   if(t.closest('#pages-fab')){openPages(true);return;}
