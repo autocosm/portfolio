@@ -429,7 +429,23 @@ h3{font:650 18px/1.3 var(--font)}
 .subnav{position:sticky;top:78px;z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;margin:24px 0;overflow-x:auto;scrollbar-width:none}
 .subnav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:600;font-size:14px;white-space:nowrap}
 .subnav a.on{background:var(--brand);color:var(--brand-ink)}
-.blk{padding-block:8px 28px;border-bottom:1px solid var(--line)}
+.blk{padding-block:8px 28px;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+/* round 2 */
+#calMsg{flex:1;min-height:2.9em;line-height:1.45;display:flex;align-items:center}
+.cal-msg{min-height:2.9em;line-height:1.45;margin:-4px 0 12px;color:var(--ink-2);font-size:15px}
+.cal-msg b{color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;margin-left:4px;color:var(--brand);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.co-bar.pulse{animation:coPulse 1s var(--ease)}
+@keyframes coPulse{25%{box-shadow:0 0 0 3px var(--gold),var(--sh-2)}}
+.co-bar{display:none}
+.terms{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.terms.in-sheet{grid-template-columns:1fr;gap:10px}
+.terms h3{font-size:18px}
+.terms ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2);display:grid;gap:6px}
+.hotline{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--bad-soft);color:var(--ink)}
+.hotline span{font-size:22px}
+.hotline small{display:block;font-size:12px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.hotline b{font-size:22px;letter-spacing:.01em}
 .blk h2{font-size:26px;margin-bottom:14px}
 .glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:0;list-style:none}
 .glance li{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:15px}
@@ -591,7 +607,8 @@ footer .cols .txt{display:block;color:var(--ink-2);padding:3px 0}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:500}
 .skel{background:linear-gradient(90deg,var(--bg-2) 0,var(--surface-2) 40%,var(--bg-2) 80%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{to{background-position:-150% 0}}
-.view-enter{animation:pageIn .45s var(--ease) both}
+/* round 2: 'backwards' (not 'both') so no transform stays on main after the page-enter animation; a leftover transform un-pins position:fixed bars */
+.view-enter{animation:pageIn .45s var(--ease) backwards}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
 .num{font-variant-numeric:tabular-nums}
 
@@ -607,6 +624,7 @@ footer .cols .txt{display:block;color:var(--ink-2);padding:3px 0}
   .detail aside.book{display:none}
   .sticky-book{display:flex;position:fixed;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 76px);z-index:54;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:22px}
   .sticky-book b{font-size:18px}
+  .co-page{padding-bottom:110px}
   .areas,.seasons{grid-template-columns:repeat(2,1fr)}
   footer .cols{grid-template-columns:1fr 1fr}
 }
@@ -741,8 +759,8 @@ footer .cols .txt{display:block;color:var(--ink-2);padding:3px 0}
     <p class="muted" style="margin:0">Morganton, Georgia 30560 · 1-800-555-0199</p>
    </div>
    <div><strong>Stay</strong><a href="#/stays">All cabins</a><a href="#/compare">Compare</a><a href="#/saved">Saved</a><a href="#/trip">My trip</a></div>
-   <div><strong>Plan</strong><a href="#/extras">Extras &amp; packages</a><a href="#/area">Attractions</a><a href="#/help">Policies &amp; FAQ</a></div>
-   <div><strong>Company</strong><a href="#/about">About us</a><span class="txt">Call 1-800-555-0199</span><a href="#/help">Send a message</a><a href="atrc-design-system.html">Design system ↗</a></div>
+   <div><strong>Plan</strong><a href="#/extras">Extras &amp; packages</a><a href="#/area">Attractions</a><a href="#/help">Policies &amp; FAQ</a><a href="#/terms">Rental terms</a></div>
+   <div><strong>Company</strong><a href="#/about">About us</a><span class="txt">Call 1-800-555-0199</span><span class="txt">24/7 guest hotline 706-555-0142</span><a href="#/help">Send a message</a><a href="atrc-design-system.html">Design system ↗</a></div>
   </div>
   <div class="seals"><img src="images/new/seal-tripadvisor.png" alt="TripAdvisor" loading="lazy"><img src="images/new/seal-bbb.jpg" alt="Better Business Bureau" loading="lazy"><img src="images/new/seal-logcabinhub.png" alt="Log Cabin Hub" loading="lazy"></div>
   <p class="proto">v4 concept prototype · cabin data and rates from the April 2021 site · availability is simulated · no bookings or payments are made</p>
@@ -828,10 +846,11 @@ const SEASONS_TXT=[['Spring','Dogwood blossoms, wild azaleas and mountain laurel
 const FAQ=[
  ['Booking','How much is due when I book?','A 35% deposit of the rent. The balance is due when you arrive. If you book within 14 days of arrival, the full amount is due at booking.'],
  ['Booking','Is there a security deposit?','Yes, $350, held at check-in by card or cash. It is refunded within 14 days of departure.'],
+ ['Stay','What if something goes wrong during my stay?','Call the 24/7 hotline, 706-555-0142, for heat, power, water, lockouts or the hot tub. It is also on the welcome sheet in every cabin. Life-threatening? Call 911 first.'],
  ['Booking','What is the minimum age to rent?','25. Waterside Retreat is for adults 18 and over only.'],
  ['Booking','Are there discounts?','Rent 6 nights and the 7th is free, at every cabin. Returning guests and military get 5% off the rent.'],
  ['Cancellations','Can I cancel?','Deposits are non-refundable. Within 14 days of arrival, the full stay is non-refundable. We recommend trip insurance.'],
- ['Pets','Can I bring my dog?','Most cabins welcome dogs. The pet fee is $10 to $30 per dog per night depending on size and breed, added to your balance on arrival.'],
+ ['Pets','Can I bring my dog?','Most cabins welcome dogs. The pet fee is per dog, per night, by size: $10 small, $20 medium, $30 large. Add your dog when you pick guests and it is part of your total.'],
  ['Stay','When is check-in?','From 3 pm. Your arrival email has the directions to your cabin. Please drive to the cabin, not to the office.'],
  ['Stay','What is provided?','Linens, towels, pillows and blankets, plus a starter supply of paper goods, soaps and detergent, and firewood in season.'],
  ['Stay','Is there Wi-Fi?','Every cabin has complimentary wireless internet.']];
@@ -868,7 +887,13 @@ const I={
  x:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
  sliders:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
 };
-const PET_LABEL={pets:'Pets welcome',dogs:'Dogs welcome',none:'No pets'};
+const PET_LABEL={pets:'Dogs welcome',dogs:'Dogs welcome',none:'No pets'};
+const pl=(n,w,ws)=>n+' '+(n===1?w:(ws||w+'s'));
+/* round 2: pet fee by dog size (placeholder bands; the 2021 site only says $10–$30 by size and breed) */
+const DOG_SIZES={s:['Small','under 25 lb',10],m:['Medium','25 to 60 lb',20],l:['Large','over 60 lb',30]};
+const DOG_MAX=c=>/^Small dogs/.test(c.petNote)?'s':/^Small and medium/.test(c.petNote)?'m':'l';
+const sizeOk=(c,z)=>'sml'.indexOf(z)<='sml'.indexOf(DOG_MAX(c));
+const HOTLINE='706-555-0142';
 
 /* ---------- seasons (2021 rate card) ---------- */
 function nthWeekday(y,m,wd,n){if(n>0){const d=new Date(y,m,1);return new Date(y,m,1+((wd-d.getDay()+7)%7)+7*(n-1))}const d=new Date(y,m+1,0);return new Date(y,m,d.getDate()-((d.getDay()-wd+7)%7))}
@@ -894,7 +919,7 @@ function booked(slug){if(AV[slug])return AV[slug];const r=rng(hashStr(slug)),set
 function isFree(slug,a,b){const B=booked(slug);for(let d=D(a);d<D(b);d=addDays(d,1))if(B.has(S(d)))return false;return true}
 
 /* ---------- state ---------- */
-const st=Object.assign({start:null,end:null,adults:2,children:0,dogs:0,filters:[],tiers:[],beds:0,onlyAvail:true,sort:'rec',returning:false,military:false},store.get('search',{}));
+const st=Object.assign({start:null,end:null,adults:2,children:0,dogs:0,filters:[],tiers:[],beds:0,dogSize:'m',onlyAvail:true,sort:'rec',returning:false,military:false},store.get('search',{}));
 if(st.start&&(D(st.start)<=TODAY||!st.end))st.start=st.end=null;
 const saveSt=()=>store.set('search',st);
 let saved=new Set(store.get('saved',[]));
@@ -909,14 +934,15 @@ function quote(c,a,b,g){g=g||st;if(!a||!b)return null;const n=nightsBetween(a,b)
  const freeAmt=free?nights.map(x=>x.rate).sort((x,y)=>x-y).slice(0,free).reduce((t,x)=>t+x,0):0;
  let extra=0;nights.forEach(x=>{const base=x.k==='prime'?c.primeBase:4;extra+=Math.max(0,g.adults-base)*c.extraFee});
  const discPct=(g.returning?5:0)+(g.military?5:0),disc=Math.round((rentRaw-freeAmt)*discPct/100);
- const rent=rentRaw-freeAmt+extra-disc,cleaning=c.cleaning,svc=30,tax=Math.round((rent+cleaning)*.13),total=rent+cleaning+svc+tax;
+ const rent=rentRaw-freeAmt+extra-disc,cleaning=c.cleaning,svc=30,tax=Math.round((rent+cleaning)*.13);
+ const z=g.dogSize||'m',petRate=DOG_SIZES[z][2],pet=g.dogs>0&&c.pets!=='none'?g.dogs*petRate*n:0,total=rent+cleaning+svc+tax+pet;
  const mix={};nights.forEach(x=>mix[x.k]=(mix[x.k]||0)+1);
  const within14=daysUntil(a)<14,deposit=within14?total:Math.round(rent*.35);
- return{n,nights,mix,minN:se0.min,minWhy:se0.why,minOk:n>=se0.min,rentRaw,free,freeAmt,extra,disc,discPct,rent,cleaning,svc,tax,total,deposit,balance:total-deposit,within14,
-  avail:isFree(c.slug,a,b),guestsOk:g.adults+g.children<=c.sleeps,petsOk:!(g.dogs>0)||c.pets!=='none'}}
+ return{n,nights,mix,minN:se0.min,minWhy:se0.why,minOk:n>=se0.min,rentRaw,free,freeAmt,extra,disc,discPct,rent,cleaning,svc,tax,pet,petRate,dogSize:z,dogs:g.dogs,total,deposit,balance:total-deposit,within14,
+  avail:isFree(c.slug,a,b),guestsOk:g.adults+g.children<=c.sleeps,petsOk:!(g.dogs>0)||(c.pets!=='none'&&sizeOk(c,z))}}
 const okQ=q=>q&&q.avail&&q.minOk&&q.guestsOk&&q.petsOk;
 const mixText=q=>Object.entries(q.mix).map(([k,v])=>v+' '+SEASON_NAME[k]).join(', ');
-const guestsText=()=>{const g=st.adults+st.children;let t=g+' guest'+(g>1?'s':'');if(st.dogs)t+=' · '+st.dogs+' dog'+(st.dogs>1?'s':'');return t};
+const guestsText=()=>{const g=st.adults+st.children;let t=g+' guest'+(g>1?'s':'');if(st.dogs)t+=' · '+st.dogs+' '+DOG_SIZES[st.dogSize||'m'][0].toLowerCase()+' dog'+(st.dogs>1?'s':'');return t};
 const datesText=()=>st.start&&st.end?fmt(st.start)+' – '+fmt(st.end):'Add dates';
 
 /* ---------- UI primitives ---------- */
@@ -980,7 +1006,7 @@ const extraCard=e=>'<article class="cc"><div class="ph" style="aspect-ratio:16/1
 const areaCard=a=>'<div class="area"><img src="'+a[2]+'" alt="" loading="lazy"><div><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div></div>';
 
 /* stays */
-function results(){const g=st.adults+st.children;let all=CABINS.filter(c=>{if(g>c.sleeps)return false;if(st.dogs>0&&c.pets==='none')return false;if(st.beds&&c.beds<st.beds)return false;
+function results(){const g=st.adults+st.children;let all=CABINS.filter(c=>{if(g>c.sleeps)return false;if(st.dogs>0&&(c.pets==='none'||!sizeOk(c,st.dogSize||'m')))return false;if(st.beds&&c.beds<st.beds)return false;
   if(st.tiers.length&&!st.tiers.includes(c.tier))return false;for(const f of st.filters)if(!c.tags.includes(f))return false;return true});
  const hasD=st.start&&st.end;let list=all.map(c=>({c,q:hasD?quote(c,st.start,st.end):null}));const bookedN=hasD?list.filter(x=>!x.q.avail).length:0;
  if(hasD&&st.onlyAvail)list=list.filter(x=>x.q.avail);
@@ -994,7 +1020,7 @@ function filterControls(){return '<div class="field"><span class="lbl">Your trip
  '<button class="btn ghost small" data-act="clear">Clear filters</button>'}
 P.stays=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div><div class="eyebrow">Look &amp; book</div><h1 style="font-size:clamp(32px,4.4vw,48px);margin-top:8px">Find your cabin</h1></div></div>'+
  '<div class="stays"><aside class="filters glass" id="filtersDesk" aria-label="Filters">'+filterControls()+'</aside><div>'+
- '<button class="summary-pill glass" data-act="mfilters"><span aria-hidden="true">'+I.search.replace('<svg','<svg width="20" height="20"')+'</span><div><b>'+datesText()+'</b><small>'+guestsText()+(st.filters.length||st.beds||st.tiers.length?' · '+(st.filters.length+(st.beds?1:0)+st.tiers.length)+' filters':'')+'</small></div><span class="icon-btn" aria-hidden="true">'+I.sliders+'</span></button>'+
+ '<button class="summary-pill glass" data-act="mfilters"><span aria-hidden="true">'+I.search.replace('<svg','<svg width="20" height="20"')+'</span><div><b>'+datesText()+'</b><small>'+guestsText()+(st.filters.length||st.beds||st.tiers.length?' · '+pl(st.filters.length+(st.beds?1:0)+st.tiers.length,'filter'):'')+'</small></div><span class="icon-btn" aria-hidden="true">'+I.sliders+'</span></button>'+
  '<div class="toolbar"><p class="muted" id="count" aria-live="polite" style="margin:0"></p><label class="row" style="gap:8px;font-size:14px"><span class="muted">Sort</span><select class="sel" data-act="sort"><option value="rec">Recommended</option><option value="price">'+(st.start?'Total price':'Nightly price')+'</option><option value="sleeps">Most space</option></select></label></div>'+
  '<div class="grid" id="results"></div></div></div></div>';
 function renderResults(){const box=$('#results');if(!box)return;const {list,bookedN}=results();
@@ -1015,8 +1041,10 @@ function bookInner(c){const q=st.start&&st.end?quote(c,st.start,st.end):null;let
   (q.extra?'<div><span>Extra adults</span><span class="num">'+money(q.extra)+'</span></div>':'')+
   (q.disc?'<div class="disc"><span>'+q.discPct+'% guest discount</span><span class="num">−'+money(q.disc)+'</span></div>':'')+
   '<div><span>Cleaning</span><span class="num">'+money(q.cleaning)+'</span></div><div><span>Guest services</span><span class="num">'+money(q.svc)+'</span></div><div><span>Lodging tax (13%)</span><span class="num">'+money(q.tax)+'</span></div>'+
-  '<div class="tot"><span>Total</span><span class="num" data-total>'+money(q.total)+'</span></div>'+
-  '<div class="sub"><span>'+(q.within14?'Due today (arriving within 14 days)':'Due today: 35% deposit')+'</span><span class="num">'+money(q.deposit)+'</span></div>'+(st.dogs?'<div class="sub"><span>Pet fee, paid on arrival</span><span>$10–$30/dog/night</span></div>':'')+'</div>'}
+  (q.pet?'<div><span>Pet fee <span class="sub">('+pl(q.dogs,DOG_SIZES[q.dogSize][0].toLowerCase()+' dog')+' × '+q.n+' nights × '+money(q.petRate)+')</span></span><span class="num">'+money(q.pet)+'</span></div>':'')+
+  '<div class="tot"><span>Total, every fee and tax</span><span class="num" data-total>'+money(q.total)+'</span></div>'+
+  '<div class="sub"><span>'+(q.within14?'Due today (arriving within 14 days, paid in full)':'Due today: 35% of the '+money(q.rent)+' rent')+'</span><span class="num">'+money(q.deposit)+'</span></div>'+
+  '<div class="sub"><span>Due on arrival</span><span class="num">'+money(q.balance)+'</span></div></div>'}
  return '<div class="from"><b class="num">'+(q?money(Math.round(q.total/q.n)):money(c.rates.off))+'</b> '+(q?'avg / night, all in':'/ night off-season')+'</div>'+
   '<div class="pick"><button data-act="dates" data-slug="'+c.slug+'"><small>Check in</small><span>'+(st.start?fmt(st.start,{weekday:'short',month:'short',day:'numeric'}):'Add date')+'</span></button><button data-act="dates" data-slug="'+c.slug+'"><small>Check out</small><span>'+(st.end?fmt(st.end,{weekday:'short',month:'short',day:'numeric'}):'Add date')+'</span></button><button class="full" data-act="guests" data-slug="'+c.slug+'"><small>Guests</small><span>'+guestsText()+'</span></button></div>'+
   notes+lines+
@@ -1024,23 +1052,23 @@ function bookInner(c){const q=st.start&&st.end?quote(c,st.start,st.end):null;let
 function syncBook(c){const prev=$('[data-total]');const pv=prev?+(prev.dataset.v||0)||parseInt(prev.textContent.replace(/\D/g,''))||0:0;
  $$('[data-bk]').forEach(el=>el.innerHTML=bookInner(c));const q=st.start&&st.end?quote(c,st.start,st.end):null;
  $$('[data-total]').forEach(el=>{el.dataset.v=pv;if(q)countUp(el,q.total)});
- const sb=$('.sticky-book');if(sb)sb.innerHTML=stickyInner(c);const cal=$('#inlineCal');if(cal)cal.innerHTML=calendar(c.slug,calView)}
+ const sb=$('.sticky-book');if(sb)sb.innerHTML=stickyInner(c);paintInline(c.slug)}
 const stickyInner=c=>{const q=st.start&&st.end?quote(c,st.start,st.end):null;return '<div><b class="num">'+(q?money(q.total):money(c.rates.off))+'</b> <span class="muted" style="font-size:14px">'+(q?'total · '+q.n+' nights':'/ night')+'</span><div class="hint">'+(q?datesText():'Off-season, before fees')+'</div></div>'+(okQ(q)?'<a class="btn gold" href="#/book/'+c.slug+'">Reserve</a>':'<button class="btn" data-act="mbook" data-slug="'+c.slug+'">'+(q?'Review':'Check dates')+'</button>')};
 let calView=null;
-P.cabin=slug=>{const c=BY[slug];if(!c)return P.stays();calView=st.start?D(st.start):new Date(TODAY);calView.setDate(1);
+P.cabin=slug=>{const c=BY[slug];if(!c)return P.stays();calPend=null;calView=st.start?D(st.start):new Date(TODAY);calView.setDate(1);
  const sim=CABINS.filter(x=>x!==c&&(x.tier===c.tier||Math.abs(x.sleeps-c.sleeps)<=1)).slice(0,6);
  return '<div class="wrap" style="margin-top:8px"><div class="row between"><a class="back" href="#/stays" data-act="back">'+I.left+' All cabins</a><div class="row" style="gap:8px"><button class="icon-btn" data-act="share" data-slug="'+c.slug+'" aria-label="Share">'+I.share+'</button><button class="icon-btn" data-act="heart" data-slug="'+c.slug+'" aria-pressed="'+saved.has(c.slug)+'" aria-label="Save '+esc(c.name)+'" style="color:var(--ink)">'+I.heart+'</button></div></div>'+
  '<div style="margin:14px 0 18px"><div class="eyebrow tier-'+c.tier+'">'+TIERS[c.tier]+'</div><h1 style="font-size:clamp(34px,5vw,56px);margin-top:8px">'+esc(c.name)+'</h1><p class="muted" style="margin:6px 0 0">'+esc(c.view)+' · near Blue Ridge, Georgia</p></div>'+
  '<div class="gal">'+c.imgs.slice(0,3).map((u,i)=>'<button data-act="lightbox" data-slug="'+c.slug+'" data-i="'+i+'" aria-label="Open photo '+(i+1)+'"><img src="'+u+'" alt="'+esc(c.name)+' photo '+(i+1)+'">'+(i===0?'<span class="all">View '+c.imgs.length+' photos</span>':'')+'</button>').join('')+'</div>'+
  '<div class="detail"><div>'+
- '<div class="facts-row"><div class="fact"><span>👥</span>Sleeps '+c.sleeps+'</div><div class="fact"><span>🛏️</span>'+c.beds+' bedrooms · '+esc(c.bedsText)+'</div><div class="fact"><span>🐾</span>'+PET_LABEL[c.pets]+'</div><div class="fact"><span>♨️</span>Private hot tub</div></div>'+
+ '<div class="facts-row"><div class="fact"><span>👥</span>Sleeps '+c.sleeps+'</div><div class="fact"><span>🛏️</span>'+pl(c.beds,'bedroom')+' · '+esc(c.bedsText)+'</div><div class="fact"><span>🐾</span>'+PET_LABEL[c.pets]+'</div><div class="fact"><span>♨️</span>Private hot tub</div></div>'+
  '<nav class="subnav glass" aria-label="Sections"><a href="#ov" data-act="jump" class="on">Overview</a><a href="#av" data-act="jump">Availability</a><a href="#rt" data-act="jump">Rates</a><a href="#po" data-act="jump">Policies</a><a href="#si" data-act="jump">Similar</a></nav>'+
  '<div class="blk" id="ov"><p class="lead" style="margin-top:0">'+esc(c.highlight)+'</p><ul class="glance">'+c.glance.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><div class="row" style="margin-top:14px;gap:6px">'+c.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div>'+
- '<div class="blk" id="av"><div class="row between"><h2>Availability</h2><div class="calnav"><button class="icon-btn" data-act="calnav" data-d="-1" aria-label="Previous month">'+I.left+'</button><button class="icon-btn" data-act="calnav" data-d="1" aria-label="Next month">'+I.right+'</button></div></div><div id="inlineCal">'+calendar(c.slug,calView)+'</div></div>'+
+ '<div class="blk" id="av"><div class="row between"><h2>Availability</h2><div class="calnav"><button class="icon-btn" data-act="calnav" data-d="-1" aria-label="Previous month">'+I.left+'</button><button class="icon-btn" data-act="calnav" data-d="1" aria-label="Next month">'+I.right+'</button></div></div><p class="cal-msg" id="inlineMsg" aria-live="polite">'+inlineMsg(c.slug)+'</p><div id="inlineCal">'+calendar(c.slug,calView)+'</div></div>'+
  '<div class="blk" id="rt"><h2>Rates</h2><table class="rates"><thead><tr><th>Season</th><th>Per night</th><th>Per week</th></tr></thead><tbody>'+
  [['off','Off','Most of the year · 2-night minimum'],['peak','Peak','Holiday weekends, Mar 5–Apr 15 (3 nights) · Jun 15–Aug 10, Oct 6–Nov 23 (4 nights)'],['prime','Prime','Nov 24–30 and Dec 19–Jan 3 · 5-night minimum']].map(r=>'<tr><td><i class="dot '+r[0]+'"></i><b>'+r[1]+'</b><div class="hint">'+r[2]+'</div></td><td class="num">'+money(c.rates[r[0]])+'</td><td class="num">'+money(c.rates[r[0]]*6)+'</td></tr>').join('')+
  '</tbody></table><p class="hint">A week is priced as 6 nights: the 7th is free. Rates cover '+(c.sleeps<=2?'up to 2 guests':'4 adults'+(c.primeBase>4?' (8 guests in Prime)':'')+'; extra adults are '+money(c.extraFee)+' per night. Children under 18 stay free')+'. Plus '+money(c.cleaning)+' cleaning, $30 guest services and 13% lodging tax, all shown in your total.</p></div>'+
- '<div class="blk" id="po"><h2>Good to know</h2><div class="tiles"><div class="card pad"><h3>💳 Paying</h3><p class="muted" style="margin:6px 0 0">35% deposit when you book, the rest on arrival. Within 14 days of arrival, it’s paid in full. $350 refundable security deposit at check-in.</p></div><div class="card pad"><h3>↩️ Cancelling</h3><p class="muted" style="margin:6px 0 0">Deposits are non-refundable, and so is the full stay within 14 days of arrival. Trip insurance is a good idea.</p></div><div class="card pad"><h3>🐾 Pets</h3><p class="muted" style="margin:6px 0 0">'+esc(c.petNote)+(c.pets!=='none'?' $10–$30 per dog per night, paid on arrival.':'')+'</p></div><div class="card pad"><h3>🔑 Arrival</h3><p class="muted" style="margin:6px 0 0">Check-in from 3 pm. Directions to the cabin come in your arrival email. Renters must be 25+.</p></div></div></div>'+
+ '<div class="blk" id="po"><h2>Good to know</h2><div class="tiles"><div class="card pad"><h3>💳 Paying</h3><p class="muted" style="margin:6px 0 0">A deposit of 35% of the rent when you book, the rest on arrival. Within 14 days of arrival, it’s paid in full. $350 refundable security deposit at check-in.</p></div><div class="card pad"><h3>↩️ Cancelling</h3><p class="muted" style="margin:6px 0 0">Deposits are non-refundable, and so is the full stay within 14 days of arrival. Trip insurance is a good idea.</p></div><div class="card pad"><h3>🐾 Pets</h3><p class="muted" style="margin:6px 0 0">'+esc(c.petNote)+(c.pets!=='none'?' $10, $20 or $30 per dog per night by size, included in your total.':'')+'</p></div><div class="card pad"><h3>🔑 Arrival</h3><p class="muted" style="margin:6px 0 0">Check-in from 3 pm. Directions to the cabin come in your arrival email. Renters must be 25+.</p></div></div></div>'+
  '<div class="blk" id="si" style="border:0"><h2>You might also like</h2><div class="rail">'+sim.map((x,i)=>card(x,{i,compare:false})).join('')+'</div></div>'+
  '</div><aside class="book glass" data-bk aria-label="Price and booking">'+bookInner(c)+'</aside></div></div>'+
  '<div class="sticky-book glass">'+stickyInner(c)+'</div>'};
@@ -1058,14 +1086,20 @@ function calendar(slug,view,sel){sel=sel||{a:st.start,b:st.end};const months=[0,
    if((first+d)%7===0)cells+='</tr><tr>'}
   return '<div><div class="mh">'+m.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</div><table><thead><tr>'+['S','M','T','W','T','F','S'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody><tr>'+cells+'</tr></tbody></table></div>'}).join('')+'</div>'+
   '<div class="cal-foot"><div class="legend"><span><i class="dot off"></i>Off</span><span><i class="dot peak"></i>Peak</span><span><i class="dot prime"></i>Prime</span>'+(slug?'<span><s>12</s> Booked</span>':'')+'</div><span>'+(slug?'Prices are per night · availability is simulated':'Season dots show rates and minimum stays')+'</span></div>'}
-let calSel=null,calSlug=null;
-function openDates(slug){calSlug=slug||null;calSel={a:st.start,b:st.end};calView=st.start?D(st.start):new Date(TODAY);calView.setDate(1);
- openSheet('When are you going?','<div class="row between" style="margin-bottom:10px"><p class="muted" id="calMsg" style="margin:0">'+calMsgText()+'</p><div class="calnav"><button class="icon-btn" data-act="calnav" data-d="-1" aria-label="Previous month">'+I.left+'</button><button class="icon-btn" data-act="calnav" data-d="1" aria-label="Next month">'+I.right+'</button></div></div><div id="sheetCal">'+calendar(calSlug,calView,calSel)+'</div>',
+let calSel=null,calSlug=null,calPend=null,calMode=null,chg=null;
+function inlineSel(slug){return calPend&&calPend.slug===slug?{a:calPend.a,b:null}:{a:st.start,b:st.end}}
+function inlineMsg(slug){if(calPend&&calPend.slug===slug){const se=season(calPend.a);return 'Check-in <b>'+fmt(calPend.a,{weekday:'short',month:'short',day:'numeric'})+'</b>. Now tap your check-out day ('+SEASON_NAME[se.k]+'-season arrivals need '+se.min+'+ nights). <button class="linkbtn" data-act="inlineClear">Start over</button>'}
+ if(st.start&&st.end)return '<b>'+fmt(st.start,{weekday:'short',month:'short',day:'numeric'})+' → '+fmt(st.end,{weekday:'short',month:'short',day:'numeric'})+'</b> · '+pl(nightsBetween(st.start,st.end),'night')+'. Tap any day to pick a new check-in.';
+ return 'Tap your check-in day, then your check-out day.'}
+function paintInline(slug){const ic=$('#inlineCal');if(ic)ic.innerHTML=calendar(slug,calView,inlineSel(slug));const m=$('#inlineMsg');if(m)m.innerHTML=inlineMsg(slug)}
+function openDates(slug,mode){calMode=mode||null;calSlug=slug||null;calSel=mode==='trip'?{a:trip.start,b:trip.end}:{a:st.start,b:st.end};calView=calSel.a?D(calSel.a):new Date(TODAY);calView.setDate(1);
+ openSheet(mode==='trip'?'Pick your new dates':'When are you going?','<div class="row between" style="margin-bottom:10px"><p class="muted" id="calMsg" style="margin:0">'+calMsgText()+'</p><div class="calnav"><button class="icon-btn" data-act="calnav" data-d="-1" aria-label="Previous month">'+I.left+'</button><button class="icon-btn" data-act="calnav" data-d="1" aria-label="Next month">'+I.right+'</button></div></div><div id="sheetCal">'+calendar(calSlug,calView,calSel)+'</div>',
   {foot:'<button class="btn ghost small" data-act="calClear">Clear</button><button class="btn" data-act="calDone">Done</button>'})}
-function calMsgText(){if(!calSel.a)return 'Pick your check-in day.';if(!calSel.b){const se=season(calSel.a);return 'Now pick check-out. '+SEASON_NAME[se.k]+' arrivals need '+se.min+'+ nights.'}const n=nightsBetween(calSel.a,calSel.b),se=season(calSel.a);return n+' nights · '+fmt(calSel.a)+' – '+fmt(calSel.b)+(n<se.min?' · ⚠️ needs '+se.min+'+ nights':' ✓')}
-function redrawCal(){const sc=$('#sheetCal');if(sc&&$('#sheet').classList.contains('on')){sc.innerHTML=calendar(calSlug,calView,calSel);$('#calMsg').textContent=calMsgText()}else{const ic=$('#inlineCal');if(ic)ic.innerHTML=calendar(curSlug(),calView)}}
+function calMsgText(){if(!calSel.a)return 'Pick your check-in day.';if(!calSel.b){const se=season(calSel.a);return 'Now pick check-out. '+SEASON_NAME[se.k]+'-season arrivals need '+se.min+'+ nights.'}const n=nightsBetween(calSel.a,calSel.b),se=season(calSel.a);return n+' nights · '+fmt(calSel.a)+' – '+fmt(calSel.b)+(n<se.min?' · ⚠️ needs '+se.min+'+ nights':' ✓')}
+function redrawCal(){const sc=$('#sheetCal');if(sc&&$('#sheet').classList.contains('on')){sc.innerHTML=calendar(calSlug,calView,calSel);$('#calMsg').textContent=calMsgText()}else paintInline(curSlug())}
 function openGuests(slug){const c=slug?BY[slug]:null;const row=(k,l,h,min,max)=>'<div class="stepper"><div><b>'+l+'</b><div class="hint">'+h+'</div></div><div class="ctl"><button data-act="step" data-k="'+k+'" data-d="-1" aria-label="Fewer '+l+'"'+(st[k]<=min?' disabled':'')+'>−</button><output class="num" id="o_'+k+'">'+st[k]+'</output><button data-act="step" data-k="'+k+'" data-d="1" aria-label="More '+l+'"'+(st[k]>=max?' disabled':'')+'>+</button></div></div>';
- openSheet('Who’s coming?',row('adults','Adults','Age 18+',1,16)+row('children','Children','Under 18 stay free',0,10)+row('dogs','Dogs','Most cabins welcome dogs',0,3)+(c?'<p class="hint">'+esc(c.name)+' sleeps up to '+c.sleeps+'. '+esc(c.petNote)+'</p>':'<p class="hint">We’ll only show cabins that fit your group.</p>'),{foot:'<span class="muted" id="gSum">'+guestsText()+'</span><button class="btn" data-act="close">Done</button>',onClose:afterTrip})}
+ openSheet('Who’s coming?',row('adults','Adults','Age 18+',1,16)+row('children','Children','Under 18 stay free',0,10)+row('dogs','Dogs','Most cabins welcome dogs',0,3)+'<div id="dogSizeBox"'+(st.dogs?'':' hidden')+'>'+dogSizeChips(c)+'</div>'+(c?'<p class="hint">'+esc(c.name)+' sleeps up to '+c.sleeps+'. '+esc(c.petNote)+'</p>':'<p class="hint">We’ll only show cabins that fit your group.</p>'),{foot:'<span class="muted" id="gSum">'+guestsText()+'</span><button class="btn" data-act="close">Done</button>',onClose:afterTrip})}
+function dogSizeChips(c){return '<div class="field" style="margin-top:10px"><span class="lbl" id="dsl">Dog size (sets the pet fee)</span><div class="row" role="group" aria-labelledby="dsl" style="gap:6px">'+Object.entries(DOG_SIZES).map(([k,v])=>'<button class="chip" data-act="dogSize" data-z="'+k+'" aria-pressed="'+((st.dogSize||'m')===k)+'">'+v[0]+' · '+v[1]+' · '+money(v[2])+'/night</button>').join('')+'</div>'+(c&&c.pets!=='none'&&!sizeOk(c,st.dogSize||'m')?'<p class="hint" style="color:var(--bad)">'+esc(c.name)+' takes '+esc(c.petNote.toLowerCase().replace(/\.$/,''))+' only.</p>':'')+'</div>'}
 function curSlug(){const m=location.hash.match(/^#\/(cabin|book)\/([\w-]+)/);return m?m[2]:null}
 function afterTrip(){saveSt();syncHero();const s=curSlug();const r=routeName();if(r==='cabin'&&s)syncBook(BY[s]);else if(r==='stays')refreshStays();else if(r==='book')rerender();else if(r==='compare')rerender()}
 function syncHero(){const a=$('#hsDates'),b=$('#hsGuests'),c=$('#hsBeds');if(a)a.textContent=datesText();if(b)b.textContent=guestsText();if(c)c.textContent=bedsText()}
@@ -1086,7 +1120,7 @@ const STEPS=['Your stay','Extras','Details & payment'];
 function extrasTotal(){return Object.entries(bk.extras).filter(([k,v])=>v.on).reduce((t,[k,v])=>{const e=EXTRAS.find(x=>x.id===k);return t+(e.price?(v.alt&&e.alt?e.alt.price:e.price):0)},0)}
 function summaryAside(c,q){const ex=Object.entries(bk.extras).filter(([k,v])=>v.on).map(([k,v])=>{const e=EXTRAS.find(x=>x.id===k);return '<div><span>'+esc(e.name)+(v.alt?' (in cabin)':'')+'</span><span class="num">'+(e.price?money(v.alt&&e.alt?e.alt.price:e.price):'At cost')+'</span></div>'}).join('');const et=extrasTotal();
  return '<aside class="book glass"><div class="row" style="gap:12px;flex-wrap:nowrap"><img src="'+c.imgs[0]+'" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:12px"><div><b>'+esc(c.name)+'</b><div class="hint">'+datesText()+' · '+guestsText()+'</div></div></div>'+
- '<div class="lines"><div><span>Stay, fees and tax</span><span class="num">'+money(q.total)+'</span></div>'+ex+'<div class="tot"><span>Trip total</span><span class="num">'+money(q.total+et)+'</span></div><div class="sub"><span>Due today</span><span class="num">'+money(q.deposit+(q.within14?et:0))+'</span></div><div class="sub"><span>Due on arrival</span><span class="num">'+money(q.balance+(q.within14?0:et))+'</span></div><div class="sub"><span>Security deposit hold at check-in</span><span>$350</span></div></div>'+
+ '<div class="lines"><div><span>Stay, fees and tax</span><span class="num">'+money(q.total)+'</span></div>'+ex+'<div class="tot"><span>Trip total</span><span class="num">'+money(q.total+et)+'</span></div><div class="sub"><span>Due today'+(q.within14?'':' (35% of rent)')+'</span><span class="num">'+money(q.deposit+(q.within14?et:0))+'</span></div><div class="sub"><span>Due on arrival</span><span class="num">'+money(q.balance+(q.within14?0:et))+'</span></div><div class="sub"><span>Security deposit hold at check-in</span><span>$350</span></div></div>'+
  '<div class="alert alert-info sm">🔒 <span>Prototype: no payment is taken and nothing is booked.</span></div></aside>'}
 P.book=slug=>{const c=BY[slug];if(!c)return P.stays();const q=st.start&&st.end?quote(c,st.start,st.end):null;
  if(!okQ(q))return '<div class="wrap" style="margin-top:20px"><div class="empty glass"><div style="font-size:44px">📅</div><h1 style="font-size:32px">Pick dates that work for '+esc(c.name)+'</h1><p class="muted">'+(q?(!q.avail?'Some nights are booked.':!q.minOk?'These dates need at least '+q.minN+' nights.':!q.guestsOk?'It sleeps up to '+c.sleeps+'.':'It doesn’t take pets.'):'Choose check-in and check-out first.')+'</p><div class="row"><button class="btn" data-act="dates" data-slug="'+slug+'">Choose dates</button><a class="btn ghost" href="#/cabin/'+slug+'">Back to cabin</a></div></div></div>';
@@ -1095,25 +1129,29 @@ P.book=slug=>{const c=BY[slug];if(!c)return P.stays();const q=st.start&&st.end?q
  if(bk.step===1)main='<h2>Your stay</h2><div class="card pad" style="margin-top:14px;display:grid;gap:14px"><div class="pick"><button data-act="dates" data-slug="'+slug+'"><small>Check in · from 3 pm</small><span>'+fmt(st.start,{weekday:'short',month:'short',day:'numeric'})+'</span></button><button data-act="dates" data-slug="'+slug+'"><small>Check out</small><span>'+fmt(st.end,{weekday:'short',month:'short',day:'numeric'})+'</span></button><button class="full" data-act="guests" data-slug="'+slug+'"><small>Guests</small><span>'+guestsText()+'</span></button></div>'+
   '<div class="lines">'+bookInner(c).split('<div class="lines">')[1].split('</div><a')[0]+'</div>'+
   '<div class="row"><label class="switch"><input type="checkbox" data-act="disc" data-k="returning" '+(st.returning?'checked':'')+'><span class="tr"></span>I’ve stayed with you before</label><label class="switch"><input type="checkbox" data-act="disc" data-k="military" '+(st.military?'checked':'')+'><span class="tr"></span>Military</label></div><p class="hint" style="margin:-6px 0 0">5% off the rent for each. We may ask for proof at check-in.</p></div>'+
-  '<h3 style="margin-top:24px">When you can cancel</h3><div class="timeline"><div><b>Today</b>Deposit of '+money(q.deposit)+' is non-refundable</div><div><b>'+(q.within14?'Now':fmt(S(addDays(D(st.start),-14)),{month:'short',day:'numeric'}))+'</b>Full stay becomes non-refundable</div><div><b>'+fmt(st.start)+'</b>Check in from 3 pm</div></div><p class="hint">Trip insurance can cover the rest if plans change.</p>'+
+  '<h3 style="margin-top:24px">When you can cancel</h3><div class="timeline"><div><b>Today</b>'+(q.within14?'Full payment of '+money(q.deposit)+' is non-refundable':'Deposit of '+money(q.deposit)+' (35% of rent) is non-refundable')+'</div><div><b>'+(q.within14?'Now':fmt(S(addDays(D(st.start),-14)),{month:'short',day:'numeric'}))+'</b>Full stay becomes non-refundable</div><div><b>'+fmt(st.start)+'</b>Check in from 3 pm</div></div><p class="hint">Trip insurance can cover the rest if plans change.</p>'+
   '<div class="row" style="margin-top:20px"><button class="btn gold" data-act="bstep" data-d="1">Continue to extras</button></div>';
  if(bk.step===2)main='<h2>Make it special</h2><p class="muted">Your stay starts in '+du+' days. Extras that need more notice than that are switched off.</p><div style="display:grid;gap:14px">'+EXTRAS.map(e=>{const need=e.notice>=7?e.notice:Math.ceil(e.notice*7/5);const lock=du<need;const v=bk.extras[e.id]||{};
   return '<div class="extra'+(v.on?' on':'')+(lock?' locked':'')+'"><img src="'+e.img+'" alt=""><div><div class="row between"><h3>'+esc(e.name)+'</h3><b class="num">'+(e.price?money(v.alt&&e.alt?e.alt.price:e.price):'At cost')+'</b></div><p>'+esc(e.blurb)+'</p>'+
   (lock?'<span class="tag warn">Needs '+e.notice+(e.notice>=7?' days':' business days')+' notice</span>':'<div class="row"><label class="switch"><input type="checkbox" data-act="extra" data-id="'+e.id+'" '+(v.on?'checked':'')+'><span class="tr"></span>Add to my stay</label>'+(e.alt&&v.on?'<label class="switch"><input type="checkbox" data-act="extraAlt" data-id="'+e.id+'" '+(v.alt?'checked':'')+'><span class="tr"></span>'+e.alt.label+'</label>':'')+'</div>')+'</div></div>'}).join('')+'</div>'+
   '<div class="row" style="margin-top:20px"><button class="btn ghost" data-act="bstep" data-d="-1">Back</button><button class="btn gold" data-act="bstep" data-d="1">Continue</button></div>';
  if(bk.step===3){const f=bk.form;main='<h2>Who’s booking?</h2><form id="payForm" novalidate><div class="formgrid" style="margin-top:14px">'+
-  [['name','Full name','text','name'],['email','Email','email','email'],['phone','Mobile phone','tel','tel'],['zip','ZIP code','text','postal-code']].map(x=>'<div class="field"><label for="f_'+x[0]+'">'+x[1]+'</label><input class="input" id="f_'+x[0]+'" name="'+x[0]+'" type="'+x[2]+'" autocomplete="'+x[3]+'" value="'+esc(f[x[0]]||'')+'" required><span class="errtxt" id="e_'+x[0]+'"></span></div>').join('')+
+  [['name','Full name','text','name'],['email','Email','email','email'],['phone','Mobile phone','tel','tel'],['zip','ZIP code','text','postal-code']].map(x=>'<div class="field"><label for="f_'+x[0]+'">'+x[1]+'</label><input class="input" id="f_'+x[0]+'" name="'+x[0]+'" type="'+x[2]+'" autocomplete="'+x[3]+'" value="'+esc(f[x[0]]||'')+'" required aria-describedby="e_'+x[0]+'"'+(x[0]==='zip'?' inputmode="numeric" maxlength="5"':x[0]==='phone'?' inputmode="tel"':'')+'><span class="errtxt" id="e_'+x[0]+'" aria-live="polite"></span></div>').join('')+
   '<div class="field full"><span class="lbl">Card</span><div class="lockbox">💳 <span class="muted">Your card form would load here from the payment provider. This prototype doesn’t collect card details.</span></div></div>'+
-  '<label class="check agree full" style="border:0"><input type="checkbox" id="agree"><span>I agree to the <a href="#" data-act="terms">rental terms</a>, including the 25+ age rule and the cancellation policy.</span></label><span class="errtxt full" id="e_agree"></span></div>'+
+  '<label class="check agree full" style="border:0"><input type="checkbox" id="agree" aria-describedby="e_agree"><span>I agree to the <a href="#/terms" data-act="terms">rental terms</a>, including the 25+ age rule and the cancellation policy.</span></label><span class="errtxt full" id="e_agree"></span></div>'+
   '<div class="row" style="margin-top:20px"><button type="button" class="btn ghost" data-act="bstep" data-d="-1">Back</button><button class="btn gold" type="submit">Pay '+money(q.deposit+(q.within14?extrasTotal():0))+' and book</button></div></form>'}
- return '<div class="wrap" style="margin-top:12px"><a class="back" href="#/cabin/'+slug+'">'+I.left+' '+esc(c.name)+'</a>'+steps+'<div class="co"><div>'+main+'</div>'+summaryAside(c,q)+'</div></div>'};
-P.book.mount=slug=>{const f=$('#payForm');if(!f)return;
+ const et=extrasTotal(),tot=q.total+et,today=q.deposit+(q.within14?et:0),prev=lastCo&&lastCo.slug===slug?lastCo.v:tot;
+ return '<div class="wrap co-page" style="margin-top:12px"><a class="back" href="#/cabin/'+slug+'">'+I.left+' '+esc(c.name)+'</a>'+steps+'<div class="co"><div>'+main+'</div>'+summaryAside(c,q)+'</div></div>'+
+ '<div class="sticky-book co-bar glass" aria-live="polite"><div><b class="num" id="coTot" data-v="'+prev+'" data-to="'+tot+'">'+money(prev)+'</b> <span class="muted" style="font-size:14px">trip total</span><div class="hint">'+money(today)+' due today'+(et?' · includes '+money(et)+' in extras':'')+'</div></div><button class="btn ghost small" data-act="toSum">See breakdown</button></div>'};
+let lastCo=null;
+function coTick(slug){const el=$('#coTot');if(!el)return;const to=+el.dataset.to,from=+el.dataset.v;countUp(el,to);if(from!==to){const b=el.closest('.co-bar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}lastCo={slug,v:to}}
+P.book.mount=slug=>{coTick(slug);const f=$('#payForm');if(!f)return;
  const chk={name:v=>v.trim().length>1||'Add your name',email:v=>/^\S+@\S+\.\S+$/.test(v)||'Check the email address',phone:v=>v.replace(/\D/g,'').length>=10||'Add a 10-digit number',zip:v=>/^\d{5}$/.test(v.trim())||'5-digit ZIP'};
  const val=inp=>{const r=chk[inp.name](inp.value);const ok=r===true;inp.classList.toggle('err',!ok);inp.setAttribute('aria-invalid',String(!ok));$('#e_'+inp.name).textContent=ok?'':r;bk.form[inp.name]=inp.value;return ok};
  $$('.input',f).forEach(i=>{i.addEventListener('blur',()=>i.value&&val(i));i.addEventListener('input',()=>{bk.form[i.name]=i.value;if(i.classList.contains('err'))val(i)})});
  f.addEventListener('submit',e=>{e.preventDefault();const ok=$$('.input',f).map(val).every(Boolean);const ag=$('#agree').checked;$('#e_agree').textContent=ag?'':'Please agree to the rental terms';
   if(!ok||!ag){const bad=$('.input.err',f)||$('#agree');bad.focus();return}
-  const c=BY[slug],q=quote(c,st.start,st.end);trip={slug,start:st.start,end:st.end,adults:st.adults,children:st.children,dogs:st.dogs,total:q.total+extrasTotal(),deposit:q.deposit,balance:q.balance,extras:Object.keys(bk.extras).filter(k=>bk.extras[k].on).map(k=>({id:k,alt:!!bk.extras[k].alt})),code:'ATR-'+(hashStr(slug+st.start)%90000+10000),name:bk.form.name.split(' ')[0],made:Date.now(),checks:{}};
+  const c=BY[slug],q=quote(c,st.start,st.end);trip={slug,start:st.start,end:st.end,adults:st.adults,children:st.children,dogs:st.dogs,total:q.total+extrasTotal(),stay:q.total,dogSize:st.dogSize||'m',deposit:q.deposit,balance:q.balance,extras:Object.keys(bk.extras).filter(k=>bk.extras[k].on).map(k=>({id:k,alt:!!bk.extras[k].alt})),code:'ATR-'+(hashStr(slug+st.start)%90000+10000),name:bk.form.name.split(' ')[0],made:Date.now(),checks:{}};
   store.set('trip',trip);bk.step=1;bk.extras={};confetti();toast('You’re booked! Confirmation '+trip.code,'🎉');location.hash='#/trip'})};
 
 /* about */
@@ -1130,9 +1168,28 @@ P.about=()=>'<div class="wrap" style="margin-top:12px">'+
  '<section class="closing glass"><p>Experience the difference.</p><a class="btn gold" href="#/stays">Find your cabin</a></section>'+
  '</div>';
 
+/* change dates (round 2) */
+function reviewChange(){const c=BY[trip.slug],a=calSel.a,b=calSel.b;if(!a||!b||(a===trip.start&&b===trip.end)){closeSheet();return}
+ const q=quote(c,a,b,{adults:trip.adults,children:trip.children,dogs:trip.dogs,dogSize:trip.dogSize||'m'});const ex=trip.total-trip.stay,nt=q.total+ex,diff=nt-trip.total;
+ chg={start:a,end:b,total:nt,diff};closeSheet();
+ const prob=!q.avail?'Some of those nights are booked.':!q.minOk?'Arrivals then need at least '+q.minN+' nights.':'';
+ openSheet('Review your change','<div class="lines"><div><span>Now</span><span>'+fmt(trip.start)+' – '+fmt(trip.end)+'</span></div><div><span>New dates</span><b>'+fmt(a)+' – '+fmt(b)+' · '+pl(q.n,'night')+'</b></div><div><span>New trip total</span><span class="num">'+money(nt)+'</span></div><div class="tot"><span>Difference</span><span class="num">'+(diff>=0?'+':'−')+money(Math.abs(diff))+'</span></div></div>'+
+  (prob?'<div class="alert alert-warning sm" style="margin-top:14px">⚠️ <span>'+prob+'</span></div>':'<div class="alert alert-info sm" style="margin-top:14px">ℹ️ <span>Your '+money(trip.deposit)+' deposit moves with you. The difference is settled on arrival. Nothing changes until we confirm by email.</span></div>'),
+  {foot:'<button class="btn ghost" data-act="changeTrip">Pick other dates</button>'+(prob?'':'<button class="btn" data-act="sendChange">Send request</button>')})}
+
+/* terms (round 2) */
+const TERMS=[['💳','Booking and payment',['A 35% deposit of the rent is due when you book. The rest, including cleaning, guest services, tax and any pet fee, is due on arrival.','Book within 14 days of arrival and the full amount is due at booking.','A $350 security deposit is held at check-in by card or cash and refunded within 14 days of departure.']],
+ ['↩️','Changes and cancellations',['Deposits are non-refundable. Within 14 days of arrival, the full stay is non-refundable.','You can ask to move your dates from My Trip. If the new dates are free, your deposit moves with you. Any price difference is settled on arrival.','Cancellations and changes are official once you get our confirmation email. Trip insurance is a good idea.']],
+ ['👥','Who can stay',['The person renting must be 25 or older and stay at the cabin.','Each cabin has a maximum number of guests, shown on its page. Rates cover 4 adults (2 at cabins for two); extra adults pay a nightly fee. Children under 18 stay free.','Waterside Retreat is for adults 18 and over only.']],
+ ['🐾','Pets',['Dogs are welcome at most cabins. Cabins that take only small, or small and medium, dogs say so on their page.','The pet fee is per dog, per night, and is part of your total: Small (under 25 lb) $10, Medium (25 to 60 lb) $20, Large (over 60 lb) $30.','Please keep dogs off beds and furniture and never leave them alone in the cabin.']],
+ ['🔑','Arrival and departure',['Check-in is from 3 pm and check-out is by 11 am.','Directions arrive by email two days before check-in. Your door code and Wi-Fi arrive on check-in day.','Drive straight to the cabin, not the office. GPS can be unreliable in the mountains, so download offline maps.']],
+ ['🏡','During your stay',['No smoking inside any cabin. No parties or events without written approval.','Call the 24/7 hotline, '+HOTLINE+', for heat, power, water, lockouts or the hot tub. For anything life-threatening, call 911 first.']]];
+function termsBody(sheet){return '<div class="terms'+(sheet?' in-sheet':'')+'">'+TERMS.map(t=>'<section class="card pad"><h3><span aria-hidden="true">'+t[0]+'</span> '+t[1]+'</h3><ul>'+t[2].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>').join('')+'</div><p class="hint" style="margin-top:14px">Prototype summary written from the 2021 site’s policies. Pet size bands, check-out time and house rules are placeholders for the owners to confirm.</p>'}
+P.terms=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div><div class="eyebrow">Policies</div><h1 style="font-size:clamp(32px,4.4vw,48px);margin-top:8px">Rental terms</h1><p>The short version of what you agree to when you book. Questions? Call 1-800-555-0199.</p></div></div>'+termsBody(false)+'</div>';
+
 /* trip */
 P.trip=()=>{if(!trip)return '<div class="wrap" style="margin-top:20px"><div class="empty glass"><div style="font-size:44px">🧳</div><h1 style="font-size:32px">No trip yet</h1><p class="muted">When you book, everything for your stay lives here: payments, extras, directions and help.</p><div class="row"><a class="btn" href="#/stays">Find a cabin</a><button class="btn ghost" data-act="sampleTrip">Show a sample trip</button></div></div></div>';
- const c=BY[trip.slug],du=daysUntil(trip.start),n=nightsBetween(trip.start,trip.end);
+ const c=BY[trip.slug],du=daysUntil(trip.start),n=nightsBetween(trip.start,trip.end);if(trip.stay==null)trip.stay=trip.total;
  const checks=[['groc','Plan groceries (or add Grocery Essentials)'],['dl','Download offline maps: GPS can be unreliable in the mountains'],['dark','Plan to arrive before dark'],['suit','Pack swimsuits for the hot tub'],['ins','Look at trip insurance']].concat(trip.dogs?[['dog','Pack the leash, bed and vaccination records']]:[]);
  const done=checks.filter(x=>trip.checks[x[0]]).length;
  return '<div class="wrap" style="margin-top:12px"><div class="eyebrow">My trip · '+esc(trip.code)+'</div><h1 style="font-size:clamp(32px,4.4vw,52px);margin:8px 0 18px">'+(trip.name?esc(trip.name)+', y':'Y')+'our mountain escape</h1>'+
@@ -1140,11 +1197,11 @@ P.trip=()=>{if(!trip)return '<div class="wrap" style="margin-top:20px"><div clas
  '<div class="countdown" id="cd" aria-live="off"></div><div class="row"><button class="btn small" data-act="ics">Add to calendar</button><button class="btn ghost small" data-act="shareTrip">Share with your group</button></div></div></div>'+
  '<div class="tiles" style="margin-top:22px">'+
  '<div class="card pad"><h3>💳 Payments</h3><div class="meter" style="margin:14px 0 8px"><i style="width:'+Math.round(trip.deposit/trip.total*100)+'%"></i></div><div class="lines"><div><span>Paid</span><span class="num">'+money(trip.deposit)+'</span></div><div><span>Due on arrival</span><span class="num">'+money(trip.total-trip.deposit)+'</span></div><div class="sub"><span>Security deposit hold at check-in</span><span>$350</span></div></div></div>'+
- '<div class="card pad"><h3>🔑 Arrival</h3><p class="muted" style="margin:6px 0 12px">Check-in from 3 pm. Drive straight to the cabin, not the office.</p><div class="lockbox">🗺️ <span>Directions to '+esc(c.name)+(du<=2?' are in your arrival email.':' unlock '+Math.max(0,du-2)+' days from now.')+'</span></div><div class="lockbox" style="margin-top:8px">📶 <span>Door code and Wi-Fi arrive on check-in day.</span></div></div>'+
+ '<div class="card pad"><h3>🔑 Arrival</h3><p class="muted" style="margin:6px 0 12px">Check-in from 3 pm. Drive straight to the cabin, not the office.</p><div class="lockbox">🗺️ <span>Directions to '+esc(c.name)+(du<=2?' are in your arrival email.':' arrive by email on <b>'+fmt(S(addDays(D(trip.start),-2)),{weekday:'short',month:'short',day:'numeric'})+'</b>, two days before check-in.')+'</span></div><div class="lockbox" style="margin-top:8px">📶 <span>Door code and Wi-Fi arrive on check-in day, <b>'+fmt(trip.start,{weekday:'short',month:'short',day:'numeric'})+'</b>.</span></div></div>'+
  '<div class="card pad"><h3>✨ Extras</h3>'+(trip.extras.length?'<div class="lines" style="margin-top:10px">'+trip.extras.map(x=>{const e=EXTRAS.find(y=>y.id===x.id);return '<div><span>'+esc(e.name)+(x.alt?' (in cabin)':'')+'</span><span class="tag ok">Scheduled</span></div>'}).join('')+'</div>':'<p class="muted" style="margin:6px 0 12px">Nothing added yet.</p>')+'<a class="btn ghost small" href="#/extras" style="margin-top:12px">Browse extras</a></div>'+
  '<div class="card pad"><div class="row between"><h3>✅ Before you go</h3><span class="tag">'+done+'/'+checks.length+'</span></div>'+checks.map(x=>'<label class="check"><input type="checkbox" data-act="tcheck" data-k="'+x[0]+'" '+(trip.checks[x[0]]?'checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</div>'+
- '<div class="card pad"><h3>🆘 Something wrong during your stay?</h3><p class="muted" style="margin:6px 0 12px">Call the 24/7 hotline in your arrival email for heat, power, water, lockouts or the hot tub. For anything life-threatening, call 911 first.</p><a class="btn ghost small" href="#/help">What to call about</a></div>'+
- '<div class="card pad"><h3>↩️ Change or cancel</h3><p class="muted" style="margin:6px 0 12px">'+(du<14?'Your stay is within 14 days, so it is non-refundable.':'Your '+money(trip.deposit)+' deposit is non-refundable. The rest is refundable until '+fmt(S(addDays(D(trip.start),-14)),{month:'long',day:'numeric'})+'.')+'</p><button class="btn danger outline small" data-act="cancelTrip">Request a cancellation</button></div>'+
+ '<div class="card pad"><h3>🆘 Something wrong during your stay?</h3><div class="hotline"><span aria-hidden="true">📞</span><div><small>24/7 guest hotline</small><b class="num">'+HOTLINE+'</b></div></div><p class="muted" style="margin:10px 0 12px">For heat, power, water, lockouts or the hot tub. Save it now in case you lose signal or email on the mountain. Life-threatening? Call 911 first.</p><div class="row"><button class="btn ghost small" data-act="saveHotline">Save to contacts</button><a class="btn ghost small" href="#/help">What to call about</a></div></div>'+
+ '<div class="card pad"><h3>↩️ Change or cancel</h3>'+(trip.change?'<div class="alert alert-info sm" style="margin:10px 0">📅 <span>You asked to move to '+fmt(trip.change.start)+' – '+fmt(trip.change.end)+'. We’ll confirm by email within a day.</span></div>':'')+'<p class="muted" style="margin:6px 0 12px">'+(du<14?'Your stay is within 14 days, so it is non-refundable. You can still ask to move your dates.':'Move your dates and your deposit moves with you. Your '+money(trip.deposit)+' deposit is non-refundable, and the rest is refundable until '+fmt(S(addDays(D(trip.start),-14)),{month:'long',day:'numeric'})+'.')+'</p><div class="row"><button class="btn small" data-act="changeTrip">Change dates</button><button class="btn danger outline small" data-act="cancelTrip">Request a cancellation</button></div></div>'+
  '</div></div>'};
 P.trip.mount=()=>{const cd=$('#cd');if(!cd||!trip)return;const tick=()=>{let ms=D(trip.start).getTime()+15*36e5-Date.now();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;cd.innerHTML=[[d,'days'],[h,'hours'],[m,'min']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')};tick();timers.push(setInterval(tick,30000))};
 
@@ -1157,7 +1214,7 @@ P.extras=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><d
 P.area=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div><div class="eyebrow">Attractions</div><h1 style="font-size:clamp(32px,4.4vw,48px);margin-top:8px">Around Blue Ridge</h1><p>Hide away and do nothing at all, or head out: downtown Blue Ridge is 15 minutes from your cabin door.</p></div></div><div class="areas">'+AREA.map(areaCard).join('')+'</div>'+
  '<section><h2 style="margin-bottom:14px">When to visit</h2><div class="seasons">'+SEASONS_TXT.map((s,i)=>'<div class="season glass"><h3>'+['🌸','☀️','🍂','❄️'][i]+' '+s[0]+'</h3><p class="muted" style="margin:8px 0 0;font-size:15px">'+s[1]+'</p></div>').join('')+'</div></section></div>';
 P.help=()=>'<div class="wrap" style="margin-top:12px"><div class="sec-head"><div><div class="eyebrow">Help</div><h1 style="font-size:clamp(32px,4.4vw,48px);margin-top:8px">How can we help?</h1></div></div>'+
- '<div class="triage"><div class="alert alert-error"><h3>🚨 Call the 24/7 hotline now</h3><p>No heat or A/C, water or power out, locked out, door keypad not working, hot tub failure, anything unsafe. The number is in your arrival email. Life-threatening? Call 911 first.</p></div><div class="alert alert-primary"><h3>🌙 Can wait until morning</h3><p>Wi-Fi or TV questions, extra supplies, small repairs. Send a message below and we’ll reply in office hours.</p></div></div>'+
+ '<div class="triage"><div class="alert alert-error"><h3>🚨 Call the 24/7 hotline now: <span class="num">'+HOTLINE+'</span></h3><p>No heat or A/C, water or power out, locked out, door keypad not working, hot tub failure, anything unsafe. The number is also on the welcome sheet in every cabin and in your arrival email. Life-threatening? Call 911 first.</p></div><div class="alert alert-primary"><h3>🌙 Can wait until morning</h3><p>Wi-Fi or TV questions, extra supplies, small repairs. Send a message below and we’ll reply in office hours.</p></div></div>'+
  '<section><div class="field" style="max-width:560px"><label for="faqq">Search questions</label><input class="input" id="faqq" type="search" placeholder="Try “pets”, “deposit” or “check-in”" autocomplete="off"></div><div id="faq" style="margin-top:12px">'+FAQ.map(f=>'<details class="qa" data-q="'+esc((f[0]+' '+f[1]+' '+f[2]).toLowerCase())+'"><summary>'+esc(f[1])+'</summary><p>'+esc(f[2])+'</p></details>').join('')+'</div><p class="muted" id="faqEmpty" hidden>No answers for that. Message us below.</p></section>'+
  '<section class="tiles"><div class="card pad"><h3>📞 Reservations</h3><p style="margin:8px 0 4px"><span class="num">1-800-555-0199</span> (toll free)</p><p class="muted" style="margin:0">Monday to Saturday, 10 am to 6 pm Eastern. Book online any time.</p></div>'+
  '<form class="card pad" id="msgForm" style="display:grid;gap:12px"><h3>✉️ Send a message</h3><div class="field"><label for="m_name">Name</label><input class="input" id="m_name" required></div><div class="field"><label for="m_msg">How can we help?</label><textarea class="input" id="m_msg" rows="3" style="padding:12px" required></textarea></div><button class="btn" type="submit">Send</button></form></section></div>';
@@ -1174,11 +1231,11 @@ function render(keepScroll){const h=location.hash.replace(/^#\/?/,''),parts=h.sp
  const y=scrollY;const m=main();m.innerHTML=fn(arg);m.classList.remove('view-enter');void m.offsetWidth;m.classList.add('view-enter');
  if(fn.mount)fn.mount(arg);afterRender();setNav(r);
  if(keepScroll)scrollTo(0,y);else{scrollTo(0,0);const h1=$('h1',m);if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}}
- document.title=({home:'Above The Rest Cabins · Blue Ridge, GA',stays:'Find a cabin',about:'About us',compare:'Compare cabins',book:'Book',trip:'My trip',saved:'Saved',extras:'Extras',area:'Attractions',help:'Help'}[r]||(BY[arg]?BY[arg].name:'Above The Rest Cabins'))+(r==='home'?'':' · Above The Rest Cabins')}
+ document.title=({home:'Above The Rest Cabins · Blue Ridge, GA',stays:'Find a cabin',about:'About us',compare:'Compare cabins',book:'Book',trip:'My trip',saved:'Saved',extras:'Extras',area:'Attractions',help:'Help',terms:'Rental terms'}[r]||(BY[arg]?BY[arg].name:'Above The Rest Cabins'))+(r==='home'?'':' · Above The Rest Cabins')}
 let lastRoute=null;
 function go(){closeSheet();closeMenu();const r=routeName();if(r!=='book'&&lastRoute==='book')bk.step=1;const run=()=>render(false);lastRoute=r;
  if(document.startViewTransition&&!RM()){const vt=document.startViewTransition(run);vt.ready.catch(()=>{});vt.finished.catch(()=>{});vt.updateCallbackDone.catch(()=>{})}else run()}
-function setNav(r){const map={'':'home',home:'home',stays:'stays',cabin:'stays',compare:'stays',book:'stays',saved:'saved',trip:'trip',help:'help',extras:'extras',area:'area',about:'about'};const k=map[r]||'home';
+function setNav(r){const map={'':'home',home:'home',stays:'stays',cabin:'stays',compare:'stays',book:'stays',saved:'saved',trip:'trip',help:'help',extras:'extras',area:'area',about:'about',terms:'help'};const k=map[r]||'home';
  $$('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===k)||a.dataset.nav===k&&a.setAttribute('aria-current','page'));$$('[data-nav]').forEach(a=>{if(a.dataset.nav===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function afterRender(){$$('img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});paintCounts();paintTray()}
 function paintCounts(){$$('[data-count="saved"]').forEach(b=>{b.textContent=saved.size;b.classList.toggle('on',saved.size>0)});$$('[data-count="trip"]').forEach(b=>{b.textContent='1';b.classList.toggle('on',!!trip)})}
@@ -1195,14 +1252,16 @@ const ACT={
  dates(t,e){e.preventDefault();openDates(t.dataset.slug||curSlug())},
  guests(t){openGuests(t.dataset.slug||curSlug())},
  calnav(t){calView=new Date(calView.getFullYear(),calView.getMonth()+(+t.dataset.d),1);const min=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);if(calView<min)calView=min;
-  if($('#sheet').classList.contains('on'))redrawCal();else{const ic=$('#inlineCal');if(ic)ic.innerHTML=calendar(curSlug(),calView)}},
- day(t){const s=t.dataset.s;const inSheet=$('#sheet').classList.contains('on');if(!inSheet){calSel={a:st.start,b:st.end};calSlug=curSlug()}
+  if($('#sheet').classList.contains('on'))redrawCal();else paintInline(curSlug())},
+ day(t){const s=t.dataset.s;const inSheet=$('#sheet').classList.contains('on');if(!inSheet){calSlug=curSlug();calSel=inlineSel(calSlug)}
   if(!calSel.a||calSel.b||D(s)<=D(calSel.a)){calSel={a:s,b:null}}else{if(calSlug&&!isFree(calSlug,calSel.a,s)){calSel={a:s,b:null};toast('Those dates include a booked night')}else calSel.b=s}
-  if(inSheet)redrawCal();else{if(calSel.b){st.start=calSel.a;st.end=calSel.b;saveSt();syncBook(BY[calSlug]);const q=quote(BY[calSlug],st.start,st.end);toast(q.minOk?q.n+' nights · '+money(q.total)+' total':'Needs '+q.minN+'+ nights for these dates',q.minOk?'✅':'📅')}else{$('#inlineCal').innerHTML=calendar(calSlug,calView,calSel)}}},
+  if(inSheet)redrawCal();else{if(calSel.b){calPend=null;st.start=calSel.a;st.end=calSel.b;saveSt();syncBook(BY[calSlug]);const q=quote(BY[calSlug],st.start,st.end);toast(q.minOk?q.n+' nights · '+money(q.total)+' total':'Needs '+q.minN+'+ nights for these dates',q.minOk?'✅':'📅')}else{calPend={slug:calSlug,a:calSel.a};paintInline(calSlug)}}},
+ inlineClear(){calPend=null;paintInline(curSlug())},
  calClear(){calSel={a:null,b:null};redrawCal()},
- calDone(){if(calSel.a&&!calSel.b){toast('Pick a check-out day too');return}st.start=calSel.a;st.end=calSel.b;closeSheet();afterTrip()},
- step(t){const k=t.dataset.k,d=+t.dataset.d,lim={adults:[1,16],children:[0,10],dogs:[0,3]}[k];st[k]=Math.min(lim[1],Math.max(lim[0],st[k]+d));$('#o_'+k).textContent=st[k];
+ calDone(){if(calSel.a&&!calSel.b){toast('Pick a check-out day too');return}if(calMode==='trip'){reviewChange();return}st.start=calSel.a;st.end=calSel.b;closeSheet();afterTrip()},
+ step(t){const k=t.dataset.k,d=+t.dataset.d,lim={adults:[1,16],children:[0,10],dogs:[0,3]}[k];st[k]=Math.min(lim[1],Math.max(lim[0],st[k]+d));$('#o_'+k).textContent=st[k];if(k==='dogs'){const b=$('#dogSizeBox');if(b)b.hidden=!st[k]}
   $$('[data-act="step"][data-k="'+k+'"]').forEach(b=>b.disabled=(+b.dataset.d<0&&st[k]<=lim[0])||(+b.dataset.d>0&&st[k]>=lim[1]));$('#gSum').textContent=guestsText()},
+ dogSize(t){st.dogSize=t.dataset.z;$('#dogSizeBox').innerHTML=dogSizeChips(curSlug()?BY[curSlug()]:null);$('#gSum').textContent=guestsText()},
  quick(t){const q=t.dataset.q;st.filters=[];st.tiers=[];st.beds=0;if(q==='dogs')st.dogs=Math.max(1,st.dogs);else if(q==='big'){st.adults=Math.max(st.adults,10)}else if(q==='two'){st.adults=2;st.children=0;st.tiers=['cozy']}else st.filters=[q];saveSt();location.hash='#/stays'},
  tier(t){st.tiers=[t.dataset.tier];saveSt()},
  filter(t){const f=t.dataset.f;st.filters=st.filters.includes(f)?st.filters.filter(x=>x!==f):st.filters.concat(f);saveSt();if($('#sheet').classList.contains('on'))t.setAttribute('aria-pressed',String(st.filters.includes(f)));refreshStays()},
@@ -1218,16 +1277,20 @@ const ACT={
  back(t,e){if(history.length>1&&document.referrer===''&&sessionStorage){}},
  jump(t,e){e.preventDefault();const el=$(t.getAttribute('href'));if(el)el.scrollIntoView({behavior:RM()?'auto':'smooth'})},
  bstep(t){bk.step=Math.min(3,Math.max(1,bk.step+(+t.dataset.d)));rerender();scrollTo({top:0,behavior:RM()?'auto':'smooth'})},
- terms(t,e){e.preventDefault();openSheet('Rental terms (summary)','<div style="display:grid;gap:10px">'+FAQ.filter(f=>f[0]!=='Stay').map(f=>'<div><b>'+esc(f[1])+'</b><p class="muted" style="margin:4px 0 0">'+esc(f[2])+'</p></div>').join('')+'</div>')},
+ terms(t,e){e.preventDefault();openSheet('Rental terms',termsBody(true),{foot:'<a class="btn ghost small" href="#/terms">Open as a page</a><button class="btn" data-act="close">Done</button>'})},
  sampleTrip(){const s=S(addDays(TODAY,40));let a=s;for(let i=0;i<120;i++){const x=S(addDays(D(s),i)),y=S(addDays(D(s),i+3));if(isFree('big-bear',x,y)&&season(x).min<=3){a=x;break}}
-  const c=BY['big-bear'],b=S(addDays(D(a),3)),q=quote(c,a,b,{adults:4,children:2,dogs:0});trip={slug:'big-bear',start:a,end:b,adults:4,children:2,dogs:0,total:q.total+75,deposit:q.deposit,balance:q.balance,extras:[{id:'lovers',alt:false}],code:'ATR-'+(hashStr(a)%90000+10000),name:'',made:Date.now(),checks:{dl:true}};store.set('trip',trip);rerender();paintCounts()},
+  const c=BY['big-bear'],b=S(addDays(D(a),3)),q=quote(c,a,b,{adults:4,children:2,dogs:0});trip={slug:'big-bear',start:a,end:b,adults:4,children:2,dogs:0,total:q.total+75,stay:q.total,deposit:q.deposit,balance:q.balance,extras:[{id:'lovers',alt:false}],code:'ATR-'+(hashStr(a)%90000+10000),name:'',made:Date.now(),checks:{dl:true}};store.set('trip',trip);rerender();paintCounts()},
  tcheck(t){trip.checks[t.dataset.k]=t.checked;store.set('trip',trip);if(t.checked&&!RM())burst(t);const n=Object.values(trip.checks).filter(Boolean).length;const tg=t.closest('.card').querySelector('.tag');if(tg)tg.textContent=n+'/'+$$('[data-act="tcheck"]').length},
+ saveHotline(){toast('Prototype: would save “Above The Rest 24/7” to your contacts','📇')},
  ics(){toast('Prototype: would add your stay to your calendar app','📅')},
  shareTrip(){toast('Prototype: would open your share sheet to send the trip to your group','👥')},
  cancelTrip(){const du=daysUntil(trip.start);openSheet('Request a cancellation','<div class="alert alert-warning sm">⚠️ <span>'+(du<14?'Your stay is within 14 days. The full '+money(trip.total)+' is non-refundable.':'You’d get back '+money(trip.total-trip.deposit)+'. The '+money(trip.deposit)+' deposit is non-refundable.')+'</span></div><p class="muted">Cancellations are official once you get our confirmation email.</p>',{foot:'<button class="btn ghost" data-act="close">Keep my trip</button><button class="btn danger" data-act="doCancel">Send request</button>'})},
+ changeTrip(){closeSheet();openDates(trip.slug,'trip')},
+ sendChange(){trip.change=chg;store.set('trip',trip);closeSheet();toast('Prototype: change request sent','📅');rerender()},
  doCancel(){closeSheet();toast('Prototype: request not sent','✉️')},
  disc(t){st[t.dataset.k]=t.checked;saveSt();rerender()},
- extra(t){const id=t.dataset.id;bk.extras[id]=Object.assign(bk.extras[id]||{},{on:t.checked});if(t.checked)burst(t);rerender()},
+ extra(t){const id=t.dataset.id;bk.extras[id]=Object.assign(bk.extras[id]||{},{on:t.checked});if(t.checked)burst(t);rerender();const c=BY[curSlug()],q=quote(c,st.start,st.end),e=EXTRAS.find(x=>x.id===id);toast(e.name+(t.checked?' added':' removed')+' · trip total '+money(q.total+extrasTotal()),t.checked?'✨':'↩️')},
+ toSum(){const a=$('.co aside.book');if(a)a.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})},
  extraAlt(t){bk.extras[t.dataset.id].alt=t.checked;rerender()},
  cmpSaved(){compare=[...saved].slice(0,3);store.set('compare',compare);location.hash='#/compare'},
  shareSaved(){const txt=[...saved].map(s=>BY[s].name).join(', ');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('List copied','📋')).catch(()=>toast(txt))},
