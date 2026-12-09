@@ -66,9 +66,16 @@ Reviewed every After screen (Login, Home, Case header, Cardiac cath, Other coron
 | 3 | Radio labels match checkbox and switch labels | Radio, checkbox and switch labels share `--choice-label-size` (0.875rem). |
 | 4 | Add buttons | 2rem green-60b circle with a white plus, in a non-wrapping `.input-action` row with its select. |
 | 5 | Menus | Reports and Admin follow the specified two-column groups, split by rules with no sub-headings. Inventory loses its duplicate Inventory reports column. Help is one vertical list. |
-| 6 | Page surface | `--color-surface-page` is now blue-10p, a chromatic light blue, instead of cool-20. |
+| 6 | Page surface | `--color-surface-page` is now blue-05p, a chromatic light blue, instead of cool-20. |
 | 7 | Home | Charts move into a panel of cards that sit side by side or stack, are drawn at the card's width, and redraw on resize. Legends are HTML and wrap. The bar chart's scale starts at zero. Both alerts stack at the top of Latest updates, and each has a close button. Under 960px, Latest updates stacks above the charts and scrolls. |
 | 8 | Session panel | The timer sits in the logo band of the header instead of floating over the page. |
 | 9 | Footer | Footer padding is tighter. The only space below the footer is the docked bar's own height. |
 
 Notes: Admin no longer lists Diagnosis Loader, because the requested arrangement leaves it out. The chart series were already on `--dataviz-1` and `--dataviz-2`; the bar legend now matches the module legend.
+
+## Round 5 (December 9, 2026): asset sync
+
+- `--color-surface-page` is blue-05p (Mike's correction to round 4).
+- `.form-grid` columns go side by side from 24rem each (was 26rem), so the case header keeps two columns at a 1280px window.
+- Design system: screen thumbnails re-shot from the current prototype; specimen stages and template wireframes sit on `--color-surface-page`.
+- Case study slider After images re-rendered at 1920x1200 (1280x800 window at 1.5x), matching the Before framing.
