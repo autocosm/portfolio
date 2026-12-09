@@ -3780,7 +3780,7 @@ Devs create new CSS in the section below
   --color-text-heading: var(--blue-70);
   --color-link: var(--blue-60v);
   --color-link-hover: var(--blue-70v);
-  --color-surface-page: var(--cool-20);
+  --color-surface-page: var(--blue-10p);
   --color-surface-panel: var(--gray-00);
   --color-surface-subtle: var(--gray-05);
   --color-surface-chrome: var(--blue-70);
@@ -4168,7 +4168,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
 .wf .menu{background:var(--gray-05);border:0;border-bottom:2px solid var(--black);border-radius:0}
 .wf .foot{background:var(--blue-70);color:var(--whitest);border:0;border-radius:0;height:2.25rem}
 .wf .foot em{color:var(--blue-10)}
-.wf .body{padding:.75rem;display:grid;gap:.5rem}
+.wf .body{padding:.75rem;display:grid;gap:.5rem;background:var(--color-surface-page)}
 .wf .cta{background:var(--green-50);border-color:var(--green-60);color:var(--whitest)}
 .wf .danger{background:var(--red-50);border-color:var(--red-60);color:var(--whitest)}
 .wf .alert{background:var(--orange-05);border-color:var(--orange-40b)}
@@ -4206,6 +4206,76 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
   .ds-top .v{display:none}
 }
 @media print{.ds-nav,.ds-top{display:none}.ds-shell{display:block}}
+
+/* ===== Round 4 (Dec 2026): type weight, choice labels, add buttons, menus, page surface, session, Home ===== */
+:root{
+  --color-surface-page: var(--blue-10p);
+  --choice-label-size: .875rem;
+  --dock-height: 52px;
+}
+/* Body text one weight step heavier (400 -> 500); headings and labels keep their weights */
+body{font-weight:500}
+/* Page surface: a chromatic light blue instead of cool gray */
+#pagecontent_wrapper{background-color:var(--color-surface-page)}
+/* Choice labels: radios, checkboxes and switches share one size */
+.choice-group{font-size:var(--choice-label-size)}
+.switch{font-size:var(--choice-label-size)}
+.choice-group input[type=radio]{width:1rem;height:1rem;margin:0}
+/* Add buttons: a green circle with a white plus that stays on the select's line */
+.input-action{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem;flex:1 1 100%;min-width:0;max-width:calc(var(--form-control-max) + 2.5rem)}
+.form-col .ctl .input-action > select{flex:1 1 auto;min-width:0;max-width:none;min-height:var(--control-height-md);font-size:.875rem;border:1px solid var(--color-border-input);border-radius:var(--radius-sm);padding:.125rem .375rem}
+.form-col .ctl .input-action > select:not(:invalid){background-color:var(--whitest)}
+.form-col .ctl .input-action > select:required:invalid{background-color:var(--pink-05);border-color:var(--pink-30b)}
+.icon-button,.proto-page button.input-button.icon-button{display:inline-grid!important;place-items:center;flex:none;width:2rem!important;height:2rem!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--green-60b)!important;background-image:none!important;color:var(--whitest)!important;box-shadow:0 1px 2px rgb(0 0 0 / .2)}
+.icon-button::before{content:none!important}
+.icon-button:hover{background:var(--green-70b,#1f5a25)!important}
+.icon-button:focus-visible{outline:2px solid var(--blue-50b);outline-offset:2px}
+.icon-button svg{width:.875rem;height:.875rem}
+/* Menus: groups inside a column are split by a rule, not headed */
+.menu-column hr.menu-divider{border:0;border-top:1px solid var(--gray-20);margin:.375rem .25rem;height:0}
+.menu-help .menu-dropdown{flex-direction:column;min-width:13rem}
+/* Session timer: part of the header band, not a floating panel */
+.site-header{gap:1rem;padding-right:1rem}
+.site-header .session-info-container{position:static;margin-left:auto;min-width:0;box-shadow:none;border:0;background:transparent;border-radius:0}
+.site-header .session-info-content{padding:0;text-align:right;font-size:.8125rem;font-weight:500;color:var(--blue-80);line-height:1.35}
+.site-header .session-info-content > b{font-weight:600}
+.site-header #SessionTimer{float:none;font-weight:700}
+.site-header #session-info tr:first-child{display:none}
+.site-header #session-info td{font-size:.75rem;color:var(--gray-60);text-align:right;padding:0}
+@media (max-width:640px){.site-header #session-info{display:none}.site-header .session-info-content{font-size:.75rem}}
+/* Footer: compact; the docked prototype bar gets its own space below it */
+.site-footer{padding:.875rem 2rem;align-items:center}
+/* Home: alerts are news, so they stack at the top of Latest updates and can be dismissed */
+.alert-close{position:absolute;top:.375rem;right:.375rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0;border:0;border-radius:50%;background:transparent;color:var(--orange-70b,#7a3d12);cursor:pointer}
+.alert-close:hover{background:rgb(0 0 0 / .08)}
+.alert-close:focus-visible{outline:2px solid var(--blue-50b);outline-offset:1px}
+.alert-close svg{width:.75rem;height:.75rem}
+/* Home: charts reflow instead of overflowing */
+.dash-charts{background:var(--color-surface-panel);border:1px solid var(--gray-20);border-radius:var(--radius-lg);padding:var(--space-4);min-width:0}
+.chart-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 var(--space-4)}
+.chart-toolbar #FiltersHeaderDiv{margin:0!important}
+.chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.chart-controls > br{display:none}
+.chart-controls select{min-height:var(--control-height-md);border:1px solid var(--color-border-input);border-radius:var(--radius-sm);padding:0 .375rem;font-size:.875rem}
+.dash-charts #FiltersDiv{margin:0 0 var(--space-4)}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--space-4)}
+.chart-card{margin:0;min-width:0;display:flex;flex-direction:column;gap:.75rem;border:1px solid var(--gray-20);border-radius:var(--radius-md);padding:var(--space-4);background:var(--whitest)}
+.chart-card figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
+.chart-title{font-size:1rem;font-weight:700;color:var(--blue-80)}
+.chart-sub{font-size:.8125rem;color:var(--gray-60)}
+.chart-frame{min-width:0}
+.chart-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.375rem 1rem;font-size:.8125rem}
+.chart-legend li{display:inline-flex;align-items:center;gap:.375rem;white-space:nowrap}
+.chart-legend .sw{width:.75rem;height:.75rem;border-radius:50%;flex:none}
+.chart-legend b{font-weight:700;font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Home grid: below 960px the updates column stacks above the charts */
+}
+.menu-user > li.menu-help .menu-dropdown .menu-column a{display:block;white-space:nowrap;padding:4px 16px 4px 4px}
+.site-header{display:flex;align-items:center}
+.ds-alert-x{position:relative;padding-right:2.5rem}
+.choice-group label,.checkbox-pair label{font-size:var(--choice-label-size)}
+
 </style>
 </head>
 <body class="ds">
@@ -4309,7 +4379,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
 
   <div class="ds-sec" id="type">
     <h3>Typography</h3>
-    <p class="lead"><b>Montserrat</b> (self-hosted as <code>Montserrat-iRCoder</code>, weights 300–800) is the only UI face. <b>IBM Plex Mono</b> (400, 500) is used for code. The root size is 112.5%, so 1rem is 18px, and app screens set body text at 0.875rem (15.75px).</p>
+    <p class="lead"><b>Montserrat</b> (self-hosted as <code>Montserrat-iRCoder</code>, weights 300–800) is the only UI face. <b>IBM Plex Mono</b> (400, 500) is used for code. The root size is 112.5%, so 1rem is 18px, and app screens set body text at 0.875rem (15.75px) in 500 Medium; 400 Regular is reserved for long-form reading text. Radio, checkbox and switch labels share one size, <code>--choice-label-size</code> (0.875rem).</p>
     <div class="grid g2">
       <div class="ds-card"><h4>Montserrat-iRCoder · <code>--font-sans</code></h4><div class="weights">
         <div style="font-weight:300">Aa<small>300 Light</small></div><div style="font-weight:400">Aa<small>400 Regular</small></div><div style="font-weight:500">Aa<small>500 Medium</small></div><div style="font-weight:600">Aa<small>600 Semibold</small></div><div style="font-weight:700">Aa<small>700 Bold</small></div><div style="font-weight:800">Aa<small>800 Extrabold</small></div><div style="font-style:italic">Aa<small>400 Italic</small></div>
@@ -4514,7 +4584,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
           <div class="form-col">
             <span class="lbl" id="fl-mc">Medicare patient?</span><div class="ctl"><div class="choice-group" role="radiogroup" aria-labelledby="fl-mc"><label><input type="radio" name="fl-mc"> Yes</label><label><input type="radio" name="fl-mc" checked> No</label><label><input type="radio" name="fl-mc"> Not sure</label></div></div>
             <label class="lbl" for="fl-set">Hospital setting<span class="req" aria-hidden="true">*</span></label><div class="ctl"><select id="fl-set" required><option value="">Select a setting</option><option>Inpatient</option><option>Outpatient</option></select></div>
-            <label class="lbl" for="fl-ph">Treating physician</label><div class="ctl"><select id="fl-ph"><option>Smith, John, MD</option></select><button type="button" class="input-button icon-button" aria-label="Add a new physician" title="Add a new physician"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" fill="currentColor"/></svg></button></div>
+            <label class="lbl" for="fl-ph">Treating physician</label><div class="ctl"><span class="input-action"><select id="fl-ph"><option>Smith, John, MD</option></select><button type="button" class="input-button icon-button" aria-label="Add a new physician" title="Add a new physician"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" fill="currentColor"/></svg></button></span></div>
           </div>
         </div>
       </fieldset>
@@ -4525,17 +4595,17 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
       <tr><td>Required</td><td>An empty required control is shaded <code>pink-05</code> with a <code>pink-30b</code> border, and its label carries a red asterisk, so color is never the only cue. The shading clears as soon as the field is valid. A key at the top of the form explains it. Errors are different: a 2px <code>red-50b</code> border and error text, shown only after the user has edited or submitted.</td></tr>
       <tr><td>Groups</td><td>When one of several fields is enough (for example, any patient or case ID), all of them are shaded until one has a value, with a hint that says so.</td></tr>
       <tr><td>Settings</td><td>On/off settings such as audit mode are a <code>.switch</code>. Optional sub-questions (sedation details) open beneath their switch in a <code>.disclose</code> panel.</td></tr>
-      <tr><td>Quick add</td><td>A 2rem square <code>.icon-button</code> with an <code>aria-label</code> sits after the select it adds to, instead of a separate full-width button row.</td></tr>
+      <tr><td>Quick add</td><td>A 2rem round <code>.icon-button</code>: white plus on solid green-60b, with an <code>aria-label</code>. It shares a non-wrapping <code>.input-action</code> row with the select it adds to, so it never drops to its own line.</td></tr>
     </tbody></table></div>
   </div>
 
   <div class="ds-sec" id="alerts">
     <h3>Alerts</h3>
-    <p class="lead">An alert has a 10px status tab on the left, a 16px icon, a tinted canvas and dark ink, with <code>--radius-md</code> and <code>--shadow-panel</code>. The legacy class names (<code>.message-box-*</code>) map onto the same parts. Put alerts at the top of the region they describe, never at the bottom of a page.</p>
+    <p class="lead">An alert has a 10px status tab on the left, a 16px icon, a tinted canvas and dark ink, with <code>--radius-md</code> and <code>--shadow-panel</code>. The legacy class names (<code>.message-box-*</code>) map onto the same parts. Put alerts at the top of the region they describe, never at the bottom of a page. Alerts that report news, like the Home inventory alerts, stack at the top of Latest updates and carry a close button (<code>.alert-close</code>, 1.75rem, <code>aria-label="Dismiss alert"</code>).</p>
     <div class="ds-card"><div class="grid g2">
       <div class="alert info" role="status">You're currently editing the <strong>Arterial</strong> system.</div>
       <div class="alert success" role="status">Case <strong>851776</strong> was saved. You can finish it later from Incomplete Cases.</div>
-      <div class="alert warning" role="status">Inventory is expiring within 30 days in <strong>Interventional</strong> (3 items).</div>
+      <div class="alert warning ds-alert-x" role="status">Inventory is expiring within 30 days in <strong>Interventional</strong> (3 items).<button type="button" class="alert-close" aria-label="Dismiss alert" title="Dismiss" onclick="this.parentNode.hidden=true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       <div class="alert error" role="alert">Left heart catheterization requires the catheter to cross the aortic valve.</div>
     </div>
     <table class="spec" style="margin-top:1rem"><thead><tr><th>Status</th><th>Classes</th><th>Canvas · tab · ink</th><th>ARIA</th></tr></thead><tbody>
@@ -4605,11 +4675,11 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
     <p class="lead">The header combines the logo band, the session panel, the application menu, help and the user menu. The specimen shows the bar at a width where Global has collapsed into the "…" menu.</p>
     <div class="ds-card" style="padding:0;overflow:visible">
       <div class="ds-hscroll" tabindex="0" aria-label="App header specimen, scrolls sideways" style="border-radius:.75rem .75rem 0 0"><div class="ds-hscroll-inner" style="position:relative">
-        <div class="site-header" style="border-radius:.75rem .75rem 0 0"><img src="data:image/gif;base64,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" alt="iRCODER.COM home" class="header-logo"><div class="session-info-container" style="position:absolute"><div class="session-info-content"><b>Session expires in: <span id="SessionTimer">1 hour, 59 minutes</span></b></div></div></div>
+        <div class="site-header" style="border-radius:.75rem .75rem 0 0"><img src="data:image/gif;base64,R0lGODlhywBHAMQAACAcHf///9Dc6OvINvThkee8AvDXa5yamvjsus/Oy/z23ufm5+Do8GCGxu3y9/Dw8Pb4+v367GRgXb7O4LmYDv79+fn5+YF/fbi3ttbf8EVBP9W7Tt7d3Pf5+/z8/YWi0yH5BAAAAAAALAAAAADLAEcAAAX/YCCOZGmeaKqubOu+cCzPdG3feK7vfO//wKBwSCwaj8ikMvDAJB7LqHRKW2gAAA3GQ+16vwHPBYvVQMHotBEiIWM56rjcJ3Zr4PO8vnZwAxJ7gYItY2QHXIOJiiMJbniLkIIWbViAkZd5DxyUABcLmKBgmg99fgAHCxahq0sLEhIXFxIas6+zGhePrLtCdVdlt1m/EhC8xkAPtH6/ZL8Yx9A8Vsxly1cXiNHaNRga1K+m19nb5C8efdQYHKazF6rl8C1WWW6wpsJn8fooGACzdtT80bO0r+AID1dqNeOEZcEBbxIMSgywQFiCfsDsPGg069PEfQ81HKA4jNqFAJP8/235CA8CKW/FLAzz84xkpwTvWGrjgKGPBFWNqrkhiPECQZ3HHlz4BegBJW9+dJXKhTQHBAYOHHTwgoHSyABB/QU86jRLzao2BDT40IBBF6UJodTB8s/NWRELxlzIh3bGhAaA3VJJEFeEhULC/Hwl8dJj3xlqA1MRAytf2YxuTp7AsMBD58cxOmTIwGCrBw6oU6vmKy3BwwN8kwGr9QvbCaWy9oKuIfueWdY3LCQY4431Orp0lZZxXALjKeC7T3joMB1vQFO6TVSIoCBCBRQVFHQfsZHShe7iuxMW2mmptwTc04936g0D+ggx4uNHwd27iwj6+ScHAx8U6ABFvtFUQv8ECBgwwIMGKFCCAgQ4+CABElJ0SwEPdvhgARTUhUUBJHLo4YUBKDBAiR4asN8KERDgIQHfkaCAhQMYQMCLJjCIY4c6ZpjGX5IpZcuR4JSRj4ollogACQis2CSJNLp2wQFTZknBLxpkOaUBASDgJYkD8KhdlFkKGYEBXg7w5IQOjsnim2AQ2ZYIHoyDyGFk4IFmlnQSIGcBBvDkxKAkbukNomCKKacBNWonaJYDZLjmoHSmKCWiVKJhp2ApzAUAHAo0mWOFBRAggqNkEoBqiQZwUYGrtLrKZpMULEXBrhRsUKurT1L4q4xOosAqh7ZWKsKtJOoYZ4kZVrAphwboWOH/s8V+8ekIec1yAATdcGJGAJMS6l8FCDwpbYk7ioDupkKaMAkFTRpwhTJHsVAqiZmOEMGmNLqLAH6sVlrjrLB+V/DAkQZQwbuw1gnYndbRZUEpZAASAYsNj8AqmCWwqmoAAAooQh/0krhBQm1gsF3J55b8HYDl9ivCvoSiUG68DjMrYc0jvBwpkxxKLFnFnVzcDAaqsGqzCJMqu6CUYK55YaSNdEmmBCmbeKKqKj6IwI2bSl1C1Dy7e+sAJ+BM49ovypjji2sbTbFNSWN8ltMnVAD3CVGHR3WkHFzBYgKMhukk0Rw+7XezHYvwb6cmEE0j2iP8vSyZdoM6TyceOKeZ/+L89q05CY8TKjjkI6QUMbNeNrq4lG6mELWZklPdtpSXkynk6XVrO7HnwwQAATMeuW1stjayqynrIxwggfOb+vrrk04TPUDkHjOP+tqR84355hzSzbnwR+P9UwAYH9IztKjjN3n5JFxaOtEgj8BBk09KmSv3TktdAdI2ApyZzWFQS1j9aIeftf2OTOYrGvru9rn1FW45q2IRAcbWoJExawAbVECDOPY8QslnhM1qYKLOI5/x8E1krePAAhYABQG6STwNktD8CMVBYlHOgZmDYBAl6IVtIY0YIkBMTQRIptKRbFofYlGGGOehKb0JiieSXenWxaEaFa4+uTOVlDJ0LP8T1es7qTMb8M7nBbWwBVQX9EcxAnCcLJwBYVka2RPHVLubTctLEvDIH79EugK8CWhgIcNZGCfF7o3JRWrz3RDLNEkwXIUBpSEPBjaJEzxx4iwQ41/9ygWreDEyS2M4wyDrVciRGRA/YbkLhaZESY/BDlkvSuMDOSQk2kXCORIYBw7TpYCOhUeExDRmupa5TAWECwBnSNcGeLVBZpKsmR5bJn6asEnmSI6ZxVwQMseWtnEObZmRsiYkejOqI/SjZSRYjwbmGB0kYMwdRujGNUjQlTbkq55EWMAmNwmdH0zDH/nQJwDuAtBosOFejunHPhtKjm7YkVtQGR1FHaqXcST/oA0a3Sg0+hDSc+BCpNvoR0hJslKU7qJwK51ES126CqesFAJXoik0cCoB1ginpzo1RuECaYLhHCAnSMmTUpfK1KY69alQjapUpzrVskggAU1FjQS2QNWuevWrYA0rUztAVrJCoKxlPWsH1GpWtKKVrWlta1zdKte31nWtdL2rXCGwCX8kYAF07Uol5gpXuNrVrWotbF7xiti7Gnauh1VsXg2blcpa9rKYzaxmN8vZznqWs8rRQAI0y4ALXgArn02talfL2tZWFpOwja1sZ0vb2tr2trjNLW4FcAAM7PYAAtCtcIdL3OIaV7YCSK5yl8vc5jr3udCNrnSnS93qWve6LtjNrnapO4Hueve74A2veMdL3vKa97zoTa9618ve9rr3vfCNr3znS9/62ve+IQAAOw==" alt="iRCODER.COM home" class="header-logo"><div class="session-info-container"><div class="session-info-content"><b>Session expires in: <span id="SessionTimer">1 hour, 59 minutes</span></b><table id="session-info"><tbody><tr><td>&nbsp;</td></tr><tr><td>Last login: <b>6/17/2021 8:58 AM</b></td></tr></tbody></table></div></div></div>
         <nav class="menu-app" aria-label="Application"><menu class="menu-commands">
           <li class="menu-group"><a class="menu-label" href="#header" aria-current="page">Home</a></li>
           <li class="menu-group"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Cases</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Code new case</a><a href="#header">View / modify case</a><a href="#header">Incomplete cases</a><a href="#header">Case recovery &amp; discrepancy</a></div></div></li>
-          <li class="menu-group"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Reports</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Productivity</a><a href="#header">Case summary</a><a href="#header">Charge output</a></div><div class="menu-column"><div class="menu-heading">Inventory reports</div><a href="#header">Low par</a><a href="#header">Expired / expiring</a></div></div></li>
+          <li class="menu-group"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Reports</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Batch List / Find Patient</a><hr class="menu-divider"><a href="#header">AMA Royalty</a><a href="#header">Case Summary</a><a href="#header">Charge Output</a><a href="#header">Chargemaster (CDM)</a></div><div class="menu-column"><a href="#header">Active Inventory</a><a href="#header">Inventory Used</a><a href="#header">Low Par Report</a><hr class="menu-divider"><a href="#header">ePHI Audit</a><a href="#header">Productivity</a></div></div></li>
           <li class="menu-group"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Inventory</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Add inventory</a><a href="#header">Edit inventory</a><a href="#header">Reconcile inventory</a></div></div></li>
           <li class="menu-group menu-admin"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Admin</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Modules</a><a href="#header">Templates</a></div></div></li>
           <li class="menu-group menu-admin"><button type="button" class="menu-label" aria-haspopup="true" aria-expanded="false">Company</button><div class="menu-dropdown"><div class="menu-column"><a href="#header">Users</a><a href="#header">Physicians</a><a href="#header">Charge codes</a></div></div></li>
@@ -4620,8 +4690,9 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
       <div style="padding:1rem 1.25rem">
         <table class="spec"><tbody>
           <tr><td>Logo band</td><td>min-height 71px, <code>--gradient-logo</code>, logo blended with <code>multiply</code></td></tr>
-          <tr><td>Session panel</td><td><code>.session-info-container</code> is fixed top-right at <code>--z-session</code>. Warn at 5 minutes left in an <code>aria-live</code> dialog that offers "Stay signed in".</td></tr>
+          <tr><td>Session panel</td><td><code>.session-info-container</code> sits at the right end of the logo band, in the header flow, never floating over content. Timer 0.8125rem, last login 0.75rem gray-60 (hidden under 640px). Warn at 5 minutes left in an <code>aria-live</code> dialog that offers "Stay signed in".</td></tr>
           <tr><td>App menu</td><td><code>.menu-app</code>: <code>gray-05</code>, 2px <code>--black</code> bottom rule, 0.875rem / 600, 1.25rem column gap. One-word labels that never wrap, in this order: Home, Cases, Reports, Inventory, then the admin-only Admin, Company and Global (<code>#menuGlobal</code>, dark pill).</td></tr>
+          <tr><td>Menu groups</td><td>A dropdown has at most two columns. Related links form groups inside a column, split by a 1px gray-20 <code>hr.menu-divider</code>; no sub-group headings. Help is a single vertical list.</td></tr>
           <tr><td>Overflow</td><td>Priority+: when the bar runs out of room, admin groups collapse into a <code>.menu-more</code> "…" menu first, from the right (Global, then Company, then Admin), each under its own heading. Task menus never collapse.</td></tr>
           <tr><td>Help</td><td><code>.menu-help</code>: a 1.875rem round icon button with <code>aria-label="Help"</code>, at the start of the user menu. Its menu links to the knowledge base, FAQ, training videos and support. There is no persistent help side rail.</td></tr>
           <tr><td>User menu</td><td>Avatar and first name, then Log out with <code>icon-onoff</code>.</td></tr>
@@ -4703,9 +4774,9 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
       <div class="b foot"><span>Footer</span><em>.site-footer</em></div></div>
       <h4 style="margin:.75rem 0 .25rem;text-transform:none;font-size:.9375rem;color:var(--blue-70)">Coding step</h4><p style="font-size:.8125rem;margin:0;color:var(--gray-60)">Used for every step from case header to confirmation. The step rail on the left, then the case summary, one panel per decision, and the pinned action bar last.</p></div>
     <div><div class="wf"><div class="b band"><span>Logo band</span><em>session</em></div><div class="b menu"><span>App menu · user</span></div>
-      <div class="body"><div style="display:flex;gap:.375rem"><div class="b" style="flex:1;border-style:solid;border-color:transparent;background:none;padding:0"><span style="font-size:.8125rem;color:var(--blue-70)">Home title</span></div><div class="b cta"><span>Start coding</span></div></div><div style="display:flex;gap:.375rem"><div class="b alert" style="flex:1"><span>Alert</span></div><div class="b alert" style="flex:1"><span>Alert</span></div></div><div style="display:grid;grid-template-columns:1.6fr 1fr;gap:.375rem"><div class="b" style="height:8.5rem;align-items:flex-start;flex-direction:column"><span>Filters · charts</span><em>main</em></div><div class="b" style="height:8.5rem;align-items:flex-start;flex-direction:column"><span>Updates</span><em>side</em></div></div></div>
+      <div class="body"><div style="display:flex;gap:.375rem"><div class="b" style="flex:1;border-style:solid;border-color:transparent;background:none;padding:0"><span style="font-size:.8125rem;color:var(--blue-70)">Home title</span></div><div class="b cta"><span>Start coding</span></div></div><div style="display:grid;grid-template-columns:1.6fr 1fr;gap:.375rem;align-items:stretch"><div class="b" style="height:11.5rem;align-items:flex-start;flex-direction:column"><span>Filters · chart cards</span><em>main</em></div><div class="b" style="height:11.5rem;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:.375rem"><span>Updates</span><div class="b alert"><span>Alert ×</span></div><div class="b alert"><span>Alert ×</span></div><em>side</em></div></div></div>
       <div class="b foot"><span>Footer</span></div></div>
-      <h4 style="margin:.75rem 0 .25rem;text-transform:none;font-size:.9375rem;color:var(--blue-70)">Dashboard</h4><p style="font-size:.8125rem;margin:0;color:var(--gray-60)">The page title carries the one primary action, Start coding. Actionable alerts come next, then charts in the main column and product updates in a narrow side column.</p></div>
+      <h4 style="margin:.75rem 0 .25rem;text-transform:none;font-size:.9375rem;color:var(--blue-70)">Dashboard</h4><p style="font-size:.8125rem;margin:0;color:var(--gray-60)">The page title carries the one primary action, Start coding. Charts sit in the main column as cards that reflow side by side or stacked. Latest updates takes the narrow side column, with dismissible alerts at its top because they are news; under 960px it stacks above the charts.</p></div>
     <div><div class="wf"><div class="b band"><span>Logo band</span></div><div class="b" style="background:linear-gradient(var(--gradient-blue));border:0;border-radius:0;color:#fff"><span>Public menu</span><em style="color:var(--blue-10)">.menu-public</em></div>
       <div class="body" style="place-items:center;padding:1.5rem .75rem;min-height:14.5rem"><div class="b" style="width:65%;height:9.5rem;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.375rem;background:#fff"><span>Sign-in card</span><div style="height:.75rem;border:1px solid var(--gray-30);border-radius:3px"></div><div style="height:.75rem;border:1px solid var(--gray-30);border-radius:3px"></div><div style="height:1rem;background:var(--green-50);border-radius:3px;margin-top:.25rem"></div></div></div>
       <div class="b foot"><span>Footer</span></div></div>
@@ -4857,7 +4928,7 @@ div.sw:hover{box-shadow:none;border-color:var(--gray-20)}
   var ROLES = [
     ['--color-text','--blacker','Body text'],['--color-text-strong','--blackest','Table cells, labels'],['--color-text-muted','--gray-60','Hints, captions'],['--color-text-heading','--blue-70','H1, section titles'],
     ['--color-link','--blue-60v','Links'],['--color-link-hover','--blue-70v','Link hover'],
-    ['--color-surface-page','--cool-20','Page canvas'],['--color-surface-panel','--gray-00','Panels, cards, inputs'],['--color-surface-subtle','--gray-05','Menu bar, case bar, row stripes'],['--color-surface-chrome','--blue-70','Panel headers, footer'],
+    ['--color-surface-page','--blue-10p','Page canvas (chromatic light blue)'],['--color-surface-panel','--gray-00','Panels, cards, inputs'],['--color-surface-subtle','--gray-05','Menu bar, case bar, row stripes'],['--color-surface-chrome','--blue-70','Panel headers, footer'],
     ['--color-border-input','--gray-50','Input and button borders'],['--color-border-subtle','--gray-20','Dividers, fieldsets'],['--color-border-strong','--blacker','Output table rules'],
     ['--color-hover-accent','--cyan-40b','Menu hover, input hover outline'],['--color-focus-ring','--cyan-50v','Keyboard focus'],['--color-selected','--blue-60','Current tab'],
     ['--color-table-head','--blue-20p','Table header'],['--color-row-alt','--gray-05','Zebra rows'],['--color-row-hover','--yellow-05b','Row hover']

@@ -779,7 +779,7 @@ TEXT INPUTS / SELECTS
   select
 ) {
   font-size: 1rem;
-  font-weight: normal;
+  font-weight: 500;
   padding: 0.125rem 0.25rem;
   color: var(--blackest);
   background-color: var(--whitest);
@@ -871,7 +871,7 @@ label {
 
 /* Test for redundancies */
 .field_required { font-weight: bold; }
-.field_normal { font-weight: 400; }
+.field_normal { font-weight: 500; }
 .input-text-barcode { color: var(--red-50v); }
 .input-text-barcode:focus { border-color: var(--red-50v); }
 .input-invalid { background-color: var(--pink-30) !important; }
@@ -1838,7 +1838,7 @@ BREADCRUMB NAV
 a.navitem,
 a.navitem:hover {
   font-size: 0.625rem;
-  font-weight: 400;
+  font-weight: 500;
 }
 a.navitem_current {
   font-size: 0.75rem;
@@ -1973,7 +1973,7 @@ th {
 
 td {
   color: var(--blackest);
-  font-weight: normal;
+  font-weight: 500;
 }
 
 hr {
@@ -2232,7 +2232,7 @@ td.sectional_nav {
 
 td.not_active {
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 500;
   font-style: italic;
   text-align: right;
   color: var(--gray-60);
@@ -2445,7 +2445,7 @@ PUBLIC HOME > HERO
 }
 .hero__counter p {
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.1;
   margin: 0;
   padding: 0.5em 0;
@@ -2575,7 +2575,7 @@ ONBOARDING
 }
 
 .rules-of-behavior ol li p {
-  font-weight: normal;
+  font-weight: 500;
 }
 
 /* ================================
@@ -2903,7 +2903,7 @@ QTIP
   line-height: 1.25;
 }
 .qtip-content {
-  font-weight: normal;
+  font-weight: 500;
 }
 .qtip-title {
   font-weight: bold;
@@ -3599,7 +3599,7 @@ div.ui-widget-content a:hover {
 .jquery-dialog-font {
   color: var(--blackest);
   font-size: 1rem;
-  font-weight: normal;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -3704,7 +3704,7 @@ UTILITIES
 /* Text formatting ----- */
 .bold { font-weight: bold; }
 .bold a:link { font-weight: bold !important; }
-.not-bold { font-weight: normal; }
+.not-bold { font-weight: 500; }
 .italic { font-style: italic; }
 
 /* Text color ----- */
@@ -4280,31 +4280,128 @@ html.mode-new .case-output-control{width:auto;max-width:100%}
 /* captures (case study PNGs) show the bar in its place, not pinned over content */
 html.capture .action-bar{position:static;box-shadow:none}
 html.mode-new #page-welcome td#updates{max-height:46rem;overflow:auto}
+
+/* ===== Round 4 (Dec 2026): type weight, choice labels, add buttons, menus, page surface, session, Home ===== */
+:root{
+  --color-surface-page: var(--blue-10p);
+  --choice-label-size: .875rem;
+  --dock-height: 52px;
+}
+/* Body text one weight step heavier (400 -> 500); headings and labels keep their weights */
+body{font-weight:500}
+/* Page surface: a chromatic light blue instead of cool gray */
+#pagecontent_wrapper{background-color:var(--color-surface-page)}
+/* Choice labels: radios, checkboxes and switches share one size */
+.choice-group{font-size:var(--choice-label-size)}
+.switch{font-size:var(--choice-label-size)}
+.proto-page input[type=radio] + label,.proto-page label:has(> input[type=radio]){font-size:var(--choice-label-size)}
+.choice-group input[type=radio]{width:1rem;height:1rem;margin:0}
+/* Add buttons: a green circle with a white plus that stays on the select's line */
+.input-action{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem;flex:1 1 100%;min-width:0;max-width:calc(var(--form-control-max) + 2.5rem)}
+.form-col .ctl .input-action > select{flex:1 1 auto;min-width:0;max-width:none;min-height:var(--control-height-md);font-size:.875rem;border:1px solid var(--color-border-input);border-radius:var(--radius-sm);padding:.125rem .375rem}
+.form-col .ctl .input-action > select:not(:invalid){background-color:var(--whitest)}
+.form-col .ctl .input-action > select:required:invalid{background-color:var(--pink-05);border-color:var(--pink-30b)}
+.icon-button,.proto-page button.input-button.icon-button{display:inline-grid!important;place-items:center;flex:none;width:2rem!important;height:2rem!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--green-60b)!important;background-image:none!important;color:var(--whitest)!important;box-shadow:0 1px 2px rgb(0 0 0 / .2)}
+.icon-button::before{content:none!important}
+.icon-button:hover{background:var(--green-70b,#1f5a25)!important}
+.icon-button:focus-visible{outline:2px solid var(--blue-50b);outline-offset:2px}
+.icon-button svg{width:.875rem;height:.875rem}
+/* Menus: groups inside a column are split by a rule, not headed */
+.menu-column hr.menu-divider{border:0;border-top:1px solid var(--gray-20);margin:.375rem .25rem;height:0}
+.menu-help .menu-dropdown{flex-direction:column;min-width:13rem}
+/* Session timer: part of the header band, not a floating panel */
+.proto-site-header{gap:1rem;padding-right:1rem}
+.proto-site-header .session-info-container{position:static;margin-left:auto;min-width:0;box-shadow:none;border:0;background:transparent;border-radius:0}
+.proto-site-header .session-info-content{padding:0;text-align:right;font-size:.8125rem;font-weight:500;color:var(--blue-80);line-height:1.35}
+.proto-site-header .session-info-content > b{font-weight:600}
+.proto-site-header #SessionTimer{float:none;font-weight:700}
+.proto-site-header #session-info tr:first-child{display:none}
+.proto-site-header #session-info td{font-size:.75rem;color:var(--gray-60);text-align:right;padding:0}
+@media (max-width:640px){.proto-site-header #session-info{display:none}.proto-site-header .session-info-content{font-size:.75rem}}
+/* Footer: compact; the docked prototype bar gets its own space below it */
+.site-footer{padding:.875rem 2rem;align-items:center}
+html.has-dock .site-frame{min-height:calc(100vh - var(--dock-height))}
+html.has-dock .action-bar{bottom:var(--dock-height)}
+/* Home: alerts are news, so they stack at the top of Latest updates and can be dismissed */
+#page-welcome td#updates > br{display:none}
+#page-welcome td#updates > .sub-header{margin:0 0 .75rem}
+html.mode-new #page-welcome td#updates #old-alerts.proto-alerts-top{display:flex;flex-direction:column;gap:.5rem;margin:0 0 1rem}
+html.mode-new #page-welcome #old-alerts.proto-alerts-top .alerts-width{flex:none;width:auto;position:relative;padding-right:2.25rem}
+html.mode-new #page-welcome #old-alerts .is-dismissed{display:none!important}
+.alert-close{position:absolute;top:.375rem;right:.375rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0;border:0;border-radius:50%;background:transparent;color:var(--orange-70b,#7a3d12);cursor:pointer}
+.alert-close:hover{background:rgb(0 0 0 / .08)}
+.alert-close:focus-visible{outline:2px solid var(--blue-50b);outline-offset:1px}
+.alert-close svg{width:.75rem;height:.75rem}
+/* Home: charts reflow instead of overflowing */
+html.mode-new #page-welcome #ProductivityChartsContainer{display:none}
+.dash-charts{background:var(--color-surface-panel);border:1px solid var(--gray-20);border-radius:var(--radius-lg);padding:var(--space-4);min-width:0}
+.chart-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 var(--space-4)}
+.chart-toolbar #FiltersHeaderDiv{margin:0!important}
+.chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.chart-controls > br{display:none}
+.chart-controls select{min-height:var(--control-height-md);border:1px solid var(--color-border-input);border-radius:var(--radius-sm);padding:0 .375rem;font-size:.875rem}
+.dash-charts #FiltersDiv{margin:0 0 var(--space-4)}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--space-4)}
+.chart-card{margin:0;min-width:0;display:flex;flex-direction:column;gap:.75rem;border:1px solid var(--gray-20);border-radius:var(--radius-md);padding:var(--space-4);background:var(--whitest)}
+.chart-card figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
+.chart-title{font-size:1rem;font-weight:700;color:var(--blue-80)}
+.chart-sub{font-size:.8125rem;color:var(--gray-60)}
+.chart-frame{min-width:0}
+.chart-frame canvas{display:block;width:100%!important;height:auto!important;max-width:100%}
+.chart-pie canvas{max-width:20rem!important;margin:0 auto}
+.chart-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.375rem 1rem;font-size:.8125rem}
+.chart-legend li{display:inline-flex;align-items:center;gap:.375rem;white-space:nowrap}
+.chart-legend .sw{width:.75rem;height:.75rem;border-radius:50%;flex:none}
+.chart-legend b{font-weight:700;font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Home grid: below 960px the updates column stacks above the charts */
+@media (max-width:960px){
+  html.mode-new #page-welcome table[aria-describedby="Changelog"] > tbody > tr{grid-template-columns:minmax(0,1fr)}
+  html.mode-new #page-welcome td#updates{order:0}
+}
+html.mode-new #page-welcome td#td-charts{padding:0!important}
+html.mode-new #page-welcome td#td-charts > :not(.dash-charts):not(#divPdfResults):not(#ProductivityChartsContainer){display:none!important}
+@media (max-width:960px){html.mode-new #page-welcome td#updates{max-height:30rem}}
+.menu-user > li.menu-help .menu-dropdown .menu-column a{display:block;white-space:nowrap;padding:4px 16px 4px 4px}
 </style>
 <style>
 /* ---------- prototype harness (not part of the legacy UI) ---------- */
 .proto-page{display:none}
 .proto-page.is-active{display:block}
-#proto-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(20,24,28,.92);box-shadow:0 6px 24px rgba(0,0,0,.28);font:500 12.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;color:#cfd6dc;letter-spacing:.01em;backdrop-filter:blur(6px)}
-#proto-bar .lbl{padding:0 10px 0 12px;color:#8b98a3;white-space:nowrap}
-#proto-bar button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:#e6ebef;white-space:nowrap}
-#proto-bar button:hover{background:rgba(255,255,255,.08)}
-#proto-bar button[aria-current="page"]{background:#e6ebef;color:#14181c}
-#proto-bar .x{color:#8b98a3;padding:8px 10px}
-#proto-pill{all:unset;right:14px;bottom:14px;z-index:99999;display:none;cursor:pointer;position:fixed;padding:8px 12px;border-radius:999px;background:rgba(20,24,28,.85);color:#e6ebef;font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
-#proto-toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%) translateY(8px);opacity:0;transition:opacity .18s,transform .18s;z-index:99999;max-width:520px;padding:10px 14px;border-radius:8px;background:#14181c;color:#e6ebef;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;pointer-events:none;text-align:center}
-#proto-toast.show{opacity:1;transform:translateX(-50%)}
-html.capture #proto-bar,html.capture #proto-pill,html.capture #proto-toast,html.capture #proto-style{display:none!important}
 html.mode-old .new-only, html.mode-new .old-only{display:none!important}
-#proto-style{position:fixed;left:16px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:rgba(20,24,28,.92);box-shadow:0 6px 24px rgba(0,0,0,.28);font:500 12.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;color:#8b98a3;backdrop-filter:blur(6px)}
-#proto-style .lbl{padding:0 8px 0 8px;white-space:nowrap}
-#proto-style button{all:unset;cursor:pointer;padding:8px 11px;border-radius:9px;color:#e6ebef;white-space:nowrap;display:flex;flex-direction:column;gap:3px;line-height:1.05}
+/* Prototype controls: one docked bar along the bottom. Style on the left, Page on the right. */
+#proto-dock{position:fixed;left:0;right:0;bottom:0;z-index:99999;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:rgba(20,24,28,.97);box-shadow:0 -4px 18px rgba(0,0,0,.22);font:500 12.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;color:#cfd6dc;letter-spacing:.01em}
+html.has-dock body{padding-bottom:52px}
+#proto-dock .lbl{color:#8b98a3;white-space:nowrap;padding:0 6px 0 4px}
+#proto-dock button{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;color:#e6ebef}
+#proto-dock button:focus-visible,#proto-pill:focus-visible,#proto-page-select:focus-visible{outline:2px solid #ecc63f;outline-offset:2px}
+#proto-style{flex:none;display:flex;align-items:center;gap:2px}
+#proto-style button{display:flex;flex-direction:column;justify-content:center;gap:3px;height:40px;padding:0 11px;border-radius:9px;line-height:1.05}
 #proto-style button small{font-size:10.5px;color:#8b98a3;font-weight:500}
 #proto-style button:hover{background:rgba(255,255,255,.08)}
 #proto-style button[aria-pressed="true"]{background:#ecc63f;color:#14181c}
 #proto-style button[aria-pressed="true"] small{color:#3a3320}
-#proto-bar button:focus-visible,#proto-style button:focus-visible,#proto-pill:focus-visible{outline:2px solid #ecc63f;outline-offset:2px}
-@media (max-width:1240px){#proto-bar{left:auto;right:16px;transform:none}}
+#proto-bar{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:4px}
+#proto-bar .pages{display:flex;align-items:center;gap:2px;min-width:0;overflow:hidden}
+#proto-bar .pages button{padding:9px 11px;border-radius:999px}
+#proto-bar .pages button:hover{background:rgba(255,255,255,.08)}
+#proto-bar .pages button[aria-current="page"]{background:#e6ebef;color:#14181c}
+#proto-bar .x{color:#8b98a3;padding:9px 10px;border-radius:999px}
+#proto-bar .x:hover{background:rgba(255,255,255,.08);color:#e6ebef}
+#proto-page-select{display:none;max-width:100%;min-width:0;height:34px;padding:0 30px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:#22282e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cfd6dc' stroke-width='1.5'/%3E%3C/svg%3E") right 12px center no-repeat;color:#e6ebef;font:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+/* Not enough room for every page button: the list becomes a menu */
+#proto-dock.is-compact #proto-bar .pages{display:none}
+#proto-dock.is-compact #proto-page-select{display:block}
+#proto-pill{all:unset;position:fixed;right:12px;bottom:12px;z-index:99999;display:none;cursor:pointer;padding:8px 12px;border-radius:999px;background:rgba(20,24,28,.9);color:#e6ebef;font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+#proto-toast{position:fixed;left:50%;bottom:68px;transform:translateX(-50%) translateY(8px);opacity:0;transition:opacity .18s,transform .18s;z-index:99999;max-width:min(520px,calc(100vw - 32px));padding:10px 14px;border-radius:8px;background:#14181c;color:#e6ebef;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;pointer-events:none;text-align:center}
+#proto-toast.show{opacity:1;transform:translateX(-50%)}
+html.capture #proto-dock,html.capture #proto-pill,html.capture #proto-toast{display:none!important}
+html.capture.has-dock body{padding-bottom:0}
+/* Mid widths: drop the Before/After captions */
+@media (max-width:1180px){#proto-style button small{display:none}#proto-style button{height:34px}}
+/* Narrow: drop the "Style" and "Page" labels */
+@media (max-width:600px){#proto-dock .lbl{display:none}#proto-dock{gap:8px;padding:0 8px}#proto-style button{padding:0 9px}}
+
 </style>
 </head>
 <body class="website">
@@ -17036,23 +17133,28 @@ with this description.<br>
 </div><div class="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix"><div class="ui-dialog-buttonset"><button type="button" class="ui-button ui-corner-all ui-widget">Close</button></div></div><div class="ui-resizable-handle ui-resizable-n" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-e" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-s" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-w" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-se ui-icon ui-icon-gripsmall-diagonal-se" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-sw" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-ne" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-nw" style="z-index: 90;"></div></div><div id="qtip-0" class="qtip qtip-shadow no-print qtip-pos-bc ui-helper-reset ui-widget ui-tooltip" tracking="false" role="alert" aria-live="polite" aria-atomic="false" aria-describedby="qtip-0-content" aria-hidden="true" data-qtip-id="0" style="z-index: 15001;"><div class="qtip-tip" style="background-color: transparent !important; border: 0px none !important; width: 8px; height: 8px; line-height: 8px; left: 50%; margin-left: -4px; bottom: -7px;"><canvas style="background-color: transparent !important; border: 0px none !important; width: 8px; height: 8px;" width="10" height="10"></canvas></div><div class="qtip-titlebar ui-widget-header ui-tooltip-header"><div id="qtip-0-title" class="qtip-title" aria-atomic="true">Help Requests</div></div><div class="qtip-content ui-widget-content ui-tooltip-content" id="qtip-0-content" aria-atomic="true">There are new or open <a style="font-size: 11px;" href="http://dev.ircoder.com/IPD-6322/app/default.aspx?t=help&amp;a=requests">Help Request(s)</a>.</div></div>
 </div>
 
-<nav id="proto-bar" aria-label="Prototype pages">
-  <span class="lbl">Page</span>
-  <button data-go="login">Login</button>
-  <button data-go="welcome">Welcome</button>
-  <button data-go="case-header">Case Header</button>
-  <button data-go="cardiac-cath">Cardiac Cath</button>
-  <button data-go="other-coronary">Other Coronary</button>
-  <button data-go="confirmation">Confirmation</button>
-  <button data-go="peripheral-cath">Peripheral Cath</button>
-  <button class="x" id="proto-hide" title="Hide this bar (press P to toggle)">✕</button>
-</nav>
-<button id="proto-pill" title="Show page switcher (P)">Pages</button>
+<div id="proto-dock" role="region" aria-label="Prototype controls">
 <div id="proto-style" role="group" aria-label="Design system">
   <span class="lbl">Style</span>
   <button data-style="old" aria-pressed="true" title="Original 2021 CSS (press S to toggle)">Before<small>2021 legacy CSS</small></button>
   <button data-style="new" aria-pressed="false" title="Redesigned css_new design system (press S to toggle)">After<small>css_new redesign</small></button>
 </div>
+<nav id="proto-bar" aria-label="Prototype pages">
+  <label class="lbl" for="proto-page-select">Page</label>
+  <div class="pages">
+    <button data-go="login">Login</button>
+    <button data-go="welcome">Welcome</button>
+    <button data-go="case-header">Case Header</button>
+    <button data-go="cardiac-cath">Cardiac Cath</button>
+    <button data-go="other-coronary">Other Coronary</button>
+    <button data-go="confirmation">Confirmation</button>
+    <button data-go="peripheral-cath">Peripheral Cath</button>
+  </div>
+  <select id="proto-page-select"><option value="login">Login</option><option value="welcome">Welcome</option><option value="case-header">Case Header</option><option value="cardiac-cath">Cardiac Cath</option><option value="other-coronary">Other Coronary</option><option value="confirmation">Confirmation</option><option value="peripheral-cath">Peripheral Cath</option></select>
+  <button class="x" id="proto-hide" title="Hide the prototype controls (press P to toggle)" aria-label="Hide prototype controls">✕</button>
+</nav>
+</div>
+<button id="proto-pill" title="Show the prototype controls (P)">Prototype controls</button>
 <div id="proto-toast" role="status"></div>
 
 <script>
@@ -18834,7 +18936,7 @@ window.Chart = function (context) {
     document.title = document.getElementById('page-'+id).dataset.title + ' · iRCoder (' + (styleMode === 'new' ? 'redesign' : '2021 legacy') + ')';
     hideMenus();
     window.scrollTo(0,0);
-    if (id === 'welcome') drawWelcomeCharts();
+    if (id === 'welcome') drawWelcomeCharts(styleMode === 'new');
     if (styleMode === 'new' && typeof fitMenus === 'function') requestAnimationFrame(fitMenus);
   }
   function go(id){ if (location.hash === '#'+id) show(id); else location.hash = id; }
@@ -18871,8 +18973,8 @@ window.Chart = function (context) {
     if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) setStyle(styleMode === 'old' ? 'new' : 'old', true);
   });
 
-  var bar = document.getElementById('proto-bar'), pill = document.getElementById('proto-pill');
-  function setBar(on){ bar.style.display = on ? '' : 'none'; pill.style.display = on ? 'none' : 'block'; }
+  var bar = document.getElementById('proto-dock'), pill = document.getElementById('proto-pill');
+  function setBar(on){ bar.style.display = on ? '' : 'none'; pill.style.display = on ? 'none' : 'block'; root.classList.toggle('has-dock', on); if (on && typeof fitDock === 'function') fitDock(); }
   document.getElementById('proto-hide').addEventListener('click', function(){ setBar(false); });
   pill.addEventListener('click', function(){ setBar(true); });
   document.addEventListener('keydown', function(e){
@@ -19046,6 +19148,58 @@ window.Chart = function (context) {
       // Home first, then the rest in their original order
       groups.sort(function(a, b){ return (a.label === 'Home' ? -1 : 0) - (b.label === 'Home' ? -1 : 0); });
       groups.forEach(function(x){ cmds.appendChild(x.g); });
+      // Round 4: explicit menu arrangements. Columns hold groups split by a rule; no sub-group headings.
+      // [new label, old label] when the label changes; otherwise just the label.
+      var ARRANGE = {
+        Reports: [
+          [ ['Batch List / Find Patient'],
+            [['AMA Royalty','AMA Royalty Report'],['Case Summary','Case Summary Report'],['Charge Output','Charge Output Report'],['Chargemaster (CDM)','CDM Report'],['DFT Billing','DFT Billing Report'],['Event Log','Event Log Report'],['Quick! Usage','Quick! Usage Report'],['Reimbursement','Reimbursement Report'],['View/Modify','View/Modify Report']] ],
+          [ [['Active Inventory','Active Inventory Report'],['Inventory Used','Inventory Used Report'],['Inventory Removed','Inventory Removed Report'],['Inventory Reconciliation','Inventory Reconcile Report'],['Inventory Expiration','Expired/Expiring Inventory'],'Low Par Report'],
+            [['ePHI Audit','ePHI Audit Report'],['Productivity','Productivity Report'],['Login Audit Trail','Login Audit Trail Report'],'Unlisted Codes',['User Activity','User Activity Report']] ]
+        ],
+        Admin: [
+          [ ['Coding Tables','Coding Table Images','Copy Coding Tables','Vascular 2.0 Anatomy','Vascular 2.0 Vessels'],
+            ['Imaging Codes','Spinal Nerve Codes',['iRCoder Quick!','iRCODER Quick!'],'OR Profiles','Case Output Edit','Old View Case Output'],
+            ['Body Systems','Puncture Sites'] ],
+          [ ['Page Permissions'],
+            ['Client Locations','Manage Downloads','Testimonials','Training Videos',"Edit This Page's Videos",'HL7 Administration'],
+            ['Codes Upload',['Inpatient Upload','In-Patient Upload'],'Code Payment Upload','Supplies Edit Upload','IVUS Supported Codes'] ]
+        ]
+      };
+      function arrange(g, spec){
+        var dd = g.querySelector('.menu-dropdown'); if (!dd) return;
+        var pool = {};
+        dd.querySelectorAll('a').forEach(function(a){ pool[a.textContent.trim()] = a; });
+        var out = el('div', 'menu-dropdown');
+        spec.forEach(function(colSpec){
+          var col = el('div', 'menu-column');
+          colSpec.forEach(function(grp, gi){
+            if (gi) col.appendChild(el('hr', 'menu-divider'));
+            grp.forEach(function(item){
+              var label = typeof item === 'string' ? item : item[0], old = typeof item === 'string' ? item : (item[1] || item[0]);
+              var a = pool[old] || pool[label];
+              if (!a){ a = el('a', ''); a.href = '#'; }
+              a.textContent = label; col.appendChild(a);
+            });
+          });
+          out.appendChild(col);
+        });
+        dd.replaceWith(out);
+      }
+      groups.forEach(function(x){
+        if (ARRANGE[x.label]) arrange(x.g, ARRANGE[x.label]);
+        // Inventory: the inventory reports live under Reports, so drop the duplicate column
+        if (x.label === 'Inventory') x.g.querySelectorAll('.menu-column').forEach(function(c){ if (c.querySelector('.menu-heading')) c.remove(); });
+      });
+      // Help: one vertical list; Support Staff Availability set apart below a rule
+      if (helpGroup){
+        var hcols = helpGroup.querySelectorAll('.menu-column');
+        for (var hi = 1; hi < hcols.length; hi++){
+          hcols[0].appendChild(el('hr', 'menu-divider'));
+          Array.prototype.slice.call(hcols[hi].children).forEach(function(n){ hcols[0].appendChild(n); });
+          hcols[hi].remove();
+        }
+      }
       // "More" holds a copy of each Admin group, shown only for the groups that collapsed
       var adminGroups = groups.filter(function(x){ return ADMIN[x.label]; });
       if (adminGroups.length){
@@ -19055,7 +19209,7 @@ window.Chart = function (context) {
         adminGroups.forEach(function(x){
           var col = el('div', 'menu-column'); col.dataset.for = x.label; col.hidden = true;
           col.appendChild(el('div', 'menu-heading', x.label));
-          x.g.querySelectorAll('.menu-dropdown a').forEach(function(a){ col.appendChild(a.cloneNode(true)); });
+          x.g.querySelectorAll('.menu-dropdown a, .menu-dropdown hr').forEach(function(a){ col.appendChild(a.cloneNode(true)); });
           mdd.appendChild(col);
         });
         more.appendChild(mb); more.appendChild(mdd); cmds.appendChild(more);
@@ -19141,7 +19295,8 @@ window.Chart = function (context) {
   function placeAlerts(mode){
     if (!alertsBox) return;
     var target = document.querySelector('#page-welcome table[aria-describedby="Changelog"]');
-    if (mode === 'new' && target) { target.parentNode.insertBefore(alertsBox, target); alertsBox.classList.add('proto-alerts-top'); }
+    var upd = document.querySelector('#page-welcome td#updates > .sub-header');
+    if (mode === 'new' && upd) { upd.parentNode.insertBefore(alertsBox, upd.nextSibling); alertsBox.classList.add('proto-alerts-top'); }
     else { alertsHome.parentNode.insertBefore(alertsBox, alertsHome.nextSibling); alertsBox.classList.remove('proto-alerts-top'); }
   }
 
@@ -19278,17 +19433,19 @@ window.Chart = function (context) {
       d.mods = idx.map(function(i){ return d.mods[i]; }); d.vals = idx.map(function(i){ return d.vals[i]; });
     }
     var t = $w('#productivityBarTitle'); if (t) t.textContent = year;
+    var t2 = document.getElementById('dashBarYear'); if (t2) t2.textContent = year;
     var li = $w('#loadingImage'); if (li) li.style.display = 'none';
 
     var barSpan = $w('#ProductivityBarCanvasSpan');
-    barSpan.innerHTML = '<canvas id="ProductivityBarCanvas" height="400" width="600"></canvas>';
+    var bw = isNew && barSpan.parentNode.clientWidth ? Math.round(barSpan.parentNode.clientWidth) : 600, bh = isNew ? Math.round(Math.min(360, Math.max(220, bw * .62))) : 400;
+    barSpan.innerHTML = '<canvas id="ProductivityBarCanvas" height="' + bh + '" width="' + bw + '"></canvas>';
     new Chart(barSpan.firstChild.getContext('2d')).Bar({
       labels: d.labels,
       datasets: [
         { fillColor: caseColors.partial, strokeColor: caseColors.full, data: d.cases },
         { fillColor: codeColors.partial, strokeColor: codeColors.full, data: d.codes }
       ]
-    }, {
+    }, Object.assign(isNew ? zeroScale(Math.max.apply(null, d.codes.concat(d.cases))) : {}, {
       animation: !root.classList.contains('capture'),
       BlankData: false,
       scaleFontColor: isNew ? '#3e4d58' : '#526573', scaleLabelColor: isNew ? '#1e394d' : '#2779aa',
@@ -19296,7 +19453,7 @@ window.Chart = function (context) {
       scaleFontFamily: isNew ? "'Montserrat-iRCoder', sans-serif" : "'Arial'",
       scaleGridLineColor: isNew ? 'rgba(0,0,0,.06)' : 'rgba(0,0,0,.05)',
       scaleFontSize: 12
-    });
+    }));
 
     // bar legend (KineticJS in production)
     var lg = $w('#productivityBarLegendContainer .kineticjs-content');
@@ -19310,10 +19467,16 @@ window.Chart = function (context) {
     }
 
     var pieSpan = $w('#ProductivityPieCanvasSpan');
-    pieSpan.innerHTML = '<canvas id="ProductivityPieCanvas" height="350" width="450"></canvas>';
+    var pw = isNew && pieSpan.parentNode.clientWidth ? Math.min(320, Math.round(pieSpan.parentNode.clientWidth)) : 400;
+    pieSpan.innerHTML = isNew ? '<canvas id="ProductivityPieCanvas" height="' + pw + '" width="' + pw + '"></canvas>' : '<canvas id="ProductivityPieCanvas" height="350" width="450"></canvas>';
     var pieData = d.mods.map(function(m,i){ return { value: d.vals[i], name: m, color: isNew ? dv(i + 1) : moduleColor(m.split(' ')[0]), selected: false }; });
     new Chart(pieSpan.firstChild.getContext('2d'))[isNew ? 'Doughnut' : 'Pie'](pieData, { percentageInnerCutout: 55, animation: !root.classList.contains('capture'), segmentStrokeColor: isNew ? '#fbfcfd' : '#fff', segmentStrokeWidth: isNew ? 2 : 2 });
 
+    if (isNew){
+      var tot = function(a){ return a.reduce(function(x,y){return x+y;},0); };
+      legendList('dashBarLegend', [[caseColors.full, 'Cases', tot(d.cases)], [codeColors.full, 'Codes', tot(d.codes)]]);
+      legendList('dashPieLegend', pieData.map(function(p){ return [p.color, p.name.replace(/ Module$/, ''), p.value]; }));
+    }
     var pl = $w('#productivityPieLegendContainer .kineticjs-content');
     if (pl){
       var c2 = legendCanvas(pl, 200, 350), n = 0;
@@ -19482,10 +19645,10 @@ window.Chart = function (context) {
       '<fieldset class="form-section"><legend>Physician</legend>' +
       '<div class="form-grid">' +
         '<div class="form-col">' +
-          '<label class="lbl" for="cf-phys1">Treating<span class="req" aria-hidden="true">*</span></label><div class="ctl"><select id="cf-phys1" required>' + opts('Select a physician') + '</select>' + addBtn + '</div>' +
+          '<label class="lbl" for="cf-phys1">Treating<span class="req" aria-hidden="true">*</span></label><div class="ctl"><span class="input-action"><select id="cf-phys1" required>' + opts('Select a physician') + '</select>' + addBtn + '</span></div>' +
         '</div>' +
         '<div class="form-col">' +
-          '<label class="lbl" for="cf-phys2">Therapeutic</label><div class="ctl"><select id="cf-phys2" aria-describedby="cf-phys2-hint">' + opts('Same as treating') + '</select>' + addBtn + '<p class="hint" id="cf-phys2-hint">Heart caths only: choose one if a different physician did the intervention.</p></div>' +
+          '<label class="lbl" for="cf-phys2">Therapeutic</label><div class="ctl"><span class="input-action"><select id="cf-phys2" aria-describedby="cf-phys2-hint">' + opts('Same as treating') + '</select>' + addBtn + '</span><p class="hint" id="cf-phys2-hint">Heart caths only: choose one if a different physician did the intervention.</p></div>' +
         '</div>' +
       '</div></fieldset>' +
 
@@ -19690,6 +19853,96 @@ window.Chart = function (context) {
     applySwaps(mode);
     if (mode === 'new'){ applyBars(); applyHome(); applyComments(); }
   };
+
+
+  /* ================= round 4 ================= */
+  // Prototype dock: the page list becomes a menu when there is no room for every button
+  var dock = document.getElementById('proto-dock'), pageSel = document.getElementById('proto-page-select');
+  function fitDock(){
+    if (!dock || dock.style.display === 'none') return;
+    dock.classList.remove('is-compact');
+    var pages = dock.querySelector('.pages');
+    if (pages.scrollWidth > pages.clientWidth + 1 || dock.scrollWidth > dock.clientWidth + 1) dock.classList.add('is-compact');
+  }
+  if (pageSel){
+    pageSel.value = current();
+    pageSel.addEventListener('change', function(){ go(pageSel.value); });
+    window.addEventListener('hashchange', function(){ pageSel.value = current(); });
+  }
+  window.addEventListener('resize', fitDock);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDock);
+
+  // Home alerts: each one gets a close button (After mode only)
+  var CLOSE_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  document.querySelectorAll('#page-welcome #old-alerts .alerts-width').forEach(function(box){
+    var b = el('button', 'alert-close new-only'); b.type = 'button'; b.setAttribute('aria-label', 'Dismiss alert'); b.title = 'Dismiss'; b.innerHTML = CLOSE_SVG;
+    b.addEventListener('click', function(){ box.classList.add('is-dismissed'); });
+    box.appendChild(b);
+  });
+
+  // Home charts: one panel with a toolbar and two cards that reflow; HTML legends wrap
+  var dash = null;
+  (function(){
+    var W = document.getElementById('page-welcome'); if (!W) return;
+    var oldCharts = W.querySelector('#ProductivityChartsContainer'); if (!oldCharts) return;
+    dash = el('section', 'dash-charts new-only'); dash.setAttribute('aria-label', 'Productivity charts');
+    dash.innerHTML =
+      '<div class="chart-toolbar"><div class="chart-filters"></div><div class="chart-controls"><label class="vh" for="_ctl0_Body_rootCtl_dashboard_ChartsControl_ddlYearSelect">Year</label></div></div>' +
+      '<div class="chart-filter-panel"></div>' +
+      '<div class="chart-grid">' +
+        '<figure class="chart-card"><figcaption><span class="chart-title">Cases and codes by month</span><span class="chart-sub" id="dashBarYear">2021</span></figcaption><div class="chart-frame chart-bar"></div><ul class="chart-legend" id="dashBarLegend"></ul></figure>' +
+        '<figure class="chart-card"><figcaption><span class="chart-title">Cases by module</span><span class="chart-sub">Share of cases</span></figcaption><div class="chart-frame chart-pie"></div><ul class="chart-legend" id="dashPieLegend"></ul></figure>' +
+      '</div>';
+    oldCharts.parentNode.insertBefore(dash, oldCharts);
+  })();
+  function applyCharts(){
+    if (!dash) return;
+    var W = document.getElementById('page-welcome');
+    var bar = W.querySelector('#ProductivityBarCanvasSpan'), pie = W.querySelector('#ProductivityPieCanvasSpan');
+    var ys = W.querySelector('#_ctl0_Body_rootCtl_dashboard_ChartsControl_ddlYearSelect'), pdf = W.querySelector('#btnToPdf');
+    var fh = W.querySelector('#FiltersHeaderDiv'), fd = W.querySelector('#FiltersDiv');
+    if (bar) relocate(bar, dash.querySelector('.chart-bar'));
+    if (pie) relocate(pie, dash.querySelector('.chart-pie'));
+    if (ys) relocate(ys, dash.querySelector('.chart-controls'));
+    if (pdf) relocate(pdf, dash.querySelector('.chart-controls'));
+    if (fh) relocate(fh, dash.querySelector('.chart-filters'));
+    if (fd) relocate(fd, dash.querySelector('.chart-filter-panel'));
+  }
+  function legendList(id, rows){
+    var ul = document.getElementById(id); if (!ul) return;
+    ul.innerHTML = rows.map(function(r){ return '<li><span class="sw" style="background:' + r[0] + '"></span>' + r[1] + ' <b>' + r[2].toLocaleString('en-US') + '</b></li>'; }).join('');
+  }
+  // Bar scale that starts at zero with round steps
+  function zeroScale(max){
+    var raw = max / 5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), n = raw / mag;
+    var step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+    return { scaleOverride: true, scaleStartValue: 0, scaleStepWidth: step, scaleSteps: Math.ceil(max / step) };
+  }
+
+  // Session timer moves into the header band
+  function applySession(){
+    document.querySelectorAll('.proto-page').forEach(function(pg){
+      var h = pg.querySelector('header.proto-site-header'), s = pg.querySelector('.session-info-container');
+      if (h && s && !h.classList.contains('is-public')) relocate(s, h);
+    });
+  }
+
+  var _applyLayout4 = applyLayout;
+  applyLayout = function(mode){
+    _applyLayout4(mode);
+    if (mode === 'new'){ applyCharts(); applySession(); }
+  };
+  root.classList.add('has-dock');
+  requestAnimationFrame(fitDock);
+  // Charts redraw at their new size when the window is resized
+  var chartW = 0, chartT;
+  window.addEventListener('resize', function(){
+    clearTimeout(chartT);
+    chartT = setTimeout(function(){
+      var f = dash && dash.querySelector('.chart-bar'); if (!f || styleMode !== 'new' || current() !== 'welcome') return;
+      if (Math.abs(f.clientWidth - chartW) > 16){ chartW = f.clientWidth; drawWelcomeCharts(true); }
+    }, 150);
+  });
 
   setStyle(styleMode, false);
   show(current());

@@ -54,3 +54,21 @@ Reviewed every After screen (Login, Home, Case header, Cardiac cath, Other coron
 - Login: unchanged this round.
 - The legacy option labels are Title Case clinical names; converting them is content work for the coding team.
 - Figma UI kit not yet updated to match (nav, step rail, form layout, action bar, case summary).
+
+---
+
+## Round 4 (December 9, 2026): prototype polish
+
+| # | Request | What changed |
+|---|---------|--------------|
+| 1 | Prototype controls overlap and cover the screen | One bar docked to the bottom edge. Style sits on the left and Page on the right. The page reserves the bar's height so nothing hides behind it, and sticky action bars stop above it. Under 1180px the Before/After captions drop; when the page buttons no longer fit, they become a menu; under 600px the "Style" and "Page" labels drop. P still hides the bar. |
+| 2 | Body text one weight heavier | Body text moves from 400 to 500. Headings, labels and buttons keep their weights. |
+| 3 | Radio labels match checkbox and switch labels | Radio, checkbox and switch labels share `--choice-label-size` (0.875rem). |
+| 4 | Add buttons | 2rem green-60b circle with a white plus, in a non-wrapping `.input-action` row with its select. |
+| 5 | Menus | Reports and Admin follow the specified two-column groups, split by rules with no sub-headings. Inventory loses its duplicate Inventory reports column. Help is one vertical list. |
+| 6 | Page surface | `--color-surface-page` is now blue-10p, a chromatic light blue, instead of cool-20. |
+| 7 | Home | Charts move into a panel of cards that sit side by side or stack, are drawn at the card's width, and redraw on resize. Legends are HTML and wrap. The bar chart's scale starts at zero. Both alerts stack at the top of Latest updates, and each has a close button. Under 960px, Latest updates stacks above the charts and scrolls. |
+| 8 | Session panel | The timer sits in the logo band of the header instead of floating over the page. |
+| 9 | Footer | Footer padding is tighter. The only space below the footer is the docked bar's own height. |
+
+Notes: Admin no longer lists Diagnosis Loader, because the requested arrangement leaves it out. The chart series were already on `--dataviz-1` and `--dataviz-2`; the bar legend now matches the module legend.
