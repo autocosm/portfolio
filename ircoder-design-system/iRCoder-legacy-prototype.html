@@ -3387,21 +3387,6 @@ input[type="file"] {
   --i_on-text: var(--c_70v);
 }
 
-.btn-cta,
-.input-button-cta {
-  --i_off-light: var(--brand-gold);
-  --i_off-dark: var(--yellow-60b);
-  --i_off-bg: linear-gradient(
-    to bottom,
-    var(--i_off-light) 65%,
-    var(--i_off-dark) 95%);
-  --i_off-border: 1px solid var(--gray-50);
-  --i_off-text: var(--brand-onyx-alt);
-  --i_off-icon-blend: normal;
-  --i_on-bg: var(--yellow-05b);
-  --i_on-border: var(--yellow-40b);
-  --i_on-text: var(--yellow-70v)
-}
 
 /* Icon ----- */
 .icon-add { --i_icon: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iNy45OTk5OSIgcj0iOCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgOCA3Ljk5OTk5KSIgZmlsbD0idXJsKCNwYWludDBfcmFkaWFsXzJfMikiLz4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iOCIgcj0iNiIgZmlsbD0idmFyKC0taV9zdmctaGlkZSwgIzY5QzE3NSkiLz4KICA8cGF0aCBkPSJNOS41IDRDOS41IDMuNzIzODYgOS4yNzYxNCAzLjUgOSAzLjVIN0M2LjcyMzg2IDMuNSA2LjUgMy43MjM4NiA2LjUgNFY2QzYuNSA2LjI3NjE0IDYuMjc2MTQgNi41IDYgNi41TDQgNi41QzMuNzIzODYgNi41IDMuNSA2LjcyMzg2IDMuNSA3VjlDMy41IDkuMjc2MTQgMy43MjM4NiA5LjUgNCA5LjVINkM2LjI3NjE0IDkuNSA2LjUgOS43MjM4NiA2LjUgMTBWMTJDNi41IDEyLjI3NjEgNi43MjM4NiAxMi41IDcgMTIuNUg5QzkuMjc2MTQgMTIuNSA5LjUgMTIuMjc2MSA5LjUgMTJWMTBDOS41IDkuNzIzODYgOS43MjM4NiA5LjUgMTAgOS41SDEyQzEyLjI3NjEgOS41IDEyLjUgOS4yNzYxNCAxMi41IDlWN0MxMi41IDYuNzIzODYgMTIuMjc2MSA2LjUgMTIgNi41TDEwIDYuNUM5LjcyMzg2IDYuNSA5LjUgNi4yNzYxNCA5LjUgNlY0WiIgZmlsbD0idmFyKC0taV9zdmctY2xlYXIsICNGN0ZFRjgpIi8+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InBhaW50MF9yYWRpYWxfMl8yIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDggNy45OTk5OCkgcm90YXRlKDMzLjAzKSBzY2FsZSgxNC42NzY4IDgyNy4xMjYpIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM1MDU5NSIgc3RvcC1jb2xvcj0idmFyKC0taV9zdmctZmlsbCwgIzY5QzE3NSkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjk3OTEzIiBzdG9wLWNvbG9yPSJ2YXIoLS1pX3N2Zy1maWxsLCAjMDA5NjAwKSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+Cjwvc3ZnPgo="); }
@@ -4050,6 +4035,251 @@ a.help:hover,a.help_text:hover{color:var(--cyan-50v)}
 #page-login #pagecontent_wrapper > table{width:100%}
 .proto-page :is(button,input)[class*="icon-"]{height:auto!important}
 
+
+/* ---- design system tokens (semantic, data viz, spacing, shape, layering, sizing) ---- */
+:root{
+  /* semantic layer (aliases of existing library tokens) */
+  --color-text: var(--blacker);
+  --color-text-strong: var(--blackest);
+  --color-text-muted: var(--gray-60);
+  --color-text-heading: var(--blue-70);
+  --color-link: var(--blue-60v);
+  --color-link-hover: var(--blue-70v);
+  --color-surface-page: var(--cool-20);
+  --color-surface-panel: var(--gray-00);
+  --color-surface-subtle: var(--gray-05);
+  --color-surface-chrome: var(--blue-70);
+  --color-border-input: var(--gray-50);
+  --color-border-subtle: var(--gray-20);
+  --color-border-strong: var(--blacker);
+  --color-hover-accent: var(--cyan-40b);
+  --color-hover-accent-ink: var(--blackest);
+  --color-focus-ring: var(--cyan-50v);
+  --color-selected: var(--blue-60);
+  --color-table-head: var(--blue-20p);
+  --color-row-alt: var(--gray-05);
+  --color-row-hover: var(--yellow-05b);
+  /* data visualization, categorical (ordered) */
+  --dataviz-1: var(--blue-70); --dataviz-2: var(--cyan-50b); --dataviz-3: var(--indigo-50b); --dataviz-4: var(--magenta-50b);
+  --dataviz-5: var(--blue-30); --dataviz-6: var(--green-50b); --dataviz-7: var(--orange-40b); --dataviz-8: var(--red-50b);
+  /* spacing (4px grid). 1–6 exist as .gap-* utilities; 8, 10, 12 are added */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  /* shape */
+  --radius-sm: 0.25rem; --radius-md: 0.375rem; --radius-lg: 0.5rem; --radius-xl: 0.75rem; --radius-hero: 1.5rem; --radius-pill: 999px;
+  /* layering */
+  --z-session: 5; --z-sticky: 20; --z-dropdown: 100; --z-dialog: 1040; --z-toast: 1100;
+  /* control sizing */
+  --control-height-sm: 1.75rem; --control-height-md: 2rem; --control-height-lg: 2.5rem;
+}
+/* ===== Round 3 (Dec 2026): navigation, step rail, form layout, required fields, fluid layout ===== */
+:root{
+  --mask-help: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04IDE2QzEyLjQxODMgMTYgMTYgMTIuNDE4MyAxNiA4QzE2IDMuNTgxNzIgMTIuNDE4MyAwIDggMEMzLjU4MTcyIDAgMCAzLjU4MTcyIDAgOEMwIDEyLjQxODMgMy41ODE3MiAxNiA4IDE2Wk02LjgxNzg3IDcuNTc4MzVWMTAuMTcwNEg5LjE4OTY0VjguOTUwNTlDOS41OTYyMyA4Ljg4MjgzIDkuOTgwMjMgOC43NTg1OSAxMC4zNDE2IDguNTc3ODhDMTAuNzE0MyA4LjM5NzE4IDExLjAzNjIgOC4xNjU2NSAxMS4zMDczIDcuODgzM0MxMS41ODk2IDcuNTg5NjUgMTEuODA5OSA3LjI1MDgyIDExLjk2OCA2Ljg2NjgyQzEyLjEzNzQgNi40NzE1MyAxMi4yMjIxIDYuMDM2NzEgMTIuMjIyMSA1LjU2MjM1QzEyLjIyMjEgNS4wNTQxMiAxMi4xMjYxIDQuNTg1NDEgMTEuOTM0MSA0LjE1NjI0QzExLjc0MjEgMy43MjcwNiAxMS40NzExIDMuMzYgMTEuMTIwOSAzLjA1NTA2QzEwLjc3MDggMi43NTAxMiAxMC4zNDczIDIuNTEyOTQgOS44NTAzNSAyLjM0MzUzQzkuMzY0NyAyLjE3NDEyIDguODIyNTggMi4wODk0MSA4LjIyMzk5IDIuMDg5NDFDNy42MzY3IDIuMDg5NDEgNy4xMjI4MiAyLjE2ODQ3IDYuNjgyMzUgMi4zMjY1OUM2LjI0MTg4IDIuNDg0NzEgNS44NjM1MiAyLjY5MzY1IDUuNTQ3MjkgMi45NTM0MUM1LjIzMTA1IDMuMjAxODggNC45NzEyOSAzLjQ4OTg4IDQuNzY3OTkgMy44MTc0MUM0LjU3NTk5IDQuMTMzNjUgNC40MjkxNyA0LjQ2MTE4IDQuMzI3NTIgNC44TDYuMzk0MzUgNS42NjRDNi41MDcyOSA1LjIzNDgzIDYuNzEwNTggNC44OTAzNSA3LjAwNDIzIDQuNjMwNTlDNy4yOTc4NyA0LjM1OTUzIDcuNjc2MjMgNC4yMjQgOC4xMzkyOSA0LjIyNEM4LjU0NTg4IDQuMjI0IDguODg0NyA0LjMyNTY1IDkuMTU1NzYgNC41Mjg5NEM5LjQzODExIDQuNzMyMjQgOS41NzkyOSA1LjA3MTA2IDkuNTc5MjkgNS41NDU0MVY1Ljc4MjU5QzkuNTc5MjkgNi40MjYzNSA5LjMzMDgyIDYuODc4MTIgOC44MzM4NyA3LjEzNzg4QzguMzM2OTMgNy4zOTc2NSA3LjY2NDkzIDcuNTQ0NDcgNi44MTc4NyA3LjU3ODM1Wk02Ljc1MDExIDEzLjkzMTNDNy4wMDk4OCAxNC4xOTExIDcuNDM5MDUgMTQuMzIwOSA4LjAzNzY0IDE0LjMyMDlDOC42NDc1MiAxNC4zMjA5IDkuMDc2NyAxNC4xOTExIDkuMzI1MTcgMTMuOTMxM0M5LjU4NDkzIDEzLjY3MTUgOS43MTQ4MiAxMy4zNjA5IDkuNzE0ODIgMTIuOTk5NVYxMi40NTc0QzkuNzE0ODIgMTIuMTA3MyA5LjU4NDkzIDExLjgwMjQgOS4zMjUxNyAxMS41NDI2QzkuMDY1NCAxMS4yODI4IDguNjM2MjMgMTEuMTUyOSA4LjAzNzY0IDExLjE1MjlDNy40MzkwNSAxMS4xNTI5IDcuMDA5ODggMTEuMjgyOCA2Ljc1MDExIDExLjU0MjZDNi41MDE2NCAxMS43OTExIDYuMzc3NCAxMi4wOTYgNi4zNzc0IDEyLjQ1NzRWMTIuOTk5NUM2LjM3NzQgMTMuMzYwOSA2LjUwMTY0IDEzLjY3MTUgNi43NTAxMSAxMy45MzEzWiIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPgo=");
+  --rail-width: 13.5rem;
+  --form-label-width: 9.5rem;
+  --form-control-max: 18rem;
+}
+
+/* ---------- App menu: short labels, Help as an icon, priority overflow ---------- */
+.menu-app{align-items:center}
+.menu-commands{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+.menu-label{white-space:nowrap}
+.menu-group[hidden]{display:none}
+/* overflow ("More") menu: Admin groups collapse here first when the bar runs out of room */
+.menu-more > button.menu-label{font-size:1.125rem;line-height:1;letter-spacing:.08em;padding:0 .5rem .35rem;min-height:1.625rem}
+.menu-more > button.menu-label::after{content:none}
+.menu-dropdown.is-end{left:auto;right:0}
+.menu-more .menu-dropdown{flex-direction:column;min-width:12rem}
+.menu-more .menu-column + .menu-column{margin:.375rem 0 0;padding:.375rem 0 0;border-left:0;border-top:1px solid var(--gray-20)}
+.menu-heading{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-60);padding:.25rem .25rem .375rem}
+/* Help: an icon button on the right, next to the user menu */
+.menu-user{gap:0}
+.menu-user > li.menu-help{border-right:0;padding:0 .5rem 0 0}
+.menu-user > li.menu-user-name{border-right:2px solid var(--gray-30)}
+.menu-help > button.menu-label{display:inline-grid;place-items:center;width:1.875rem;height:1.875rem;padding:0;border-radius:50%;color:var(--blue-70)}
+.menu-help > button.menu-label::after{content:none}
+.menu-help > button.menu-label::before{content:'';display:block;width:1.125rem;height:1.125rem;background:currentColor;-webkit-mask:var(--mask-help) center/contain no-repeat;mask:var(--mask-help) center/contain no-repeat}
+.menu-help > .menu-dropdown{left:auto;right:0}
+.menu-help .menu-dropdown a{font-weight:600}
+
+/* ---------- Layout: content fills the frame; the frame is capped and centered ---------- */
+/* --container (min(1500px, 100vw)) caps .site-frame; nothing inside it sets a pixel width */
+.page-wide{width:100%;max-width:none}
+
+/* ---------- Step rail: vertical, numbered navigation for enumerated steps ---------- */
+.step-layout{display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);gap:var(--space-6);align-items:start}
+.step-main{min-width:0}
+.step-rail{position:sticky;top:var(--space-4);font-size:.875rem}
+.step-rail > ol{list-style:none;margin:0;padding:0;display:grid;gap:.125rem;counter-reset:step}
+.step-rail > ol > li{counter-increment:step;list-style:none}
+.step-rail .step{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.5rem;align-items:center;min-height:2.25rem;padding:.25rem .625rem .25rem .375rem;border-radius:var(--radius-md);color:var(--blue-60b);font-weight:500;line-height:1.2;text-decoration:none;position:relative}
+.step-rail .step::before{content:counter(step);display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid currentColor;font-size:.6875rem;font-weight:700;font-variant-numeric:tabular-nums}
+.step-rail a.step:hover{background:var(--color-surface-panel);color:var(--blue-70v);text-decoration:none}
+.step-rail .step[aria-current="step"]{background:var(--color-surface-panel);color:var(--blue-70);font-weight:700;box-shadow:var(--shadow-panel)}
+.step-rail .step[aria-current="step"]::before{background:var(--blue-70);border-color:var(--blue-70);color:var(--whitest)}
+.step-rail .step[aria-current="step"]::after{content:'';position:absolute;right:-.5rem;top:50%;width:.75rem;height:.75rem;background:var(--color-surface-panel);transform:translateY(-50%) rotate(45deg);border-radius:1px}
+.step-rail .step.is-unavailable{color:var(--gray-50);cursor:default}
+.step-rail .step.is-unavailable::before{border-style:dashed}
+.step-rail .substeps{list-style:none;margin:.25rem 0 .5rem 1.125rem;padding:0 0 0 .875rem;border-left:2px solid var(--gray-20);display:grid;gap:.125rem;font-size:.8125rem}
+.step-rail .substeps li{list-style:none}
+.step-rail .substeps a,.step-rail .substeps span{display:block;padding:.25rem .5rem;border-radius:var(--radius-sm);line-height:1.25}
+.step-rail .substeps a{color:var(--blue-60b);font-weight:500}
+.step-rail .substeps a:hover{background:var(--color-surface-panel)}
+.step-rail .substeps [aria-current]{color:var(--blue-70);font-weight:700;background:var(--color-surface-panel);box-shadow:inset 3px 0 0 var(--blue-70)}
+.step-rail .substeps .is-unavailable{color:var(--gray-50)}
+.step-rail .rail-tools{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--gray-30);display:grid;gap:.25rem;justify-items:start}
+.step-rail .rail-tools h2{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-60);margin:0 0 .125rem}
+.step-rail .rail-tools a{font-size:.8125rem;font-weight:500}
+.step-rail .rail-tools .input-button{margin-top:.375rem}
+.step-title{display:flex;flex-direction:column;gap:.125rem;margin:0 0 var(--space-4)}
+.step-title .eyebrow{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-60)}
+@media (max-width:991px){
+  .step-layout{grid-template-columns:minmax(0,1fr)}
+  .step-rail{position:static}
+  .step-rail > ol{display:flex;overflow-x:auto;gap:.25rem;padding-bottom:.25rem}
+  .step-rail > ol > li{flex:none}
+  .step-rail .step{white-space:nowrap;grid-template-columns:1.5rem auto}
+  .step-rail .rail-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.5rem;padding-top:0;border-top:0}
+  .step-rail .rail-tools h2{display:none}
+  .step-rail .rail-tools .input-button{margin-top:0}
+  .step-rail .step[aria-current="step"]::after,.step-rail .substeps{display:none}
+}
+
+/* ---------- Form layout: sections with heading bands, two aligned label columns ---------- */
+.form-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;margin:0 0 var(--space-4);font-size:.8125rem;color:var(--color-text-muted)}
+.req-key{display:inline-flex;align-items:center;gap:.5rem}
+.req-key::before{content:'';width:1.5rem;height:1rem;border-radius:var(--radius-sm);background:var(--pink-05);border:1px solid var(--pink-30b)}
+.form-section{margin:0 0 var(--space-6);border:0;padding:0;min-width:0}
+.form-section > .section-title,.form-section > legend{display:block;width:100%;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-70);background:var(--blue-10d);border-radius:var(--radius-sm);padding:.375rem .625rem;margin:0 0 var(--space-3)}
+.form-section .section-note{font-size:.8125rem;color:var(--color-text-muted);margin:-.25rem 0 var(--space-3) .625rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:var(--space-2) var(--space-10);padding:0 .625rem}
+.form-col{display:grid;grid-template-columns:var(--form-label-width) minmax(0,1fr);gap:var(--space-2) var(--space-3);align-items:start;align-content:start}
+.form-col > .lbl{font-size:.8125rem;font-weight:600;color:var(--blackest);line-height:1.2;padding-top:.5rem}
+.form-col > .lbl .req{color:var(--red-60b);margin-left:.125rem}
+.form-col > .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .5rem;min-width:0;min-height:var(--control-height-md)}
+.form-col > .span{grid-column:1 / -1}
+.form-col .ctl > :is(input[type=text],input[type=date],input[type=time],select){flex:1 1 10rem;max-width:var(--form-control-max);min-height:var(--control-height-md);font-size:.875rem;border:1px solid var(--color-border-input);border-radius:var(--radius-sm);padding:.125rem .375rem;background-color:var(--whitest)}
+.form-col .ctl > input.narrow{flex:0 0 3rem}
+.form-col .ctl > input.short{flex:0 1 9rem}
+.form-col .static{font-size:.8125rem;color:var(--blackest);line-height:1.35;padding-top:.375rem}
+.form-col .static small{display:block;color:var(--color-text-muted);font-size:.75rem}
+.form-col .hint{flex-basis:100%;font-size:.75rem;color:var(--color-text-muted);margin:0}
+.form-col .meta{font-size:.75rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.choice-group{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;font-size:.8125rem;min-height:var(--control-height-md)}
+.choice-group label{display:inline-flex;align-items:center;gap:.3125rem;cursor:pointer}
+.icon-button{display:inline-grid!important;place-items:center;width:var(--control-height-md);height:var(--control-height-md)!important;min-height:0;padding:0!important;border-radius:var(--radius-md);flex:none;color:var(--green-60b)}
+.icon-button svg{display:block}
+/* switch (on/off settings such as audit mode) */
+.switch{display:inline-flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:2.25rem;height:1.25rem;border-radius:999px;background:var(--gray-40);position:relative;margin:0;cursor:pointer;transition:background var(--animate-fast-off)}
+.switch input::after{content:'';position:absolute;top:.1875rem;left:.1875rem;width:.875rem;height:.875rem;border-radius:50%;background:var(--whitest);transition:transform var(--animate-fast-off)}
+.switch input:checked{background:var(--blue-60)}
+.switch input:checked::after{transform:translateX(1rem)}
+.switch.is-warning input:checked{background:var(--orange-50b)}
+/* progressive disclosure inside a section */
+.disclose{margin:.25rem .625rem 0;padding:.75rem 1rem;border-left:3px solid var(--blue-30);background:var(--gray-05);border-radius:0 var(--radius-md) var(--radius-md) 0}
+.disclose[hidden]{display:none}
+
+/* ---------- Required fields: pink shading until filled; errors only after interaction ---------- */
+:is(.form-col,.form-field) :is(input,select).is-required:not(:disabled),
+:is(.form-col,.form-field) :is(input,select):required:invalid{background-color:var(--pink-05);border-color:var(--pink-30b)}
+:is(.form-col,.form-field) :is(input,select):required:valid{background-color:var(--whitest);border-color:var(--color-border-input)}
+:is(.form-col,.form-field) :is(input,select):user-invalid,.is-invalid :is(input,select){background-color:var(--pink-05);border:2px solid var(--red-50b)}
+.form-col .error-text{flex-basis:100%;font-size:.75rem;font-weight:600;color:var(--red-60b);margin:0}
+
+/* ---------- Action bar: one primary on the right, everything else secondary ---------- */
+.button-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.button-bar .push{margin-left:auto}
+.form-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:var(--space-6);padding:var(--space-4) .625rem 0;border-top:1px solid var(--gray-20)}
+.form-actions .push{margin-left:auto}
+
+/* ---------- Action bar, pinned: the step's actions stay in reach on long panels ---------- */
+.action-bar{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:var(--space-6) -.625rem 0;padding:var(--space-3) .625rem;background:var(--color-surface-panel);border-top:1px solid var(--gray-20);box-shadow:0 -6px 12px -8px rgb(0 0 0 / .18)}
+.action-bar :is(.input-button-void,.btn-destroy){margin-left:auto}
+
+/* ---------- Case summary: patient facts that stay visible on every step ---------- */
+.case-summary{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:0 0 var(--space-4);padding:.625rem 1rem;background:var(--color-surface-subtle);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--gray-20)}
+.case-summary div{display:grid;gap:.0625rem;min-width:0}
+.case-summary dt{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-60)}
+.case-summary dd{margin:0;font-size:.875rem;font-weight:600;color:var(--blackest)}
+.case-summary .empty{font-weight:500;font-style:italic;color:var(--gray-60)}
+.code{font-family:var(--font-mono-stack);font-variant-numeric:tabular-nums}
+
+/* ---------- Page heading: title, context line and the page's one primary action ---------- */
+.page-heading{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 var(--space-5)}
+.page-heading h1{margin:0}
+.page-heading .meta{margin:.25rem 0 0;padding:0;font-size:.8125rem;color:var(--color-text-muted)}
+
+/* ---------- Option rows: selectable, with a clear checked state ---------- */
+.option-row,.sectionHeader:has(> input[type=checkbox]){display:flex;align-items:center;gap:.5rem;background:var(--whitest);border:1px solid var(--gray-20);border-radius:var(--radius-md);padding:.375rem .625rem;cursor:pointer;transition:background-color var(--animate-hover-off),border-color var(--animate-hover-off)}
+:is(.option-row,.sectionHeader:has(> input[type=checkbox])):hover{background:var(--blue-05);border-color:var(--cyan-40b)}
+:is(.option-row,.sectionHeader:has(> input[type=checkbox])):has(> input:checked){background:var(--blue-10p);border-color:var(--blue-40b)}
+:is(.option-row,.sectionHeader:has(> input[type=checkbox])) > label{flex:0 1 auto;cursor:pointer}
+
+/* ---------- Output tables: light rules, mono codes, numbers right-aligned ---------- */
+table.output{width:100%;border-collapse:collapse!important;border:1px solid var(--gray-20)!important;border-radius:var(--radius-md);font-size:.8125rem;margin:0 0 var(--space-6)}
+table.output th.output{background:var(--color-table-head);color:var(--blackest);font-weight:700;text-align:left;padding:.375rem .625rem;border:0;border-bottom:1px solid var(--gray-30)}
+table.output td.output{padding:.4375rem .625rem;border:0;border-bottom:1px solid var(--gray-20);vertical-align:top;line-height:1.4}
+table.output tr:last-child td.output{border-bottom:0}
+table.output :is(td.hospital-code,td.cpt-code){font-family:var(--font-mono-stack);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.output :is(th.units,td.units){text-align:right;width:4rem}
+
+/* ---------- Chart card ---------- */
+.chart-card{background:var(--color-surface-panel);border:1px solid var(--gray-20);border-radius:var(--radius-lg);padding:var(--space-4)}
+
+/* ---------- round 3: prototype mapping onto the legacy markup ---------- */
+/* Fluid main window: the legacy shrink-to-fit tables fill the (capped, centered) frame */
+#pagecontent_wrapper > table{width:100%}
+#pagecontent_wrapper > table > tbody > tr > td{width:auto}
+#pagecontent > table{width:100%!important}
+table[width="850px"]{width:auto!important}
+/* Helpful Videos side rail is gone: help lives in the Help menu and the knowledge base */
+td:has(> span > #videosidebar-layout),#videosidebar-layout{display:none!important}
+/* the legacy app bar's sub-menus never show in the After mode */
+html.mode-new .submenu_items{visibility:hidden!important}
+/* step pages */
+.step-main > .page-header:first-child{margin-top:0}
+.step-main .demographics-tab{margin:0 0 var(--space-4)}
+.step-layout{margin-top:var(--space-2)}
+.case-form .page-content{padding-top:var(--space-5)}
+.case-form .alert{margin:0 .625rem var(--space-4)}
+.case-form .help_text{margin-left:.25rem}
+/* sticky regions need a frame that clips instead of scrolling */
+html.mode-new .site-frame{overflow-x:clip}
+html.mode-new .old-only-btn{display:none!important}
+/* option rows and question headings on the coding steps */
+html.mode-new .proto-page .sectionHeader{font-size:.9375rem;margin:0 0 .25rem}
+html.mode-new .proto-page .sectionHeader:not(:has(> input)){background:none;border:0;padding:.5rem 0 .25rem;font-weight:600;color:var(--blue-70);font-size:1rem}
+html.mode-new .proto-page .boxWrapper .box{border:1px solid var(--gray-20);border-radius:var(--radius-md);background:var(--whitest)}
+html.mode-new #ajaxPageContent > .sub-header:first-child{margin-bottom:var(--space-3)}
+/* red is for errors: requirement notes and admin text commands use caution ink and link blue */
+html.mode-new .proto-page label font[color="red"],html.mode-new .proto-page font[color="red"]{color:var(--orange-60b);font-weight:600}
+html.mode-new .proto-page a.action{color:var(--color-link);font-weight:600}
+/* confirmation: no stacked line breaks between output tables */
+html.mode-new #page-confirmation br[id*="_Br"],html.mode-new #page-confirmation br[id*="_Br"] + br{display:none}
+/* vessel list: tier ink at 4.5:1, indentation from the text */
+html.mode-new select.vessel-list{font-size:.875rem;line-height:1.5;padding:.25rem;border-radius:var(--radius-md)}
+html.mode-new select.vessel-list option{padding:.125rem .375rem}
+html.mode-new select.vessel-list option.tier0{color:var(--orange-60b)}
+html.mode-new select.vessel-list option.tier1{color:var(--pink-60b)}
+html.mode-new select.vessel-list option.tier2{color:var(--apple-60b)}
+html.mode-new select.vessel-list option.tier3{color:var(--emerald-60b)}
+/* Home */
+html.mode-new #page-welcome table[aria-describedby="Changelog"],html.mode-new #page-welcome table[aria-describedby="Changelog"] > tbody{display:block;width:100%}
+html.mode-new #page-welcome table[aria-describedby="Changelog"] > tbody > tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem);gap:var(--space-6);align-items:start}
+html.mode-new #page-welcome td#updates{order:2;width:auto!important;display:block;background:var(--color-surface-subtle);border-radius:var(--radius-lg);padding:var(--space-4);font-size:.8125rem}
+html.mode-new #page-welcome td#td-charts{order:1;display:block;min-width:0}
+html.mode-new #page-welcome #ProductivityChartsContainer{background:var(--color-surface-panel);border:1px solid var(--gray-20);border-radius:var(--radius-lg);padding:var(--space-4)}
+html.mode-new #page-welcome #ProductivityCharts{margin:0}
+html.mode-new #page-welcome #FiltersHeaderDiv{display:inline-flex;align-items:center;gap:.375rem;width:auto;background:var(--whitest);border:1px solid var(--color-border-input);border-radius:var(--radius-md);padding:.25rem .75rem!important;font-size:.875rem;font-weight:600;margin:0 0 var(--space-3)}
+html.mode-new #page-welcome #FiltersHeaderDiv img{width:.75rem;height:auto}
+html.mode-new #page-welcome .page-heading .input-button-confirm{font-size:1rem;padding:.375rem .875rem .375rem 2rem}
+html.mode-new #page-welcome #old-alerts.proto-alerts-top{margin-top:0}
+/* fixed 72rem output wrapper becomes fluid */
+html.mode-new .case-output-control{width:auto;max-width:100%}
+/* captures (case study PNGs) show the bar in its place, not pinned over content */
+html.capture .action-bar{position:static;box-shadow:none}
+html.mode-new #page-welcome td#updates{max-height:46rem;overflow:auto}
 </style>
 <style>
 /* ---------- prototype harness (not part of the legacy UI) ---------- */
@@ -18605,6 +18835,7 @@ window.Chart = function (context) {
     hideMenus();
     window.scrollTo(0,0);
     if (id === 'welcome') drawWelcomeCharts();
+    if (styleMode === 'new' && typeof fitMenus === 'function') requestAnimationFrame(fitMenus);
   }
   function go(id){ if (location.hash === '#'+id) show(id); else location.hash = id; }
   window.addEventListener('hashchange', function(){ show(current()); });
@@ -18629,6 +18860,7 @@ window.Chart = function (context) {
       el.className = el.getAttribute(mode === 'new' ? 'data-class-new' : 'data-class-old');
     });
     if (typeof placeAlerts === 'function') placeAlerts(mode);
+    if (typeof applyLayout === 'function') applyLayout(mode);
     if (persist) { try { localStorage.setItem('ircoder-proto-style', mode); } catch(e){} }
     document.title = document.title.replace(/\((redesign|2021 legacy|legacy)\)$/, '(' + (mode === 'new' ? 'redesign' : '2021 legacy') + ')');
     hideMenus && hideMenus();
@@ -18669,13 +18901,13 @@ window.Chart = function (context) {
       if (a.closest('.submenu') && a.dataset.menu) { e.preventDefault(); return; }
       if (a.dataset.submenu) { e.preventDefault(); return; }
       if (a.id === 'filtersSpan' || a.classList.contains('proto-tab')) return;
-      var r = routeFor(a.getAttribute('href') || '', a.textContent);
+      var r = routeFor(a.getAttribute('href') || '', a.dataset.routeText || a.textContent);
       e.preventDefault();
       if (r) go(r); else if (!a.classList.contains('proto-inert')) toast(NA);
       return;
     }
     var btn = e.target.closest('button, input[type=submit], input[type=button]');
-    if (btn && btn.closest('.proto-page') && !btn.closest('.menu-app')) {
+    if (btn && btn.closest('.proto-page') && !btn.closest('.menu-app') && !btn.dataset.protoAction) {
       var label = (btn.getAttribute('data-label-old') || btn.value || btn.textContent || '').trim();
       e.preventDefault();
       if (/Start Coding Now/i.test(label)) return go('case-header');
@@ -18765,41 +18997,74 @@ window.Chart = function (context) {
     head.insertBefore(wrap, topH);
 
     if (nav){
+      // Round 3: one-word labels, Home first, Help as an icon by the user menu,
+      // Admin-only groups collapse into a "More" menu when the bar runs out of room.
+      var LABELS = { 'Case Administration':'Cases', 'Latest Updates':'Home', 'Reporting':'Reports', 'Administration':'Admin', 'Company Administration':'Company', 'Global Admin':'Global', 'Help':'Help' };
+      var ADMIN = { 'Admin':1, 'Company':1, 'Global':1 };
       var app = el('nav', 'menu-app new-only'); app.setAttribute('aria-label', 'Application');
       var cmds = el('menu', 'menu-commands'), user = el('menu', 'menu-user');
       var sub = nav.querySelector('div.submenu');
-      Array.prototype.forEach.call(sub.children, function(c){
-        if (c.tagName !== 'A') return;
-        var g = el('li', 'menu-group');
-        var label = c.querySelector('img') ? '<img class="piims-logo-inline" alt="PIIMS" src="' + c.querySelector('img').getAttribute('src') + '">' : c.textContent.trim();
-        if (c.id === 'lnk-global') g.id = 'menuGlobal';
-        var menuId = c.dataset.menu;
-        if (!menuId){
-          var a = el('a', 'menu-label', label); a.href = c.getAttribute('href'); g.appendChild(a); cmds.appendChild(g); return;
-        }
-        var btn = el('button', 'menu-label', label); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-        g.appendChild(btn);
-        var src = nav.querySelector('#' + menuId), dd = el('div', 'menu-dropdown'), col = el('div', 'menu-column');
+      var groups = [], helpGroup = null;
+      function buildDropdown(src){
+        var dd = el('div', 'menu-dropdown'), col = el('div', 'menu-column');
         dd.appendChild(col);
         Array.prototype.forEach.call(src.children, function(item){
           if (item.tagName === 'HR') { col = el('div', 'menu-column'); dd.appendChild(col); return; }
-          if (item.tagName === 'A' && !item.dataset.submenu){
+          if (item.tagName === 'A' && !item.dataset.submenu && !item.querySelector('img')){
             var a = el('a', '', item.textContent.trim()); a.href = item.getAttribute('href'); col.appendChild(a);
-          } else if (item.tagName === 'A' && item.dataset.submenu){
-            var nested = src.querySelector('#' + item.dataset.submenu);
+          } else if (item.tagName === 'A'){
+            var nested = item.nextElementSibling && item.nextElementSibling.classList.contains('submenu_items') ? item.nextElementSibling : src.querySelector('#' + item.dataset.submenu);
+            if (!nested) return;
             col = el('div', 'menu-column'); dd.appendChild(col);
-            col.appendChild(el('div', 'menu-heading', '<img class="piims-logo-inline" alt="PIIMS" src="' + (item.querySelector('img') ? item.querySelector('img').getAttribute('src') : '') + '"> Reports'));
+            col.appendChild(el('div', 'menu-heading', 'Inventory reports'));
             Array.prototype.forEach.call(nested.querySelectorAll('a'), function(n){ var a = el('a', '', n.textContent.trim()); a.href = n.getAttribute('href'); col.appendChild(a); });
             col = el('div', 'menu-column'); dd.appendChild(col);
           }
         });
         Array.prototype.forEach.call(dd.querySelectorAll('.menu-column'), function(c){ if (!c.children.length) c.remove(); });
-        g.appendChild(dd); cmds.appendChild(g);
+        return dd;
+      }
+      Array.prototype.forEach.call(sub.children, function(c){
+        if (c.tagName !== 'A') return;
+        var raw = c.textContent.replace(/\s+/g, ' ').trim();
+        var label = c.querySelector('img') ? 'Inventory' : (LABELS[raw] || raw);
+        var g = el('li', 'menu-group');
+        if (c.id === 'lnk-global') { g.id = 'menuGlobal'; label = 'Global'; }
+        var src = c.dataset.menu ? nav.querySelector('#' + c.dataset.menu) : (c.nextElementSibling && c.nextElementSibling.classList.contains('submenu_items') ? c.nextElementSibling : null);
+        if (!src){
+          var a = el('a', 'menu-label', label); a.href = c.getAttribute('href'); a.dataset.routeText = raw;
+          if (label === 'Home' && c.closest('#page-welcome')) a.setAttribute('aria-current', 'page');
+          g.appendChild(a);
+        } else {
+          var btn = el('button', 'menu-label', label); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+          g.appendChild(btn); g.appendChild(buildDropdown(src));
+        }
+        if (label === 'Help'){ g.classList.add('menu-help'); g.querySelector('.menu-label').setAttribute('aria-label', 'Help'); g.querySelector('.menu-label').textContent = ''; g.querySelector('.menu-label').title = 'Help'; helpGroup = g; return; }
+        if (ADMIN[label]) { g.dataset.collapse = label; g.classList.add('menu-admin'); }
+        groups.push({ label: label, g: g });
       });
+      // Home first, then the rest in their original order
+      groups.sort(function(a, b){ return (a.label === 'Home' ? -1 : 0) - (b.label === 'Home' ? -1 : 0); });
+      groups.forEach(function(x){ cmds.appendChild(x.g); });
+      // "More" holds a copy of each Admin group, shown only for the groups that collapsed
+      var adminGroups = groups.filter(function(x){ return ADMIN[x.label]; });
+      if (adminGroups.length){
+        var more = el('li', 'menu-group menu-more'); more.hidden = true;
+        var mb = el('button', 'menu-label', '…'); mb.type = 'button'; mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'More menus'); mb.title = 'More';
+        var mdd = el('div', 'menu-dropdown is-end');
+        adminGroups.forEach(function(x){
+          var col = el('div', 'menu-column'); col.dataset.for = x.label; col.hidden = true;
+          col.appendChild(el('div', 'menu-heading', x.label));
+          x.g.querySelectorAll('.menu-dropdown a').forEach(function(a){ col.appendChild(a.cloneNode(true)); });
+          mdd.appendChild(col);
+        });
+        more.appendChild(mb); more.appendChild(mdd); cmds.appendChild(more);
+      }
       var auth = nav.querySelector('#auth-email');
+      if (helpGroup){ var lh = el('li', 'menu-help'); lh.appendChild(helpGroup); helpGroup.classList.remove('menu-help'); lh.classList.add('menu-group'); lh.innerHTML = ''; Array.prototype.slice.call(helpGroup.childNodes).forEach(function(n){ lh.appendChild(n); }); user.appendChild(lh); }
       if (auth){
         var links = auth.querySelectorAll('a');
-        var l1 = el('li'), a1 = el('a', '', links[0].textContent.replace(/^Hi\s*/, '').replace(/!$/, '') ); a1.href = links[0].getAttribute('href');
+        var l1 = el('li', 'menu-user-name'), a1 = el('a', ''); a1.href = links[0].getAttribute('href');
         a1.title = 'Your profile'; a1.innerHTML = '<span class="proto-avatar" aria-hidden="true">D</span>David';
         l1.appendChild(a1);
         var l2 = el('li'), a2 = el('a', 'icon-onoff', 'Log out'); a2.href = links[1].getAttribute('href'); l2.appendChild(a2);
@@ -18833,7 +19098,7 @@ window.Chart = function (context) {
   // 1. Button labels + hierarchy: drop the "> > >" ASCII arrows, sentence-case verbs, real icons,
   //    primary/secondary/destructive ranks that match what each button does.
   var BTN_RULES = [
-    [/^Start Coding Now$/i,                     'Start coding',                   'input-button-cta icon-next'],
+    [/^Start Coding Now$/i,                     'Start coding',                   'input-button-confirm icon-next'],
     [/^Save Case Header/i,                       'Save case header',               'input-button-confirm icon-next'],
     [/^Proceed/i,                                'Proceed',                        'input-button-confirm icon-next'],
     [/Return to Procedure Types/i,               'Back to procedure types',        'input-button icon-back'],
@@ -18993,11 +19258,12 @@ window.Chart = function (context) {
     return cv.getContext('2d');
   }
   var drawnYear = null;
-  var NEW_MODULE_COLORS = { Vascular:'#2c4f67', Coronary:'#008ca2', Biopsy:'#636dc8', CVAD:'#a157a2', Injections:'#7ab0d9', Biliary:'#3a8c41', Urinary:'#d37918', Diagnostic:'#bb5343' };
+  // After mode: series colors come from the design system's categorical data viz tokens, in order
+  function dv(i){ return getComputedStyle(document.documentElement).getPropertyValue('--dataviz-' + i).trim(); }
   function drawWelcomeCharts(force){
     var isNew = styleMode === 'new';
-    var caseColors = isNew ? { partial: 'rgba(44,79,103,0.18)', full: '#2c4f67' } : { partial: 'rgba(220,220,220,0.5)', full: 'rgba(220,220,220,1)' };
-    var codeColors = isNew ? { partial: 'rgba(0,140,162,0.55)', full: '#008ca2' } : { partial: 'rgba(151,187,205,0.5)', full: 'rgba(151,187,205,1)' };
+    var caseColors = isNew ? { partial: dv(1), full: dv(1) } : { partial: 'rgba(220,220,220,0.5)', full: 'rgba(220,220,220,1)' };
+    var codeColors = isNew ? { partial: dv(2), full: dv(2) } : { partial: 'rgba(151,187,205,0.5)', full: 'rgba(151,187,205,1)' };
     var legendFont = isNew ? '500 12px "Montserrat-iRCoder", sans-serif' : '12px Arial', legendInk = isNew ? '#1e394d' : '#666';
     var sel = $w('#_ctl0_Body_rootCtl_dashboard_ChartsControl_ddlYearSelect');
     var year = sel ? parseInt(sel.value, 10) : 2021;
@@ -19005,6 +19271,12 @@ window.Chart = function (context) {
     if (!window.Chart) return;
     drawnYear = year;
     var d = dataFor(year);
+    if (isNew){
+      var n = d.cases.filter(function(c){ return c > 0; }).length;
+      d.labels = d.labels.slice(0, n); d.cases = d.cases.slice(0, n); d.codes = d.codes.slice(0, n);
+      var idx = d.vals.map(function(v, i){ return i; }).sort(function(a, b){ return d.vals[b] - d.vals[a]; });
+      d.mods = idx.map(function(i){ return d.mods[i]; }); d.vals = idx.map(function(i){ return d.vals[i]; });
+    }
     var t = $w('#productivityBarTitle'); if (t) t.textContent = year;
     var li = $w('#loadingImage'); if (li) li.style.display = 'none';
 
@@ -19039,13 +19311,13 @@ window.Chart = function (context) {
 
     var pieSpan = $w('#ProductivityPieCanvasSpan');
     pieSpan.innerHTML = '<canvas id="ProductivityPieCanvas" height="350" width="450"></canvas>';
-    var pieData = d.mods.map(function(m,i){ return { value: d.vals[i], name: m, color: isNew ? NEW_MODULE_COLORS[m.split(' ')[0]] : moduleColor(m.split(' ')[0]), selected: false }; });
-    new Chart(pieSpan.firstChild.getContext('2d')).Pie(pieData, { animation: !root.classList.contains('capture'), segmentStrokeColor: isNew ? '#fbfcfd' : '#fff', segmentStrokeWidth: isNew ? 2 : 2 });
+    var pieData = d.mods.map(function(m,i){ return { value: d.vals[i], name: m, color: isNew ? dv(i + 1) : moduleColor(m.split(' ')[0]), selected: false }; });
+    new Chart(pieSpan.firstChild.getContext('2d'))[isNew ? 'Doughnut' : 'Pie'](pieData, { percentageInnerCutout: 55, animation: !root.classList.contains('capture'), segmentStrokeColor: isNew ? '#fbfcfd' : '#fff', segmentStrokeWidth: isNew ? 2 : 2 });
 
     var pl = $w('#productivityPieLegendContainer .kineticjs-content');
     if (pl){
       var c2 = legendCanvas(pl, 200, 350), n = 0;
-      for (var i = pieData.length - 1; i > -1; --i, n++){
+      for (var k = 0; k < pieData.length; k++, n++){ var i = isNew ? k : pieData.length - 1 - k;
         c2.beginPath(); c2.arc(20, 20+25*n, 10, 0, Math.PI*2); c2.fillStyle = pieData[i].color; c2.fill();
         c2.fillStyle = legendInk; c2.font = legendFont; c2.textBaseline = 'top'; c2.fillText(pieData[i].name + ' : ' + pieData[i].value, 35, 14+25*n);
       }
@@ -19053,6 +19325,371 @@ window.Chart = function (context) {
   }
   var ys = $w('#_ctl0_Body_rootCtl_dashboard_ChartsControl_ddlYearSelect');
   if (ys) ys.addEventListener('change', function(){ drawWelcomeCharts(true); });
+
+
+  /* ================= round 3: modern layout (applied only in the After mode) ================= */
+  // Nodes moved into new-only wrappers go back to their original place in the Before mode.
+  var relocated = [];
+  function relocate(node, parent, before){
+    if (!node._home){ node._home = document.createComment('home'); node.parentNode.insertBefore(node._home, node); }
+    if (before) parent.insertBefore(node, before); else parent.appendChild(node);
+    relocated.push(node);
+  }
+  function restoreRelocated(){
+    relocated.forEach(function(n){ n._home.parentNode.insertBefore(n, n._home); });
+    relocated = [];
+  }
+  function sentence(t){
+    t = t.replace(/\s+/g, ' ').trim().replace(/ICD's/g, 'ICDs');
+    return t.split(' ').map(function(w, i){
+      if (i === 0) return w;
+      if (/[A-Z].*[A-Z]/.test(w)) return w;      // acronyms: ICDs, VAD, CPT
+      return w.toLowerCase();
+    }).join(' ');
+  }
+  var TITLES = {
+    'case-header': 'Case header',
+    'cardiac-cath': 'Cardiac catheterization procedures',
+    'other-coronary': 'Other coronary procedures',
+    'confirmation': 'Coronary confirmation',
+    'peripheral-cath': 'Peripheral catheterization codes'
+  };
+
+  // ---------- Step rail: replaces the inline text breadcrumb ----------
+  var layouts = [];
+  document.querySelectorAll('.proto-page').forEach(function(page){
+    var td = page.querySelector('td[id$="nav_buttons_td_links"]'); if (!td) return;
+    var navTable = td.closest('table'), navBlock = navTable.closest('[id$="nav_buttons_pnlNav"]') || navTable;
+    var cell = navBlock.parentNode, h1 = cell.querySelector(':scope > h1');
+    var key = page.id.replace('page-', '');
+    var steps = [], tools = [];
+    Array.prototype.forEach.call(td.querySelectorAll('a, span.navitem_na'), function(n){
+      var text = n.textContent.replace(/\s+/g, ' ').trim();
+      if (/^(Change User|Change Module|Reset All)$/.test(text)) { tools.push(n); return; }
+      steps.push({ text: text, href: n.getAttribute('href'), current: n.classList.contains('navitem_current'), na: n.classList.contains('navitem_na') });
+    });
+    var rail = el('nav', 'step-rail new-only'); rail.setAttribute('aria-label', 'Case steps');
+    var ol = el('ol'), currentIndex = 0;
+    steps.forEach(function(s, i){
+      var li = el('li'), item;
+      if (s.current){ item = el('a', 'step'); item.href = s.href || '#'; item.setAttribute('aria-current', 'step'); currentIndex = i; }
+      else if (s.na){ item = el('span', 'step is-unavailable'); item.setAttribute('aria-disabled', 'true'); item.title = 'Available after the earlier steps are complete'; }
+      else { item = el('a', 'step'); item.href = s.href || '#'; }
+      item.dataset.routeText = s.text;
+      item.appendChild(el('span', '', sentence(s.text)));
+      li.appendChild(item);
+      if (s.current){
+        var sub = cell.querySelector('ul.subnav');
+        if (sub){
+          var sol = el('ol', 'substeps'); sol.setAttribute('aria-label', sentence(s.text) + ' sub-steps');
+          sub.querySelectorAll('li').forEach(function(sl){
+            var a = sl.querySelector('a'), t = sl.textContent.replace(/^\s*\d+\.\s*/, '').trim(), x;
+            if (a && a.classList.contains('navitem_current')){ x = el('span', '', sentence(t)); x.setAttribute('aria-current', 'step'); }
+            else if (a){ x = el('a', '', sentence(t)); x.href = a.getAttribute('href'); x.dataset.routeText = a.textContent.trim(); }
+            else { x = el('span', 'is-unavailable', sentence(t)); }
+            var sli = el('li'); sli.appendChild(x); sol.appendChild(sli);
+          });
+          li.appendChild(sol);
+          sub.classList.add('old-only');
+        }
+      }
+      ol.appendChild(li);
+    });
+    rail.appendChild(ol);
+    var box = el('div', 'rail-tools'); box.appendChild(el('h2', '', 'Case tools'));
+    tools.forEach(function(t){
+      var text = t.textContent.trim();
+      if (text === 'Reset All'){
+        var b = el('button', 'input-button icon-reset', 'Reset case'); b.type = 'button'; b.dataset.protoAction = 'reset'; box.appendChild(b);
+      } else { var a = el('a', 'proto-inert', sentence(text)); a.href = '#'; box.appendChild(a); }
+    });
+    rail.appendChild(box);
+
+    // title: "Step Three -- Cardiac ..." becomes an eyebrow + a sentence-case heading
+    var title = el('h1', 'step-title new-only', '<span class="eyebrow">Step ' + (currentIndex + 1) + ' of ' + steps.length + '</span>' + (TITLES[key] || sentence(h1 ? h1.textContent : '')));
+    if (h1) { h1.classList.add('old-only'); h1.parentNode.insertBefore(title, h1.nextSibling); }
+    navTable.classList.add('old-only');
+    Array.prototype.forEach.call(cell.children, function(c){ if (c.tagName === 'HR') c.classList.add('old-only'); });
+    if (navBlock !== navTable) Array.prototype.forEach.call(navBlock.children, function(c){ if (c.tagName === 'HR') c.classList.add('old-only'); });
+
+    var layout = el('div', 'step-layout new-only'), main = el('div', 'step-main');
+    layout.appendChild(rail); layout.appendChild(main);
+    navBlock.parentNode.insertBefore(layout, navBlock.nextSibling);
+    layouts.push({ layout: layout, main: main, cell: cell, navBlock: navBlock, navTable: navTable });
+  });
+  function applyStepLayouts(){
+    layouts.forEach(function(L){
+      if (L.navBlock !== L.navTable) Array.prototype.slice.call(L.navBlock.children).forEach(function(x){ if (x !== L.navTable && x.tagName !== 'HR' && !x.classList.contains('old-only')) relocate(x, L.main); });
+      var n = L.layout.nextSibling, list = [];
+      while (n){ list.push(n); n = n.nextSibling; }
+      list.forEach(function(x){ if (x.nodeType === 1 && !x.classList.contains('old-only')) relocate(x, L.main); });
+      // the comment control sits in the next table row; it belongs with the step content
+      var tr2 = L.cell.parentNode.nextElementSibling, c2 = tr2 && tr2.children[1];
+      if (c2) Array.prototype.slice.call(c2.children).forEach(function(x){ if (x.tagName !== 'BR') relocate(x, L.main); });
+    });
+  }
+
+  // ---------- Case header: an aligned, sectioned form (After UI audit) ----------
+  (function(){
+    var page = document.getElementById('page-case-header'); if (!page) return;
+    var legacy = page.querySelector('.page-header'), legacyBody = legacy && legacy.nextElementSibling;
+    if (!legacy || !legacyBody) return;
+    legacy.classList.add('old-only'); legacyBody.classList.add('old-only');
+    var PHYS = ['Demographics, Lookat A., MD','Fridaytest, Eightyfiftyfour, MD','Jacobs, Frank, MD','Morris, Cass, MD','Schwartz, Allan, MD','Smith, John, MD','Testfriday, Another, DO','TestFriday, Fourth, MD','Williams, Roger, MD'];
+    function opts(ph){ return '<option value="">' + ph + '</option>' + PHYS.map(function(p){ return '<option>' + p + '</option>'; }).join(''); }
+    var addBtn = '<button type="button" class="input-button icon-button" aria-label="Add a new physician" title="Add a new physician" data-proto-action="add-physician"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" fill="currentColor"/></svg></button>';
+    var f = el('section', 'case-form new-only');
+    f.setAttribute('aria-labelledby', 'cf-h');
+    f.innerHTML =
+      '<div class="page-header" id="cf-h">Case header information</div>' +
+      '<div class="page-content">' +
+      '<div class="form-intro"><span class="req-key">Shaded fields are required</span>' +
+        '<label class="switch is-warning" title="Cases saved in audit or training mode are not sent for billing"><input type="checkbox" id="cf-audit"> Audit / training mode</label></div>' +
+      '<div class="alert warning proto-audit-note" role="status" hidden>Audit / training mode is on. This case will not be sent to billing.</div>' +
+
+      '<fieldset class="form-section"><legend>Case</legend>' +
+      '<div class="form-grid">' +
+        '<div class="form-col">' +
+          '<label class="lbl" for="cf-dos">Date of service<span class="req" aria-hidden="true">*</span></label><div class="ctl"><input type="date" id="cf-dos" required value="2021-06-16"></div>' +
+          '<span class="lbl">Location</span><div class="ctl"><span class="static">CCN Hospital<small>111 Main Street, Atlanta, GA 30301</small></span></div>' +
+          '<span class="lbl">Coded on</span><div class="ctl"><span class="static">6/16/2021, 4:36 PM <small>by LewisD</small></span></div>' +
+        '</div>' +
+        '<div class="form-col">' +
+          '<p class="span hint" id="cf-ids-hint" style="margin:0">Enter at least one patient or case ID.</p>' +
+          '<label class="lbl" for="cf-mrn">Medical record #</label><div class="ctl"><input type="text" id="cf-mrn" class="is-required cf-id" maxlength="15" aria-describedby="cf-ids-hint" autocomplete="off"></div>' +
+          '<label class="lbl" for="cf-acct">Account / visit #</label><div class="ctl"><input type="text" id="cf-acct" class="is-required cf-id" maxlength="100" aria-describedby="cf-ids-hint" autocomplete="off"></div>' +
+          '<label class="lbl" for="cf-acc">Accession #</label><div class="ctl"><input type="text" id="cf-acc" class="is-required cf-id" maxlength="100" aria-describedby="cf-ids-hint" autocomplete="off"></div>' +
+          '<span class="lbl">Pay class</span><div class="ctl"><span class="static">N/A</span></div>' +
+        '</div>' +
+      '</div></fieldset>' +
+
+      '<fieldset class="form-section"><legend>Patient</legend>' +
+      '<div class="form-grid">' +
+        '<div class="form-col">' +
+          '<label class="lbl" for="cf-last">Last name<span class="req" aria-hidden="true">*</span></label><div class="ctl"><input type="text" id="cf-last" required minlength="1" autocomplete="off" aria-describedby="cf-name-hint"></div>' +
+          '<label class="lbl" for="cf-first">First name<span class="req" aria-hidden="true">*</span></label><div class="ctl"><input type="text" id="cf-first" required autocomplete="off" aria-describedby="cf-name-hint"></div>' +
+          '<label class="lbl" for="cf-mi">Middle initial</label><div class="ctl"><input type="text" id="cf-mi" class="narrow" maxlength="1" autocomplete="off"></div>' +
+          '<label class="lbl" for="cf-dob">Date of birth</label><div class="ctl"><input type="date" id="cf-dob" class="short"><span class="meta" id="cf-age" aria-live="polite"></span></div>' +
+          '<p class="span hint" id="cf-name-hint" style="margin:0">Use at least 3 letters across the name fields.</p>' +
+        '</div>' +
+        '<div class="form-col">' +
+          '<span class="lbl" id="cf-sex-l">Gender</span><div class="ctl"><div class="choice-group" role="radiogroup" aria-labelledby="cf-sex-l"><label><input type="radio" name="cf-sex" value="m"> Male</label><label><input type="radio" name="cf-sex" value="f"> Female</label><label><input type="radio" name="cf-sex" value="o"> Other</label><label><input type="radio" name="cf-sex" value="u"> Unknown</label></div></div>' +
+          '<span class="lbl" id="cf-mc-l">Medicare patient?</span><div class="ctl"><div class="choice-group" role="radiogroup" aria-labelledby="cf-mc-l"><label><input type="radio" name="cf-mc" value="y"> Yes</label><label><input type="radio" name="cf-mc" value="n"> No</label><label><input type="radio" name="cf-mc" value="u"> Not sure</label></div></div>' +
+          '<label class="lbl" for="cf-setting">Hospital setting<span class="req" aria-hidden="true">*</span></label><div class="ctl"><select id="cf-setting" required><option value="">Select a setting</option><option>Inpatient</option><option>Outpatient</option><option>Emergency</option><option>Unknown</option></select></div>' +
+        '</div>' +
+      '</div></fieldset>' +
+
+      '<fieldset class="form-section"><legend>Physician</legend>' +
+      '<div class="form-grid">' +
+        '<div class="form-col">' +
+          '<label class="lbl" for="cf-phys1">Treating<span class="req" aria-hidden="true">*</span></label><div class="ctl"><select id="cf-phys1" required>' + opts('Select a physician') + '</select>' + addBtn + '</div>' +
+        '</div>' +
+        '<div class="form-col">' +
+          '<label class="lbl" for="cf-phys2">Therapeutic</label><div class="ctl"><select id="cf-phys2" aria-describedby="cf-phys2-hint">' + opts('Same as treating') + '</select>' + addBtn + '<p class="hint" id="cf-phys2-hint">Heart caths only: choose one if a different physician did the intervention.</p></div>' +
+        '</div>' +
+      '</div></fieldset>' +
+
+      '<fieldset class="form-section"><legend>Moderate (conscious) sedation</legend>' +
+        '<div class="form-grid"><div class="form-col"><span class="lbl">Report sedation</span><div class="ctl"><label class="switch"><input type="checkbox" id="cf-sed" aria-controls="cf-sed-q" aria-expanded="false"> Sedation was given</label></div></div></div>' +
+        '<div class="disclose" id="cf-sed-q" hidden><div class="form-grid" style="padding:0"><div class="form-col">' +
+          '<span class="lbl" id="cf-sed-by-l">Given by</span><div class="ctl"><div class="choice-group" role="radiogroup" aria-labelledby="cf-sed-by-l"><label><input type="radio" name="cf-sed-by" checked> Treating physician</label><label><input type="radio" name="cf-sed-by"> Another provider</label></div></div>' +
+          '<span class="lbl" id="cf-obs-l">Trained observer present?</span><div class="ctl"><div class="choice-group" role="radiogroup" aria-labelledby="cf-obs-l"><label><input type="radio" name="cf-obs"> Yes</label><label><input type="radio" name="cf-obs"> No</label></div><a href="#" class="help_text proto-inert">What counts as a trained observer?</a></div>' +
+        '</div><div class="form-col">' +
+          '<label class="lbl" for="cf-sed-start">Start time</label><div class="ctl"><input type="time" id="cf-sed-start" class="short"></div>' +
+          '<label class="lbl" for="cf-sed-stop">Stop time</label><div class="ctl"><input type="time" id="cf-sed-stop" class="short"></div>' +
+          '<span class="lbl">Total time</span><div class="ctl"><output class="static" id="cf-sed-total" for="cf-sed-start cf-sed-stop">—</output></div>' +
+        '</div></div></div>' +
+      '</fieldset>' +
+
+      '<fieldset class="form-section"><legend>iRCODER Quick!</legend>' +
+        '<div class="form-grid"><div class="form-col"><span class="lbl">Template</span><div class="ctl"><label class="switch"><input type="checkbox" id="cf-quick"> Start from a Quick! template</label><a href="#" class="help_text proto-inert">What’s this?</a></div></div></div>' +
+      '</fieldset>' +
+
+      '<div class="form-actions"><span class="push"></span><input type="submit" class="input-button-confirm icon-next" value="Save case header" data-proto-action="save-header"></div>' +
+      '</div>';
+    legacy.parentNode.insertBefore(f, legacy);
+
+    // live behaviors
+    function $(id){ return document.getElementById(id); }
+    var ids = f.querySelectorAll('.cf-id');
+    function syncIds(){
+      var any = Array.prototype.some.call(ids, function(i){ return i.value.trim(); });
+      ids.forEach(function(i){ i.classList.toggle('is-required', !any); });
+    }
+    ids.forEach(function(i){ i.addEventListener('input', syncIds); });
+    $('cf-dob').addEventListener('change', function(){
+      var d = new Date(this.value), out = $('cf-age');
+      if (isNaN(d)) { out.textContent = ''; return; }
+      var ref = new Date('2021-06-16'), age = ref.getFullYear() - d.getFullYear() - ((ref.getMonth() < d.getMonth() || (ref.getMonth() === d.getMonth() && ref.getDate() < d.getDate())) ? 1 : 0);
+      out.textContent = age >= 0 ? age + ' years old' : '';
+    });
+    $('cf-sed').addEventListener('change', function(){ $('cf-sed-q').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked)); });
+    function total(){
+      var a = $('cf-sed-start').value, b = $('cf-sed-stop').value, out = $('cf-sed-total');
+      if (!a || !b) { out.textContent = '—'; return; }
+      var m = (+b.slice(0,2)*60 + +b.slice(3)) - (+a.slice(0,2)*60 + +a.slice(3)); if (m < 0) m += 1440;
+      out.textContent = m + ' minutes';
+    }
+    $('cf-sed-start').addEventListener('change', total); $('cf-sed-stop').addEventListener('change', total);
+    $('cf-audit').addEventListener('change', function(){ f.querySelector('.proto-audit-note').hidden = !this.checked; });
+  })();
+
+  // ---------- Prototype actions on new controls ----------
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-proto-action]'); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var act = b.dataset.protoAction;
+    if (act === 'reset') return toast('Reset case would ask for confirmation, then clear every step of this case.');
+    if (act === 'add-physician') return toast('Adding a physician opens a short dialog: first name, last name and credentials.');
+    if (act === 'save-header') return go('other-coronary');
+  }, true);
+
+  // ---------- Priority+ app menu: Admin groups collapse into "More" first ----------
+  function fitMenus(){
+    document.querySelectorAll('.proto-page.is-active .menu-app').forEach(function(app){
+      var cmds = app.querySelector('.menu-commands'), more = cmds.querySelector('.menu-more'); if (!more) return;
+      var admin = Array.prototype.slice.call(cmds.querySelectorAll('.menu-group[data-collapse]'));
+      admin.forEach(function(g){ g.hidden = false; });
+      more.hidden = true;
+      var cols = more.querySelectorAll('.menu-column[data-for]');
+      cols.forEach(function(c){ c.hidden = true; });
+      var userMenu = app.querySelector('.menu-user');
+      function overflowing(){
+        var vis = Array.prototype.filter.call(cmds.children, function(g){ return !g.hidden; });
+        var last = vis[vis.length - 1];
+        return last && last.getBoundingClientRect().right > userMenu.getBoundingClientRect().left - 24;
+      }
+      if (!overflowing()) return;
+      more.hidden = false;
+      for (var i = admin.length - 1; i >= 0 && overflowing(); i--){
+        admin[i].hidden = true;
+        more.querySelector('.menu-column[data-for="' + admin[i].dataset.collapse + '"]').hidden = false;
+      }
+    });
+  }
+  window.addEventListener('resize', function(){ if (styleMode === 'new') fitMenus(); });
+
+  function applyLayout(mode){
+    restoreRelocated();
+    if (mode === 'new'){ applyStepLayouts(); requestAnimationFrame(fitMenus); }
+  }
+
+  /* ================= round 3 audit: ten priority UI/UX fixes (After mode) ================= */
+  // text swaps: change copy in the After mode without touching child elements
+  var swaps = [];
+  function swapText(node, value){ if (node && value !== node.nodeValue) swaps.push({ n: node, o: node.nodeValue, v: value }); }
+  function applySwaps(mode){ swaps.forEach(function(x){ x.n.nodeValue = mode === 'new' ? x.v : x.o; }); }
+  function firstText(elm){ for (var n = elm.firstChild; n; n = n.nextSibling){ if (n.nodeType === 3 && n.nodeValue.trim()) return n; } return null; }
+
+  // Fix 3. Headings: sentence case, no trailing colons
+  document.querySelectorAll('.proto-page :is(.page-header, .sectionHeader, .sub-header, .sub_header_nopadding, th.output, .graph_title)').forEach(function(h){
+    var t = firstText(h); if (!t) return;
+    var raw = t.nodeValue, lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    var core = raw.trim().replace(/\s*:\s*$/, '');
+    if (!core) return;
+    swapText(t, lead + sentence(core).replace('Cases/Codes volume statistics', 'Cases and codes by month') + trail);
+  });
+
+  // Fix 2. Case summary: a definition list with consistent empty values and mono IDs
+  document.querySelectorAll('.proto-page .demographics-tab').forEach(function(tab){
+    var dl = el('dl', 'case-summary new-only'); dl.setAttribute('aria-label', 'Case summary');
+    var NAMES = { 'Patient Name':'Patient', 'Medical Record #':'Medical record #', 'Case ID':'Case ID', 'Treating Physician':'Treating physician', 'Second Physician (Therapeutic)':'Therapeutic physician', 'Account #':'Account #' };
+    var ORDER = ['Patient','Case ID','Medical record #','Account #','Treating physician','Therapeutic physician'], items = {};
+    tab.querySelectorAll('td.label-cell').forEach(function(c){
+      var k = c.textContent.replace(/\s+/g, ' ').trim().replace(/:$/, ''); if (!NAMES[k]) return;
+      items[NAMES[k]] = (c.nextElementSibling ? c.nextElementSibling.textContent : '').replace(/\s+/g, ' ').trim();
+    });
+    ORDER.forEach(function(k){
+      if (!(k in items)) return;
+      var v = items[k], empty = !v || v === '--' || /^No Treating Physician$/i.test(v);
+      var d = el('div'); d.appendChild(el('dt', '', k));
+      d.appendChild(el('dd', /#|ID/.test(k) && !empty ? 'code' : '', empty ? '<span class="empty">Not set</span>' : v));
+      dl.appendChild(d);
+    });
+    tab.classList.add('old-only');
+    tab.parentNode.insertBefore(dl, tab.nextSibling);
+  });
+
+  // Fix 1. Action bar: one place for step actions, pinned to the bottom of the panel while it scrolls
+  var ACTION = /^(Proceed|Back to procedure types|Edit procedures|Save and finish later|Finish case|Void case|Finish catheterization coding)$/;
+  var bars = [];
+  function rank(b){ var c = b.getAttribute('data-class-new') || ''; return /icon-back/.test(c) ? 0 : /void/.test(c) ? 3 : /confirm/.test(c) ? 2 : 1; }
+  layouts.forEach(function(L){
+    var scope = L.cell.closest('table') || L.cell;
+    var btns = Array.prototype.filter.call(scope.querySelectorAll('input[type=submit], input[type=button], button'), function(b){ return ACTION.test(b.getAttribute('data-label-new') || ''); });
+    if (!btns.length) return;
+    var host = btns[0].closest('.page-content') || L.cell, bar = el('div', 'action-bar new-only');
+    bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Step actions');
+    host.appendChild(bar);
+    btns.sort(function(a, b){ return rank(a) - rank(b); });
+    bars.push({ bar: bar, btns: btns });
+  });
+  document.querySelectorAll('.case-form .form-actions').forEach(function(f){ f.classList.add('action-bar'); var p = f.querySelector('.push'); if (p) p.remove(); });
+  function applyBars(){ bars.forEach(function(B){ B.btns.forEach(function(b){ relocate(b, B.bar); }); }); }
+
+  // Fix 4. Option rows: checking a procedure reveals its follow-up questions (was inert)
+  document.addEventListener('change', function(e){
+    var c = e.target; if (!c.matches || !c.matches('.proto-page input[type=checkbox][id^="chk"]')) return;
+    var p = c.closest('.proto-page').querySelector('#pnl' + c.id.slice(3));
+    if (!p) return;
+    p.classList.remove('hidden'); p.style.visibility = c.checked ? 'visible' : 'hidden'; p.style.display = c.checked ? 'block' : 'none';
+  });
+
+  // Fix 6. Vessel list: indentation instead of dot leaders, legible tier ink, filter as you type, one mark button
+  (function(){
+    var sel = document.querySelector('#_ctl0_Body_rootCtl_MyCath_ddl_codes'); if (!sel) return;
+    sel.classList.add('vessel-list');
+    Array.prototype.forEach.call(sel.options, function(o){
+      var t = firstText(o); if (!t) return;
+      var m = t.nodeValue.match(/^(\.*)(.*)$/), depth = Math.round(m[1].length / 2);
+      swapText(t, new Array(depth + 1).join(' ') + m[2].replace(' : ', ' · '));
+    });
+    var q = document.getElementById('search_text');
+    if (q){
+      q.setAttribute('placeholder', 'Type a vessel name or code'); q.setAttribute('aria-label', 'Filter vessels');
+      q.addEventListener('input', function(){
+        if (styleMode !== 'new') return;
+        var v = q.value.trim().toLowerCase();
+        Array.prototype.forEach.call(sel.options, function(o){ o.hidden = !!v && o.textContent.toLowerCase().indexOf(v) < 0; });
+      });
+    }
+    var marks = document.querySelectorAll('#page-peripheral-cath [data-label-new^="Mark selected"]');
+    if (marks.length > 1) marks[0].setAttribute('data-class-new', (marks[0].getAttribute('data-class-new') || '') + ' old-only-btn');
+  })();
+
+  // Fix 7. Home: a page title with the one primary action; charts lead, updates sit in a side column
+  (function(){
+    var W = document.getElementById('page-welcome'); if (!W) return;
+    var ph = W.querySelector('.page-header'), sub = W.querySelector('.sub-header h3');
+    var start = W.querySelector('button[title="Start Coding Now"]');
+    if (!ph || !start) return;
+    var head = el('div', 'page-heading new-only', '<div><h1>Home</h1><p class="meta">Welcome back, David. Last login June 17, 2021 at 8:58 AM.</p></div>');
+    ph.parentNode.insertBefore(head, ph);
+    ph.classList.add('old-only'); if (sub) sub.closest('.sub-header').classList.add('old-only');
+    W._start = start; W._head = head;
+    var pdf = W.querySelector('#btnToPdf');
+    if (pdf){ pdf.setAttribute('data-label-old', pdf.textContent.trim()); pdf.setAttribute('data-label-new', 'Export PDF'); pdf.setAttribute('data-class-old', pdf.className); pdf.setAttribute('data-class-new', 'input-button icon-download'); }
+  })();
+  function applyHome(){ var W = document.getElementById('page-welcome'); if (W && W._start) relocate(W._start, W._head); }
+
+  // Fix 10. Case-level actions together: "Add a comment" joins the case tools in the step rail
+  function applyComments(){
+    layouts.forEach(function(L){
+      var b = (L.cell.closest('.proto-page')).querySelector('#btnAddComment'), tools = L.layout.querySelector('.rail-tools');
+      if (b && tools) relocate(b, tools, tools.querySelector('[data-proto-action="reset"]'));
+    });
+  }
+  document.querySelectorAll('#btnAddComment').forEach(function(b){
+    if (!b.hasAttribute('data-label-old')) { b.setAttribute('data-label-old', b.textContent.trim()); b.setAttribute('data-class-old', b.className); }
+    b.setAttribute('data-label-new', 'Add a comment'); b.setAttribute('data-class-new', 'input-button icon-edit');
+  });
+
+  var _applyLayout = applyLayout;
+  applyLayout = function(mode){
+    _applyLayout(mode);
+    applySwaps(mode);
+    if (mode === 'new'){ applyBars(); applyHome(); applyComments(); }
+  };
 
   setStyle(styleMode, false);
   show(current());
